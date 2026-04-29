@@ -169,15 +169,15 @@ const navLinks = {
     {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
   ],
   "Segmentos":[
-    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"#"},
-    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"#"},
-    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"#"},
+    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
+    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"distribuicao-revenda.html"},
+    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"servicos.html"},
   ],
   "Personalização":[
     {n:"Desenvolvimento",d:"Customizações sob medida",ic:<Code size={16}/>,href:"desenvolvimento.html"},
     {n:"Integrações & Plugins",d:"20+ integrações nativas",ic:<Plug size={16}/>,href:"integracoes-e-plugins.html"},
-    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"#"},
-    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"#"},
+    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
+    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
   ],
 };
 
@@ -480,7 +480,7 @@ const Features = () => {
         </Reveal>
         <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}}>
           {feats.map((f,i)=>(
-            <Reveal key={i} delay={i*.07}>
+            <Reveal key={i} delay={i*.07} style={{height:"100%"}}>
               <div style={{background:C.white,borderRadius:16,padding:"28px 24px",border:`1px solid ${C.gray100}`,height:"100%",display:"flex",flexDirection:"column",transition:"all .25s",cursor:"default"}}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orangeBorder;e.currentTarget.style.boxShadow="0 8px 32px rgba(255,95,0,.07)";e.currentTarget.style.transform="translateY(-3px)"}}
                 onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none"}}>
@@ -596,7 +596,7 @@ const Hardware = () => {
         </Reveal>
         <div className="hw-grid" style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:20}}>
           {items.map((h,i)=>(
-            <Reveal key={i} delay={i*.08}>
+            <Reveal key={i} delay={i*.08} style={{height:"100%"}}>
               <div style={{display:"flex",gap:20,background:C.white,borderRadius:16,padding:"28px 24px",border:`1px solid ${C.gray100}`,alignItems:"flex-start",transition:"all .25s"}}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orangeBorder;e.currentTarget.style.boxShadow="0 6px 24px rgba(255,95,0,.06)"}}
                 onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none"}}>

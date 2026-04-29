@@ -161,15 +161,15 @@ const navLinks = {
     {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
   ],
   "Segmentos":[
-    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"#"},
-    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"#"},
-    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"#"},
+    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
+    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"distribuicao-revenda.html"},
+    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"servicos.html"},
   ],
   "Personalização":[
     {n:"Desenvolvimento",d:"Customizações sob medida",ic:<Code size={16}/>,href:"desenvolvimento.html"},
     {n:"Integrações & Plugins",d:"20+ integrações nativas",ic:<Plug size={16}/>,href:"integracoes-e-plugins.html"},
-    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"#"},
-    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"#"},
+    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
+    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
   ],
 };
 
@@ -300,36 +300,7 @@ const KanbanMockup = () => {
         <div style={{display:"flex",gap:5}}>{["#ff5f57","#febc2e","#28c840"].map((c,i)=><div key={i} style={{width:9,height:9,borderRadius:"50%",background:c}}/>)}</div>
         <div style={{flex:1,background:C.white,borderRadius:5,padding:"4px 10px",fontFamily:F.mono,fontSize:10.5,color:C.gray400,border:`1px solid ${C.gray100}`}}>app.unoerp.com.br/crm</div>
       </div>
-      {/* Kanban */}
-      <div style={{padding:16,display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:10,background:C.gray50}}>
-        {cols.map((col,ci)=>(
-          <div key={ci} style={{background:C.white,borderRadius:12,border:`1px solid ${C.gray100}`,overflow:"hidden"}}>
-            <div style={{padding:"10px 12px",borderBottom:`2px solid ${col.color}`,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-              <span style={{fontFamily:F.b,fontSize:11,fontWeight:800,color:col.color,textTransform:"uppercase",letterSpacing:.8}}>{col.label}</span>
-              <span style={{fontFamily:F.mono,fontSize:10,color:C.gray400,background:C.gray50,padding:"2px 6px",borderRadius:5}}>{col.cards.length}</span>
-            </div>
-            <div style={{padding:"8px 8px",display:"flex",flexDirection:"column",gap:7}}>
-              {col.cards.map((card,ki)=>(
-                <div key={ki} style={{background:C.gray50,borderRadius:8,padding:"10px 10px",border:`1px solid ${C.gray100}`,animation:`kanbanSlide .4s ease both ${ki*.1+ci*.05}s`}}>
-                  <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.black,marginBottom:4}}>{card.n}</div>
-                  <div style={{fontFamily:F.b,fontSize:11,fontWeight:800,color:col.color,marginBottom:6}}>{card.v}</div>
-                  <span style={{display:"inline-block",fontFamily:F.b,fontSize:9.5,fontWeight:700,color:col.color,background:`${col.color}12`,padding:"2px 7px",borderRadius:5}}>{card.tag}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      {/* Bottom bar */}
-      <div style={{padding:"10px 16px",borderTop:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",gap:16,background:C.white}}>
-        {[{l:"Conversão",v:"38%",up:true},{l:"Ticket Médio",v:"R$ 67K",up:true},{l:"Fechamentos",v:"+300%",up:true}].map((m,i)=>(
-          <div key={i} style={{display:"flex",alignItems:"center",gap:6}}>
-            <div style={{width:6,height:6,borderRadius:"50%",background:"#22c55e"}}/>
-            <span style={{fontFamily:F.b,fontSize:10,color:C.gray500}}>{m.l}:</span>
-            <span style={{fontFamily:F.b,fontSize:11,fontWeight:800,color:C.black}}>{m.v}</span>
-          </div>
-        ))}
-      </div>
+      <img src="/uploads/crm.jpeg" alt="CRM UNO ERP" style={{width:"100%",display:"block"}} />
     </div>
   );
 };
@@ -409,7 +380,7 @@ const Features = () => {
         </Reveal>
         <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}}>
           {items.map((item,i)=>(
-            <Reveal key={i} delay={i*.06}>
+            <Reveal key={i} delay={i*.06} style={{height:"100%"}}>
               <div style={{background:C.gray50,border:`1px solid ${C.gray100}`,borderRadius:18,padding:"30px 28px",height:"100%",transition:"all .25s",position:"relative",overflow:"hidden"}}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor=`${item.color}30`;e.currentTarget.style.background=C.white;e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow=`0 16px 48px ${item.color}10`;}}
                 onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.background=C.gray50;e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}>
@@ -557,7 +528,7 @@ const Diferenciais = () => (
             </div>
           },
         ].map((d,i)=>(
-          <Reveal key={i} delay={i*.1}>
+          <Reveal key={i} delay={i*.1} style={{height:"100%"}}>
             <div style={{background:C.gray50,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"36px 32px",height:"100%",transition:"all .25s"}}
               onMouseEnter={e=>{e.currentTarget.style.borderColor=`${d.color}30`;e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow=`0 20px 50px ${d.color}10`;e.currentTarget.style.background=C.white;}}
               onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";e.currentTarget.style.background=C.gray50;}}>

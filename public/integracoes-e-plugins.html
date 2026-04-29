@@ -181,15 +181,15 @@ const navLinks = {
     {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
   ],
   "Segmentos":[
-    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"#"},
-    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"#"},
-    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"#"},
+    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
+    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"distribuicao-revenda.html"},
+    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"servicos.html"},
   ],
   "Personalização":[
     {n:"Desenvolvimento",d:"Customizações sob medida",ic:<Code size={16}/>,href:"desenvolvimento.html"},
     {n:"Integrações & Plugins",d:"20+ integrações nativas",ic:<Plug size={16}/>,href:"integracoes-e-plugins.html"},
-    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"#"},
-    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"#"},
+    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
+    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
   ],
 };
 
@@ -297,7 +297,7 @@ const LogoAvatar = ({item, size=48, radius=14}) => {
 
 /* ══ INTEGRATION CARD ══ */
 const IntCard = ({item}) => (
-  <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative"}}
+  <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
     {item.featured&&(
@@ -324,7 +324,7 @@ const IntCard = ({item}) => (
 
 /* ══ PLUGIN CARD ══ */
 const PlCard = ({item}) => (
-  <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative"}}
+  <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
     {item.featured&&(
@@ -367,8 +367,8 @@ const catClr = (item) =>
   CAROUSEL_CATEGORY_COLORS[item._type==="plugin"?item.module:item.category]
   || {bg:"rgba(255,95,0,.1)",bd:"rgba(255,95,0,.25)",tx:C.orange};
 
-const CARD_W = 320;
-const CARD_G = 20;
+const CARD_W = 340;
+const CARD_G = 24;
 
 /* ── Infinite-loop carousel card ── */
 const CarouselCard = ({item, act, onClick}) => {
@@ -377,10 +377,11 @@ const CarouselCard = ({item, act, onClick}) => {
   return (
     <div onClick={onClick}
       style={{flexShrink:0,width:CARD_W,borderRadius:20,padding:"0 0 24px",
-        background:act?"rgba(255,255,255,.045)":"rgba(255,255,255,.018)",
-        border:`1px solid ${act?"rgba(255,95,0,.32)":"rgba(255,255,255,.07)"}`,
-        boxShadow:act?"0 20px 56px rgba(255,95,0,.14),0 0 0 1px rgba(255,95,0,.12)":"none",
-        transform:act?"translateY(-5px) scale(1.018)":"translateY(0) scale(1)",
+        background:act?"rgba(255,255,255,.05)":"rgba(255,255,255,.016)",
+        border:`1px solid ${act?"rgba(255,95,0,.38)":"rgba(255,255,255,.06)"}`,
+        boxShadow:act?"0 24px 64px rgba(255,95,0,.18),0 0 0 1px rgba(255,95,0,.14)":"none",
+        transform:act?"translateY(-6px) scale(1.02)":"translateY(0) scale(0.95)",
+        opacity:act?1:0.45,
         cursor:"pointer",position:"relative",overflow:"hidden",
         transition:"all .55s cubic-bezier(.22,1,.36,1)"}}>
       {/* top stripe */}
@@ -482,7 +483,7 @@ const FeaturedCarousel = ({integrations, plugins}) => {
   const barKey = realIdx;
 
   return (
-    <section style={{background:"linear-gradient(180deg,#0c0b09 0%,#110d06 100%)",padding:"64px 0 56px",overflow:"hidden",position:"relative"}}
+    <section style={{background:"linear-gradient(180deg,#0c0b09 0%,#110d06 100%)",padding:"64px 0 56px",overflowX:"clip",position:"relative"}}
       onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
       {/* ambient glow */}
       <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:900,height:360,background:"radial-gradient(ellipse,rgba(255,95,0,.07) 0%,transparent 65%)",pointerEvents:"none"}}/>
@@ -524,18 +525,15 @@ const FeaturedCarousel = ({integrations, plugins}) => {
       </div>
 
       {/* Track */}
-      <div style={{overflow:"hidden"}}>
-        <div style={{paddingLeft:"max(40px, calc((100vw - 1240px)/2 + 40px))"}}>
-          <div ref={trackRef} onTransitionEnd={onTransitionEnd}
-            style={{display:"flex",gap:CARD_G,
-              transition:anim?"transform .6s cubic-bezier(.22,1,.36,1)":"none",
-              transform:`translateX(${-raw*(CARD_W+CARD_G)}px)`}}>
-            {items.map((item,i)=>(
-              <CarouselCard key={item._key} item={item} act={i===raw}
-                onClick={()=>{ const r=i-CLONE; if(r>=0&&r<n) goTo(r); }}/>
-            ))}
-            <div style={{flexShrink:0,width:40}}/>
-          </div>
+      <div style={{overflowX:"clip",paddingTop:20,paddingBottom:20}}>
+        <div ref={trackRef} onTransitionEnd={onTransitionEnd}
+          style={{display:"flex",gap:CARD_G,
+            transition:anim?"transform .6s cubic-bezier(.22,1,.36,1)":"none",
+            transform:`translateX(calc(${-raw*(CARD_W+CARD_G)}px + 50vw - ${CARD_W/2}px))`}}>
+          {items.map((item,i)=>(
+            <CarouselCard key={item._key} item={item} act={i===raw}
+              onClick={()=>{ const r=i-CLONE; if(r>=0&&r<n) goTo(r); }}/>
+          ))}
         </div>
       </div>
       <style>{`@keyframes shrink{from{transform-origin:left;transform:scaleX(1)}to{transform-origin:left;transform:scaleX(0)}}`}</style>
@@ -687,7 +685,7 @@ function App() {
                   ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>Nenhuma integração encontrada.</div>
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredInts.map((item,i)=>(
-                        <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`}}>
+                        <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
                           <IntCard item={item}/>
                         </div>
                       ))}
@@ -698,7 +696,7 @@ function App() {
                   ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>Nenhum plugin encontrado.</div>
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredPls.map((item,i)=>(
-                        <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`}}>
+                        <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
                           <PlCard item={item}/>
                         </div>
                       ))}

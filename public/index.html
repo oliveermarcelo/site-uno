@@ -394,15 +394,15 @@ const navLinks = {
     { n: "Integrações B2C", d: "Marketplaces e e-commerce", ic: <Plug size={16} />, href: "integracoes-b2c.html" },
   ],
   "Segmentos": [
-    { n: "Indústria", d: "Produção e manufatura", ic: <Factory size={16} /> },
-    { n: "Distribuição & Revenda", d: "Atacado e distribuição", ic: <Truck size={16} /> },
-    { n: "Serviços", d: "Automação e TI", ic: <Settings size={16} /> },
+    { n: "Indústria", d: "Produção e manufatura", ic: <Factory size={16} />, href: "industria.html" },
+    { n: "Distribuição & Revenda", d: "Atacado e distribuição", ic: <Truck size={16} />, href: "distribuicao-revenda.html" },
+    { n: "Serviços", d: "Automação e TI", ic: <Settings size={16} />, href: "servicos.html" },
   ],
   "Personalização": [
     { n: "Desenvolvimento", d: "Customizações sob medida", ic: <Code size={16} />, href: "desenvolvimento.html" },
     { n: "Integrações & Plugins", d: "20+ integrações nativas", ic: <Plug size={16} />, href: "integracoes-e-plugins.html" },
-    { n: "Dashboards", d: "Painéis personalizados", ic: <Monitor size={16} /> },
-    { n: "Planos", d: "Encontre o ideal", ic: <Package size={16} /> },
+    { n: "Dashboards", d: "Painéis personalizados", ic: <Monitor size={16} />, href: "dashboards.html" },
+    { n: "Planos", d: "Encontre o ideal", ic: <Package size={16} />, href: "planos.html" },
   ],
 };
 
@@ -678,7 +678,7 @@ const DashMockup = () => {
 
       {/* IAU Insight */}
       <div style={{ marginTop: 10, padding: "9px 11px", borderRadius: 9, background: C.orangeSoft, border: `1px solid ${C.orangeBorder}`, display: "flex", alignItems: "center", gap: 9, ...t() }}>
-        <div style={{ width: 26, height: 26, borderRadius: 6, flexShrink: 0, background: C.orange, display: "flex", alignItems: "center", justifyContent: "center" }}><Zap size={13} color={C.white} /></div>
+        <img src="/uploads/iau.jpeg" alt="IAU" style={{ width: 28, height: 28, borderRadius: 7, flexShrink: 0, objectFit: "cover", objectPosition: "center" }} />
         <div>
           <span style={{ fontFamily: F.b, fontSize: 10.5, fontWeight: 700, color: C.orange }}>IAU: </span>
           <span style={{ fontFamily: F.b, fontSize: 11, color: C.gray600 }}>{data.insight}</span>
@@ -876,9 +876,9 @@ const Hero = () => {
             <div style={{ position: "relative", background: C.white, borderRadius: 16, overflow: "hidden", boxShadow: "0 0 80px 20px rgba(255,95,0,.12), 0 0 40px 5px rgba(255,95,0,.08), 0 40px 100px rgba(0,0,0,.25)", border: "1px solid rgba(255,95,0,.08)" }}>
               <div style={{ padding: "9px 14px", background: C.gray50, borderBottom: `1px solid ${C.gray100}`, display: "flex", alignItems: "center", gap: 7 }}>
                 <div style={{ display: "flex", gap: 5 }}>{["#ff5f57","#febc2e","#28c840"].map((c, i) => <div key={i} style={{ width: 9, height: 9, borderRadius: "50%", background: c }} />)}</div>
-                <div style={{ flex: 1, background: C.white, borderRadius: 5, padding: "4px 10px", fontFamily: F.mono, fontSize: 10.5, color: C.gray400, border: `1px solid ${C.gray100}` }}>app.unoerp.com.br/dashboard</div>
+                <div style={{ flex: 1, background: C.white, borderRadius: 5, padding: "4px 10px", fontFamily: F.mono, fontSize: 10.5, color: C.gray400, border: `1px solid ${C.gray100}` }}>app.unoerp.com.br</div>
               </div>
-              <DashMockup />
+              <img src="/uploads/iau.jpeg" alt="IAU Dashboard" style={{width:"100%",display:"block",objectFit:"cover"}} />
             </div>
             {/* Floating AI cards */}
             <div className="hero-float-card" style={{ position: "absolute", top: -14, right: -16, background: C.orange, borderRadius: 12, padding: "10px 16px", boxShadow: "0 12px 36px rgba(255,95,0,.3)", display: "flex", alignItems: "center", gap: 10, zIndex: 2, animation: "floatUp 4s ease-in-out infinite" }}>
@@ -1139,77 +1139,22 @@ const MobileApp = () => (
           <div className="phones-container" style={{ position: "relative", height: 480, display: "flex", justifyContent: "center" }}>
             {/* Phone 1 — Dashboard (back left) */}
             <div className="phone-left" style={{ position: "absolute", left: 10, top: 20, width: 200, background: C.black, borderRadius: 26, padding: 8, boxShadow: "0 24px 60px rgba(0,0,0,.4)", transform: "rotate(-6deg)", zIndex: 1, opacity: .85 }}>
-              <div style={{ background: C.white, borderRadius: 20, overflow: "hidden" }}>
-                <div style={{ background: C.orange, padding: "22px 14px 14px" }}>
-                  <div style={{ fontFamily: F.b, fontSize: 9, color: "rgba(255,255,255,.6)" }}>Dashboard</div>
-                  <div style={{ fontFamily: F.h, fontSize: 13, fontWeight: 800, color: C.white }}>Março 2025</div>
-                </div>
-                <div style={{ padding: 10 }}>
-                  <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
-                    {[{l:"Receita",v:"R$ 847K"},{l:"Pedidos",v:"1.243"}].map((m,i) => (
-                      <div key={i} style={{ flex: 1, background: C.gray50, borderRadius: 8, padding: "8px 8px" }}>
-                        <div style={{ fontFamily: F.b, fontSize: 8, color: C.gray400 }}>{m.l}</div>
-                        <div style={{ fontFamily: F.h, fontSize: 12, fontWeight: 800, color: C.black }}>{m.v}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 50 }}>
-                    {[30,45,38,55,48,62,58,70,65,78].map((h,i) => (
-                      <div key={i} style={{ flex: 1, height: `${h}%`, borderRadius: 2, background: i >= 7 ? C.orange : C.gray200, opacity: i >= 7 ? 1 : .35 }} />
-                    ))}
-                  </div>
-                </div>
+              <div style={{ borderRadius: 20, overflow: "hidden" }}>
+                <img src="/uploads/mobile-02.jpeg" alt="App UNO ERP" style={{ width: "100%", display: "block" }} />
               </div>
             </div>
 
             {/* Phone 2 — Main / Vendas (center, prominent) */}
             <div className="phone-center" style={{ position: "absolute", left: "50%", top: 0, transform: "translateX(-50%)", width: 230, background: C.black, borderRadius: 30, padding: 9, boxShadow: "0 32px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05)", zIndex: 3 }}>
-              <div style={{ background: C.white, borderRadius: 22, overflow: "hidden" }}>
-                <div style={{ background: `linear-gradient(135deg, ${C.orange}, ${C.orangeWarm})`, padding: "26px 16px 16px" }}>
-                  <div style={{ fontFamily: F.b, fontSize: 9, color: "rgba(255,255,255,.6)", marginBottom: 3 }}>UNO ERP</div>
-                  <div style={{ fontFamily: F.h, fontSize: 15, fontWeight: 800, color: C.white }}>Força de Vendas</div>
-                  <div style={{ fontFamily: F.b, fontSize: 10, color: "rgba(255,255,255,.7)", marginTop: 2 }}>5 pedidos pendentes</div>
-                </div>
-                <div style={{ padding: 12 }}>
-                  {[
-                    { l: "Vendas Hoje", v: "R$ 12.340", ic: <TrendingUp size={12} />, up: true },
-                    { l: "Meta Mensal", v: "78%", ic: <Target size={12} />, up: true },
-                    { l: "Clientes Visitados", v: "12/18", ic: <Users size={12} />, up: false },
-                    { l: "Pedidos Emitidos", v: "28", ic: <Package size={12} />, up: true },
-                  ].map((m, i) => (
-                    <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 0", borderBottom: i < 3 ? `1px solid ${C.gray100}` : "none" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                        <span style={{ color: C.orange, display: "flex" }}>{m.ic}</span>
-                        <span style={{ fontFamily: F.b, fontSize: 11, color: C.gray500 }}>{m.l}</span>
-                      </div>
-                      <span style={{ fontFamily: F.h, fontSize: 13, fontWeight: 800, color: C.black }}>{m.v}</span>
-                    </div>
-                  ))}
-                  <div style={{ marginTop: 10, background: C.orangeSoft, borderRadius: 8, padding: "9px 10px", display: "flex", alignItems: "center", gap: 7 }}>
-                    <Zap size={12} color={C.orange} />
-                    <span style={{ fontFamily: F.b, fontSize: 10, color: C.gray600 }}>IAU: Cliente XYZ sem pedido há 30 dias</span>
-                  </div>
-                  <button style={{ width: "100%", marginTop: 10, padding: "10px 0", borderRadius: 10, border: "none", background: C.orange, color: C.white, fontFamily: F.b, fontSize: 11, fontWeight: 700, cursor: "pointer" }}>+ Novo Pedido</button>
-                </div>
+              <div style={{ borderRadius: 22, overflow: "hidden" }}>
+                <img src="/uploads/mobile-03.jpeg" alt="App UNO ERP" style={{ width: "100%", display: "block" }} />
               </div>
             </div>
 
             {/* Phone 3 — OS / Inventário (back right) */}
             <div className="phone-right" style={{ position: "absolute", right: 10, top: 30, width: 200, background: C.black, borderRadius: 26, padding: 8, boxShadow: "0 24px 60px rgba(0,0,0,.4)", transform: "rotate(5deg)", zIndex: 2, opacity: .85 }}>
-              <div style={{ background: C.white, borderRadius: 20, overflow: "hidden" }}>
-                <div style={{ background: C.black, padding: "22px 14px 14px" }}>
-                  <div style={{ fontFamily: F.b, fontSize: 9, color: "rgba(255,255,255,.5)" }}>Inventário</div>
-                  <div style={{ fontFamily: F.h, fontSize: 13, fontWeight: 800, color: C.white }}>Contagem Cíclica</div>
-                </div>
-                <div style={{ padding: 10 }}>
-                  {["SKU-1120 — Conferido ✓","SKU-1121 — Conferido ✓","SKU-1122 — Pendente","SKU-1123 — Divergência"].map((item,i) => (
-                    <div key={i} style={{ padding: "7px 0", borderBottom: i < 3 ? `1px solid ${C.gray100}` : "none", fontFamily: F.b, fontSize: 10, color: i === 3 ? "#c0392b" : (i === 2 ? C.gray400 : "#1a8a30") }}>{item}</div>
-                  ))}
-                  <div style={{ marginTop: 8, background: C.gray50, borderRadius: 8, padding: 8, textAlign: "center" }}>
-                    <div style={{ fontFamily: F.h, fontSize: 18, fontWeight: 800, color: C.orange }}>75%</div>
-                    <div style={{ fontFamily: F.b, fontSize: 9, color: C.gray400 }}>Progresso</div>
-                  </div>
-                </div>
+              <div style={{ borderRadius: 20, overflow: "hidden" }}>
+                <img src="/uploads/mobile-04.jpeg" alt="App UNO ERP" style={{ width: "100%", display: "block" }} />
               </div>
             </div>
           </div>

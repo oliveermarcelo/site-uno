@@ -183,15 +183,15 @@ const navLinks = {
     {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
   ],
   "Segmentos":[
-    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"#"},
-    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"#"},
-    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"#"},
+    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
+    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"distribuicao-revenda.html"},
+    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"servicos.html"},
   ],
   "Personalização":[
     {n:"Desenvolvimento",d:"Customizações sob medida",ic:<Code size={16}/>,href:"desenvolvimento.html"},
     {n:"Integrações & Plugins",d:"20+ integrações nativas",ic:<Plug size={16}/>,href:"integracoes-e-plugins.html"},
-    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"#"},
-    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"#"},
+    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
+    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
   ],
 };
 
@@ -375,57 +375,81 @@ const MarqueeStrip = () => (
   </div>
 );
 
-/* ══════════════ OVERVIEW (destaques do site original) ══════════════ */
-const Overview = () => (
-  <section style={{padding:"80px 40px",background:C.cream}}>
-    <div style={{maxWidth:1240,margin:"0 auto"}}>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:24}} className="diff-grid">
-        <Reveal>
-          <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"40px",height:"100%",boxShadow:"0 2px 20px rgba(0,0,0,.04)",transition:"all .25s"}}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orangeBorder;e.currentTarget.style.boxShadow="0 8px 40px rgba(255,95,0,.07)";}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="0 2px 20px rgba(0,0,0,.04)";}}>
-            <Badge>Customização</Badge>
-            <h3 style={{fontFamily:F.h,fontSize:26,fontWeight:800,color:C.black,letterSpacing:-0.8,lineHeight:1.15,margin:"4px 0 14px"}}>Totalmente customizável.</h3>
-            <p style={{fontFamily:F.b,fontSize:15,color:C.gray500,lineHeight:1.75}}>Nosso sistema se adapta à realidade de cada cliente, atendendo aos desafios e particularidades do seu negócio. Oferecemos uma solução sob medida para impulsionar sua operação com eficiência e controle.</p>
-          </div>
+/* ══════════════ OVERVIEW ══════════════ */
+const Overview = () => {
+  const cards = [
+    {
+      color:"#FF5F00", ic:<Settings size={24}/>,
+      badge:"Customização",
+      t:"Totalmente customizável.",
+      d:"Nosso sistema se adapta à realidade de cada cliente, atendendo aos desafios e particularidades do seu negócio.",
+      items:["Parametrize por segmento e porte","Telas e relatórios sob medida","Fluxos de trabalho personalizados","Integrações a pedido do cliente"],
+    },
+    {
+      color:"#1A73E8", ic:<Headphones size={24}/>,
+      badge:"Atendimento Humanizado",
+      t:"Mais que suporte — uma parceria.",
+      d:"Time de implantação especializado e suporte dedicado. Nossos analistas conhecem profundamente a sua empresa.",
+      items:["Implantação guiada do zero","Suporte em português em horário comercial","Analistas especialistas por segmento","Política comercial transparente"],
+      cta:{l:"Ver política comercial",href:"#contato"},
+    },
+    {
+      color:"#0d9488", ic:<Plug size={24}/>,
+      badge:"+20 Anos de Mercado",
+      t:"+20 anos de experiência.",
+      d:"Integrações nativas com as principais plataformas do mercado, sem custo adicional de integração.",
+      items:["E-Commerce e Marketplaces","Bancos, boletos e PIX","Fiscal, SPED e contábil","Logística, PDV e Marketing Digital"],
+    },
+    {
+      color:"#7c3aed", ic:<BarChart3 size={24}/>,
+      badge:"Dashboards & BI",
+      t:"Elimine as planilhas.",
+      d:"Monitore sua empresa em tempo real com dashboards construídos para o seu negócio e integrados ao Google Looker.",
+      items:["KPIs e métricas em tempo real","Integração nativa com Google Looker","Dashboards por setor e perfil","Acesso em qualquer dispositivo"],
+    },
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:C.cream}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <span style={{display:"inline-block",fontFamily:F.b,fontSize:11,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",marginBottom:10}}>Por que o UNO ERP</span>
+          <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3vw,38px)",fontWeight:800,color:C.black,letterSpacing:-1,lineHeight:1.1,margin:0}}>Mais que um sistema.<br/>Uma parceria estratégica.</h2>
         </Reveal>
-        <Reveal delay={.1}>
-          <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"40px",height:"100%",boxShadow:"0 2px 20px rgba(0,0,0,.04)",transition:"all .25s"}}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orangeBorder;e.currentTarget.style.boxShadow="0 8px 40px rgba(255,95,0,.07)";}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="0 2px 20px rgba(0,0,0,.04)";}}>
-            <Badge>Atendimento Humanizado</Badge>
-            <h3 style={{fontFamily:F.h,fontSize:26,fontWeight:800,color:C.black,letterSpacing:-0.8,lineHeight:1.15,margin:"4px 0 14px"}}>Não somos apenas um sistema para emitir NFs.</h3>
-            <p style={{fontFamily:F.b,fontSize:15,color:C.gray500,lineHeight:1.75}}>Nosso atendimento é humanizado, com um time de implantação especializado e suporte dedicado, onde nossos analistas conhecem profundamente a sua empresa. Clique abaixo e descubra nossa política comercial.</p>
-            <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:8,marginTop:24,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.orange,textDecoration:"none"}}
-              onMouseEnter={e=>e.currentTarget.style.gap="12px"} onMouseLeave={e=>e.currentTarget.style.gap="8px"}>
-              Ver política comercial <ArrowRight size={15}/>
-            </a>
-          </div>
-        </Reveal>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}} className="diff-grid">
+          {cards.map((c,i)=>(
+            <Reveal key={i} delay={i*.08} style={{height:"100%"}}>
+              <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"36px 36px 32px",height:"100%",boxSizing:"border-box",boxShadow:"0 2px 16px rgba(0,0,0,.04)",transition:"all .28s",position:"relative",overflow:"hidden"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor=`${c.color}35`;e.currentTarget.style.boxShadow=`0 16px 52px ${c.color}10`;e.currentTarget.style.transform="translateY(-3px)";}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="0 2px 16px rgba(0,0,0,.04)";e.currentTarget.style.transform="none";}}>
+                {/* top color stripe */}
+                <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:`linear-gradient(90deg,${c.color},${c.color}55)`,borderRadius:"20px 20px 0 0"}}/>
+                {/* bg watermark */}
+                <div style={{position:"absolute",bottom:-16,right:-16,opacity:.04,color:c.color,lineHeight:0}}>{React.cloneElement(c.ic,{size:120})}</div>
+                {/* icon */}
+                <div style={{width:52,height:52,borderRadius:14,background:`${c.color}10`,border:`1.5px solid ${c.color}20`,display:"flex",alignItems:"center",justifyContent:"center",color:c.color,marginBottom:20}}>{c.ic}</div>
+                <span style={{display:"inline-block",fontFamily:F.b,fontSize:10,fontWeight:700,color:c.color,letterSpacing:1.6,textTransform:"uppercase",marginBottom:8}}>{c.badge}</span>
+                <h3 style={{fontFamily:F.h,fontSize:22,fontWeight:800,color:C.black,letterSpacing:-0.5,lineHeight:1.2,margin:"0 0 12px"}}>{c.t}</h3>
+                <p style={{fontFamily:F.b,fontSize:14,color:C.gray500,lineHeight:1.7,margin:"0 0 20px"}}>{c.d}</p>
+                <div style={{display:"flex",flexDirection:"column",gap:9}}>
+                  {c.items.map((item,j)=>(
+                    <div key={j} style={{display:"flex",alignItems:"center",gap:10}}>
+                      <div style={{width:7,height:7,borderRadius:"50%",background:c.color,flexShrink:0,opacity:.65}}/>
+                      <span style={{fontFamily:F.b,fontSize:13.5,color:C.gray600,lineHeight:1.4}}>{item}</span>
+                    </div>
+                  ))}
+                </div>
+                {c.cta&&<a href={c.cta.href} style={{display:"inline-flex",alignItems:"center",gap:7,marginTop:22,fontFamily:F.b,fontSize:13,fontWeight:700,color:c.color,textDecoration:"none",transition:"gap .2s"}}
+                  onMouseEnter={e=>e.currentTarget.style.gap="11px"} onMouseLeave={e=>e.currentTarget.style.gap="7px"}>
+                  {c.cta.l}<ArrowRight size={14}/>
+                </a>}
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}} className="diff-grid">
-        <Reveal delay={.1}>
-          <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"40px",height:"100%",boxShadow:"0 2px 20px rgba(0,0,0,.04)",transition:"all .25s"}}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orangeBorder;e.currentTarget.style.boxShadow="0 8px 40px rgba(255,95,0,.07)";}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="0 2px 20px rgba(0,0,0,.04)";}}>
-            <Badge>Integrações</Badge>
-            <h3 style={{fontFamily:F.h,fontSize:26,fontWeight:800,color:C.black,letterSpacing:-0.8,lineHeight:1.15,margin:"4px 0 14px"}}>+20 anos de experiência.</h3>
-            <p style={{fontFamily:F.b,fontSize:15,color:C.gray500,lineHeight:1.75}}>Oferecemos funcionalidades específicas e integrações com empresas terceiras, como E-Commerce, Marketplaces, Logística, Contábil, Fiscal, Marketing Digital, PDV, Bancos e muitas outras.</p>
-          </div>
-        </Reveal>
-        <Reveal delay={.15}>
-          <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"40px",height:"100%",boxShadow:"0 2px 20px rgba(0,0,0,.04)",transition:"all .25s"}}
-            onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orangeBorder;e.currentTarget.style.boxShadow="0 8px 40px rgba(255,95,0,.07)";}}
-            onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="0 2px 20px rgba(0,0,0,.04)";}}>
-            <Badge>Dashboards</Badge>
-            <h3 style={{fontFamily:F.h,fontSize:26,fontWeight:800,color:C.black,letterSpacing:-0.8,lineHeight:1.15,margin:"4px 0 14px"}}>Elimine as planilhas.</h3>
-            <p style={{fontFamily:F.b,fontSize:15,color:C.gray500,lineHeight:1.75}}>Elimine planilhas e monitore sua empresa com as características únicas que ela tem. Decisões baseadas em dados, em tempo real.</p>
-          </div>
-        </Reveal>
-      </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /* ══════════════ MODULES ══════════════ */
 const modulesData = {
@@ -453,12 +477,12 @@ const ModulesSection = () => {
           </div>
         </Reveal>
         <Reveal delay={.1}>
-          <div className="mod-pills" style={{display:"flex",justifyContent:"center",gap:6,flexWrap:"wrap",marginBottom:40}}>
+          <div className="mod-pills" style={{display:"flex",justifyContent:"center",gap:6,flexWrap:"nowrap",overflowX:"auto",marginBottom:40,scrollbarWidth:"none",msOverflowStyle:"none"}}>
             {keys.map(k=>{
               const isActive = active===k;
               const mod = modulesData[k];
               return(
-                <button key={k} onClick={()=>setActive(k)} style={{display:"flex",alignItems:"center",gap:8,padding:"10px 20px",borderRadius:50,border:isActive?"none":`1.5px solid ${C.gray200}`,background:isActive?C.black:C.white,cursor:"pointer",transition:"all .25s"}}
+                <button key={k} onClick={()=>setActive(k)} style={{display:"flex",alignItems:"center",gap:8,padding:"10px 20px",borderRadius:50,border:isActive?"none":`1.5px solid ${C.gray200}`,background:isActive?C.black:C.white,cursor:"pointer",transition:"all .25s",whiteSpace:"nowrap",flexShrink:0}}
                   onMouseEnter={e=>{if(!isActive){e.currentTarget.style.borderColor=C.orange;e.currentTarget.style.background=C.orangeSoft;}}}
                   onMouseLeave={e=>{if(!isActive){e.currentTarget.style.borderColor=C.gray200;e.currentTarget.style.background=C.white;}}}>
                   <span style={{color:isActive?C.orange:mod.color,display:"flex"}}>{mod.ic}</span>
@@ -580,7 +604,7 @@ const Vantagens = () => (
           {num:"02",ic:<Smartphone size={24}/>,t:"Apps Móveis Nativos",d:"Mantenha o controle de sua empresa onde quer que você esteja. Com nossos aplicativos móveis nativos, você pode acessar informações críticas e realizar tarefas importantes a partir de dispositivos móveis, proporcionando flexibilidade e agilidade aos processos de negócios.",color:C.orange},
           {num:"03",ic:<Handshake size={24}/>,t:"CRM Poderoso",d:"Mais de 25 anos no mercado levando Soluções Integradas em Sistema ERP — Software de Gestão Empresarial 100% Online, Consultoria Empresarial, Aplicativos Móveis e CRM nativos.",color:"#7c3aed"},
         ].map((v,i)=>(
-          <Reveal key={i} delay={i*.1}>
+          <Reveal key={i} delay={i*.1} style={{height:"100%"}}>
             <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"36px 32px",height:"100%",transition:"all .25s",position:"relative",overflow:"hidden"}}
               onMouseEnter={e=>{e.currentTarget.style.borderColor=`${v.color}30`;e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow=`0 20px 50px ${v.color}12`;}}
               onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}>
@@ -679,25 +703,36 @@ const Clients = () => (
 
       {/* Segmentos */}
       <Reveal delay={.1}>
-        <div style={{textAlign:"center",marginBottom:32}}>
+        <div style={{textAlign:"center",marginBottom:40}}>
           <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,marginBottom:8}}>Ramos de Atividade</div>
         </div>
-        <div className="seg-grid" style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:10}}>
-          {[
-            {em:"🏭",n:"Indústria"},{em:"🚛",n:"Distribuição & Revenda"},{em:"🧪",n:"Química"},
-            {em:"💄",n:"Cosméticos"},{em:"🍽️",n:"Alimentos"},{em:"⚙️",n:"Automação"},
-            {em:"📦",n:"Embalagens"},{em:"💻",n:"TI"},{em:"❄️",n:"Climatização"},
-            {em:"🔩",n:"Metalúrgica"},{em:"🧴",n:"Plástico"},{em:"🛠️",n:"Serviços"},
-          ].map((s,i)=>(
-            <div key={i} style={{background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.07)",borderRadius:14,padding:"20px 10px",textAlign:"center",transition:"all .25s",cursor:"default"}}
-              onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.25)";e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.transform="translateY(-3px)";}}
-              onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.07)";e.currentTarget.style.background="rgba(255,255,255,.04)";e.currentTarget.style.transform="none";}}>
-              <div style={{fontSize:24,marginBottom:8}}>{s.em}</div>
-              <div style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:"rgba(255,255,255,.5)"}}>{s.n}</div>
-            </div>
-          ))}
-        </div>
       </Reveal>
+      <div className="seg-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16}}>
+        {[
+          {ic:<Factory size={24}/>,color:"#FF5F00",t:"Indústria",d:"Produção, MRP, PCP e WMS integrados. Controle total da ordem de produção até a entrega com rastreabilidade completa."},
+          {ic:<Truck size={24}/>,color:"#1A73E8",t:"Distribuição & Revenda",d:"Gestão de estoque, força de vendas, logística e financeiro — controle ponta a ponta para atacadistas e distribuidores."},
+          {ic:<Zap size={24}/>,color:"#7C3AED",t:"Química",d:"Controle de insumos com rastreabilidade por lote, monitoramento de validade e gestão de produtos controlados."},
+          {ic:<Shield size={24}/>,color:"#EC4899",t:"Cosméticos",d:"Gestão de fórmulas, ingredientes regulados e conformidade com ANVISA para distribuidoras e indústrias."},
+          {ic:<Package size={24}/>,color:"#F59E0B",t:"Alimentos",d:"Rastreabilidade por lote, validade e integração com vigilância sanitária para o setor de alimentos e bebidas."},
+          {ic:<Cpu size={24}/>,color:"#0D9488",t:"Automação",d:"ERP para empresas de automação industrial: contratos, ordens de serviço, equipes de campo e faturamento integrados."},
+          {ic:<Warehouse size={24}/>,color:"#22C55E",t:"Embalagens",d:"Controle de pedidos, estoques em múltiplas unidades de medida e rastreabilidade por lote para fabricantes e distribuidores."},
+          {ic:<Brain size={24}/>,color:"#1A73E8",t:"TI",d:"Gestão de projetos, contratos recorrentes, comissões e faturamento automático para empresas de tecnologia."},
+          {ic:<Settings size={24}/>,color:"#6B7280",t:"Climatização",d:"Ordens de serviço, contratos de manutenção, equipes de campo e controle de peças e estoque integrados."},
+          {ic:<TrendingUp size={24}/>,color:"#374151",t:"Metalúrgica",d:"Distribuição de aços, perfis e chapas com controle por peso e unidade — pedidos e NF-e integrados ao estoque."},
+          {ic:<Plug size={24}/>,color:"#7C3AED",t:"Plástico",d:"Controle de granulados, lotes e ordens de extrusão e injeção com custo por kg e rastreabilidade por lote."},
+          {ic:<Headphones size={24}/>,color:"#FF5F00",t:"Serviços",d:"Gestão de contratos, chamados, equipes de campo e faturamento recorrente para prestadoras de serviços."},
+        ].map((s,i)=>(
+          <Reveal key={i} delay={i*.05} style={{height:"100%"}}>
+            <div style={{background:"rgba(255,255,255,.03)",border:"1px solid rgba(255,255,255,.07)",borderRadius:18,padding:"26px 22px",height:"100%",boxSizing:"border-box",transition:"all .25s",cursor:"default"}}
+              onMouseEnter={e=>{e.currentTarget.style.background=`${s.color}08`;e.currentTarget.style.borderColor=`${s.color}25`;e.currentTarget.style.transform="translateY(-4px)";}}
+              onMouseLeave={e=>{e.currentTarget.style.background="rgba(255,255,255,.03)";e.currentTarget.style.borderColor="rgba(255,255,255,.07)";e.currentTarget.style.transform="none";}}>
+              <div style={{width:52,height:52,borderRadius:14,background:`${s.color}15`,border:`1.5px solid ${s.color}25`,display:"flex",alignItems:"center",justifyContent:"center",color:s.color,marginBottom:16}}>{s.ic}</div>
+              <h3 style={{fontFamily:F.h,fontSize:16,fontWeight:800,color:C.white,margin:"0 0 8px",letterSpacing:-.3}}>{s.t}</h3>
+              <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.35)",lineHeight:1.65,margin:0}}>{s.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </div>
   </section>
 );
