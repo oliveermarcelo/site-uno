@@ -31,6 +31,7 @@ select{appearance:none}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 @media(max-width:900px){
   .nav-links{display:none!important}
@@ -138,6 +139,48 @@ const SEED_PLUGINS = [
   {id:"p14",name:"Ordem de Serviço",module:"Serviços",description:"Gestão completa de OS: abertura, atribuição, execução, aprovação e faturamento integrado ao financeiro.",featured:false,active:true},
   {id:"p15",name:"Dashboard Executivo",module:"BI",description:"Painel executivo com KPIs de vendas, financeiro, produção e logística integrado ao BigQuery e Looker.",featured:true,active:true},
 ];
+
+/* ══ MODAL DETAIL DATA ══ */
+const INTEGRATION_DETAILS = {
+  s1:{tagline:"Sincronize leads, pipeline e clientes automaticamente",overview:"Integração bidirecional entre HubSpot e UNO ERP. Leads qualificados no HubSpot viram clientes e oportunidades no ERP. Ativações de clientes e faturamentos atualizam o funil do HubSpot em tempo real, sem nenhum esforço manual.",features:["Leads qualificados geram clientes e oportunidades no ERP automaticamente","Atualização de estágios do funil ao ativar cliente no ERP","Sincronização de oportunidades e histórico de negociações","Deals marcados como faturados ao emitir NF-e no ERP","Mapeamento de campos personalizados entre os sistemas"],flow:{from:["Leads qualificados geram clientes e oportunidades no ERP","Contatos e dados de negociação sincronizados em tempo real"],to:["Ativação de cliente atualiza estágio no funil do HubSpot","Emissão de NF-e marca deal como faturado automaticamente"]}},
+  s2:{tagline:"Automação de marketing conectada ao ERP",overview:"Conecte o RD Station Marketing ao UNO ERP para sincronizar leads, automações e dados de clientes. Campanhas e nutrições disparam com base em eventos reais do ERP — compras, ativações e inadimplência.",features:["Leads do RD Station viram contatos no ERP automaticamente","Eventos do ERP disparam automações no RD Station","Segmentação por histórico de compras e status de cliente","Relatórios de ROI cruzando dados de marketing e vendas"],flow:{from:["Leads qualificados e prontos para venda sincronizados no ERP","Dados de contato e empresa atualizados em tempo real"],to:["Ativação de cliente dispara automação de boas-vindas","Compras e histórico alimentam segmentação de campanhas"]}},
+  s3:{tagline:"Pedidos e força de vendas integrados",overview:"Integração com o Mercos para automação das operações comerciais. Pedidos realizados por representantes entram automaticamente no UNO ERP com catálogo, preços e clientes sempre sincronizados.",features:["Pedidos do Mercos entram automaticamente no ERP","Catálogo de produtos sincronizado em tempo real","Tabelas de preços e condições de pagamento replicadas","Clientes e histórico de compras unificados","Status de entrega visível para o representante em campo"],flow:{from:["Pedidos de representantes entram automaticamente no ERP","Cadastro de novos clientes sincronizado"],to:["Produtos, preços e estoque atualizados no Mercos","Status de entrega e faturamento visíveis para o representante"]}},
+  s4:{tagline:"E-commerce e ERP em perfeita sincronia",overview:"Sincronização automática e bidirecional entre a Nuvemshop e o UNO ERP. Produtos, estoque, pedidos e clientes sempre atualizados em tempo real, sem intervenção manual.",features:["Sincronização de estoque em tempo real por SKU","Pedidos da loja entram automaticamente no ERP","Atualização de preços em lote diretamente do ERP","Emissão automática de NF-e ao faturar o pedido","Rastreio de entrega integrado ao pedido","Cadastro de clientes unificado"],flow:{from:["Pedidos e clientes da loja entram no ERP automaticamente","Pagamentos confirmados avançam o fluxo do pedido"],to:["Estoque atualizado na loja a cada movimentação","Preços e descrições de produtos sincronizados em lote"]}},
+  s5:{tagline:"Gestão completa da loja Tray no ERP",overview:"Integração bidirecional com a plataforma Tray. Catálogo, pedidos e estoque gerenciados centralmente no UNO ERP, com emissão automática de NF-e e rastreio integrado ao fluxo de entrega.",features:["Sincronização bidirecional de catálogo e estoque","Pedidos da Tray processados automaticamente no ERP","Emissão de NF-e vinculada ao pedido da loja","Atualização de status e código de rastreio para o cliente","Clientes B2C unificados no cadastro do ERP"],flow:{from:["Pedidos e clientes da Tray entram no ERP","Confirmações de pagamento avançam o fluxo"],to:["Estoque e preços atualizados na Tray","Código de rastreio enviado automaticamente ao comprador"]}},
+  s6:{tagline:"Loja online e gestão centralizados",overview:"Sincronize catálogo, pedidos e clientes entre a Loja Integrada e o UNO ERP com atualização automática de estoque e preços. Sem planilhas manuais, sem retrabalho.",features:["Catálogo e preços atualizados automaticamente","Pedidos processados sem intervenção manual","Estoque sincronizado em tempo real","Clientes B2C integrados ao CRM do ERP"],flow:{from:["Novos pedidos e clientes entram no ERP","Status de pagamento sincronizado"],to:["Estoque e preços replicados para a loja","NF-e emitida e rastreio atualizado"]}},
+  s7:{tagline:"WordPress + ERP integrados via API",overview:"Integração via API com lojas WooCommerce. Estoque, pedidos e clientes gerenciados centralmente no UNO ERP, com emissão de NF-e automática e suporte a variações de produto.",features:["Integração via API REST nativa","Sincronização de estoque por SKU","Pedidos WooCommerce processados automaticamente no ERP","Emissão de NF-e automática ao faturar","Suporte a variações e produtos configuráveis"],flow:{from:["Pedidos e cadastros de clientes entram no ERP","Checkout e confirmações de pagamento sincronizados"],to:["Estoque atualizado na loja por SKU","Preços e promoções replicados automaticamente"]}},
+  s8:{tagline:"Shopify e UNO ERP conectados",overview:"Conecte sua loja Shopify ao UNO ERP para sincronização automática de inventário, pedidos e dados de clientes. Escalável para operações de alto volume.",features:["Sincronização de inventário em tempo real","Pedidos processados automaticamente no ERP","Clientes do Shopify unificados no ERP","Suporte a múltiplas lojas Shopify","Emissão automática de NF-e ao faturar"],flow:{from:["Pedidos e clientes do Shopify entram no ERP","Pagamentos e devoluções sincronizados"],to:["Estoque atualizado por SKU na loja","Status de fulfillment atualizado no Shopify"]}},
+  s9:{tagline:"Todos os marketplaces, um só ERP",overview:"Hub de integração com múltiplos marketplaces. Gerencie Mercado Livre, Amazon, Shopee, Americanas e outros canais B2C a partir do UNO ERP com estoque unificado e precificação por canal.",features:["Conexão com 10+ marketplaces nativos","Estoque unificado e atualizado em todos os canais","Pedidos de todos os canais centralizados no ERP","Precificação diferenciada por canal","Emissão automática de NF-e por canal","Rastreio integrado ao pedido"],flow:{from:["Pedidos de qualquer marketplace entram no ERP automaticamente","Cadastros de clientes unificados"],to:["Estoque atualizado em todos os canais simultaneamente","Preços e descrições gerenciados centralmente no ERP"]}},
+  s10:{tagline:"Hub de marketplaces integrado ao ERP",overview:"Integração bidirecional com a Skyhub para gestão unificada de pedidos de Mercado Livre, Amazon, Shopee e outros. Estoque e NF-e gerenciados pelo ERP com rastreio automático para o comprador.",features:["Pedidos de múltiplos marketplaces centralizados no ERP","Sincronização de estoque em todos os canais","Cadastro unificado de clientes B2C","Emissão automática de NF-e por pedido","Atualização de rastreio automática para o comprador"],flow:{from:["Pedidos, clientes e pagamentos entram no ERP","Cancelamentos e devoluções sincronizados"],to:["Produtos, preços e estoque atualizados no hub","NF-e emitida e enviada ao comprador automaticamente"]}},
+  s11:{tagline:"Gestão de marketplaces simplificada",overview:"Plataforma de gestão de marketplaces com integração nativa ao UNO ERP para controle unificado de produtos, pedidos e estoque em múltiplos canais de venda.",features:["Gestão unificada de múltiplos marketplaces","Sincronização de pedidos, clientes e estoque","Catálogo de produtos centralizado no ERP","Emissão de NF-e automática ao faturar"],flow:{from:["Pedidos dos marketplaces entram no ERP","Clientes e pagamentos sincronizados"],to:["Estoque atualizado em todos os canais","Preços e descrições gerenciados no ERP"]}},
+  s12:{tagline:"Logística inteligente integrada ao ERP",overview:"Eficiência logística com simulação de frete, rastreamento em tempo real e automação de processos integrados ao UNO ERP. Compare transportadoras e escolha a melhor opção sem sair do sistema.",features:["Simulação de frete com múltiplas transportadoras","Pedido de coleta gerado automaticamente ao faturar","Rastreamento em tempo real integrado ao pedido","Cancelamento automático ao cancelar NF-e","Cotação comparativa por preço e prazo de entrega"],flow:{from:["Status de entrega e rastreio sincronizados no ERP","Ocorrências de entrega notificadas automaticamente"],to:["Pedido de coleta gerado ao emitir NF-e","Cancelamentos propagados à transportadora automaticamente"]}},
+  s13:{tagline:"Cotação e etiquetas de frete direto no ERP",overview:"Cotação e emissão de etiquetas de frete com múltiplas transportadoras integradas diretamente ao UNO ERP. Envie pelos Correios, Jadlog, Total Express e outros sem sair do sistema.",features:["Cotação comparativa de múltiplas transportadoras","Emissão de etiquetas direto no ERP","Rastreio automático integrado ao pedido","Suporte a Correios, Jadlog, Total Express e mais","Histórico completo de envios por pedido"],flow:{from:["Cotações consultadas ao criar ou faturar pedido"],to:["Etiquetas geradas e associadas ao pedido automaticamente","Rastreio atualizado no ERP e enviado ao cliente"]}},
+  s14:{tagline:"Frete expresso integrado ao ERP",overview:"Integração com a Jadlog para transporte de cargas expressas. Simule fretes, gere coletas e acompanhe o rastreio automaticamente pelo UNO ERP.",features:["Simulação de frete Jadlog direto no ERP","Emissão automática de ordem de coleta ao faturar","Rastreio integrado ao pedido do cliente","Etiquetas geradas e impressas pelo ERP","Cancelamento automático de coleta ao cancelar NF-e"],flow:{from:["Rastreio e status de entrega atualizados no ERP"],to:["Coleta solicitada automaticamente ao emitir NF-e","Etiquetas geradas e vinculadas ao pedido"]}},
+  s15:{tagline:"Boletos com a menor taxa do mercado",overview:"Emita boletos com a taxa mais competitiva do mercado através do Banco Cora, totalmente integrado ao financeiro do UNO ERP. Geração, cobrança, baixa e conciliação automáticos.",features:["Emissão de boletos com as menores taxas do mercado","Baixa automática ao receber o pagamento","Remessa e retorno CNAB integrados","Conciliação automática com o financeiro","Envio de boleto por e-mail automatizado","Relatórios de inadimplência em tempo real"],flow:{from:["Pagamentos confirmados dão baixa automática no contas a receber","Status de inadimplência atualizado em tempo real"],to:["Boletos gerados ao criar contas a receber","Remessa CNAB enviada automaticamente ao banco"]}},
+  s16:{tagline:"Conciliação de cartões automatizada",overview:"Solução de conciliação de cartão de crédito e débito integrada ao financeiro do UNO ERP. Elimine diferenças entre o que foi vendido e o que as operadoras creditaram na conta.",features:["Conciliação automática de vendas no cartão","Identificação de divergências e tarifas indevidas","Integração com Cielo, Rede, Stone e outras adquirentes","Relatórios por período e bandeira","Baixa automática no contas a receber ao conciliar"],flow:{from:["Extratos das adquirentes importados automaticamente","Divergências identificadas e alertadas no ERP"],to:["Vendas no cartão conciliadas com o financeiro do ERP","Baixas e ajustes processados automaticamente"]}},
+  s17:{tagline:"Exportação contábil automática",overview:"Integração com a solução contábil Contmatic Phoenix para exportação automática de lançamentos, plano de contas e balancetes. Reduza o retrabalho entre o ERP e a contabilidade.",features:["Exportação automática de lançamentos contábeis","Mapeamento do plano de contas personalizado","Exportação de balancetes e DRE","Sincronização de clientes e fornecedores","Histórico de exportações rastreável"],flow:{from:["Fluxo unidirecional — dados exportados do ERP para o Contmatic"],to:["Lançamentos exportados ao fechar período","Plano de contas e centros de custo sincronizados"]}},
+  s18:{tagline:"Integração contábil e folha de pagamento",overview:"Exportação automática de dados contábeis e folha de pagamento para o sistema Folhamatic. Elimine a digitação manual de lançamentos entre o ERP e a contabilidade.",features:["Exportação de lançamentos contábeis automatizada","Integração de dados de folha de pagamento","Mapeamento de contas e centros de custo","Exportação de fechamento mensal","Histórico de integrações rastreável"],flow:{from:["Fluxo unidirecional — dados exportados do ERP para o Folhamatic"],to:["Lançamentos contábeis exportados ao Folhamatic","Dados de folha sincronizados mensalmente"]}},
+  s19:{tagline:"WhatsApp, SMS e e-mail integrados ao ERP",overview:"Automação de atendimento ao cliente via WhatsApp, SMS e e-mail integrada às operações do UNO ERP. Dispare notificações automáticas de pedidos, boletos, cobranças e confirmações de entrega.",features:["Notificações automáticas por WhatsApp a cada evento do ERP","Envio de boletos e links de pagamento via WhatsApp","Campanhas de cobrança automatizadas","Histórico de interações no cadastro do cliente","Alertas de vencimento e confirmação de entrega"],flow:{from:["Mensagens dos clientes registradas no CRM do ERP","Respostas e interações rastreadas no histórico"],to:["Notificações disparadas automaticamente por eventos do ERP","Boletos e links de pagamento enviados por WhatsApp"]}},
+  s20:{tagline:"Fiscal 100% integrado ao fluxo do ERP",overview:"Integração completa com SPED para emissão de NF-e, NFS-e e NFC-e e escrituração fiscal digital. Todas as obrigações fiscais geradas automaticamente pelo fluxo do ERP, sem retrabalho.",features:["Emissão de NF-e, NFS-e e NFC-e integrada ao faturamento","SPED Fiscal e Contribuições gerados automaticamente","Validação de XML em tempo real com a SEFAZ","GNRE automática para operações interestaduais","Cancelamento e carta de correção direto no ERP","DAS e obrigações do Simples Nacional integradas"],flow:{from:["XMLs autorizados recebidos e armazenados automaticamente","Eventos da SEFAZ notificados em tempo real"],to:["NF-e emitida automaticamente ao faturar pedido","SPED gerado ao fechar o período fiscal"]}},
+};
+
+const PLUGIN_DETAILS = {
+  p1:{tagline:"Cálculo automático de comissões por vendedor",overview:"Automatize o cálculo de comissões com regras flexíveis por vendedor, produto, categoria, margem ou faturamento. Suporta escalonamento, metas e retenções com extrato individual por representante.",features:["Regras de comissão por vendedor, produto ou categoria","Escalonamento automático por faixa de faturamento","Cálculo por margem real ou faturamento bruto","Relatório de comissões por período e vendedor","Integração com contas a pagar para pagamento","Extrato individual acessível pelo representante"]},
+  p2:{tagline:"App mobile para representantes e vendedores externos",overview:"App completo para representantes e vendedores externos. Catálogo de produtos, emissão de pedidos, gestão de clientes e acompanhamento de metas acessíveis de qualquer lugar, online ou offline.",features:["Catálogo de produtos com fotos e preços em tempo real","Emissão de pedidos offline (sincroniza ao conectar)","Agenda de visitas e roteiro de clientes","Histórico completo de compras por cliente","Acompanhamento de metas e comissões em tempo real","Assinatura digital de pedidos pelo cliente"]},
+  p3:{tagline:"Gamificação de vendas com metas e ranking",overview:"Defina metas por vendedor, equipe ou filial e acompanhe em tempo real com ranking visual. Motive sua equipe com painéis de desempenho e comparativos por período.",features:["Metas por vendedor, equipe ou filial","Ranking atualizado em tempo real","Comparativo por período (dia, semana, mês)","Alertas de meta atingida ou em risco","Dashboard público para TV na área da equipe","Integração com módulo de comissões"]},
+  p4:{tagline:"Contas a pagar de múltiplas empresas unificadas",overview:"Centralize contas a pagar de múltiplas filiais ou CNPJs em uma única visão gerencial no UNO ERP. Aprovação por alçada, fluxo de caixa consolidado e pagamentos em lote.",features:["Visão consolidada de CP de múltiplos CNPJs","Aprovação por alçada centralizada","Fluxo de caixa consolidado por grupo empresarial","Pagamento em lote com remessa CNAB","Relatórios gerenciais por empresa e categoria de despesa"]},
+  p5:{tagline:"Contas a receber consolidadas de todas as empresas",overview:"Consolide contas a receber de várias empresas ou filiais em um painel financeiro unificado. Inadimplência, cobranças e régua de relacionamento gerenciadas centralmente.",features:["Painel consolidado de CR por grupo de empresas","Régua de cobrança unificada e automática","Relatório de inadimplência por empresa e cliente","Baixa automática ao receber pagamento","DRE e fluxo de caixa consolidados por grupo"]},
+  p6:{tagline:"Reconciliação bancária automática via OFX",overview:"Importe arquivos OFX do internet banking para conciliar automaticamente extratos bancários com lançamentos do ERP. Elimine a digitação manual de movimentações financeiras.",features:["Importação de arquivos OFX de qualquer banco","Conciliação automática por valor e data","Identificação de lançamentos não conciliados","Sugestão automática de correspondência","Histórico completo de conciliações","Suporte a múltiplas contas bancárias"]},
+  p7:{tagline:"Boletos DDA do Itaú gerenciados no ERP",overview:"Conciliação automática de boletos via DDA (Débito Direto Autorizado) integrado ao Itaú e outros bancos. Gerencie e pague boletos de fornecedores diretamente pelo ERP.",features:["Importação automática de boletos via DDA","Conciliação com contas a pagar existentes","Aprovação e pagamento de boletos pelo ERP","Alertas de vencimento integrados","Histórico de pagamentos rastreável"]},
+  p8:{tagline:"Importação automatizada de Declaração de Importação",overview:"Importação automatizada de dados via XML de Declaração de Importação (DI) para lançamentos fiscais e entradas de estoque. Elimine a digitação manual de processos de importação.",features:["Importação automática de XML da DI","Lançamento fiscal automático no SPED","Entradas de estoque geradas pela DI","Controle de impostos de importação (II, IPI, PIS, COFINS)","Histórico de processos de importação rastreável"]},
+  p9:{tagline:"Nota Fiscal do Consumidor para PDV",overview:"Emissão de NFC-e para operações de varejo e PDV integrado ao UNO ERP. Contingência offline automática em caso de queda de conexão garante que as vendas nunca param.",features:["Emissão de NFC-e integrada ao PDV","Modo de contingência offline automático","Impressão de cupom fiscal direto no sistema","Cancelamento e inutilização de NFC-e","Relatório de vendas por PDV e operador","Suporte a múltiplos terminais de venda"]},
+  p10:{tagline:"Ficha técnica e BOM multinível",overview:"Gerenciamento completo de ficha técnica, listas de materiais (BOM) e estrutura multinível de produtos. Fundamental para cálculo de custo real e planejamento de produção preciso.",features:["BOM (bill of materials) multinível completo","Ficha técnica com componentes e quantidades","Cálculo automático de custo por produto","Versões de estrutura com histórico de alterações","Integração direta com ordens de produção e MRP","Relatório de explosão de materiais"]},
+  p11:{tagline:"MRP simplificado para PMEs",overview:"MRP para PMEs: planeje ordens de produção, gerencie insumos e acompanhe o chão de fábrica. Integrado ao estoque, compras e faturamento do UNO ERP para uma operação sem rupturas.",features:["Geração automática de ordens de produção","Cálculo de necessidade de materiais (MRP)","Apontamento de produção por operador e linha","Controle de turno e capacidade produtiva","Integração com compras para reposição automática de insumos","KPIs de eficiência em tempo real"]},
+  p12:{tagline:"Armazém com endereçamento e wave picking",overview:"Módulo avançado de gerenciamento de armazém com endereçamento de posições, separação por onda e conferência. Ideal para operações de distribuição de médio e grande porte.",features:["Endereçamento de posições no armazém","Separação por onda (wave picking)","Conferência de recebimento e expedição","App mobile para operadores de armazém","Rastreabilidade por lote e número de série","Inventário rotativo integrado ao sistema"]},
+  p13:{tagline:"Exportação automática de arquivos EDI",overview:"Plugin Genexis para exportação automática de arquivos no formato EDI para montadoras e grandes varejos. Atende ao padrão EDIFACT e formatos proprietários das principais redes.",features:["Exportação de arquivos EDI no padrão EDIFACT","Suporte a formatos proprietários de montadoras","Envio automático ao processar pedido EDI","Confirmação de recebimento e alertas de erro","Histórico de transmissões rastreável","Configuração de leiautes por cliente/rede"]},
+  p14:{tagline:"Gestão completa de ordens de serviço",overview:"Gestão completa de OS: abertura, atribuição, execução, aprovação e faturamento integrado ao financeiro. Ideal para prestadores de serviço, assistências técnicas e empresas de manutenção.",features:["Abertura de OS vinculada ao cliente e contrato","Atribuição de técnicos e equipes por OS","Controle de SLA e prazos de atendimento","Aprovação digital pelo cliente via extranet","Faturamento automático ao concluir a OS","App mobile para técnicos de campo"]},
+  p15:{tagline:"KPIs executivos em tempo real",overview:"Painel executivo com KPIs de vendas, financeiro, produção e logística integrado ao BigQuery e Looker Studio. Disponível em qualquer dispositivo, atualizado automaticamente sem intervenção manual.",features:["KPIs de vendas, financeiro, produção e logística","Integração nativa com BigQuery e Looker Studio","Atualização automática em tempo real","Acesso por qualquer dispositivo (mobile, TV, desktop)","Filtros por empresa, período e categoria","Alertas configuráveis por threshold de KPI"]},
+};
 
 /* ══ LOGO ══ */
 const Logo = ({height=32,dark=false}) => (
@@ -296,7 +339,7 @@ const LogoAvatar = ({item, size=48, radius=14}) => {
 };
 
 /* ══ INTEGRATION CARD ══ */
-const IntCard = ({item}) => (
+const IntCard = ({item, onOpen}) => (
   <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
@@ -313,17 +356,25 @@ const IntCard = ({item}) => (
       </div>
     </div>
     <p style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.6,flex:1}}>{item.description}</p>
-    {item.website&&item.website!=="—"&&item.website!=="#"&&(
-      <a href={item.website} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none"}}
-        onMouseEnter={e=>e.currentTarget.style.opacity=".7"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
-        <Globe size={12}/>Visitar site<ArrowUpRight size={11}/>
-      </a>
-    )}
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8}}>
+      {item.website&&item.website!=="—"&&item.website!=="#"?(
+        <a href={item.website} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray400,textDecoration:"none",transition:"color .15s"}}
+          onMouseEnter={e=>e.currentTarget.style.color=C.gray600} onMouseLeave={e=>e.currentTarget.style.color=C.gray400}>
+          <Globe size={12}/>Visitar site<ArrowUpRight size={11}/>
+        </a>
+      ):<span/>}
+      <button onClick={()=>onOpen&&onOpen(item)}
+        style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 11px",cursor:"pointer",transition:"all .15s"}}
+        onMouseEnter={e=>{e.currentTarget.style.background=C.orange;e.currentTarget.style.color=C.white;e.currentTarget.style.borderColor=C.orange;}}
+        onMouseLeave={e=>{e.currentTarget.style.background=C.orangeSoft;e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor=C.orangeBorder;}}>
+        Saiba mais <ArrowRight size={11}/>
+      </button>
+    </div>
   </div>
 );
 
 /* ══ PLUGIN CARD ══ */
-const PlCard = ({item}) => (
+const PlCard = ({item, onOpen}) => (
   <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
@@ -345,6 +396,14 @@ const PlCard = ({item}) => (
       </div>
     </div>
     <p style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.6,flex:1}}>{item.description}</p>
+    <div style={{display:"flex",justifyContent:"flex-end"}}>
+      <button onClick={()=>onOpen&&onOpen(item)}
+        style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 11px",cursor:"pointer",transition:"all .15s"}}
+        onMouseEnter={e=>{e.currentTarget.style.background=C.orange;e.currentTarget.style.color=C.white;e.currentTarget.style.borderColor=C.orange;}}
+        onMouseLeave={e=>{e.currentTarget.style.background=C.orangeSoft;e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor=C.orangeBorder;}}>
+        Saiba mais <ArrowRight size={11}/>
+      </button>
+    </div>
   </div>
 );
 
@@ -366,6 +425,104 @@ const CAROUSEL_CATEGORY_COLORS = {
 const catClr = (item) =>
   CAROUSEL_CATEGORY_COLORS[item._type==="plugin"?item.module:item.category]
   || {bg:"rgba(255,95,0,.1)",bd:"rgba(255,95,0,.25)",tx:C.orange};
+
+/* ══ MODAL ══ */
+const IntegrationModal = ({item, onClose}) => {
+  if(!item) return null;
+  const isPlugin = !!item.module;
+  const d = isPlugin ? PLUGIN_DETAILS[item.id] : INTEGRATION_DETAILS[item.id];
+  const cl = catClr({...item, _type: isPlugin?"plugin":"integration"});
+  const lbl = isPlugin ? item.module : item.category;
+
+  useEffect(()=>{
+    const fn = e => { if(e.key==="Escape") onClose(); };
+    document.addEventListener("keydown", fn);
+    document.body.style.overflow = "hidden";
+    return ()=>{ document.removeEventListener("keydown", fn); document.body.style.overflow = ""; };
+  },[]);
+
+  return (
+    <div onClick={onClose} style={{position:"fixed",inset:0,zIndex:3000,background:"rgba(0,0,0,.72)",backdropFilter:"blur(10px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"24px",animation:"fadeIn .2s ease"}}>
+      <div onClick={e=>e.stopPropagation()} style={{background:C.white,borderRadius:24,width:"100%",maxWidth:700,maxHeight:"90vh",overflowY:"auto",position:"relative",animation:"cardIn .3s cubic-bezier(.22,1,.36,1)"}}>
+        {/* Dark header */}
+        <div style={{background:C.dark,borderRadius:"24px 24px 0 0",padding:"32px 32px 26px",position:"sticky",top:0,zIndex:1}}>
+          <button onClick={onClose} style={{position:"absolute",top:18,right:18,width:36,height:36,borderRadius:10,border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",color:"rgba(255,255,255,.6)",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,lineHeight:1,transition:"all .15s"}}
+            onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,255,255,.1)";e.currentTarget.style.color=C.white;}}
+            onMouseLeave={e=>{e.currentTarget.style.background="rgba(255,255,255,.06)";e.currentTarget.style.color="rgba(255,255,255,.6)";}}>
+            ✕
+          </button>
+          <div style={{display:"flex",alignItems:"center",gap:18,marginBottom:14}}>
+            <LogoAvatar item={item} size={64} radius={16}/>
+            <div>
+              <div style={{fontFamily:F.h,fontSize:24,fontWeight:900,color:C.white,lineHeight:1.15,marginBottom:7}}>{item.name}</div>
+              <span style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 12px",borderRadius:50,background:cl.bg,border:`1px solid ${cl.bd}`,fontFamily:F.b,fontSize:11,fontWeight:700,color:cl.tx,letterSpacing:.5}}>
+                {isPlugin ? "Plugin" : "Integração"} · {lbl}
+              </span>
+            </div>
+          </div>
+          {d?.tagline && <p style={{fontFamily:F.b,fontSize:14.5,color:"rgba(255,255,255,.4)",lineHeight:1.6,margin:0,maxWidth:520}}>{d.tagline}</p>}
+        </div>
+        {/* Body */}
+        <div style={{padding:"28px 32px"}}>
+          {/* Overview */}
+          <p style={{fontFamily:F.b,fontSize:15,color:C.gray600,lineHeight:1.8,margin:"0 0 28px"}}>{d?.overview || item.description}</p>
+          {/* Features */}
+          {d?.features?.length > 0 && (
+            <div style={{marginBottom:28}}>
+              <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.gray400,letterSpacing:1.5,textTransform:"uppercase",marginBottom:14}}>Funcionalidades</div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                {d.features.map((f,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                    <div style={{width:20,height:20,borderRadius:6,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,flexShrink:0,marginTop:1}}>
+                      <Check size={11}/>
+                    </div>
+                    <span style={{fontFamily:F.b,fontSize:13,color:C.gray600,lineHeight:1.55}}>{f}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {/* Data flow — integrations only */}
+          {!isPlugin && d?.flow && (
+            <div style={{marginBottom:28}}>
+              <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.gray400,letterSpacing:1.5,textTransform:"uppercase",marginBottom:14}}>Fluxo de dados</div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                {[{dir:`${item.name} → UNO ERP`,items:d.flow.from},{dir:`UNO ERP → ${item.name}`,items:d.flow.to}].map((col,ci)=>(
+                  <div key={ci} style={{background:C.gray50,borderRadius:14,padding:"16px 18px",border:`1px solid ${C.gray100}`}}>
+                    <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.gray400,letterSpacing:.6,marginBottom:12}}>{col.dir}</div>
+                    {col.items.map((t,ti)=>(
+                      <div key={ti} style={{display:"flex",alignItems:"flex-start",gap:8,marginBottom:ti<col.items.length-1?8:0}}>
+                        <ArrowRight size={12} color={C.orange} style={{flexShrink:0,marginTop:2}}/>
+                        <span style={{fontFamily:F.b,fontSize:12.5,color:C.gray500,lineHeight:1.6}}>{t}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {/* CTA */}
+          <div style={{display:"flex",gap:12,paddingTop:20,borderTop:`1px solid ${C.gray100}`}}>
+            <a href="#contato" onClick={onClose}
+              style={{flex:1,padding:"13px",background:C.orange,borderRadius:10,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,cursor:"pointer",textDecoration:"none",display:"flex",alignItems:"center",justifyContent:"center",gap:7,transition:"background .2s"}}
+              onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot}
+              onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
+              Solicitar demonstração <ArrowRight size={14}/>
+            </a>
+            {!isPlugin && item.website && item.website!=="—" && item.website!=="#" && (
+              <a href={item.website} target="_blank" rel="noopener noreferrer"
+                style={{padding:"13px 20px",border:`1.5px solid ${C.gray200}`,borderRadius:10,fontFamily:F.b,fontSize:14,fontWeight:600,color:C.gray600,textDecoration:"none",display:"flex",alignItems:"center",gap:7,transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orange;e.currentTarget.style.color=C.orange;}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray200;e.currentTarget.style.color=C.gray600;}}>
+                Visitar site <ArrowUpRight size={13}/>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const CARD_W = 340;
 const CARD_G = 24;
@@ -584,6 +741,7 @@ function App() {
     return matchMod && matchSearch;
   });
 
+  const [selectedItem, setSelectedItem] = useState(null);
   const [sent,setSent] = useState(false);
   const [form,setForm] = useState({nome:"",email:"",empresa:"",interesse:""});
   const inpStyle = {width:"100%",padding:"12px 14px",borderRadius:9,border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",fontFamily:F.b,fontSize:14,color:C.white,outline:"none",boxSizing:"border-box",transition:"border-color .15s"};
@@ -686,7 +844,7 @@ function App() {
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredInts.map((item,i)=>(
                         <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
-                          <IntCard item={item}/>
+                          <IntCard item={item} onOpen={setSelectedItem}/>
                         </div>
                       ))}
                     </div>
@@ -697,7 +855,7 @@ function App() {
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredPls.map((item,i)=>(
                         <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
-                          <PlCard item={item}/>
+                          <PlCard item={item} onOpen={setSelectedItem}/>
                         </div>
                       ))}
                     </div>
@@ -773,6 +931,9 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* ── MODAL ── */}
+      {selectedItem && <IntegrationModal item={selectedItem} onClose={()=>setSelectedItem(null)}/>}
 
       {/* ── FOOTER ── */}
       <footer style={{background:C.black,padding:"56px 40px 28px"}}>
