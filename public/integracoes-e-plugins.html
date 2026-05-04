@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -17,8 +17,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{background:#FDFCFA;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100vw;overscroll-behavior-x:none}
+body{background:#FDFCFA;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100vw;position:relative;overscroll-behavior-x:none}
 ::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:#f8f8f6}
@@ -42,6 +42,9 @@ select{appearance:none}
   .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
   section{padding:56px 16px!important}
   h2{font-size:28px!important}
+  .car-hdr{padding:0 16px!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;margin-bottom:20px!important}
+  .car-ctrl{width:100%!important;justify-content:space-between!important;margin-top:16px!important}
+  .car-h2{font-size:24px!important}
 }
 @media(max-width:560px){
   .cards-grid{grid-template-columns:1fr!important}
@@ -120,6 +123,35 @@ const SEED_INTEGRATIONS = [
   {id:"s18",name:"Folhamatic",category:"Contábil",description:"Exportação automática de dados contábeis e folha de pagamento para o sistema Folhamatic.",website:"https://folhamatic.com.br",featured:false,active:true},
   {id:"s19",name:"Zenvia",category:"Atendimento",description:"Automação de atendimento ao cliente via WhatsApp, SMS e e-mail integrada às operações do UNO ERP.",website:"https://zenvia.com",featured:false,active:true},
   {id:"s20",name:"NF-e / SPED",category:"Fiscal",description:"Integração completa com SPED para emissão de NF-e, NFS-e e NFC-e e escrituração fiscal digital.",website:"#",featured:true,active:true},
+  {id:"s21",name:"Mandaê",category:"Logística",description:"Simulação de frete e geração automática de etiquetas com a Mandaê integrada ao fluxo de pedidos do UNO ERP.",website:"https://mandae.com.br",featured:false,active:true},
+  {id:"s22",name:"SerraPark",category:"Logística",description:"Integração completa com a SerraPark para automação de processos logísticos e controle de movimentação de cargas.",website:"#",featured:false,active:true},
+  {id:"s23",name:"Grupo Enar Logística",category:"Logística",description:"Integração logística com o Grupo Enar para gestão de fretes, coletas e rastreamento de entregas integrados ao ERP.",website:"#",featured:false,active:true},
+  {id:"s24",name:"Central do Frete",category:"Logística",description:"Integração completa de dados logísticos para comparação e gestão de fretes com múltiplas transportadoras a partir do UNO ERP.",website:"#",featured:false,active:true},
+  {id:"s25",name:"EDI Transportadora",category:"Logística",description:"Importação automática de arquivos CONEMB e DOCCOB de transportadoras via EDI para conciliação de conhecimentos de frete.",website:"#",featured:false,active:true},
+  {id:"s26",name:"Magento Bizcommerce",category:"E-commerce",description:"Integração com lojas Magento via Bizcommerce para sincronização automática de catálogo, pedidos e estoque.",website:"https://bizcommerce.com.br",featured:false,active:true},
+  {id:"s27",name:"Magento bis2bis",category:"E-commerce",description:"Sincronização automática de lojas Magento via parceiro bis2bis com produtos, preços, estoque e pedidos centralizados no ERP.",website:"https://bis2bis.com.br",featured:false,active:true},
+  {id:"s28",name:"Flexy",category:"E-commerce",description:"Integração com a plataforma Flexy para agilidade nas vendas online com sincronização de pedidos e estoque em tempo real.",website:"#",featured:false,active:true},
+  {id:"s29",name:"Madeira Madeira",category:"Marketplaces",description:"Integração de produtos, preços e pedidos com o marketplace Madeira Madeira para gestão centralizada no UNO ERP.",website:"https://madeiramadeira.com.br",featured:false,active:true},
+  {id:"s30",name:"Bling",category:"Marketplaces",description:"Integração com o Bling para gestão unificada de pedidos de múltiplos marketplaces e e-commerces centralizados no UNO ERP.",website:"https://bling.com.br",featured:false,active:true},
+  {id:"s31",name:"Prosoft",category:"Contábil",description:"Exportação automática de lançamentos contábeis e dados fiscais para o sistema Prosoft, eliminando redigitação entre ERP e contabilidade.",website:"#",featured:false,active:true},
+  {id:"s32",name:"Asterisk",category:"Atendimento",description:"Integração do PABX Asterisk ao UNO ERP para gestão de chamadas, identificação automática de clientes e histórico de atendimentos.",website:"https://asterisk.org",featured:false,active:true},
+  {id:"s33",name:"SMS Corporativo",category:"Atendimento",description:"Comunicação via SMS com clientes integrada ao UNO ERP via parceria com a Facilita Móvel. Dispare notificações automáticas de pedidos, cobranças e alertas operacionais.",website:"#",featured:false,active:true},
+  {id:"s34",name:"Field Control",category:"Serviços",description:"Gestão de equipes externas com geolocalização integrada ao UNO ERP. Acompanhe técnicos em campo, registre ocorrências e controle ordens de serviço em tempo real.",website:"https://fieldcontrol.com.br",featured:false,active:true},
+  {id:"s35",name:"Peoplenect",category:"Serviços",description:"Integração bidirecional com a plataforma Peoplenect para gestão de vagas, ocorrências e comunicação entre equipes integrada ao UNO ERP.",website:"#",featured:false,active:true},
+  {id:"s36",name:"GSC CAIXA",category:"PDV",description:"Integração com o sistema GSC SIGSC para sincronização de Ordens de Serviço e operações de caixa PDV diretamente com o UNO ERP.",website:"#",featured:false,active:true},
+  {id:"s37",name:"Systax",category:"Fiscal",description:"Integração com a Systax para cálculo automático de tributos em vendas e compras, garantindo conformidade fiscal em operações de todo o Brasil.",website:"https://systax.com.br",featured:false,active:true},
+  {id:"s38",name:"Sigep / Correios",category:"Logística",description:"Integração com o SIGEP Web dos Correios para gestão de postagens, rastreamento de encomendas e emissão de etiquetas diretamente do UNO ERP.",website:"https://www.correios.com.br",featured:false,active:true},
+  {id:"s39",name:"Neogrid",category:"Logística",description:"Integração Neogrid para exportação automática de dados de vendas e estoque para redes varejistas e indústrias, com treinamento e suporte dedicados.",website:"https://neogrid.com",featured:false,active:true},
+  {id:"s40",name:"Bomi",category:"Logística",description:"Integração do UNO ERP com o centro logístico Bomi. Permita que usuários indiquem quais produtos precisam ser despachados com rastreamento centralizado.",website:"#",featured:false,active:true},
+  {id:"s41",name:"Eximbiz",category:"Logística",description:"Integração Eximbiz para logística e notas fiscais. Conecte diretamente seus pedidos de exportação ao UNO ERP com conformidade fiscal automática.",website:"#",featured:false,active:true},
+  {id:"s42",name:"Fastcommerce",category:"E-commerce",description:"Integração com a plataforma Fastcommerce para sincronização de catálogo, pedidos e estoque com o UNO ERP em tempo real.",website:"https://fastcommerce.com.br",featured:false,active:true},
+  {id:"s43",name:"VTEX",category:"E-commerce",description:"Integração completa com a plataforma VTEX para sincronização automática de produtos, pedidos, estoque e clientes com o UNO ERP.",website:"https://vtex.com",featured:false,active:true},
+  {id:"s44",name:"Auryn",category:"E-commerce",description:"Integração Auryn e UNO ERP para otimização do seu e-commerce. Sincronize sua plataforma de e-commerce de forma eficiente e automatizada.",website:"#",featured:false,active:true},
+  {id:"s45",name:"PDV Infototal",category:"PDV",description:"Sincronização de vendas, estoque e preços em tempo real com o PDV Infototal integrado ao UNO ERP para gestão unificada do ponto de venda.",website:"#",featured:false,active:true},
+  {id:"s46",name:"Nooven Contábil",category:"Contábil",description:"Integração com o software contábil Nooven, plataforma 100% web, para exportação automática de lançamentos e fechamento contábil do UNO ERP.",website:"#",featured:false,active:true},
+  {id:"s47",name:"Mercado Livre",category:"Marketplaces",description:"Integração direta com o Mercado Livre para controle de estoque, cadastro de produtos, pedidos e NF-e gerenciados centralmente no UNO ERP.",website:"https://mercadolivre.com.br",featured:true,active:true},
+  {id:"s48",name:"APP Abastecimento Aeronave",category:"Serviços",description:"Solução integrada ao UNO ERP para cadastro e consulta de clientes e aeronaves, emissão de notas fiscais e controle de abastecimento em campo.",website:"#",featured:false,active:true},
+  {id:"s49",name:"APP Entregas",category:"Logística",description:"Automação de entregas integrada ao UNO ERP. App para motoristas e motoboys para controle de pedidos a entregar, confirmação e roteirização.",website:"#",featured:false,active:true},
 ];
 
 const SEED_PLUGINS = [
@@ -138,6 +170,42 @@ const SEED_PLUGINS = [
   {id:"p13",name:"EDI Exportação",module:"Logística",description:"Plugin Genexis para exportação automática de arquivos no formato EDI para montadoras e grandes varejos.",featured:false,active:true},
   {id:"p14",name:"Ordem de Serviço",module:"Serviços",description:"Gestão completa de OS: abertura, atribuição, execução, aprovação e faturamento integrado ao financeiro.",featured:false,active:true},
   {id:"p15",name:"Dashboard Executivo",module:"BI",description:"Painel executivo com KPIs de vendas, financeiro, produção e logística integrado ao BigQuery e Looker.",featured:true,active:true},
+  {id:"p16",name:"Pagamento Escritural",module:"Financeiro",description:"Agendamento automático de pagamentos a fornecedores via arquivos de remessa bancária CNAB, com aprovação por alçada e conciliação integrada.",featured:false,active:true},
+  {id:"p17",name:"Boleto CNAB",module:"Financeiro",description:"Emissão e homologação de boletos bancários no padrão CNAB 240/400 com múltiplos bancos, remessa automática e baixa por retorno.",featured:false,active:true},
+  {id:"p18",name:"GNRE",module:"Fiscal",description:"Geração automática da Guia Nacional de Recolhimento de Tributos Estaduais para operações interestaduais, integrada ao fluxo de emissão de NF-e.",featured:false,active:true},
+  {id:"p19",name:"Migração Plano de Contas",module:"Administrativo",description:"Ferramenta para transição e migração para novo plano de contas contábil, com remapeamento automático de lançamentos e histórico preservado.",featured:false,active:true},
+  {id:"p20",name:"Propostas e Contratos Word",module:"Administrativo",description:"Criação automatizada de propostas comerciais e contratos em formato Word a partir dos dados do ERP, com modelos personalizáveis por segmento.",featured:false,active:true},
+  {id:"p21",name:"Importação EDI",module:"Administrativo",description:"Importação de dados via layouts padrão EDI para clientes, produtos, estruturas de produto e contas a pagar, com validação automática de registros.",featured:false,active:true},
+  {id:"p22",name:"Extranet",module:"Serviços",description:"Portal web para abertura, acompanhamento e consulta de chamados de suporte por clientes, integrado ao módulo de atendimento do UNO ERP.",featured:false,active:true},
+  {id:"p23",name:"Comex",module:"Fiscal",description:"Facilite suas exportações com o plugin Comex do UNO ERP. Gere automaticamente as exportações exigidas pela Secretaria da Fazenda e integre toda a operação de comércio exterior.",featured:false,active:true},
+  {id:"p24",name:"E-mail NFS-e e Boletos Unificados",module:"Fiscal",description:"Envio unificado de notas fiscais e boletos em um único e-mail ao cliente. Rotina automática que consolida NF-e, NFS-e e boleto bancário em uma única comunicação.",featured:false,active:true},
+  {id:"p25",name:"Radar de Monitoramento NF-E",module:"Fiscal",description:"Gestão fiscal eficiente com monitoramento em tempo real de NF-e de entrada. Acompanhe manifestações da SEFAZ e processe automaticamente os XMLs recebidos.",featured:false,active:true},
+  {id:"p26",name:"Unidade de Medida Alternativa",module:"Estoque",description:"Conversão automática de unidades de medida no UNO ERP. Gerencie produtos com múltiplas unidades de venda e compra sem perder o controle de estoque.",featured:false,active:true},
+  {id:"p27",name:"Gráfico de Gantt e Painel de Projetos",module:"Projetos",description:"Plugin de produtividade com gráfico de Gantt visual para planejamento de projetos, tarefas e categorias integrado ao UNO ERP.",featured:false,active:true},
+  {id:"p28",name:"Unificação de Estoque",module:"Estoque",description:"Gestão integrada de estoques de múltiplas filiais ou unidades em uma visão consolidada. Controle transferências, saldos e movimentações entre CNPJs pelo UNO ERP.",featured:false,active:true},
+  {id:"p29",name:"Unidade de Armazenagem",module:"Logística",description:"Plugin para simplificar e agilizar o processo de armazenagem no UNO ERP. Controle posições de armazém, entradas e saídas por unidade de armazenagem.",featured:false,active:true},
+  {id:"p30",name:"Controle de Fretes",module:"Logística",description:"Mecânica de Frete e Vendas integrada ao UNO ERP para cálculo preciso de fretes por peso, distância, tabela ou percentual sobre o valor do pedido.",featured:false,active:true},
+  {id:"p31",name:"Gestão de Frotas e Viagens",module:"Logística",description:"Conjunto completo de ferramentas para gestão de frotas e viagens integrado ao UNO ERP. Controle veículos, motoristas, rotas, consumo e custos de transporte.",featured:false,active:true},
+  {id:"p32",name:"Manutenção Preventiva",module:"Manutenção",description:"Gestão eficaz de planos de manutenção preventiva no UNO ERP. Programação automática de revisões, controle de peças e histórico de manutenções por equipamento.",featured:false,active:true},
+  {id:"p33",name:"Normas e Certificados de Qualidade",module:"Qualidade",description:"Gestão automática de normas e certificados de qualidade integrada ao UNO ERP. Controle validades, aprovações e conformidade de produtos e fornecedores.",featured:false,active:true},
+  {id:"p34",name:"MPS – Plano Mestre de Produção",module:"Produção",description:"Mapa de Produção do UNO ERP para planejamento mestre de produção (MPS). Defina o plano de produção por período, produto e recurso com visão integrada ao estoque e pedidos.",featured:false,active:true},
+  {id:"p35",name:"App Separação de Estoque Mobile",module:"Logística",description:"Plugin mobile de separação (picking) para estoquistas. Otimize o trabalho dos separadores ao permitir que consultem e confirmem o picking pelo celular integrado ao UNO ERP.",featured:false,active:true},
+  {id:"p36",name:"Transferência de Estoque",module:"Estoque",description:"App mobile para transferência de estoque e inventário entre filiais. Agilize o processo de movimentação física com leitura de código de barras e confirmação online.",featured:false,active:true},
+  {id:"p37",name:"APP Ocorrência",module:"Serviços",description:"Plugin de ocorrências do UNO ERP que oferece aos clientes uma solução prática para abertura e acompanhamento de chamados, reclamações e solicitações via app.",featured:false,active:true},
+  {id:"p38",name:"Força de Vendas Offline",module:"Comercial",description:"Trabalhe em qualquer lugar, mesmo sem internet. A Força de Vendas Offline sincroniza pedidos, clientes e catálogo quando a conexão é restabelecida.",featured:false,active:true},
+  {id:"p39",name:"NF 21/22",module:"Fiscal",description:"Emissão automatizada de NF-e Modelo 21 e 22 (Serviço de Comunicação e Telecomunicação) integrada ao fluxo de faturamento do UNO ERP.",featured:false,active:true},
+  {id:"p40",name:"NFS-e",module:"Fiscal",description:"Otimize a emissão de Notas Fiscais de Serviço Eletrônica (NFS-e) com integração direta ao UNO ERP e às prefeituras. Elimine retrabalho e garanta conformidade fiscal.",featured:false,active:true},
+  {id:"p41",name:"Revenda",module:"Comercial",description:"UNO ERP para Loja Virtual de Revendas com canal de comunicação direta entre revendedores e a empresa. Gerencie pedidos, preços e comissões de revendas pelo ERP.",featured:false,active:true},
+  {id:"p42",name:"EIS",module:"BI",description:"Ferramenta de Business Intelligence com acesso a relatórios gerenciais em tempo real. Formatos compatíveis com Excel e BI para exportação e análise dos dados do UNO ERP.",featured:false,active:true},
+  {id:"p43",name:"App UNO",module:"Aplicativos",description:"Aplicativos nativos e operacionais que levam o UNO ERP para o campo ou para o celular. Visão geral dos módulos mobile disponíveis para operação externa.",featured:false,active:true},
+  {id:"p44",name:"FCI – Ficha de Conteúdo de Importação",module:"Fiscal",description:"Automatize o cálculo e a geração do arquivo FCI (Ficha de Conteúdo de Importação) exigido pelo SEFAZ para produtos com componentes importados.",featured:false,active:true},
+  {id:"p45",name:"Pedidos de Compras Franqueados",module:"Comercial",description:"Gestão simplificada de pedidos de compras franqueados. Facilite o relacionamento entre franqueadores e franqueados com fluxo de pedidos integrado ao UNO ERP.",featured:false,active:true},
+  {id:"p46",name:"Fechamento HH",module:"Serviços",description:"Fechamento de horas trabalhadas integrado ao UNO ERP. Considere tabela de horas, apontamentos de técnicos e faturamento de serviços por hora de forma precisa.",featured:false,active:true},
+  {id:"p47",name:"Configurador de Produtos",module:"Comercial",description:"Personalize pedidos finais de venda com facilidade. O Configurador de Produtos permite montar produtos com componentes separados e variações para atender pedidos sob medida.",featured:false,active:true},
+  {id:"p48",name:"Centralização de Operações Financeiras",module:"Financeiro",description:"Visão centralizada e consolidada de todas as operações financeiras de múltiplas empresas ou filiais no UNO ERP — fluxo de caixa, DRE e posição financeira integrados em um único painel.",featured:false,active:true},
+  {id:"p49",name:"Contratos Automatizados",module:"Administrativo",description:"Geração e gestão automatizada de contratos recorrentes integrada ao UNO ERP. Controle vigências, reajustes, renovações e faturamento recorrente a partir dos dados do sistema.",featured:false,active:true},
+  {id:"p50",name:"Importação de Banco de Dados",module:"Administrativo",description:"Ferramenta para importação em massa de dados históricos para o UNO ERP. Importe clientes, fornecedores, produtos, saldos e histórico a partir de planilhas ou banco de dados legado.",featured:false,active:true},
+  {id:"p51",name:"Gestão de Ocorrências",module:"Serviços",description:"Módulo de gestão de ocorrências do UNO ERP para registro, acompanhamento e resolução de incidentes operacionais. Classifique, atribua e monitore o ciclo de vida de cada ocorrência.",featured:false,active:true},
 ];
 
 /* ══ MODAL DETAIL DATA ══ */
@@ -162,6 +230,18 @@ const INTEGRATION_DETAILS = {
   s18:{tagline:"Integração contábil e folha de pagamento",overview:"Exportação automática de dados contábeis e folha de pagamento para o sistema Folhamatic. Elimine a digitação manual de lançamentos entre o ERP e a contabilidade.",features:["Exportação de lançamentos contábeis automatizada","Integração de dados de folha de pagamento","Mapeamento de contas e centros de custo","Exportação de fechamento mensal","Histórico de integrações rastreável"],flow:{from:["Fluxo unidirecional — dados exportados do ERP para o Folhamatic"],to:["Lançamentos contábeis exportados ao Folhamatic","Dados de folha sincronizados mensalmente"]}},
   s19:{tagline:"WhatsApp, SMS e e-mail integrados ao ERP",overview:"Automação de atendimento ao cliente via WhatsApp, SMS e e-mail integrada às operações do UNO ERP. Dispare notificações automáticas de pedidos, boletos, cobranças e confirmações de entrega.",features:["Notificações automáticas por WhatsApp a cada evento do ERP","Envio de boletos e links de pagamento via WhatsApp","Campanhas de cobrança automatizadas","Histórico de interações no cadastro do cliente","Alertas de vencimento e confirmação de entrega"],flow:{from:["Mensagens dos clientes registradas no CRM do ERP","Respostas e interações rastreadas no histórico"],to:["Notificações disparadas automaticamente por eventos do ERP","Boletos e links de pagamento enviados por WhatsApp"]}},
   s20:{tagline:"Fiscal 100% integrado ao fluxo do ERP",overview:"Integração completa com SPED para emissão de NF-e, NFS-e e NFC-e e escrituração fiscal digital. Todas as obrigações fiscais geradas automaticamente pelo fluxo do ERP, sem retrabalho.",features:["Emissão de NF-e, NFS-e e NFC-e integrada ao faturamento","SPED Fiscal e Contribuições gerados automaticamente","Validação de XML em tempo real com a SEFAZ","GNRE automática para operações interestaduais","Cancelamento e carta de correção direto no ERP","DAS e obrigações do Simples Nacional integradas"],flow:{from:["XMLs autorizados recebidos e armazenados automaticamente","Eventos da SEFAZ notificados em tempo real"],to:["NF-e emitida automaticamente ao faturar pedido","SPED gerado ao fechar o período fiscal"]}},
+  s21:{tagline:"Frete Mandaê com etiquetas automáticas",overview:"Integre a Mandaê ao UNO ERP para simulação de frete, geração de etiquetas e rastreamento de entregas automatizado. Colete e despache sem sair do sistema.",features:["Simulação de frete Mandaê diretamente no ERP","Geração automática de etiquetas ao faturar","Rastreamento em tempo real integrado ao pedido","Cancelamento de envio ao cancelar NF-e","Histórico completo de envios por pedido"],flow:{from:["Status de entrega e rastreio atualizados no ERP","Ocorrências notificadas automaticamente"],to:["Etiquetas geradas ao emitir NF-e","Cancelamentos propagados à Mandaê automaticamente"]}},
+  s22:{tagline:"Logística SerraPark integrada ao ERP",overview:"Integração com a SerraPark para automação de processos logísticos. Controle de movimentação de cargas, coletas e entregas gerenciados diretamente pelo UNO ERP.",features:["Integração de processos logísticos end-to-end","Controle de coletas e entregas no ERP","Rastreamento de movimentação de cargas","Conciliação de fretes com contas a pagar"],flow:{from:["Status de carga e entrega atualizados no ERP"],to:["Pedidos de coleta gerados ao faturar","Dados de frete conciliados automaticamente"]}},
+  s23:{tagline:"Fretes Grupo Enar integrados ao ERP",overview:"Integração com o Grupo Enar Logística para gestão de fretes, coletas e rastreamento de entregas diretamente do UNO ERP, eliminando controles manuais.",features:["Cotação de frete integrada ao pedido","Solicitação de coleta automática ao faturar","Rastreamento de entregas em tempo real","Histórico de fretes por pedido e transportadora"],flow:{from:["Status e rastreio de entregas sincronizados no ERP"],to:["Coletas solicitadas ao emitir NF-e","Fretes lançados automaticamente no financeiro"]}},
+  s24:{tagline:"Compare e gerencie fretes de múltiplas transportadoras",overview:"Integração completa de dados logísticos via Central do Frete para comparação de tarifas, contratação e rastreamento com múltiplas transportadoras a partir do UNO ERP.",features:["Comparação de frete entre múltiplas transportadoras","Contratação de frete diretamente pelo ERP","Rastreamento unificado de todas as transportadoras","Conciliação de faturas de frete com o financeiro","Histórico e relatórios de custo logístico"],flow:{from:["Status e ocorrências de entrega sincronizados no ERP"],to:["Cotação disparada ao criar ou faturar pedido","Frete contratado e etiqueta gerada automaticamente"]}},
+  s25:{tagline:"Conciliação de conhecimentos de frete via EDI",overview:"Importação automática de arquivos CONEMB e DOCCOB de transportadoras para conciliação de conhecimentos de transporte e lançamento no contas a pagar do UNO ERP.",features:["Importação de CONEMB (conhecimento de transporte)","Importação de DOCCOB (documento de cobrança)","Conciliação automática com pedidos do ERP","Lançamento de fretes no contas a pagar","Validação de divergências de frete","Histórico de arquivos importados por transportadora"],flow:{from:["Arquivos EDI recebidos das transportadoras e importados","Divergências identificadas e alertadas no ERP"],to:["Conhecimentos conciliados com pedidos do ERP","Fretes lançados automaticamente no contas a pagar"]}},
+  s26:{tagline:"Magento e ERP sincronizados via Bizcommerce",overview:"Integração com lojas Magento via plataforma Bizcommerce para sincronização automática e bidirecional de catálogo, pedidos, estoque e clientes.",features:["Sincronização bidirecional de catálogo e estoque","Pedidos Magento processados automaticamente no ERP","Emissão de NF-e ao faturar o pedido","Clientes B2C integrados ao cadastro do ERP","Atualização de preços em lote pelo ERP","Rastreio de entrega enviado ao comprador"],flow:{from:["Pedidos e clientes do Magento entram no ERP","Pagamentos confirmados avançam o fluxo"],to:["Estoque e preços atualizados na loja","NF-e emitida e rastreio enviado ao comprador"]}},
+  s27:{tagline:"Magento sincronizado via bis2bis",overview:"Sincronização automática de lojas virtuais Magento via parceiro bis2bis com catálogo completo, preços, estoque, pedidos e clientes gerenciados no UNO ERP.",features:["Sincronização de catálogo com variações e atributos","Estoque atualizado em tempo real por SKU","Pedidos da loja Magento processados no ERP","Preços e promoções gerenciados pelo ERP","Emissão de NF-e automática ao faturar"],flow:{from:["Pedidos e cadastros de clientes entram no ERP","Pagamentos e status sincronizados"],to:["Catálogo, preços e estoque atualizados na loja","NF-e emitida e rastreio atualizado"]}},
+  s28:{tagline:"Vendas online ágeis com a plataforma Flexy",overview:"Integração com a plataforma Flexy para agilidade nas vendas online. Pedidos, clientes e estoque sincronizados em tempo real entre a Flexy e o UNO ERP.",features:["Pedidos da Flexy processados automaticamente no ERP","Sincronização de estoque em tempo real","Clientes cadastrados automaticamente no ERP","Emissão de NF-e ao faturar o pedido","Atualização de status e rastreio para o cliente"],flow:{from:["Pedidos e clientes entram no ERP automaticamente","Pagamentos confirmados avançam o fluxo"],to:["Estoque atualizado na Flexy a cada movimentação","NF-e emitida e rastreio enviado ao comprador"]}},
+  s29:{tagline:"Marketplace Madeira Madeira integrado ao ERP",overview:"Integre o marketplace Madeira Madeira ao UNO ERP para gestão centralizada de produtos, preços, pedidos e estoque. Escale suas vendas sem perder o controle operacional.",features:["Catálogo de produtos sincronizado na Madeira Madeira","Pedidos do marketplace processados no ERP","Estoque atualizado automaticamente a cada venda","Emissão de NF-e ao faturar o pedido","Rastreio de entrega atualizado para o comprador"],flow:{from:["Pedidos e clientes da Madeira Madeira entram no ERP","Confirmações de pagamento avançam o fluxo"],to:["Produtos e estoque atualizados no marketplace","NF-e emitida e rastreio enviado automaticamente"]}},
+  s30:{tagline:"Hub de marketplaces e e-commerces no ERP",overview:"Integração com o Bling para gestão unificada de pedidos de múltiplos marketplaces e e-commerces. Centralize tudo no UNO ERP e elimine retrabalho operacional.",features:["Pedidos de múltiplos canais centralizados no ERP","Sincronização de estoque em todos os canais","Emissão de NF-e automática por pedido","Catálogo e preços gerenciados no ERP","Relatórios unificados de vendas por canal"],flow:{from:["Pedidos e clientes de todos os canais entram no ERP","Pagamentos e cancelamentos sincronizados"],to:["Estoque e preços atualizados em todos os canais","NF-e emitida e rastreio enviado ao comprador"]}},
+  s31:{tagline:"Exportação contábil automática para o Prosoft",overview:"Integração com o sistema contábil Prosoft para exportação automática de lançamentos, plano de contas e demonstrações. Reduza o retrabalho entre o ERP e o escritório contábil.",features:["Exportação automática de lançamentos contábeis","Mapeamento personalizado do plano de contas","Exportação de balancetes e demonstrações","Sincronização de clientes e fornecedores","Histórico de exportações rastreável"],flow:{from:["Fluxo unidirecional — dados exportados do ERP para o Prosoft"],to:["Lançamentos exportados ao fechar período","Plano de contas e centros de custo sincronizados"]}},
+  s32:{tagline:"Gestão de chamadas telefônicas integrada ao ERP",overview:"Integração do PABX Asterisk ao UNO ERP para gestão completa de chamadas telefônicas. Identifique o cliente automaticamente ao receber uma ligação e registre o histórico de atendimentos.",features:["Identificação automática do cliente ao receber chamada","Abertura automática do cadastro ao atender","Registro de histórico de chamadas por cliente","Relatório de chamadas por operador e fila","Integração com abertura de chamados de suporte","Discagem direta a partir do cadastro do cliente"],flow:{from:["Chamadas recebidas identificam e abrem o cadastro do cliente","Histórico de chamadas registrado automaticamente"],to:["Chamadas iniciadas a partir do ERP via click-to-call","Atendimentos vinculados ao histórico do cliente"]}},
 };
 
 const PLUGIN_DETAILS = {
@@ -180,6 +260,13 @@ const PLUGIN_DETAILS = {
   p13:{tagline:"Exportação automática de arquivos EDI",overview:"Plugin Genexis para exportação automática de arquivos no formato EDI para montadoras e grandes varejos. Atende ao padrão EDIFACT e formatos proprietários das principais redes.",features:["Exportação de arquivos EDI no padrão EDIFACT","Suporte a formatos proprietários de montadoras","Envio automático ao processar pedido EDI","Confirmação de recebimento e alertas de erro","Histórico de transmissões rastreável","Configuração de leiautes por cliente/rede"]},
   p14:{tagline:"Gestão completa de ordens de serviço",overview:"Gestão completa de OS: abertura, atribuição, execução, aprovação e faturamento integrado ao financeiro. Ideal para prestadores de serviço, assistências técnicas e empresas de manutenção.",features:["Abertura de OS vinculada ao cliente e contrato","Atribuição de técnicos e equipes por OS","Controle de SLA e prazos de atendimento","Aprovação digital pelo cliente via extranet","Faturamento automático ao concluir a OS","App mobile para técnicos de campo"]},
   p15:{tagline:"KPIs executivos em tempo real",overview:"Painel executivo com KPIs de vendas, financeiro, produção e logística integrado ao BigQuery e Looker Studio. Disponível em qualquer dispositivo, atualizado automaticamente sem intervenção manual.",features:["KPIs de vendas, financeiro, produção e logística","Integração nativa com BigQuery e Looker Studio","Atualização automática em tempo real","Acesso por qualquer dispositivo (mobile, TV, desktop)","Filtros por empresa, período e categoria","Alertas configuráveis por threshold de KPI"]},
+  p16:{tagline:"Pagamentos a fornecedores automatizados via remessa bancária",overview:"Automatize o processo de pagamento a fornecedores com geração de arquivos de remessa CNAB, aprovação por alçada e conciliação automática no retorno bancário. Sem digitação manual, sem erros.",features:["Geração de remessa CNAB 240/400 para pagamento","Aprovação de pagamentos por alçada de valor","Agendamento automático de pagamentos recorrentes","Conciliação automática via arquivo de retorno bancário","Histórico completo de pagamentos e remessas","Suporte a múltiplos bancos simultâneos"]},
+  p17:{tagline:"Boletos bancários CNAB integrados ao financeiro",overview:"Emissão e homologação de boletos bancários no padrão CNAB 240/400 com múltiplos bancos. Remessa automática e baixa por retorno eliminam o processo manual de conciliação de cobranças.",features:["Emissão de boletos no padrão CNAB 240/400","Homologação com múltiplos bancos","Remessa automática ao banco ao emitir boleto","Baixa automática ao processar retorno bancário","Reemissão e cancelamento de boletos","Relatório de inadimplência e vencimentos"]},
+  p18:{tagline:"GNRE automática para operações interestaduais",overview:"Geração automática da Guia Nacional de Recolhimento de Tributos Estaduais para operações interestaduais, com cálculo correto de ICMS-ST integrado ao fluxo de emissão de NF-e.",features:["Cálculo automático de GNRE por UF de destino","Geração em PDF vinculada à NF-e","Suporte a ICMS-ST e diferencial de alíquota","Validação das alíquotas por produto e estado","Histórico de guias emitidas por período","Alertas de guias pendentes antes do envio"]},
+  p19:{tagline:"Transição para novo plano de contas sem perda de histórico",overview:"Ferramenta especializada para migração e remapeamento de plano de contas contábil. Preserve o histórico de lançamentos, remapeie contas antigas para o novo plano e valide a consistência antes de publicar.",features:["Importação do novo plano de contas via planilha","Remapeamento visual de contas antigas para novas","Validação de consistência antes da publicação","Migração de saldos e histórico de lançamentos","Log completo de alterações auditável","Rollback disponível em caso de inconsistências"]},
+  p20:{tagline:"Propostas e contratos profissionais em segundos",overview:"Gere propostas comerciais e contratos em formato Word diretamente do UNO ERP com modelos personalizáveis. Dados do cliente, produtos, preços e condições preenchidos automaticamente, sem retrabalho.",features:["Modelos de proposta e contrato personalizáveis","Preenchimento automático com dados do ERP","Geração em formato Word (.docx) editável","Variáveis dinâmicas por cliente, produto e condição","Histórico de documentos gerados por cliente","Suporte a múltiplos modelos por segmento"]},
+  p21:{tagline:"Importação de dados via layouts EDI padronizados",overview:"Importe dados em massa para o UNO ERP via layouts EDI padrão. Clientes, produtos, estruturas de produto e contas a pagar importados com validação automática de registros e relatório de erros.",features:["Importação de clientes e fornecedores via EDI","Importação de produtos e estruturas de produto","Importação de contas a pagar em lote","Validação automática de layout e dados","Relatório de erros e registros rejeitados","Histórico de importações com log auditável"]},
+  p22:{tagline:"Portal de chamados para os seus clientes",overview:"Portal web (Extranet) para que seus clientes abram, acompanhem e consultem chamados de suporte diretamente, integrado ao módulo de atendimento do UNO ERP. Reduza contatos telefônicos e agilize o suporte.",features:["Abertura de chamados pelo cliente via portal web","Acompanhamento de status em tempo real","Histórico completo de chamados por cliente","Notificações automáticas por e-mail ao atualizar","Integração com o módulo de atendimento do ERP","Acesso seguro por login exclusivo por cliente"]},
 };
 
 /* ══ LOGO ══ */
@@ -421,6 +508,13 @@ const CAROUSEL_CATEGORY_COLORS = {
   "Produção":      {bg:"rgba(251,146,60,.12)",bd:"rgba(251,146,60,.3)", tx:"#fb923c"},
   "BI":            {bg:"rgba(56,189,248,.12)", bd:"rgba(56,189,248,.3)", tx:"#38bdf8"},
   "Serviços":      {bg:"rgba(163,163,163,.12)",bd:"rgba(163,163,163,.3)",tx:"#d4d4d4"},
+  "Administrativo":{bg:"rgba(100,116,139,.12)",bd:"rgba(100,116,139,.3)", tx:"#94a3b8"},
+  "PDV":           {bg:"rgba(245,158,11,.12)", bd:"rgba(245,158,11,.3)",  tx:"#f59e0b"},
+  "Estoque":       {bg:"rgba(6,182,212,.12)",  bd:"rgba(6,182,212,.3)",   tx:"#22d3ee"},
+  "Projetos":      {bg:"rgba(236,72,153,.12)", bd:"rgba(236,72,153,.3)",  tx:"#ec4899"},
+  "Manutenção":    {bg:"rgba(234,179,8,.12)",  bd:"rgba(234,179,8,.3)",   tx:"#eab308"},
+  "Qualidade":     {bg:"rgba(132,204,22,.12)", bd:"rgba(132,204,22,.3)",  tx:"#84cc16"},
+  "Aplicativos":   {bg:"rgba(139,92,246,.12)", bd:"rgba(139,92,246,.3)",  tx:"#c4b5fd"},
 };
 const catClr = (item) =>
   CAROUSEL_CATEGORY_COLORS[item._type==="plugin"?item.module:item.category]
@@ -528,12 +622,12 @@ const CARD_W = 340;
 const CARD_G = 24;
 
 /* ── Infinite-loop carousel card ── */
-const CarouselCard = ({item, act, onClick}) => {
+const CarouselCard = ({item, act, onClick, w=CARD_W}) => {
   const cl  = catClr(item);
   const lbl = item._type==="plugin" ? item.module : item.category;
   return (
     <div onClick={onClick}
-      style={{flexShrink:0,width:CARD_W,borderRadius:20,padding:"0 0 24px",
+      style={{flexShrink:0,width:w,borderRadius:20,padding:"0 0 24px",
         background:act?"rgba(255,255,255,.05)":"rgba(255,255,255,.016)",
         border:`1px solid ${act?"rgba(255,95,0,.38)":"rgba(255,255,255,.06)"}`,
         boxShadow:act?"0 24px 64px rgba(255,95,0,.18),0 0 0 1px rgba(255,95,0,.14)":"none",
@@ -639,36 +733,74 @@ const FeaturedCarousel = ({integrations, plugins}) => {
   /* progress bar — remount on realIdx change so animation restarts */
   const barKey = realIdx;
 
+  /* mobile detection + viewport width for responsive card size */
+  const [isMobile, setIsMobile] = useState(typeof window!=="undefined"&&window.innerWidth<900);
+  const [vw, setVw] = useState(typeof window!=="undefined"?window.innerWidth:390);
+  useEffect(()=>{
+    const fn=()=>{ setIsMobile(window.innerWidth<900); setVw(window.innerWidth); };
+    window.addEventListener("resize",fn);
+    return()=>window.removeEventListener("resize",fn);
+  },[]);
+  const cardW = isMobile ? Math.min(CARD_W, vw - 48) : CARD_W;
+
+  /* touch swipe */
+  const sectionRef = useRef(null);
+  const touchX = useRef(null);
+  const touchY = useRef(null);
+  const onTouchStart = e=>{ touchX.current=e.touches[0].clientX; touchY.current=e.touches[0].clientY; };
+  const onTouchEnd   = e=>{
+    if(touchX.current===null) return;
+    const dx=e.changedTouches[0].clientX-touchX.current;
+    if(Math.abs(dx)>40){ if(dx<0) next(); else prev(); }
+    touchX.current=null; touchY.current=null;
+  };
+  /* non-passive touchmove: block horizontal page scroll during carousel swipe */
+  useEffect(()=>{
+    const el=sectionRef.current; if(!el) return;
+    const onMove=e=>{
+      if(touchX.current===null||touchY.current===null) return;
+      const dx=Math.abs(e.touches[0].clientX-touchX.current);
+      const dy=Math.abs(e.touches[0].clientY-touchY.current);
+      if(dx>dy) e.preventDefault();
+    };
+    el.addEventListener('touchmove',onMove,{passive:false});
+    return ()=>el.removeEventListener('touchmove',onMove);
+  },[]);
+
   return (
-    <section style={{background:"linear-gradient(180deg,#0c0b09 0%,#110d06 100%)",padding:"64px 0 56px",overflowX:"clip",position:"relative"}}
-      onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
+    <section ref={sectionRef} style={{background:"linear-gradient(180deg,#0c0b09 0%,#110d06 100%)",padding:"64px 0 56px",overflow:"hidden",maxWidth:"100vw",width:"100%",position:"relative",touchAction:"pan-y"}}
+      onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}
+      onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {/* ambient glow */}
       <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:900,height:360,background:"radial-gradient(ellipse,rgba(255,95,0,.07) 0%,transparent 65%)",pointerEvents:"none"}}/>
 
       {/* Header row */}
-      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginBottom:36,gap:16,flexWrap:"wrap"}}>
+      <div className="car-hdr" style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginBottom:36,gap:16,flexWrap:"wrap"}}>
         <div>
           <div style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.2)",borderRadius:50,padding:"4px 14px",marginBottom:12}}>
             <Star size={11} color={C.orange} style={{fill:C.orange,stroke:"none"}}/>
             <span style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.orange,letterSpacing:1.2}}>DESTAQUES</span>
           </div>
-          <h2 style={{fontFamily:F.h,fontSize:30,fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.1}}>Os mais populares</h2>
+          <h2 className="car-h2" style={{fontFamily:F.h,fontSize:30,fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.1}}>Os mais populares</h2>
           <p style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.3)",marginTop:6}}>Integrações e plugins mais usados pelos nossos clientes</p>
         </div>
-        <div style={{display:"flex",alignItems:"center",gap:12}}>
+        <div className="car-ctrl" style={{display:"flex",alignItems:"center",gap:12}}>
           {/* progress dots */}
-          <div style={{display:"flex",gap:6,alignItems:"center"}}>
-            {real.map((_,i)=>(
-              <button key={i} onClick={()=>goTo(i)}
-                style={{width:i===realIdx?20:6,height:6,borderRadius:3,border:"none",cursor:"pointer",padding:0,
-                  background:i===realIdx?C.orange:"rgba(255,255,255,.15)",
-                  transition:"all .4s cubic-bezier(.22,1,.36,1)",position:"relative",overflow:"hidden"}}>
-                {i===realIdx&&!paused&&<div key={barKey} style={{position:"absolute",inset:0,background:"rgba(255,255,255,.4)",borderRadius:3,animation:"shrink 3.8s linear forwards"}}/>}
-              </button>
-            ))}
+          <div style={{display:"flex",gap:6,alignItems:"center",flexWrap:"nowrap",overflow:"hidden"}}>
+            {real.map((_,i)=>{
+              if(isMobile&&real.length>7&&Math.abs(i-realIdx)>3) return null;
+              return (
+                <button key={i} onClick={()=>goTo(i)}
+                  style={{flexShrink:0,width:i===realIdx?20:6,height:6,borderRadius:3,border:"none",cursor:"pointer",padding:0,
+                    background:i===realIdx?C.orange:"rgba(255,255,255,.15)",
+                    transition:"all .4s cubic-bezier(.22,1,.36,1)",position:"relative",overflow:"hidden"}}>
+                  {i===realIdx&&!paused&&<div key={barKey} style={{position:"absolute",inset:0,background:"rgba(255,255,255,.4)",borderRadius:3,animation:"shrink 3.8s linear forwards"}}/>}
+                </button>
+              );
+            })}
           </div>
           {/* arrows */}
-          <div style={{display:"flex",gap:8}}>
+          <div style={{display:"flex",gap:8,flexShrink:0}}>
             {[{fn:prev,d:"m15 18-6-6 6-6"},{fn:next,d:"m9 18 6-6-6-6"}].map(({fn,d},k)=>(
               <button key={k} onClick={fn}
                 style={{width:40,height:40,borderRadius:10,border:"1px solid rgba(255,255,255,.1)",background:"rgba(255,255,255,.04)",cursor:"pointer",color:"rgba(255,255,255,.6)",display:"flex",alignItems:"center",justifyContent:"center",transition:"all .2s"}}
@@ -682,13 +814,13 @@ const FeaturedCarousel = ({integrations, plugins}) => {
       </div>
 
       {/* Track */}
-      <div style={{overflowX:"clip",paddingTop:20,paddingBottom:20}}>
+      <div style={{overflow:"hidden",paddingTop:20,paddingBottom:20,position:"relative",touchAction:"pan-y"}}>
         <div ref={trackRef} onTransitionEnd={onTransitionEnd}
           style={{display:"flex",gap:CARD_G,
             transition:anim?"transform .6s cubic-bezier(.22,1,.36,1)":"none",
-            transform:`translateX(calc(${-raw*(CARD_W+CARD_G)}px + 50vw - ${CARD_W/2}px))`}}>
+            transform:`translateX(calc(${-raw*(cardW+CARD_G)}px + 50vw - ${cardW/2}px))`}}>
           {items.map((item,i)=>(
-            <CarouselCard key={item._key} item={item} act={i===raw}
+            <CarouselCard key={item._key} item={item} act={i===raw} w={cardW}
               onClick={()=>{ const r=i-CLONE; if(r>=0&&r<n) goTo(r); }}/>
           ))}
         </div>
@@ -960,7 +1092,7 @@ function App() {
               <div key={i}>
                 <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>{col.t}</div>
                 {col.ls.map((l,j)=>(
-                  <a key={j} href="#" style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
+                  <a key={j} href={l==="Suporte"?"suporte-tecnico.html":"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
                     onMouseEnter={e=>e.target.style.color=C.orange} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,.4)"}>{l}</a>
                 ))}
               </div>
