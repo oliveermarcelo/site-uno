@@ -32,11 +32,14 @@ select{appearance:none}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
 @media(max-width:900px){
   .nav-links{display:none!important}
   .nav-mobile-btn{display:flex!important}
   .hero-section{padding:100px 16px 56px!important}
+  .hero-grid{grid-template-columns:1fr!important;gap:32px!important}
+  .hero-img{max-width:420px!important;margin:0 auto!important}
   .plans-grid{grid-template-columns:1fr!important;gap:16px!important}
   .two-col{grid-template-columns:1fr!important;gap:40px!important}
   .cta-grid{grid-template-columns:1fr!important;gap:32px!important}
@@ -51,6 +54,7 @@ select{appearance:none}
   .footer-grid{grid-template-columns:1fr!important}
   .factors-grid{grid-template-columns:1fr!important}
   .modules-grid{grid-template-columns:1fr!important}
+  .form-selects{grid-template-columns:1fr!important}
 }
 </style>
 </head>
@@ -330,7 +334,7 @@ const PageHero = () => (
             ))}
           </div>
         </div>
-        <div style={{animation:"heroFadeUp .9s ease both .3s",display:"flex",alignItems:"center",justifyContent:"center"}}>
+        <div className="hero-img" style={{animation:"heroFadeUp .9s ease both .3s",display:"flex",alignItems:"center",justifyContent:"center"}}>
           <img
             src="../uploads/mockup-pc-e-mobile-uno.png"
             alt="UNO ERP — Desktop e Mobile"
@@ -666,7 +670,7 @@ const CTA = () => (
                   onFocus={e=>e.target.style.borderColor=C.orange} onBlur={e=>e.target.style.borderColor="rgba(255,255,255,.1)"}/>
               </div>
             ))}
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:14}}>
+            <div className="form-selects" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:14}}>
               {[
                 {l:"Modelo de interesse",opts:["Selecione o modelo","SaaS","Licença Tradicional","Hospedagem Flexível","Ainda não sei"]},
                 {l:"Segmento",opts:["Selecione o segmento","Indústria","Distribuição & Atacado","Serviços","Varejo / E-commerce","Outros"]},
