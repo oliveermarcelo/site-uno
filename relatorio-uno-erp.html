@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório — UNO ERP Site Institucional</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Base ── */
+html { font-size: 13px; }
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── Page wrapper ── */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 16mm 14mm;
+  background: #fff;
+}
+
+/* ── Print rules ── */
+@media print {
+  html, body { margin: 0; padding: 0; }
+  .page { width: 100%; padding: 10mm 14mm; margin: 0; }
+  .no-print { display: none !important; }
+  .break { page-break-before: always; padding-top: 10mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
+/* ── Print button ── */
+.print-btn {
+  position: fixed; bottom: 20px; right: 20px;
+  background: #FF5F00; color: #fff; border: none;
+  padding: 11px 22px; border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(255,95,0,.35);
+  z-index: 999;
+}
+@media print { .print-btn { display: none; } }
+
+/* ══════════ CAPA ══════════ */
+.cover {
+  border-left: 5px solid #FF5F00;
+  padding: 24px 0 24px 20px;
+  margin-bottom: 28px;
+}
+.cover-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: #FF5F00; margin-bottom: 8px;
+}
+.cover h1 {
+  font-size: 28px; font-weight: 900; letter-spacing: -1px;
+  line-height: 1.05; color: #0D0D0D; margin-bottom: 8px;
+}
+.cover-desc {
+  font-size: 12px; color: #555; max-width: 500px; line-height: 1.6; margin-bottom: 18px;
+}
+.cover-meta-row {
+  display: flex; gap: 0; border: 1px solid #e5e5e5; border-radius: 8px;
+  overflow: hidden; width: fit-content;
+}
+.cover-meta-cell {
+  padding: 8px 18px; border-right: 1px solid #e5e5e5;
+}
+.cover-meta-cell:last-child { border-right: none; }
+.cover-meta-cell .lbl {
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.2px; color: #999; display: block; margin-bottom: 2px;
+}
+.cover-meta-cell .val { font-size: 12px; font-weight: 700; color: #0D0D0D; }
+
+/* ══════════ SECTION HEADER ══════════ */
+.sec-head { margin-bottom: 12px; }
+.sec-label {
+  display: inline-block; background: #FF5F00; color: #fff;
+  font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+  margin-bottom: 5px;
+}
+.sec-head h2 {
+  font-size: 16px; font-weight: 800; letter-spacing: -.4px; color: #0D0D0D; margin-bottom: 2px;
+}
+.sec-head p { font-size: 11px; color: #555; }
+
+/* ══════════ STATS ROW ══════════ */
+.stats-row { display: flex; gap: 10px; margin-bottom: 22px; }
+.stat-box {
+  flex: 1; border: 1.5px solid #e5e5e5; border-radius: 8px; padding: 14px 16px;
+  border-top: 3px solid #FF5F00;
+}
+.stat-box .n { font-size: 26px; font-weight: 900; color: #FF5F00; letter-spacing: -1px; line-height: 1; }
+.stat-box .l { font-size: 10px; color: #444; margin-top: 3px; font-weight: 500; }
+
+/* ══════════ TABLE ══════════ */
+.tbl-wrap { border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+
+/* Tabela escura (páginas / stack) */
+.tbl-wrap thead tr { background: #1a1a1a; }
+.tbl-wrap thead th {
+  padding: 8px 12px; font-size: 10px; font-weight: 700;
+  letter-spacing: .5px; color: #ffffff; text-align: left;
+  border-bottom: 2px solid #FF5F00;
+}
+tbody tr { border-bottom: 1px solid #f0f0f0; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: #f7f7f6; }
+tbody td { padding: 7px 12px; vertical-align: middle; color: #1a1a1a; }
+.mono { font-family: 'Courier New', monospace; font-size: 10.5px; color: #333; }
+.tag {
+  display: inline-block; padding: 2px 7px; border-radius: 4px;
+  font-size: 9.5px; font-weight: 700; white-space: nowrap;
+}
+.t-orange { background: #fff3ee; color: #b83d00; border: 1px solid #ffc49a; }
+.t-blue   { background: #eff6ff; color: #1741a8; border: 1px solid #93c5fd; }
+.t-gray   { background: #f3f4f6; color: #1f2937; border: 1px solid #d1d5db; }
+.t-green  { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; }
+
+/* ══════════ SCORE TABLE ══════════ */
+.score-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.score-table th, .score-table td {
+  padding: 8px 14px; border: 1px solid #d4d4d4; font-size: 12px;
+  text-align: center; color: #1a1a1a;
+}
+/* Cabeçalho claro — texto escuro explícito */
+.score-table thead th {
+  background: #f0f0f0; font-weight: 700; font-size: 11px;
+  color: #1a1a1a; text-align: center; border-bottom: 2px solid #d4d4d4;
+}
+.score-table td:first-child { text-align: left; font-weight: 600; color: #1a1a1a; }
+.s-green  { color: #15803d; font-weight: 800; font-size: 15px; }
+.s-orange { color: #b83d00; font-weight: 800; font-size: 15px; }
+
+/* ══════════ CHECKLIST ══════════ */
+.cl { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+.cl-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid #eee; border-radius: 6px; }
+.cl-check {
+  width: 17px; height: 17px; border-radius: 4px; background: #f0fdf4;
+  border: 1.5px solid #bbf7d0; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #15803d; font-weight: 900;
+}
+.cl-title { font-weight: 700; font-size: 11.5px; color: #0D0D0D; }
+.cl-desc  { font-size: 10.5px; color: #444; margin-top: 1px; line-height: 1.45; }
+
+/* ══════════ TWO COLS ══════════ */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.box {
+  border: 1px solid #e5e5e5; border-radius: 8px; padding: 14px 14px;
+  border-top: 2.5px solid #FF5F00;
+}
+.box h4 { font-size: 11.5px; font-weight: 800; color: #0D0D0D; margin-bottom: 8px; }
+.box ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.box ul li { font-size: 11px; color: #333; padding-left: 12px; position: relative; line-height: 1.4; }
+.box ul li::before { content: "—"; position: absolute; left: 0; color: #FF5F00; font-weight: 900; font-size: 9px; top: 2px; }
+
+/* ══════════ PROGRESS ══════════ */
+.progress-block {
+  border: 1px solid #e5e5e5; border-radius: 10px; padding: 18px 20px;
+  margin-bottom: 22px; border-top: 3px solid #FF5F00;
+}
+.progress-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+}
+.progress-header h3 { font-size: 13px; font-weight: 800; color: #0D0D0D; }
+.overall-pct { font-size: 28px; font-weight: 900; color: #FF5F00; letter-spacing: -1px; line-height: 1; }
+.overall-pct span { font-size: 12px; font-weight: 600; color: #888; margin-left: 2px; }
+.overall-bar-wrap { margin-bottom: 20px; }
+.overall-bar-track {
+  height: 10px; background: #f0f0f0; border-radius: 100px; overflow: hidden;
+}
+.overall-bar-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, #FF5F00, #ff8c3a);
+  width: 94%;
+}
+.prog-rows { display: flex; flex-direction: column; gap: 9px; }
+.prog-row { display: flex; align-items: center; gap: 10px; }
+.prog-label { font-size: 11px; font-weight: 600; color: #1a1a1a; width: 160px; flex-shrink: 0; }
+.prog-track { flex: 1; height: 7px; background: #f0f0f0; border-radius: 100px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 100px; background: #FF5F00; }
+.prog-fill.done { background: #16a34a; }
+.prog-pct { font-size: 11px; font-weight: 700; color: #1a1a1a; width: 36px; text-align: right; flex-shrink: 0; }
+
+/* ══════════ PENDING ══════════ */
+.pending-block {
+  border: 1.5px solid #fbbf24; border-radius: 10px; padding: 16px 18px;
+  margin-bottom: 22px; background: #fffbeb;
+}
+.pending-block h3 {
+  font-size: 12px; font-weight: 800; color: #92400e;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+.pending-rows { display: flex; flex-direction: column; gap: 7px; }
+.pending-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 12px; background: #fff; border: 1px solid #fde68a;
+  border-radius: 7px;
+}
+.pending-icon {
+  width: 18px; height: 18px; border-radius: 4px;
+  background: #fef3c7; border: 1.5px solid #fbbf24;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #b45309; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+}
+.pending-title { font-weight: 700; font-size: 11.5px; color: #0D0D0D; }
+.pending-desc  { font-size: 10.5px; color: #444; margin-top: 1px; line-height: 1.45; }
+
+/* ══════════ DIVIDER ══════════ */
+.div { border: none; border-top: 1px solid #ebebeb; margin: 18px 0; }
+
+/* ══════════ FOOTER ══════════ */
+.foot {
+  margin-top: 32px; padding-top: 12px; border-top: 1.5px solid #e5e5e5;
+  display: flex; justify-content: space-between;
+  font-size: 9.5px; color: #aaa;
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">⬇ Salvar como PDF</button>
+
+<div class="page">
+
+  <!-- ═══ CAPA ═══ -->
+  <div class="cover">
+    <div class="cover-eyebrow">Relatório de Desenvolvimento · 2026</div>
+    <h1>Site Institucional UNO ERP</h1>
+    <p class="cover-desc">
+      Desenvolvimento do site institucional em andamento — 18 páginas entregues, otimização de performance,
+      SEO técnico, acessibilidade WCAG, responsividade mobile e infraestrutura de deploy. Pendências: integração RD Station, página de Parcerias e migração do Blog.
+    </p>
+    <div class="cover-meta-row">
+      <div class="cover-meta-cell"><span class="lbl">Cliente</span><span class="val">UNO ERP</span></div>
+      <div class="cover-meta-cell"><span class="lbl">Domínio</span><span class="val">unoerp.com.br</span></div>
+      <div class="cover-meta-cell"><span class="lbl">Tecnologia</span><span class="val">Node.js · React · Express</span></div>
+      <div class="cover-meta-cell"><span class="lbl">Data</span><span class="val">Maio de 2026</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ RESUMO ═══ -->
+  <div class="stats-row">
+    <div class="stat-box"><div class="n">18</div><div class="l">Páginas entregues</div></div>
+    <div class="stat-box"><div class="n">3</div><div class="l">Itens pendentes</div></div>
+    <div class="stat-box"><div class="n">99</div><div class="l">Score Desktop — PageSpeed</div></div>
+    <div class="stat-box"><div class="n">100</div><div class="l">Score SEO — PageSpeed</div></div>
+  </div>
+
+  <!-- ═══ PROGRESSO ═══ -->
+  <div class="progress-block">
+    <div class="progress-header">
+      <div>
+        <h3>Status Geral do Projeto</h3>
+        <div style="font-size:10.5px;color:#666;margin-top:2px">Percentual ponderado considerando todas as entregas e pendências</div>
+      </div>
+      <div style="text-align:right">
+        <div class="overall-pct">82%<span>concluído</span></div>
+      </div>
+    </div>
+    <div class="overall-bar-wrap">
+      <div class="overall-bar-track"><div class="overall-bar-fill" style="width:82%"></div></div>
+    </div>
+    <div class="prog-rows">
+      <div class="prog-row">
+        <div class="prog-label">Páginas do site (18/19)</div>
+        <div class="prog-track"><div class="prog-fill" style="width:95%"></div></div>
+        <div class="prog-pct">95%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">SEO Técnico</div>
+        <div class="prog-track"><div class="prog-fill done" style="width:100%"></div></div>
+        <div class="prog-pct">100%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Performance Desktop</div>
+        <div class="prog-track"><div class="prog-fill done" style="width:99%"></div></div>
+        <div class="prog-pct">99%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Performance Mobile</div>
+        <div class="prog-track"><div class="prog-fill" style="width:87%"></div></div>
+        <div class="prog-pct">87%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Responsividade Mobile</div>
+        <div class="prog-track"><div class="prog-fill done" style="width:95%"></div></div>
+        <div class="prog-pct">95%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Acessibilidade (WCAG)</div>
+        <div class="prog-track"><div class="prog-fill" style="width:88%"></div></div>
+        <div class="prog-pct">88%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Infraestrutura &amp; Deploy</div>
+        <div class="prog-track"><div class="prog-fill done" style="width:100%"></div></div>
+        <div class="prog-pct">100%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Integração RD Station</div>
+        <div class="prog-track"><div class="prog-fill" style="width:0%"></div></div>
+        <div class="prog-pct" style="color:#b45309">0%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Blog (migração)</div>
+        <div class="prog-track"><div class="prog-fill" style="width:50%"></div></div>
+        <div class="prog-pct">50%</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-label">Página de Parcerias</div>
+        <div class="prog-track"><div class="prog-fill" style="width:0%"></div></div>
+        <div class="prog-pct" style="color:#b45309">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PENDÊNCIAS ═══ -->
+  <div class="pending-block">
+    <h3>⚠ Itens Pendentes — 3 entregas em aberto</h3>
+    <div class="pending-rows">
+      <div class="pending-row">
+        <div class="pending-icon">!</div>
+        <div>
+          <div class="pending-title">Integração com RD Station</div>
+          <div class="pending-desc">Conexão do formulário de contato e orçamento com o CRM RD Station para captura automática de leads. Inclui mapeamento de campos, funil de origem e configuração de automações de nutrição.</div>
+        </div>
+      </div>
+      <div class="pending-row">
+        <div class="pending-icon">!</div>
+        <div>
+          <div class="pending-title">Página de Parcerias</div>
+          <div class="pending-desc">Desenvolvimento da página institucional de parcerias — URL prevista: unoerp.com.br/parcerias.html. Conteúdo, layout e SEO a definir com o cliente.</div>
+        </div>
+      </div>
+      <div class="pending-row">
+        <div class="pending-icon">!</div>
+        <div>
+          <div class="pending-title">Migração do Blog (em andamento — 50%)</div>
+          <div class="pending-desc">Estrutura do blog está implementada no painel administrativo. Pendente: migração do conteúdo existente (posts, categorias e imagens) para o novo sistema.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ═══ PÁGINAS ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">Páginas</span>
+    <h2>Mapa do Site</h2>
+    <p>18 páginas com conteúdo exclusivo, SEO individual e layout responsivo, organizadas por categoria.</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Página</th><th>URL</th><th>Categoria</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Home</strong></td><td class="mono">unoerp.com.br/</td><td><span class="tag t-orange">Principal</span></td></tr>
+        <tr><td>2</td><td><strong>Sistema de Gestão</strong></td><td class="mono">unoerp.com.br/sistema-de-gestao.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>3</td><td><strong>CRM</strong></td><td class="mono">unoerp.com.br/crm.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>4</td><td><strong>IAU — Inteligência Artificial</strong></td><td class="mono">unoerp.com.br/iau.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>5</td><td><strong>BI Google (BigQuery)</strong></td><td class="mono">unoerp.com.br/bi-google.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>6</td><td><strong>App UNO ERP</strong></td><td class="mono">unoerp.com.br/app-uno-erp.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>7</td><td><strong>M-Commerce</strong></td><td class="mono">unoerp.com.br/m-commerce.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>8</td><td><strong>WMS para PME</strong></td><td class="mono">unoerp.com.br/wms-para-pme.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>9</td><td><strong>Site B2B</strong></td><td class="mono">unoerp.com.br/site-b2b.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>10</td><td><strong>Integrações B2C</strong></td><td class="mono">unoerp.com.br/integracoes-b2c.html</td><td><span class="tag t-blue">Solução</span></td></tr>
+        <tr><td>11</td><td><strong>Indústria</strong></td><td class="mono">unoerp.com.br/industria.html</td><td><span class="tag t-gray">Segmento</span></td></tr>
+        <tr><td>12</td><td><strong>Distribuição &amp; Revenda</strong></td><td class="mono">unoerp.com.br/distribuicao-revenda.html</td><td><span class="tag t-gray">Segmento</span></td></tr>
+        <tr><td>13</td><td><strong>Serviços</strong></td><td class="mono">unoerp.com.br/servicos.html</td><td><span class="tag t-gray">Segmento</span></td></tr>
+        <tr><td>14</td><td><strong>Desenvolvimento</strong></td><td class="mono">unoerp.com.br/desenvolvimento.html</td><td><span class="tag t-gray">Personalização</span></td></tr>
+        <tr><td>15</td><td><strong>Integrações &amp; Plugins</strong></td><td class="mono">unoerp.com.br/integracoes-e-plugins.html</td><td><span class="tag t-gray">Personalização</span></td></tr>
+        <tr><td>16</td><td><strong>Dashboards</strong></td><td class="mono">unoerp.com.br/dashboards.html</td><td><span class="tag t-gray">Personalização</span></td></tr>
+        <tr><td>17</td><td><strong>Planos &amp; Preços</strong></td><td class="mono">unoerp.com.br/planos.html</td><td><span class="tag t-orange">Conversão</span></td></tr>
+        <tr><td>18</td><td><strong>Suporte Técnico</strong></td><td class="mono">unoerp.com.br/suporte-tecnico.html</td><td><span class="tag t-gray">Suporte</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="div">
+
+  <!-- ═══ PERFORMANCE ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">Performance</span>
+    <h2>Google PageSpeed Insights (Lighthouse)</h2>
+    <p>Resultados medidos após todas as otimizações. Escala de 0–100 — verde ≥ 90, laranja 50–89.</p>
+  </div>
+
+  <table class="score-table" style="margin-bottom:16px">
+    <thead>
+      <tr><th>Métrica</th><th>🖥️ Desktop</th><th>📱 Mobile</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Performance</td><td><span class="s-green">99</span></td><td><span class="s-orange">87</span></td></tr>
+      <tr><td>Acessibilidade</td><td><span class="s-orange">93</span></td><td><span class="s-orange">88</span></td></tr>
+      <tr><td>Boas Práticas</td><td><span class="s-green">96</span></td><td><span class="s-green">100</span></td></tr>
+      <tr><td>SEO</td><td><span class="s-green">100</span></td><td><span class="s-green">100</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cl">
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Babel Standalone eliminado em produção</div><div class="cl-desc">JSX pré-compilado no build — browser não carrega mais o Babel em runtime, eliminando ~900 KB por página.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">React em modo produção (~280 KB vs ~2 MB dev)</div><div class="cl-desc">Substituição automática das builds de desenvolvimento pelas versões minificadas de produção no pipeline de build.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Preload de scripts críticos (React)</div><div class="cl-desc">React carregado com &lt;link rel="preload"&gt; para iniciar o download antes do parser HTML chegar ao &lt;script&gt;.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Google Fonts não-bloqueante com swap e preconnect</div><div class="cl-desc">Fontes carregadas via onload swap + preconnect, sem bloquear renderização inicial da página.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">GSAP com defer + cache 7 dias em produção</div><div class="cl-desc">Animações não bloqueiam FCP. Arquivos estáticos servidos com Cache-Control max-age=7d e ETag.</div></div></div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="break"></div>
+
+  <!-- ═══ SEO ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">SEO Técnico</span>
+    <h2>Score 100/100 no Google PageSpeed</h2>
+    <p>Implementação completa das melhores práticas de SEO em todas as 18 páginas.</p>
+  </div>
+
+  <div class="cols2">
+    <div class="cl">
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Meta description individual por página</div><div class="cl-desc">Cada página tem sua própria description otimizada para as palavras-chave do tema.</div></div></div>
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Open Graph — redes sociais</div><div class="cl-desc">og:title, og:description, og:image e og:url configuradas em todas as páginas para WhatsApp, LinkedIn e Facebook.</div></div></div>
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Twitter Cards</div><div class="cl-desc">summary_large_image configurado para visualização no Twitter/X.</div></div></div>
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Canonical URL</div><div class="cl-desc">Link canonical em cada página evitando penalização por conteúdo duplicado.</div></div></div>
+    </div>
+    <div class="cl">
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">JSON-LD Schema.org</div><div class="cl-desc">Dados estruturados na home: Organization + SoftwareApplication — habilitam rich results no Google.</div></div></div>
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">sitemap.xml gerado automaticamente</div><div class="cl-desc">Sitemap com todas as URLs gerado no build e servido em unoerp.com.br/sitemap.xml.</div></div></div>
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">robots.txt</div><div class="cl-desc">Configurado permitindo indexação do site e bloqueando /admin e /api.</div></div></div>
+      <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Favicon SVG</div><div class="cl-desc">Símbolo circular UNO ERP como favicon SVG, compatível com todos os navegadores modernos.</div></div></div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ═══ ACESSIBILIDADE ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">Acessibilidade</span>
+    <h2>Conformidade WCAG AA</h2>
+    <p>Adequações que impactam diretamente o score de acessibilidade e a experiência de usuários com deficiência.</p>
+  </div>
+
+  <div class="cl">
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Labels vinculados a todos os campos de formulário</div><div class="cl-desc">Atributos for/id em todos os inputs — nome, e-mail, WhatsApp e faturamento — para leitores de tela.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">ARIA no menu de navegação</div><div class="cl-desc">aria-label, aria-expanded e aria-haspopup nos botões de menu e dropdown, tornando a navegação acessível.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Contraste de texto ≥ 4,5:1 (WCAG AA)</div><div class="cl-desc">Cores ajustadas para atingir contraste mínimo em todos os textos sobre fundo escuro.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">aria-hidden em ícones decorativos</div><div class="cl-desc">SVGs decorativos marcados com aria-hidden="true" para não poluir a leitura por screen readers.</div></div></div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ═══ MOBILE ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">Responsividade</span>
+    <h2>Mobile-First</h2>
+    <p>Breakpoints em 900px e 560px. Layout adaptado para todos os tamanhos de tela.</p>
+  </div>
+
+  <div class="cols2">
+    <div class="box">
+      <h4>Ajustes de Layout</h4>
+      <ul>
+        <li>Hero grid: 2 colunas → 1 coluna no mobile</li>
+        <li>Cards de planos empilhados verticalmente</li>
+        <li>Grid de módulos: 4 → 2 → 1 colunas</li>
+        <li>Estatísticas do hero em linha única (flex nowrap)</li>
+        <li>Menu hambúrguer com overlay full-screen</li>
+        <li>Mockup de celular sem overflow sobre conteúdo</li>
+        <li>Formulários em coluna única abaixo de 560px</li>
+        <li>Footer: 5 colunas → 2 → 1</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Técnicas Aplicadas</h4>
+      <ul>
+        <li>font-size com clamp() — escala suavemente</li>
+        <li>CSS !important nos breakpoints para sobrescrever inline styles do React</li>
+        <li>Pills de módulos com scroll horizontal oculto</li>
+        <li>Animações optimizadas para mobile (floatUp, heroFadeUp)</li>
+        <li>Imagens com max-width controlado por classe CSS</li>
+        <li>Padding de seções reduzido: 96px → 56px → 48px</li>
+        <li>Nav links ocultos, botão hambúrguer visível</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ═══ INFRA ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">Infraestrutura &amp; Deploy</span>
+    <h2>Pipeline de Build &amp; Publicação Automatizada</h2>
+    <p>Estratégia de deploy com controle de versões, revisão de código e publicação automática.</p>
+  </div>
+
+  <div class="cl">
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Repositório GitHub com estratégia de branches</div><div class="cl-desc"><strong>main</strong> = produção (Hostinger) · <strong>develop</strong> = desenvolvimento ativo · Pull Requests obrigatórios para revisão antes de publicar qualquer alteração.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Deploy automático na Hostinger Node.js</div><div class="cl-desc">Integração GitHub → Hostinger. Ao fazer merge na branch main, o site é publicado automaticamente sem intervenção manual.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Build pipeline (scripts/build.js)</div><div class="cl-desc">Script que pré-compila JSX, troca React dev → produção, injeta todas as meta tags SEO em cada página e gera sitemap.xml — executado automaticamente a cada deploy via npm postinstall.</div></div></div>
+    <div class="cl-item"><div class="cl-check">✓</div><div><div class="cl-title">Servidor Express com roteamento robusto</div><div class="cl-desc">Rotas explícitas para cada uma das 18 páginas HTML + fallback inteligente com srcDir como backup, garantindo que nenhuma URL retorne erro ou redirecione para a home.</div></div></div>
+  </div>
+
+  <hr class="div">
+
+  <!-- ═══ STACK ═══ -->
+  <div class="sec-head">
+    <span class="sec-label">Stack Tecnológica</span>
+    <h2>Tecnologias Utilizadas</h2>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Camada</th><th>Tecnologia</th><th>Finalidade</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag t-blue">Frontend</span></td><td><strong>React 18</strong> (UMD CDN)</td><td>Componentes e interatividade das páginas</td></tr>
+        <tr><td><span class="tag t-blue">Frontend</span></td><td><strong>JSX via Babel pré-compilado</strong></td><td>Sintaxe JSX compilada no build, sem Babel no navegador em produção</td></tr>
+        <tr><td><span class="tag t-blue">Frontend</span></td><td><strong>GSAP 3.12 + ScrollTrigger</strong></td><td>Animações de entrada e scroll em todo o site</td></tr>
+        <tr><td><span class="tag t-gray">Backend</span></td><td><strong>Node.js + Express</strong></td><td>Servidor HTTP, roteamento, API e arquivos estáticos</td></tr>
+        <tr><td><span class="tag t-gray">Backend</span></td><td><strong>Prisma + SQLite</strong></td><td>Painel administrativo (blog, integrações, plugins)</td></tr>
+        <tr><td><span class="tag t-orange">Build</span></td><td><strong>@babel/core + @babel/preset-react</strong></td><td>Compilação JSX + injeção de SEO no pipeline de build</td></tr>
+        <tr><td><span class="tag t-green">Infra</span></td><td><strong>Hostinger Node.js</strong></td><td>Ambiente de produção com deploy via GitHub</td></tr>
+        <tr><td><span class="tag t-green">Infra</span></td><td><strong>Git + GitHub</strong></td><td>Controle de versões, branches e revisão de código via PR</td></tr>
+        <tr><td><span class="tag t-gray">Tipografia</span></td><td><strong>Inter + JetBrains Mono</strong></td><td>Identidade visual e dados numéricos/código</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="foot">
+    <span>UNO ERP — Relatório de Desenvolvimento — Maio 2026</span>
+    <span>unoerp.com.br</span>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

@@ -52,7 +52,7 @@ const htmlPages = [
   "crm", "planos", "iau", "bi-google", "app-uno-erp", "m-commerce",
   "wms-para-pme", "site-b2b", "integracoes-b2c", "integracoes-e-plugins",
   "industria", "distribuicao-revenda", "servicos", "desenvolvimento",
-  "dashboards", "sistema-de-gestao", "suporte-tecnico",
+  "dashboards", "sistema-de-gestao", "suporte-tecnico", "parcerias",
 ];
 htmlPages.forEach(page => {
   const file = () => {

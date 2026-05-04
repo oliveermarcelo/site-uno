@@ -404,6 +404,10 @@ const navLinks = {
     { n: "Dashboards", d: "Painéis personalizados", ic: <Monitor size={16} />, href: "/dashboards.html" },
     { n: "Planos", d: "Encontre o ideal", ic: <Package size={16} />, href: "/planos.html" },
   ],
+  "Contato": [
+    { n: "Suporte Técnico", d: "Chamados, SLA e atendimento especializado", ic: <Phone size={16} />, href: "/suporte-tecnico.html" },
+    { n: "Parcerias", d: "Seja um revendedor ou parceiro UNO", ic: <Handshake size={16} />, href: "/parcerias.html" },
+  ],
 };
 
 const Nav = () => {
@@ -515,7 +519,6 @@ const Nav = () => {
               )}
             </div>
           ))}
-          <a href="#contato" style={{ fontFamily: F.b, fontSize: 13.5, fontWeight: 500, color: "rgba(255,255,255,.6)", padding: "8px 13px", textDecoration: "none" }}>Contato</a>
           <div style={{ width: 1, height: 24, background: "rgba(255,255,255,.15)", margin: "0 10px" }} />
           <a href="#contato" style={{ fontFamily: F.b, fontSize: 13, fontWeight: 700, color: C.white, background: C.orange, padding: "9px 22px", borderRadius: 8, textDecoration: "none", transition: "all .2s", display: "flex", alignItems: "center", gap: 6 }}
             onMouseEnter={e => e.currentTarget.style.background = C.orangeHot} onMouseLeave={e => e.currentTarget.style.background = C.orange}>
