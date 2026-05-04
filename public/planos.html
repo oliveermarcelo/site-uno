@@ -55,6 +55,8 @@ select{appearance:none}
   .factors-grid{grid-template-columns:1fr!important}
   .modules-grid{grid-template-columns:1fr!important}
   .form-selects{grid-template-columns:1fr!important}
+  .hero-stats{flex-wrap:nowrap!important;gap:16px!important}
+  .hero-stats>div{flex:1;min-width:0}
 }
 </style>
 </head>
@@ -325,7 +327,7 @@ const PageHero = () => (
               <Layers size={15}/> Ver modelos
             </a>
           </div>
-          <div style={{display:"flex",gap:32,marginTop:36,animation:"heroFadeUp .7s ease both .65s",flexWrap:"wrap"}}>
+          <div className="hero-stats" style={{display:"flex",gap:32,marginTop:36,animation:"heroFadeUp .7s ease both .65s",flexWrap:"wrap"}}>
             {[{v:"100%",l:"Módulos incluídos em todos os planos"},{v:"25+",l:"Anos no mercado"},{v:"Multi-CNPJ",l:"Gestão de múltiplas empresas"}].map((s,i)=>(
               <div key={i}>
                 <div style={{fontFamily:F.mono,fontSize:20,fontWeight:700,color:C.orange}}>{s.v}</div>
