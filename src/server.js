@@ -29,8 +29,11 @@ const staticOptions = {
   ...(publicDir === distDir ? { maxAge: "7d", etag: true, lastModified: true } : {}),
 };
 
-// Static files
+// Static files — dist first (optimized build), then src as fallback
 app.use(express.static(publicDir, staticOptions));
+if (publicDir !== srcDir) {
+  app.use(express.static(srcDir, { index: false }));
+}
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 
 // API routes
@@ -44,7 +47,24 @@ app.get("/admin*", (req, res) => {
   res.sendFile(path.join(__dirname, "..", "admin", "index.html"));
 });
 
-// Frontend - serve index.html for all other routes
+// Page routes — explicit handlers so any .html page is always reachable
+const htmlPages = [
+  "crm", "planos", "iau", "bi-google", "app-uno-erp", "m-commerce",
+  "wms-para-pme", "site-b2b", "integracoes-b2c", "integracoes-e-plugins",
+  "industria", "distribuicao-revenda", "servicos", "desenvolvimento",
+  "dashboards", "sistema-de-gestao", "suporte-tecnico",
+];
+htmlPages.forEach(page => {
+  const file = () => {
+    const dist = path.join(distDir, `${page}.html`);
+    const src  = path.join(srcDir,  `${page}.html`);
+    return fs.existsSync(dist) ? dist : src;
+  };
+  app.get(`/${page}`,      (_, res) => res.sendFile(file()));
+  app.get(`/${page}.html`, (_, res) => res.sendFile(file()));
+});
+
+// Fallback — home page for everything else
 app.get("*", (req, res) => {
   res.sendFile(path.join(publicDir, "index.html"));
 });
