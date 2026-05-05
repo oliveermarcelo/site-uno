@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de Uso | UNO ERP</title>
+  <meta name="description" content="Termos e Condições de Uso da UNOSOL Consultoria em Informática Ltda. e UNO ERP Informática Ltda. — regras e condições para utilização de nossos websites e serviços.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:#FDFCFA;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif;color:#0D0D0D}
+    ::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#f8f8f6}
+    ::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#FF5F00}
+    a{color:#FF5F00;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* NAV */
+    .legal-nav{position:sticky;top:0;z-index:100;background:rgba(20,20,20,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .legal-nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .legal-nav-logo span{font-size:13px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.5px}
+    .legal-nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px}
+    .legal-nav-back:hover{color:#fff;border-color:rgba(255,255,255,.25);text-decoration:none}
+    .legal-nav-links{display:flex;align-items:center;gap:12px}
+
+    /* HERO */
+    .legal-hero{background:#141414;padding:80px 40px 64px;position:relative;overflow:hidden}
+    .legal-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 10% 50%,rgba(255,95,0,.07),transparent);pointer-events:none}
+    .legal-hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+    .legal-hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,95,0,.1);border:1px solid rgba(255,95,0,.2);border-radius:100px;padding:5px 14px;margin-bottom:20px}
+    .legal-hero-badge span{font-size:11px;font-weight:700;color:#FF5F00;letter-spacing:1.5px;text-transform:uppercase}
+    .legal-hero h1{font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+    .legal-hero p{font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;max-width:560px}
+    .legal-meta{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
+    .legal-meta-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(255,255,255,.3);font-weight:500}
+    .legal-meta-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.15)}
+
+    /* LAYOUT */
+    .legal-body{max-width:1100px;margin:0 auto;padding:64px 40px;display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start}
+    .legal-toc{position:sticky;top:88px}
+    .legal-toc h4{font-size:11px;font-weight:700;color:#999;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+    .legal-toc a{display:block;font-size:13px;color:#666;padding:5px 0 5px 12px;border-left:2px solid #eee;transition:all .2s;text-decoration:none;line-height:1.4}
+    .legal-toc a:hover{color:#FF5F00;border-color:#FF5F00}
+    .legal-content{}
+    .legal-section{margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #f0ede8}
+    .legal-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .legal-section h2{font-size:20px;font-weight:800;color:#0D0D0D;margin-bottom:14px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+    .legal-section h2 .sec-num{font-size:11px;font-weight:700;color:#FF5F00;background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.15);border-radius:6px;padding:2px 8px;letter-spacing:.5px;flex-shrink:0}
+    .legal-section p{font-size:14.5px;color:#444;line-height:1.8;margin-bottom:12px}
+    .legal-section p:last-child{margin-bottom:0}
+    .legal-section ul,.legal-section ol{padding-left:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+    .legal-section ul li,.legal-section ol li{font-size:14px;color:#555;line-height:1.7;padding-left:20px;position:relative;list-style:none}
+    .legal-section ul li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#FF5F00;opacity:.7}
+    .legal-section ol{counter-reset:li}
+    .legal-section ol li{counter-increment:li}
+    .legal-section ol li::before{content:counter(li)'.';position:absolute;left:0;top:0;font-size:13px;font-weight:700;color:#FF5F00}
+    .legal-highlight{background:#FFF8F5;border:1px solid rgba(255,95,0,.15);border-left:3px solid #FF5F00;border-radius:8px;padding:16px 20px;margin:16px 0}
+    .legal-highlight p{margin-bottom:0;font-size:14px;color:#555}
+    .legal-tag{display:inline-block;background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.15);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;color:#FF5F00;margin-right:6px}
+    .contact-box{background:#141414;border-radius:14px;padding:24px 28px;margin-top:16px}
+    .contact-box p{color:rgba(255,255,255,.5)!important;font-size:13.5px!important}
+    .contact-box a{color:#FF5F00}
+    .contact-box strong{color:rgba(255,255,255,.8)!important}
+
+    /* FOOTER */
+    .legal-footer{background:#141414;padding:32px 40px;border-top:1px solid rgba(255,255,255,.07)}
+    .legal-footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .legal-footer p{font-size:12.5px;color:rgba(255,255,255,.3)}
+    .legal-footer-links{display:flex;gap:20px}
+    .legal-footer-links a{font-size:12.5px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+    .legal-footer-links a:hover{color:#FF5F00}
+
+    @media(max-width:900px){
+      .legal-body{grid-template-columns:1fr;gap:32px;padding:40px 20px}
+      .legal-toc{display:none}
+      .legal-hero{padding:60px 20px 48px}
+      .legal-nav{padding:0 20px}
+    }
+    @media(max-width:560px){
+      .legal-nav-links .legal-nav-back span{display:none}
+      .legal-footer-inner{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="legal-nav">
+  <a href="/index.html" class="legal-nav-logo">
+    <svg viewBox="0 0 512.82 213.17" height="28" style="display:block">
+      <path d="M305.22,91.78c0,6.8-1.4,11.5-4.3,14.3s-6.6,4.2-11.1,4.2-4.3-.3-6.2-1c-1.9-.6-3.5-1.7-4.8-3.2s-2.4-3.4-3.1-5.8c-.8-2.4-1.1-5.2-1.1-8.6v-50.4h-18.8v51.9c0,4.9.7,9.4,2,13.4,1.3,4.1,3.4,7.6,6.1,10.5,2.8,2.9,6.3,5.2,10.5,6.9,4.3,1.7,9.3,2.5,15.2,2.5s11.1-.8,15.4-2.4,7.9-3.9,10.7-6.8c2.8-2.9,4.9-6.4,6.3-10.5s2-8.6,2-13.5v-51.9h-18.8v50.4h0Z" fill="#fff"/>
+      <path d="M360.72,70.18c7.1,8.3,13.7,17.1,20,26.4s12.1,18.8,17.5,28.3h15.8V41.38h-18.7v49.3c-2.9-4.3-6-8.9-9.3-13.6s-6.6-9.2-9.9-13.6-6.6-8.5-9.8-12.4c-3.2-3.9-6.1-7.1-8.8-9.8h-15.3v83.5h18.6v-54.7h-.1v.1h0Z" fill="#fff"/>
+      <path d="M441.82,115.58c3.8,3.7,8.2,6.4,13.3,8.2,5.1,1.8,10.4,2.8,16.1,2.8s11.4-.9,16.5-2.8,9.5-4.6,13.2-8.2c3.7-3.7,6.6-8.2,8.7-13.6s3.2-11.7,3.2-18.9-1.1-13.4-3.2-18.9-5.1-10-8.9-13.7-8.2-6.5-13.3-8.3-10.5-2.8-16.1-2.8-10.8.9-15.9,2.8c-5,1.8-9.4,4.6-13.3,8.3s-6.9,8.2-9.1,13.7c-2.2,5.4-3.4,11.7-3.4,18.9s1.1,13.4,3.2,18.9,5.1,10,8.9,13.6h.1,0ZM450.52,71.98c1-3.3,2.5-6.2,4.3-8.6,1.9-2.4,4.2-4.2,6.9-5.5,2.7-1.3,5.9-2,9.4-2s6.6.6,9.3,1.9,5.1,3.1,7,5.5,3.3,5.2,4.3,8.6c1,3.3,1.5,7.1,1.5,11.2s-.5,7.8-1.5,11.1-2.5,6.1-4.3,8.5c-1.9,2.4-4.2,4.2-7,5.5s-5.9,1.9-9.3,1.9-6.7-.6-9.4-1.9c-2.7-1.3-5-3.1-6.9-5.5s-3.3-5.2-4.3-8.5-1.5-7-1.5-11.1.5-7.7,1.5-11h0v-.1Z" fill="#fff"/>
+      <path d="M63.02,16.48l2.7,8.2c31-16.3,67.7-13.7,90.8,9.5,29.5,29.5,26,80.7-7.8,114.4-33.8,33.8-84.9,37.2-114.4,7.8-23.8-23.8-26.1-61.9-8.2-93.4l-8.1-2.7c-26.1,42.3-24.2,94.5,8,126.8,38.6,38.6,105.9,33.8,150.4-10.6,44.5-44.4,49.2-111.8,10.6-150.4C155.62-5.52,104.82-8.02,63.02,16.48Z" fill="#fff"/>
+      <path d="M40.82,145.58c25,25,68.8,21.9,97.8-7.1,29-29,32.2-72.8,7.2-97.8-19.6-19.6-50.6-21.8-77.1-8l2.8,8.5c15.9-6.3,33.5-4,45,7.5,16.2,16.2,14.2,44.5-4.5,63.2s-47,20.7-63.2,4.5c-12.2-12.2-14.1-31.1-6.4-47.7l-8.3-2.7c-15.3,27-13.5,59.5,6.7,79.7h0v-.1h0Z" fill="#fff"/>
+      <path d="M284.25,192.08v-43.66h28.04v6.74h-20.1v10.77h17.89v6.61h-17.89v12.79h21.61v6.74h-29.55Z" fill="#EE5820"/>
+      <path d="M377.3,147.98c6.3,0,11.12,1.16,14.46,3.46,3.34,2.31,5.01,5.84,5.01,10.58,0,5.92-2.92,9.93-8.76,12.03.8.97,1.7,2.14,2.71,3.53,1.01,1.39,2.04,2.89,3.09,4.5,1.05,1.62,2.06,3.28,3.02,4.98.97,1.7,1.83,3.37,2.58,5.01h-8.88c-.8-1.51-1.66-3.03-2.58-4.57s-1.86-3.02-2.8-4.47-1.88-2.81-2.8-4.1c-.92-1.28-1.79-2.42-2.58-3.43-.59.04-1.09.06-1.51.06h-5.04v16.51h-7.94v-43.03c1.93-.42,3.99-.7,6.17-.85,2.18-.15,4.14-.22,5.86-.22h0ZM377.87,154.85c-1.68,0-3.23.06-4.66.19v14.11h3.46c1.93,0,3.63-.1,5.1-.32,1.47-.21,2.7-.59,3.69-1.13.99-.55,1.73-1.28,2.24-2.21s.76-2.1.76-3.53c0-1.34-.25-2.48-.76-3.4s-1.23-1.66-2.17-2.21-2.07-.93-3.37-1.17c-1.3-.23-2.73-.35-4.28-.35v.02Z" fill="#EE5820"/>
+      <path d="M462.04,147.98c6.34,0,11.2,1.16,14.58,3.46,3.38,2.31,5.07,5.92,5.07,10.84,0,2.56-.45,4.76-1.35,6.58-.9,1.83-2.22,3.32-3.94,4.47-1.72,1.16-3.82,2.01-6.3,2.55-2.48.55-5.31.82-8.5.82h-3.97v15.37h-7.94v-43.03c1.85-.42,3.89-.7,6.14-.85,2.25-.15,4.32-.22,6.21-.22h0ZM462.6,154.85c-2.02,0-3.68.06-4.98.19v14.87h3.84c3.82,0,6.76-.54,8.82-1.61s3.09-3.1,3.09-6.08c0-1.43-.27-2.62-.82-3.59-.55-.97-1.3-1.72-2.27-2.27s-2.11-.93-3.43-1.17c-1.32-.23-2.74-.35-4.25-.35h0Z" fill="#EE5820"/>
+    </svg>
+  </a>
+  <div class="legal-nav-links">
+    <a href="/politica-de-privacidade.html" class="legal-nav-back">Política de Privacidade</a>
+    <a href="/index.html" class="legal-nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <span>Voltar ao site</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="legal-hero">
+  <div class="legal-hero-inner">
+    <div class="legal-hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FF5F00" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+      <span>Termos Legais</span>
+    </div>
+    <h1>Termos e Condições de Uso</h1>
+    <p>Regras e condições que regulam o acesso e utilização dos websites e serviços da UNO ERP. Leia atentamente antes de utilizar nossas plataformas.</p>
+    <div class="legal-meta">
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        Atualizado em 2024
+      </div>
+      <div class="legal-meta-dot"></div>
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Barueri, São Paulo — Lei Brasileira
+      </div>
+      <div class="legal-meta-dot"></div>
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Leitura: ~6 min
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="legal-body">
+
+  <!-- SUMÁRIO -->
+  <aside class="legal-toc">
+    <h4>Sumário</h4>
+    <a href="#sec-intro">Introdução</a>
+    <a href="#sec-descricao">Descrição do Serviço</a>
+    <a href="#sec-aceitacao">Uso e Aceitação</a>
+    <a href="#sec-acesso">Requisitos de Acesso</a>
+    <a href="#sec-cadastro">Cadastro</a>
+    <a href="#sec-modificacoes">Modificações no Serviço</a>
+    <a href="#sec-links">Links Externos</a>
+    <a href="#sec-propriedade">Propriedade Intelectual</a>
+    <a href="#sec-garantias">Isenção de Garantias</a>
+    <a href="#sec-responsabilidade">Limitação de Responsabilidade</a>
+    <a href="#sec-uso-aceitavel">Uso Aceitável</a>
+    <a href="#sec-rescisao">Rescisão</a>
+    <a href="#sec-lei">Lei Aplicável</a>
+    <a href="#sec-contato">Contato</a>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="legal-content">
+
+    <div class="legal-section" id="sec-intro">
+      <h2><span class="sec-num">INTRO</span> Introdução</h2>
+      <p>Estes Termos e Condições de Uso ("Termos") regulam o acesso e utilização dos websites, plataformas e serviços oferecidos pela <strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e pela <strong>UNO ERP INFORMÁTICA LTDA.</strong> (doravante denominadas conjuntamente "UNO").</p>
+      <p>Ao acessar ou utilizar qualquer um de nossos serviços, você declara ter lido, compreendido e concordado com estes Termos em sua totalidade. Caso não concorde com qualquer disposição aqui prevista, recomendamos que não utilize nossos serviços.</p>
+      <div class="legal-highlight">
+        <p>Estes Termos se aplicam aos seguintes domínios: <strong>www.unosolucoes.com.br</strong>, <strong>www.unoerp.com.br</strong>, <strong>blog.unoerp.com.br</strong>, <strong>consultoria.unoerp.com.br</strong> e <strong>universidade.unosolucoes.com.br</strong>.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-descricao">
+      <h2><span class="sec-num">01</span> Descrição do Serviço</h2>
+      <p>A UNO oferece um sistema de gestão empresarial (ERP) integrado, desenvolvido para atender empresas dos segmentos de distribuição, indústria, varejo e serviços. Nossas plataformas incluem:</p>
+      <ul>
+        <li><strong>UNO ERP:</strong> sistema completo de gestão empresarial com módulos de estoque, faturamento, financeiro, CRM, WMS e inteligência artificial.</li>
+        <li><strong>Portal de Consultoria:</strong> serviços de implementação, treinamento e suporte especializado.</li>
+        <li><strong>Universidade UNO:</strong> plataforma educacional com cursos e certificações voltados ao uso do sistema e ao desenvolvimento profissional.</li>
+        <li><strong>Blog e Conteúdo:</strong> artigos, guias e materiais educativos sobre gestão empresarial e tecnologia.</li>
+      </ul>
+      <p>Os serviços são fornecidos no estado em que se encontram e podem ser modificados, suspensos ou encerrados a qualquer momento, conforme previsto nestes Termos.</p>
+    </div>
+
+    <div class="legal-section" id="sec-aceitacao">
+      <h2><span class="sec-num">02</span> Uso e Aceitação dos Termos</h2>
+      <p>O uso dos nossos websites e serviços constitui aceitação plena e irrestrita destes Termos. A aceitação se dá no momento em que o usuário:</p>
+      <ul>
+        <li>Acessa qualquer página dos domínios mencionados</li>
+        <li>Realiza cadastro ou cria uma conta em qualquer de nossas plataformas</li>
+        <li>Utiliza qualquer funcionalidade do sistema UNO ERP</li>
+        <li>Contrata serviços de consultoria ou treinamento</li>
+        <li>Se matricula em cursos da Universidade UNO</li>
+      </ul>
+      <p>Estes Termos podem ser atualizados periodicamente. O uso continuado dos serviços após publicação de alterações implica aceitação automática das novas condições. Recomendamos a leitura regular deste documento.</p>
+    </div>
+
+    <div class="legal-section" id="sec-acesso">
+      <h2><span class="sec-num">03</span> Requisitos de Acesso</h2>
+      <p>Para acessar e utilizar os serviços da UNO, o usuário deve:</p>
+      <ul>
+        <li>Ser pessoa física com capacidade civil plena ou pessoa jurídica devidamente constituída</li>
+        <li>Ter idade mínima de 18 anos, ou ser assistido ou representado por responsável legal</li>
+        <li>Possuir conexão à internet e dispositivo compatível com os requisitos técnicos de cada plataforma</li>
+        <li>Fornecer informações verdadeiras, precisas e atualizadas durante o cadastro</li>
+        <li>Manter a confidencialidade de suas credenciais de acesso</li>
+      </ul>
+      <p>A UNO reserva-se o direito de recusar ou cancelar o acesso de qualquer usuário que não atenda a esses requisitos ou que viole estes Termos.</p>
+    </div>
+
+    <div class="legal-section" id="sec-cadastro">
+      <h2><span class="sec-num">04</span> Cadastro e Conta de Usuário</h2>
+      <p>Para acesso a funcionalidades restritas, o usuário deverá criar uma conta fornecendo informações obrigatórias. O usuário é inteiramente responsável por:</p>
+      <ul>
+        <li>A veracidade e atualização das informações fornecidas no cadastro</li>
+        <li>A confidencialidade de sua senha e credenciais de acesso</li>
+        <li>Todas as atividades realizadas a partir de sua conta</li>
+        <li>Notificação imediata à UNO em caso de uso não autorizado ou suspeita de comprometimento da conta</li>
+      </ul>
+      <div class="legal-highlight">
+        <p>A UNO não será responsável por perdas ou danos decorrentes do uso não autorizado da conta do usuário quando este não comunicar prontamente qualquer incidente de segurança.</p>
+      </div>
+      <p>É vedado o compartilhamento de credenciais de acesso entre múltiplos usuários, salvo quando expressamente permitido pelo plano contratado.</p>
+    </div>
+
+    <div class="legal-section" id="sec-modificacoes">
+      <h2><span class="sec-num">05</span> Modificações no Serviço</h2>
+      <p>A UNO reserva-se o direito de, a qualquer momento e sem aviso prévio:</p>
+      <ul>
+        <li>Modificar, adicionar ou remover funcionalidades dos sistemas e plataformas</li>
+        <li>Alterar os planos, preços e condições comerciais disponíveis</li>
+        <li>Suspender temporariamente o acesso para manutenção ou atualizações</li>
+        <li>Encerrar definitivamente qualquer serviço ou plataforma</li>
+      </ul>
+      <p>Em casos de encerramento definitivo de serviços contratados, a UNO se compromete a comunicar os usuários afetados com antecedência razoável, conforme previsto nos contratos específicos de cada serviço.</p>
+    </div>
+
+    <div class="legal-section" id="sec-links">
+      <h2><span class="sec-num">06</span> Links para Sites Externos</h2>
+      <p>Nossos websites e plataformas podem conter links para sites, serviços ou conteúdos de terceiros. Esses links são fornecidos apenas para conveniência do usuário.</p>
+      <p>A UNO não tem controle sobre o conteúdo, políticas ou práticas de sites externos e não se responsabiliza por:</p>
+      <ul>
+        <li>A disponibilidade ou precisão de sites de terceiros</li>
+        <li>Conteúdo, produtos ou serviços disponibilizados por terceiros</li>
+        <li>Práticas de privacidade ou segurança de sites externos</li>
+        <li>Danos diretos ou indiretos decorrentes do acesso a sites de terceiros</li>
+      </ul>
+      <p>O acesso a links externos é feito por conta e risco do usuário. Recomendamos a leitura dos termos e políticas de privacidade de cada site visitado.</p>
+    </div>
+
+    <div class="legal-section" id="sec-propriedade">
+      <h2><span class="sec-num">07</span> Propriedade Intelectual</h2>
+      <p>Todo o conteúdo disponível nas plataformas da UNO — incluindo, mas não limitado a textos, imagens, logotipos, ícones, vídeos, software, código-fonte, bases de dados e interfaces — é de propriedade exclusiva da <strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e da <strong>UNO ERP INFORMÁTICA LTDA.</strong>, ou de terceiros licenciantes, e está protegido pelas leis de propriedade intelectual brasileiras e internacionais.</p>
+      <p>É expressamente proibido:</p>
+      <ul>
+        <li>Copiar, reproduzir, distribuir ou modificar qualquer conteúdo sem autorização prévia por escrito</li>
+        <li>Realizar engenharia reversa, decompilar ou desmontar o software</li>
+        <li>Remover ou alterar avisos de direitos autorais, marcas registradas ou outros indicadores de propriedade</li>
+        <li>Usar o nome, logotipo ou marcas da UNO sem autorização expressa</li>
+        <li>Criar obras derivadas baseadas no conteúdo ou software da UNO</li>
+      </ul>
+      <p>A contratação dos serviços concede ao usuário uma licença limitada, não exclusiva e intransferível para uso do sistema conforme os termos do contrato específico.</p>
+    </div>
+
+    <div class="legal-section" id="sec-garantias">
+      <h2><span class="sec-num">08</span> Isenção de Garantias</h2>
+      <p>Os serviços são fornecidos "no estado em que se encontram" e "conforme disponíveis". Na máxima extensão permitida pela legislação aplicável, a UNO expressamente isenta-se de todas as garantias, expressas ou implícitas, incluindo:</p>
+      <ul>
+        <li>Garantias de comercialização ou adequação a uma finalidade específica</li>
+        <li>Garantias de que os serviços serão ininterruptos, seguros ou livres de erros</li>
+        <li>Garantias sobre a precisão, confiabilidade ou completude de qualquer informação disponível nas plataformas</li>
+        <li>Garantias de que defeitos serão corrigidos dentro de prazos específicos não previstos em contrato</li>
+      </ul>
+      <div class="legal-highlight">
+        <p>Esta isenção não afeta os direitos do consumidor previstos no Código de Defesa do Consumidor (Lei nº 8.078/1990) quando aplicável à relação contratual.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-responsabilidade">
+      <h2><span class="sec-num">09</span> Limitação de Responsabilidade</h2>
+      <p>Em nenhuma hipótese a UNO, seus dirigentes, funcionários, parceiros ou prestadores de serviço serão responsáveis por danos indiretos, incidentais, especiais, consequenciais ou punitivos, incluindo:</p>
+      <ul>
+        <li>Perda de lucros, receitas ou dados</li>
+        <li>Danos à reputação ou goodwill</li>
+        <li>Custos de aquisição de bens ou serviços substitutos</li>
+        <li>Interrupção de negócios ou perda de oportunidades comerciais</li>
+      </ul>
+      <p>Nos casos em que a responsabilidade não puder ser excluída, a responsabilidade total da UNO perante o usuário por quaisquer danos ficará limitada ao maior valor entre:</p>
+      <ul>
+        <li>O montante pago pelo usuário nos últimos 12 meses pelo serviço em questão, ou</li>
+        <li><strong>R$ 1.000,00 (mil reais)</strong></li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-uso-aceitavel">
+      <h2><span class="sec-num">10</span> Uso Aceitável</h2>
+      <p>O usuário compromete-se a utilizar os serviços da UNO apenas para fins lícitos e de acordo com estes Termos. É expressamente proibido:</p>
+      <ul>
+        <li>Utilizar os serviços para qualquer finalidade ilegal ou não autorizada</li>
+        <li>Violar leis ou regulamentos aplicáveis, incluindo leis de propriedade intelectual e privacidade</li>
+        <li>Transmitir conteúdo difamatório, obsceno, ofensivo, fraudulento ou que infrinja direitos de terceiros</li>
+        <li>Introduzir vírus, malware, cavalos de Troia ou qualquer código malicioso nas plataformas</li>
+        <li>Tentar acessar sem autorização sistemas, contas ou dados de outros usuários</li>
+        <li>Realizar ataques de força bruta, scraping automatizado ou sobrecarga intencional dos servidores</li>
+        <li>Revender, sublicenciar ou transferir o acesso aos serviços sem autorização prévia</li>
+        <li>Utilizar os serviços para enviar spam ou comunicações não solicitadas</li>
+      </ul>
+      <p>A violação destas regras pode resultar na suspensão ou cancelamento imediato do acesso, sem prejuízo das medidas legais cabíveis.</p>
+    </div>
+
+    <div class="legal-section" id="sec-rescisao">
+      <h2><span class="sec-num">11</span> Rescisão</h2>
+      <p>A UNO pode suspender ou encerrar o acesso do usuário aos serviços, a qualquer momento e por qualquer motivo, incluindo, sem limitação, a violação destes Termos. O usuário também pode encerrar sua conta a qualquer momento, conforme os procedimentos estabelecidos em cada plataforma.</p>
+      <p>Após o encerramento da conta ou da relação contratual:</p>
+      <ul>
+        <li>O direito de uso dos serviços cessará imediatamente</li>
+        <li>Dados pessoais serão tratados conforme a Política de Privacidade</li>
+        <li>Obrigações financeiras pendentes permanecem exigíveis</li>
+        <li>As disposições destes Termos que por sua natureza devem sobreviver à rescisão permanecerão em vigor</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-lei">
+      <h2><span class="sec-num">12</span> Lei Aplicável e Foro</h2>
+      <p>Estes Termos são regidos e interpretados de acordo com as leis da República Federativa do Brasil. Fica eleito o foro da comarca de <strong>Barueri, Estado de São Paulo</strong>, com exclusão de qualquer outro, por mais privilegiado que seja, para dirimir quaisquer disputas decorrentes ou relacionadas a estes Termos.</p>
+      <p>As partes concordam em buscar, previamente ao ajuizamento de qualquer ação, uma solução amigável por meio de negociação direta ou mediação, conforme previsto na Lei nº 13.140/2015.</p>
+    </div>
+
+    <div class="legal-section" id="sec-contato">
+      <h2><span class="sec-num">13</span> Notificações e Contato</h2>
+      <p>Todas as notificações formais referentes a estes Termos devem ser enviadas por escrito ao endereço de e-mail indicado abaixo. A UNO poderá enviar notificações ao usuário pelo e-mail cadastrado em sua conta ou por meio de avisos publicados nas plataformas.</p>
+      <p>Para dúvidas, solicitações ou comunicações relacionadas a estes Termos:</p>
+      <div class="contact-box">
+        <p><strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e <strong>UNO ERP INFORMÁTICA LTDA.</strong></p>
+        <p style="margin-top:10px">📧 Atendimento: <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a></p>
+        <p>🌐 Sites: <a href="https://www.unoerp.com.br" target="_blank" rel="noopener">www.unoerp.com.br</a> · <a href="https://www.unosolucoes.com.br" target="_blank" rel="noopener">www.unosolucoes.com.br</a></p>
+      </div>
+
+      <h2 style="margin-top:48px"><span class="sec-num">14</span> Disposições Gerais</h2>
+      <p>Se qualquer disposição destes Termos for considerada inválida ou inexequível por um tribunal competente, as demais disposições permanecerão em pleno vigor e efeito. A falha da UNO em exercer qualquer direito previsto nestes Termos não constituirá renúncia a tal direito.</p>
+      <p>Estes Termos, juntamente com a <a href="/politica-de-privacidade.html">Política de Privacidade</a> e os contratos específicos de cada serviço, constituem o acordo integral entre o usuário e a UNO com relação ao uso dos serviços, substituindo todos os entendimentos anteriores sobre o mesmo objeto.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="legal-footer">
+  <div class="legal-footer-inner">
+    <p>© 2024 UNOSOL Consultoria em Informática Ltda. / UNO ERP Informática Ltda. Todos os direitos reservados.</p>
+    <div class="legal-footer-links">
+      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="/termos-de-uso.html">Termos de Uso</a>
+      <a href="/index.html">Site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/lgpd.js"></script>
+</body>
+</html>
