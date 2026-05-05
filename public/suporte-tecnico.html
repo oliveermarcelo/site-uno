@@ -38,6 +38,9 @@ input::placeholder{color:#bbb}
   .steps-grid{grid-template-columns:1fr 1fr!important;gap:32px!important}
   .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
   .hours-row{flex-direction:column!important;align-items:flex-start!important;gap:16px!important}
+  .two-col-policy{grid-template-columns:1fr!important;gap:16px!important}
+  .three-col-policy{grid-template-columns:1fr!important;gap:16px!important}
+  .dicas-grid{grid-template-columns:1fr!important}
   section:not(.hero-section){padding:56px 16px!important}
 }
 @media(max-width:560px){
@@ -481,6 +484,266 @@ const HowTo = () => {
   );
 };
 
+/* ══ POLÍTICA DE SUPORTE ══ */
+const PoliticaSuporte = () => {
+  const dicas = [
+    "Seja o mais claro possível ao descrever o problema, a fim de não gerar dúvidas.",
+    "Mantenha as descrições curtas e coesas.",
+    "Sempre informe o código da tela e um exemplo com dados de um cadastro que causou o problema.",
+    "Exemplo: \"Cadastrei o cliente código 100 através da tela ATW0001 e o sistema apresentou o erro X.\"",
+  ];
+  const acompanhamento = [
+    "Acesse \"Lista de ocorrências\" no menu lateral da Extranet.",
+    "Pesquise a ocorrência desejada e clique na lupa para abrir.",
+    "Verifique o campo Status para saber a etapa de andamento.",
+    "Visualize o histórico completo de trocas com a equipe de suporte.",
+    "Responda diretamente pela ocorrência caso tenha dúvidas adicionais.",
+  ];
+  return (
+    <section style={{padding:"96px 40px",background:C.white}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+
+        {/* Cabeçalho */}
+        <Reveal style={{textAlign:"center",marginBottom:64}}>
+          <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",display:"block",marginBottom:10}}>Política Oficial</span>
+          <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:900,color:C.black,letterSpacing:-1,lineHeight:1.1,marginBottom:14}}>Política de Suporte e Ocorrências</h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray600,lineHeight:1.65,maxWidth:580,margin:"0 auto"}}>
+            A UNO possui uma política de suporte baseada em <strong style={{color:C.black}}>SLA (Service Level Agreement)</strong>, com prazos e processos definidos para garantir atendimento ágil e rastreável.
+          </p>
+        </Reveal>
+
+        {/* Suporte vs Consultoria */}
+        <Reveal>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:56}} className="two-col-policy">
+            <div style={{background:C.gray50,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"32px 30px",position:"relative",overflow:"hidden"}}>
+              <div style={{position:"absolute",top:0,left:0,width:4,height:"100%",background:C.orange,borderRadius:"4px 0 0 4px"}}/>
+              <div style={{width:44,height:44,borderRadius:12,background:`${C.orange}12`,border:`1.5px solid ${C.orange}22`,display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,marginBottom:16}}>
+                <Headphones size={20}/>
+              </div>
+              <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:8,letterSpacing:-.3}}>Suporte</h3>
+              <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.7,marginBottom:16}}>
+                Orientação ao cliente sobre as <strong style={{color:C.black}}>funcionalidades disponíveis no sistema</strong>, cobertas durante o treinamento.
+              </p>
+              <div style={{background:C.white,borderRadius:10,padding:"12px 16px",border:`1px solid ${C.gray100}`}}>
+                <div style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.gray400,letterSpacing:1,textTransform:"uppercase",marginBottom:6}}>Exemplos</div>
+                <div style={{fontFamily:F.b,fontSize:13,color:C.gray600,lineHeight:1.6}}>Dúvidas sobre impressão de relatórios, cálculo de ICMS, configuração de módulos já implantados.</div>
+              </div>
+            </div>
+            <div style={{background:C.gray50,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"32px 30px",position:"relative",overflow:"hidden"}}>
+              <div style={{position:"absolute",top:0,left:0,width:4,height:"100%",background:"#1A73E8",borderRadius:"4px 0 0 4px"}}/>
+              <div style={{width:44,height:44,borderRadius:12,background:"#1A73E812",border:"1.5px solid #1A73E822",display:"flex",alignItems:"center",justifyContent:"center",color:"#1A73E8",marginBottom:16}}>
+                <Brain size={20}/>
+              </div>
+              <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:8,letterSpacing:-.3}}>Consultoria</h3>
+              <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.7,marginBottom:16}}>
+                Análise de <strong style={{color:C.black}}>situações específicas do cliente</strong> quando o produto opera normalmente. Orienta em procedimentos e necessidades de treinamento complementar.
+              </p>
+              <div style={{background:C.white,borderRadius:10,padding:"12px 16px",border:`1px solid ${C.gray100}`}}>
+                <div style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.gray400,letterSpacing:1,textTransform:"uppercase",marginBottom:6}}>Exemplos</div>
+                <div style={{fontFamily:F.b,fontSize:13,color:C.gray600,lineHeight:1.6}}>Orientação sobre conciliação de fluxo de caixa, revisão de processos operacionais, treinamento adicional por módulo.</div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Dicas + Acompanhamento */}
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}} className="two-col-policy">
+          <Reveal>
+            <div style={{background:"#141414",borderRadius:20,padding:"32px 30px",height:"100%",boxSizing:"border-box"}}>
+              <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:20}}>
+                <div style={{width:40,height:40,borderRadius:10,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,flexShrink:0}}>
+                  <Zap size={18}/>
+                </div>
+                <h3 style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.white,margin:0,letterSpacing:-.3}}>Dicas para abertura</h3>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {dicas.map((d,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                    <div style={{width:20,height:20,borderRadius:6,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>
+                      <Check size={11} color={C.orange}/>
+                    </div>
+                    <span style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.6)",lineHeight:1.6}}>{d}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div style={{background:C.gray50,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"32px 30px",height:"100%",boxSizing:"border-box"}}>
+              <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:20}}>
+                <div style={{width:40,height:40,borderRadius:10,background:`${C.orange}10`,border:`1px solid ${C.orange}20`,display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,flexShrink:0}}>
+                  <ClipboardList size={18}/>
+                </div>
+                <h3 style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.black,margin:0,letterSpacing:-.3}}>Acompanhamento</h3>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {acompanhamento.map((a,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                    <div style={{width:22,height:22,borderRadius:"50%",background:C.orange,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>
+                      <span style={{fontFamily:F.h,fontSize:10,fontWeight:800,color:C.white}}>{i+1}</span>
+                    </div>
+                    <span style={{fontFamily:F.b,fontSize:13.5,color:C.gray600,lineHeight:1.6}}>{a}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+/* ══ ROTINA DE SUPORTE ══ */
+const RotinaSuporte = () => {
+  const classificacoes = [
+    {
+      label:"Erro",
+      color:"#EF4444",
+      icon:<Zap size={20}/>,
+      desc:"Defeitos em ambiente de produção que exigem atualização do sistema.",
+      items:["Defeitos identificados em produção","Intervenções de banco de dados para correção de dados ou estruturas não solicitadas pelo cliente","Classificado como defeito oculto do sistema"],
+    },
+    {
+      label:"Suporte",
+      color:C.orange,
+      icon:<Headphones size={20}/>,
+      desc:"Orientação conceitual e técnica sobre o uso correto do sistema.",
+      items:["Orientação sobre funcionalidades e parametrizações","Análise de performance e comunicação com sistemas de terceiros","Erros originados em sistemas de terceiros"],
+    },
+    {
+      label:"Customização",
+      color:"#7C3AED",
+      icon:<Code size={20}/>,
+      desc:"Alterações ou implementações solicitadas pelo próprio cliente.",
+      items:["Alterações e implementações solicitadas pelo cliente","Intervenções de banco de dados solicitadas pelo cliente","Consultoria técnica (Linux, Java, MySQL)"],
+    },
+  ];
+
+  const fluxo = [
+    {
+      n:"1ª",
+      titulo:"Triagem",
+      prazo:"Até 2 horas",
+      desc:"A ocorrência entra na fila do painel de SLA. Em até 2 horas é classificada, priorizada e atribuída ao analista responsável.",
+    },
+    {
+      n:"2ª",
+      titulo:"Análise",
+      prazo:"Contagem do SLA",
+      desc:"O analista examina as evidências. Casos de orientação e configuração são tratados no 1º nível; casos complexos sobem para o 2º nível ou equipe de desenvolvimento.",
+    },
+    {
+      n:"3ª",
+      titulo:"Resposta",
+      prazo:"Causa + Ação",
+      desc:"O analista retorna com a causa identificada, a ação executada ou uma recomendação detalhada. Referências do manual são incluídas quando aplicável.",
+    },
+  ];
+
+  const dicas = [
+    "Abra uma ocorrência para qualquer dúvida — não deixe questões pendentes.",
+    "Forneça detalhes específicos: número do pedido, nota fiscal, código do cliente.",
+    "Use sempre a Extranet: o atendimento é 70% mais rápido que por telefone.",
+    "Cada ocorrência é direcionada ao analista com maior expertise no assunto.",
+    "Nunca responda os e-mails de notificação — responda diretamente na Extranet.",
+    "Reserve o telefone apenas para emergências críticas de produção.",
+  ];
+
+  return (
+    <section style={{padding:"96px 40px",background:C.cream}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+
+        {/* Cabeçalho */}
+        <Reveal style={{textAlign:"center",marginBottom:64}}>
+          <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",display:"block",marginBottom:10}}>Como Funciona</span>
+          <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:900,color:C.black,letterSpacing:-1,lineHeight:1.1,marginBottom:14}}>A Rotina do Suporte Técnico UNO</h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray600,lineHeight:1.65,maxWidth:560,margin:"0 auto 24px"}}>
+            "O produto que o suporte entrega aos clientes é <strong style={{color:C.black}}>conhecimento</strong>." — Analista de Suporte UNO
+          </p>
+          <div style={{display:"inline-flex",alignItems:"center",gap:10,background:C.white,border:`1px solid ${C.gray100}`,borderRadius:100,padding:"8px 20px",boxShadow:"0 2px 12px rgba(0,0,0,.06)"}}>
+            <div style={{width:8,height:8,borderRadius:"50%",background:"#22C55E",boxShadow:"0 0 8px #22C55E88"}}/>
+            <span style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.gray600}}>Abertura pela Extranet é <strong style={{color:C.black}}>70% mais rápida</strong> que por telefone</span>
+          </div>
+        </Reveal>
+
+        {/* Classificações */}
+        <Reveal>
+          <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:20,letterSpacing:-.3}}>Classificações de Ocorrências</h3>
+        </Reveal>
+        <div className="three-col-policy" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:20,marginBottom:56}}>
+          {classificacoes.map((c,i)=>(
+            <Reveal key={i} delay={i*.08}>
+              <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:18,padding:"26px 24px",height:"100%",boxSizing:"border-box",position:"relative",overflow:"hidden",transition:"all .25s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor=`${c.color}40`;e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow=`0 16px 48px ${c.color}10`;}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}>
+                <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:c.color,opacity:.7}}/>
+                <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14}}>
+                  <div style={{width:38,height:38,borderRadius:10,background:`${c.color}12`,border:`1.5px solid ${c.color}22`,display:"flex",alignItems:"center",justifyContent:"center",color:c.color,flexShrink:0}}>{c.icon}</div>
+                  <span style={{fontFamily:F.h,fontSize:16,fontWeight:800,color:C.black,letterSpacing:-.2}}>{c.label}</span>
+                </div>
+                <p style={{fontFamily:F.b,fontSize:13.5,color:C.gray600,lineHeight:1.65,marginBottom:16}}>{c.desc}</p>
+                <div style={{display:"flex",flexDirection:"column",gap:8,paddingTop:14,borderTop:`1px solid ${C.gray100}`}}>
+                  {c.items.map((item,j)=>(
+                    <div key={j} style={{display:"flex",alignItems:"flex-start",gap:8}}>
+                      <div style={{width:16,height:16,borderRadius:4,background:`${c.color}12`,border:`1px solid ${c.color}25`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:2}}>
+                        <Check size={9} color={c.color}/>
+                      </div>
+                      <span style={{fontFamily:F.b,fontSize:12.5,color:C.gray600,lineHeight:1.55}}>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Fluxo */}
+        <Reveal>
+          <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:20,letterSpacing:-.3}}>Fluxo de Atendimento</h3>
+        </Reveal>
+        <div className="three-col-policy" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:0,marginBottom:56,position:"relative"}}>
+          <div style={{position:"absolute",top:28,left:"16.5%",right:"16.5%",height:2,background:`linear-gradient(90deg,transparent,${C.orange}50,${C.orange}50,transparent)`,pointerEvents:"none",zIndex:0}}/>
+          {fluxo.map((f,i)=>(
+            <Reveal key={i} delay={i*.1}>
+              <div style={{textAlign:"center",padding:"0 28px",position:"relative",zIndex:1}}>
+                <div style={{width:56,height:56,borderRadius:"50%",background:C.dark,border:`2px solid ${C.orange}`,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px",boxShadow:`0 0 0 6px ${C.cream},0 4px 20px rgba(255,95,0,.2)`}}>
+                  <span style={{fontFamily:F.h,fontSize:13,fontWeight:900,color:C.orange}}>{f.n}</span>
+                </div>
+                <div style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.black,marginBottom:4}}>{f.titulo}</div>
+                <div style={{display:"inline-block",background:`${C.orange}12`,border:`1px solid ${C.orange}25`,borderRadius:100,padding:"2px 10px",fontFamily:F.b,fontSize:11,fontWeight:700,color:C.orange,marginBottom:10}}>{f.prazo}</div>
+                <p style={{fontFamily:F.b,fontSize:13,color:C.gray600,lineHeight:1.65}}>{f.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Dicas */}
+        <Reveal>
+          <div style={{background:"#141414",borderRadius:20,padding:"36px 40px"}}>
+            <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:24}}>
+              <div style={{width:40,height:40,borderRadius:10,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,flexShrink:0}}><Star size={18}/></div>
+              <h3 style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.white,margin:0,letterSpacing:-.3}}>Boas práticas para um atendimento mais ágil</h3>
+            </div>
+            <div className="dicas-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"10px 32px"}}>
+              {dicas.map((d,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                  <div style={{width:20,height:20,borderRadius:6,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:2}}>
+                    <Check size={11} color={C.orange}/>
+                  </div>
+                  <span style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.6)",lineHeight:1.6}}>{d}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+      </div>
+    </section>
+  );
+};
+
 /* ══ GUIA DOWNLOAD ══ */
 const GuiaDownload = () => (
   <section style={{padding:"80px 40px",background:C.white}}>
@@ -655,7 +918,9 @@ function SupportPage() {
       <Hero/>
       <Channels/>
       <HoursSLA/>
+      <PoliticaSuporte/>
       <HowTo/>
+      <RotinaSuporte/>
       <GuiaDownload/>
       <FAQ/>
       <CTA/>
