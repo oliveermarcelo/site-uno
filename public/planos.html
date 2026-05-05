@@ -58,6 +58,20 @@ select{appearance:none}
   .hero-stats{flex-wrap:nowrap!important;gap:16px!important}
   .hero-stats>div{flex:1;min-width:0}
 }
+@media(max-width:640px){
+  .lic-wrap{border-radius:14px!important}
+  .lic-header{grid-template-columns:1fr 1fr!important}
+  .lic-header>.lic-header-empty{display:none!important}
+  .lic-row{grid-template-columns:1fr 1fr!important;flex-wrap:wrap}
+  .lic-row-label{grid-column:1/-1!important;padding:10px 16px!important;font-size:12px!important;background:rgba(0,0,0,.035);border-bottom:1px solid #e8e8e4!important;border-right:none!important}
+  .lic-row-val{padding:12px 16px!important;font-size:12.5px!important}
+  .lic-row-val:first-of-type{border-right:1px solid #e8e8e4}
+  .lic-header>div{padding:14px 16px!important}
+  .lic-header>div .lic-popular{display:none!important}
+  .lic-cta-row{grid-template-columns:1fr 1fr!important;padding:16px 0!important}
+  .lic-cta-row>.lic-cta-empty{display:none!important}
+  .lic-cta-row>div{padding:0 12px!important}
+}
 </style>
 </head>
 <body>
@@ -353,141 +367,154 @@ const PageHero = () => (
 
 /* ══ MODELOS ══ */
 const Modelos = () => {
-  const plans = [
+  const licRows = [
+    {label:"Quantidade de CNPJ",trad:"03 CNPJ",saas:"Ilimitado"},
+    {label:"Tipo de Licença",trad:"Aquisição",saas:"Aluguel"},
+    {label:"Usuários Simultâneos",trad:"Ilimitados",saas:"Por quantidade de usuários"},
+    {label:"Recursos",trad:"Total",saas:"Total"},
+    {label:"Plugins",trad:"Conforme necessidade e perfil do negócio",saas:"Conforme necessidade e perfil do negócio"},
+    {label:"Investimento",trad:"$$",saas:"$"},
+    {label:"Cloud",trad:"Virtualizado ou Dedicado",saas:"ASP, Virtualizado ou Dedicado"},
+  ];
+
+  const hospCards = [
     {
-      id:"saas",
-      icon:<Cloud size={28}/>,
+      name:"Dedicado",
+      icon:<Server size={26}/>,
       color:"#FF5F00",
-      name:"SaaS",
-      tag:"Mais ágil",
-      tagColor:"#FF5F00",
-      subtitle:"Assinatura mensal por usuário",
-      desc:"Ideal para empresas com até 10 usuários simultâneos que querem começar rápido, sem investimento inicial em infraestrutura. O sistema é hospedado na nuvem UNO — você acessa de qualquer lugar, sempre atualizado.",
-      highlights:[
-        "Até 10 usuários simultâneos",
-        "Hospedagem e manutenção incluídas",
-        "Atualizações automáticas",
-        "Acesso via navegador ou app mobile",
-        "Backup automático em nuvem",
-        "Suporte técnico incluso",
-      ],
-      cta:"Solicitar orçamento SaaS",
-      featured:false,
+      desc:"DATACENTER de sua escolha.",
+      details:["Infraestrutura exclusiva no provedor de sua preferência","Total controle sobre o ambiente e a localização dos dados","Indicado para operações com requisitos específicos de compliance"],
     },
     {
-      id:"tradicional",
-      icon:<Key size={28}/>,
-      color:"#FF5F00",
-      name:"Licença Tradicional",
-      tag:"Mais popular",
-      tagColor:"#FF5F00",
-      subtitle:"Compra da licença + manutenção anual",
-      desc:"Modelo tradicional de aquisição de licença de uso perpétuo, com usuários ilimitados. Indicado para empresas que preferem ter controle total sobre o software e não querem dependência de assinatura recorrente.",
-      highlights:[
-        "Usuários ilimitados",
-        "Licença perpétua",
-        "Manutenção e suporte anual",
-        "Instalação em servidor próprio ou nuvem",
-        "Customizações e desenvolvimentos",
-        "Multi-CNPJ disponível",
-      ],
-      cta:"Solicitar orçamento Tradicional",
-      featured:true,
-    },
-    {
-      id:"hospedagem",
-      icon:<Server size={28}/>,
+      name:"ASP",
+      icon:<Cloud size={26}/>,
       color:"#1A73E8",
-      name:"Hospedagem Flexível",
-      tag:"Mais flexível",
-      tagColor:"#1A73E8",
-      subtitle:"Nuvem gerenciada ou On-Premise",
-      desc:"Para quem já tem a licença UNO ou precisa de uma infraestrutura gerenciada sob medida. Escolha entre hospedagem em nuvem com SLA garantido ou instalação On-Premise no servidor da sua empresa.",
-      highlights:[
-        "Nuvem gerenciada com SLA",
-        "Instalação On-Premise",
-        "Alta disponibilidade",
-        "Backup e monitoramento 24/7",
-        "Ambientes segregados por empresa",
-        "Suporte de infraestrutura dedicado",
-      ],
-      cta:"Solicitar orçamento Hospedagem",
-      featured:false,
+      desc:"Application Service Provider",
+      details:["Ambiente compartilhado com banco de dados exclusivo","Ideal para clientes com menos de 10 usuários simultâneos","Acesso imediato, sem necessidade de infraestrutura própria"],
+    },
+    {
+      name:"Virtualizado",
+      icon:<Layers size={26}/>,
+      color:"#22C55E",
+      desc:"Ambiente exclusivo com garantias de performance",
+      details:["Ambiente exclusivo com garantias de performance e isolamento","Indicado para licença Tradicional e SaaS com mais de 10 usuários simultâneos","Acesso descentralizado com alta disponibilidade"],
     },
   ];
 
   return (
     <section id="modelos" style={{padding:"96px 40px",background:C.gray50}}>
       <div style={{maxWidth:1240,margin:"0 auto"}}>
+
+        {/* ── LICENÇAS ── */}
         <Reveal>
-          <div style={{textAlign:"center",marginBottom:56}}>
-            <Badge>3 Modelos de Contratação</Badge>
-            <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,46px)",fontWeight:800,color:C.black,margin:"4px 0 0",letterSpacing:-1.5,lineHeight:1.08}}>Escolha o modelo<br/>certo para o seu negócio.</h2>
-            <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:520,margin:"12px auto 0",lineHeight:1.65}}>Independente do modelo escolhido, todos os módulos do sistema estão disponíveis. O projeto é montado conforme as necessidades reais da sua operação.</p>
+          <div style={{marginBottom:48}}>
+            <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:8}}>
+              <div style={{width:4,height:36,borderRadius:4,background:C.orange,flexShrink:0}}/>
+              <h2 style={{fontFamily:F.h,fontSize:"clamp(22px,2.8vw,36px)",fontWeight:900,color:C.black,margin:0,letterSpacing:-1}}>Licenças</h2>
+            </div>
+            <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray500,margin:"0 0 32px 16px",lineHeight:1.6}}>Planos flexíveis de acordo com a sua necessidade — Tradicional ou SaaS.</p>
           </div>
         </Reveal>
-        <div className="plans-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:20,alignItems:"start"}}>
-          {plans.map((plan,i)=>(
+
+        <Reveal>
+          <div className="lic-wrap" style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,overflow:"hidden",marginBottom:72,boxShadow:"0 4px 32px rgba(0,0,0,.04)"}}>
+            {/* Header */}
+            <div className="lic-header" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",background:"#141414"}}>
+              <div className="lic-header-empty" style={{padding:"20px 28px",borderRight:`1px solid rgba(255,255,255,.08)`}}/>
+              <div style={{padding:"20px 28px",borderRight:`1px solid rgba(255,255,255,.08)`,display:"flex",alignItems:"center",gap:10}}>
+                <div style={{width:32,height:32,borderRadius:8,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.25)",display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,flexShrink:0}}><Key size={15}/></div>
+                <div>
+                  <div style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.white,letterSpacing:-.3}}>Tradicional</div>
+                  <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.35)",marginTop:1}}>Licença permanente</div>
+                </div>
+              </div>
+              <div style={{padding:"20px 28px",position:"relative",display:"flex",alignItems:"center",gap:10}}>
+                <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:`linear-gradient(90deg,${C.orange},${C.orangeWarm})`}}/>
+                <div style={{width:32,height:32,borderRadius:8,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.25)",display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,flexShrink:0}}><Cloud size={15}/></div>
+                <div>
+                  <div style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.white,letterSpacing:-.3}}>SaaS</div>
+                  <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.35)",marginTop:1}}>Assinatura por usuário</div>
+                </div>
+                <div className="lic-popular" style={{marginLeft:"auto",background:C.orange,borderRadius:100,padding:"2px 10px",fontFamily:F.b,fontSize:10,fontWeight:700,color:C.white,letterSpacing:.8,textTransform:"uppercase",flexShrink:0}}>Popular</div>
+              </div>
+            </div>
+            {/* Rows */}
+            {licRows.map((row,i)=>(
+              <div key={i} className="lic-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",borderTop:`1px solid ${C.gray100}`,background:i%2===0?C.white:C.gray50}}>
+                <div className="lic-row-label" style={{padding:"16px 28px",fontFamily:F.b,fontSize:13.5,fontWeight:600,color:C.gray600,borderRight:`1px solid ${C.gray100}`,display:"flex",alignItems:"center"}}>{row.label}</div>
+                <div className="lic-row-val" style={{padding:"16px 28px",fontFamily:F.b,fontSize:13.5,color:C.black,borderRight:`1px solid ${C.gray100}`,display:"flex",alignItems:"center"}}>{row.trad}</div>
+                <div className="lic-row-val" style={{padding:"16px 28px",fontFamily:F.b,fontSize:13.5,color:C.black,display:"flex",alignItems:"center"}}>{row.saas}</div>
+              </div>
+            ))}
+            {/* CTA row */}
+            <div className="lic-cta-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",borderTop:`1px solid ${C.gray100}`,background:C.white,padding:"20px 0"}}>
+              <div className="lic-cta-empty"/>
+              <div style={{padding:"0 20px"}}>
+                <a href="#contato" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.white,background:C.black,padding:"12px 0",borderRadius:10,textDecoration:"none",transition:"all .2s"}}
+                  onMouseEnter={e=>{e.currentTarget.style.background="#2a2a2a";e.currentTarget.style.transform="translateY(-2px)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.background=C.black;e.currentTarget.style.transform="none";}}>
+                  Solicitar Tradicional <ArrowRight size={13}/>
+                </a>
+              </div>
+              <div style={{padding:"0 20px"}}>
+                <a href="#contato" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.white,background:C.orange,padding:"12px 0",borderRadius:10,textDecoration:"none",transition:"all .2s",boxShadow:"0 4px 16px rgba(255,95,0,.3)"}}
+                  onMouseEnter={e=>{e.currentTarget.style.background=C.orangeHot;e.currentTarget.style.transform="translateY(-2px)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.background=C.orange;e.currentTarget.style.transform="none";}}>
+                  Solicitar SaaS <ArrowRight size={13}/>
+                </a>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* ── HOSPEDAGEM ── */}
+        <Reveal>
+          <div style={{marginBottom:48}}>
+            <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:8}}>
+              <div style={{width:4,height:36,borderRadius:4,background:"#1A73E8",flexShrink:0}}/>
+              <h2 style={{fontFamily:F.h,fontSize:"clamp(22px,2.8vw,36px)",fontWeight:900,color:C.black,margin:0,letterSpacing:-1}}>Hospedagem</h2>
+            </div>
+            <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray500,margin:"0 0 32px 16px",lineHeight:1.6}}>Escolha a infraestrutura ideal para o seu perfil de uso e tamanho da equipe.</p>
+          </div>
+        </Reveal>
+
+        <div className="plans-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:20,alignItems:"stretch",marginBottom:40}}>
+          {hospCards.map((card,i)=>(
             <Reveal key={i} delay={i*.1}>
-              <div style={{background:plan.featured?"#141414":C.white,border:plan.featured?`2px solid ${C.orange}`:`1px solid ${C.gray100}`,borderRadius:22,padding:"32px 28px",position:"relative",overflow:"hidden",transition:"all .25s",height:"100%"}}
-                onMouseEnter={e=>{if(!plan.featured){e.currentTarget.style.borderColor=`${plan.color}40`;e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow=`0 20px 60px ${plan.color}10`;}}}
-                onMouseLeave={e=>{if(!plan.featured){e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}}>
-                {plan.featured&&(
-                  <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:`linear-gradient(90deg,${C.orange},${C.orangeWarm})`}}/>
-                )}
-                <div style={{position:"absolute",bottom:-30,right:-30,opacity:.04}}>
-                  <LogoMark size={120} color={plan.color}/>
+              <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"28px 26px",position:"relative",overflow:"hidden",transition:"all .25s",height:"100%"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor=`${card.color}40`;e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow=`0 20px 60px ${card.color}12`;}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}>
+                <div style={{position:"absolute",bottom:-24,right:-24,opacity:.04}}>
+                  <LogoMark size={100} color={card.color}/>
                 </div>
-                {/* Tag */}
-                <div style={{display:"inline-flex",alignItems:"center",gap:6,background:plan.featured?`${plan.tagColor}20`:`${plan.tagColor}10`,border:`1px solid ${plan.tagColor}30`,borderRadius:100,padding:"4px 12px",marginBottom:20}}>
-                  <div style={{width:5,height:5,borderRadius:"50%",background:plan.tagColor,flexShrink:0}}/>
-                  <span style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:plan.tagColor,letterSpacing:1.2,textTransform:"uppercase"}}>{plan.tag}</span>
-                </div>
-                {/* Icon + Name */}
-                <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:12}}>
-                  <div style={{width:56,height:56,borderRadius:16,background:`${plan.color}15`,border:`1.5px solid ${plan.color}25`,display:"flex",alignItems:"center",justifyContent:"center",color:plan.color,flexShrink:0}}>{plan.icon}</div>
-                  <div>
-                    <div style={{fontFamily:F.h,fontSize:21,fontWeight:900,color:plan.featured?C.white:C.black,letterSpacing:-.5}}>{plan.name}</div>
-                    <div style={{fontFamily:F.b,fontSize:12.5,color:plan.featured?"rgba(255,255,255,.35)":C.gray400,marginTop:1}}>{plan.subtitle}</div>
-                  </div>
-                </div>
-                {/* Desc */}
-                <p style={{fontFamily:F.b,fontSize:14,color:plan.featured?"rgba(255,255,255,.45)":C.gray500,lineHeight:1.75,margin:"0 0 24px",borderBottom:`1px solid ${plan.featured?"rgba(255,255,255,.07)":C.gray100}`,paddingBottom:24}}>{plan.desc}</p>
-                {/* Highlights */}
-                <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:28}}>
-                  {plan.highlights.map((h,j)=>(
-                    <div key={j} style={{display:"flex",alignItems:"center",gap:10}}>
-                      <div style={{width:20,height:20,borderRadius:6,background:`${plan.color}15`,border:`1px solid ${plan.color}25`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                        <Check size={11} color={plan.color}/>
+                <div style={{width:48,height:48,borderRadius:14,background:`${card.color}12`,border:`1.5px solid ${card.color}22`,display:"flex",alignItems:"center",justifyContent:"center",color:card.color,marginBottom:16}}>{card.icon}</div>
+                <div style={{fontFamily:F.h,fontSize:20,fontWeight:900,color:C.black,letterSpacing:-.4,marginBottom:4}}>{card.name}</div>
+                <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:card.color,marginBottom:16}}>{card.desc}</div>
+                <div style={{display:"flex",flexDirection:"column",gap:10,paddingTop:16,borderTop:`1px solid ${C.gray100}`}}>
+                  {card.details.map((d,j)=>(
+                    <div key={j} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                      <div style={{width:18,height:18,borderRadius:5,background:`${card.color}12`,border:`1px solid ${card.color}22`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>
+                        <Check size={10} color={card.color}/>
                       </div>
-                      <span style={{fontFamily:F.b,fontSize:13.5,color:plan.featured?"rgba(255,255,255,.65)":C.gray600,fontWeight:500}}>{h}</span>
+                      <span style={{fontFamily:F.b,fontSize:13,color:C.gray600,lineHeight:1.55}}>{d}</span>
                     </div>
                   ))}
                 </div>
-                {/* Price note */}
-                <div style={{background:plan.featured?"rgba(255,255,255,.04)":C.gray50,borderRadius:10,padding:"12px 14px",marginBottom:20,border:`1px solid ${plan.featured?"rgba(255,255,255,.06)":C.gray100}`}}>
-                  <div style={{fontFamily:F.mono,fontSize:11,color:plan.featured?"rgba(255,255,255,.25)":C.gray400,marginBottom:2}}>Investimento</div>
-                  <div style={{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:plan.featured?C.white:C.black}}>Sob consulta</div>
-                  <div style={{fontFamily:F.b,fontSize:11.5,color:plan.featured?"rgba(255,255,255,.3)":C.gray400,marginTop:2}}>Projeto personalizado para sua operação</div>
-                </div>
-                <a href="#contato" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:plan.featured?C.white:C.white,background:plan.featured?C.orange:C.black,padding:"13px 0",borderRadius:10,textDecoration:"none",transition:"all .2s",boxShadow:plan.featured?"0 6px 20px rgba(255,95,0,.35)":"none"}}
-                  onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.background=plan.featured?C.orangeHot:"#2a2a2a";}}
-                  onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.background=plan.featured?C.orange:C.black;}}>
-                  {plan.cta} <ArrowRight size={14}/>
-                </a>
               </div>
             </Reveal>
           ))}
         </div>
+
         {/* Nota */}
         <Reveal>
-          <div style={{marginTop:28,textAlign:"center",padding:"16px 24px",background:C.white,border:`1px solid ${C.gray100}`,borderRadius:12,maxWidth:680,marginLeft:"auto",marginRight:"auto"}}>
-            <p style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65}}>
-              <strong style={{color:C.black}}>Todos os módulos incluídos.</strong>{" "}
-              O UNO ERP não cobra por funcionalidade. Qualquer empresa que contratar qualquer modelo terá acesso ao sistema completo — comercial, financeiro, estoque, produção, CRM, BI e muito mais.
+          <div style={{textAlign:"center",padding:"18px 28px",background:C.white,border:`1px solid ${C.gray100}`,borderRadius:14,maxWidth:740,marginLeft:"auto",marginRight:"auto"}}>
+            <p style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65,margin:0}}>
+              <strong style={{color:C.black}}>Todos os módulos inclusos.</strong>{" "}
+              Ao contratar em qualquer modelo terá acesso ao sistema completo — Cadastros, Compras, Estoque, Fábrica, Vendas, Financeiro, Serviços, Ocorrências, Atendimento/CRM, Gerencia Geral e Segurança.
             </p>
           </div>
         </Reveal>
+
       </div>
     </section>
   );
