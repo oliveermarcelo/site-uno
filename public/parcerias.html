@@ -35,6 +35,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
   .hero-section{padding:100px 16px 60px!important}
   .benefits-grid{grid-template-columns:1fr 1fr!important}
   .types-grid{grid-template-columns:1fr 1fr!important;gap:20px!important}
+  .contact-grid{grid-template-columns:1fr!important;gap:40px!important}
   .form-row{grid-template-columns:1fr!important}
   .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
   section:not(.hero-section){padding:56px 16px!important}
@@ -430,7 +431,7 @@ const Form = () => {
   return (
     <section id="formulario" style={{padding:"96px 40px",background:C.cream}}>
       <div style={{maxWidth:1240,margin:"0 auto"}}>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:80,alignItems:"center"}}>
+        <div className="contact-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:80,alignItems:"center"}}>
           <Reveal>
             <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",display:"block",marginBottom:12}}>Torne-se um Parceiro</span>
             <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:900,color:C.black,letterSpacing:-1,lineHeight:1.1,marginBottom:16}}>Converse com nossa<br/>equipe de parcerias</h2>

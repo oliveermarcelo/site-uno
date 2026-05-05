@@ -166,12 +166,25 @@ input::placeholder{color:#bbb}
   .blog-thumb { height: 140px !important; }
 }
 
-@media (max-width: 480px) {
-  .hero-grid { padding: 96px 16px 48px !important; }
-  .hero-left-col h1 { font-size: 30px !important; }
-  .hero-btns { flex-direction: column !important; }
+@media (max-width: 560px) {
+  /* Remove a altura mínima de 100vh — principal causa do espaço vazio */
+  .hero-section { min-height: auto !important; }
+
+  /* Badge: texto menor para caber em linha única */
+  .hero-badge > span:first-of-type { font-size: 10px !important; letter-spacing: 0 !important; }
+
+  /* Texto mais legível no mobile */
+  .hero-desc { color: rgba(255,255,255,.75) !important; font-size: 15px !important; }
+  .hero-trust span:last-child { color: rgba(255,255,255,.6) !important; }
+
+  /* Botões em coluna, largura total */
+  .hero-btns { flex-direction: column !important; gap: 10px !important; }
   .hero-btns a { width: 100% !important; justify-content: center !important; }
+
+  /* Footer */
   .footer-grid { grid-template-columns: 1fr !important; }
+
+  /* Modules */
   .mod-pills { flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; padding-bottom: 8px !important; }
   .mod-pills::-webkit-scrollbar { display: none; }
 }
@@ -796,7 +809,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={heroRef} style={{ position: "relative", overflow: "hidden", minHeight: "100vh" }}>
+    <section ref={heroRef} className="hero-section" style={{ position: "relative", overflow: "hidden", minHeight: "100vh" }}>
       {/* === BACKGROUND LAYERS === */}
       <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
         <div className="hero-gradient" style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, #1a0f05 0%, #0f0f0f 35%, #0d0d0d 60%, #110a04 100%)" }} />
