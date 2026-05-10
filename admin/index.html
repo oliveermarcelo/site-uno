@@ -571,7 +571,7 @@ const IntegrationsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", logoUrl:"", active:true, featured:false, sortOrder:0 };
+  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0 };
   const [form, setForm] = useState(blank);
   const cats = ["Marketplace","E-commerce","Logística","Financeiro","Fiscal","CRM","ERP","Outros"];
 
@@ -579,7 +579,7 @@ const IntegrationsSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",logoUrl:row.logoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -615,8 +615,8 @@ const IntegrationsSection = () => {
               <div key={it.id} style={{display:"flex",alignItems:"center",gap:14,padding:"12px 20px",borderBottom:i<filtered.length-1?`1px solid ${C.gray50}`:"none",cursor:"pointer",transition:"background .15s"}}
                 onMouseEnter={e=>e.currentTarget.style.background=C.gray50} onMouseLeave={e=>e.currentTarget.style.background="transparent"}
                 onClick={()=>openEdit(it)}>
-                {it.logoUrl
-                  ? <img src={it.logoUrl} alt="" style={{width:40,height:40,objectFit:"cover",borderRadius:10,border:`1px solid ${C.gray100}`,flexShrink:0}}/>
+                {it.icon
+                  ? <img src={it.icon} alt="" style={{width:40,height:40,objectFit:"cover",borderRadius:10,border:`1px solid ${C.gray100}`,flexShrink:0}}/>
                   : <div style={{width:40,height:40,borderRadius:10,background:C.gray100,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><IcInteg size={16} color={C.gray300}/></div>
                 }
                 <div style={{flex:1,minWidth:0}}>
@@ -651,7 +651,7 @@ const IntegrationsSection = () => {
           <div style={{padding:"22px",flex:1,display:"flex",flexDirection:"column",gap:16}}>
             {/* Logo */}
             <div style={{display:"flex",gap:16,alignItems:"flex-end"}}>
-              <ImageUpload value={form.logoUrl} onChange={v=>setForm({...form,logoUrl:v})} label="Logo / Ícone" hint="" aspect="square"/>
+              <ImageUpload value={form.icon} onChange={v=>setForm({...form,icon:v})} label="Logo / Ícone" hint="" aspect="square"/>
               <div style={{flex:1}}>
                 <Field label="Nome *">
                   <Inp value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Ex: Mercado Livre"/>
@@ -702,7 +702,7 @@ const PluginsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", module:"", iconUrl:"", videoUrl:"", active:true, featured:false, sortOrder:0 };
+  const blank = { name:"", description:"", module:"", icon:"", videoUrl:"", active:true, featured:false, sortOrder:0 };
   const [form, setForm] = useState(blank);
   const modules = ["Comercial","Financeiro","Estoque","Produção","Fiscal","Logística","CRM","Relatórios","Outros"];
 
@@ -710,7 +710,7 @@ const PluginsSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",iconUrl:row.iconUrl||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -746,8 +746,8 @@ const PluginsSection = () => {
               <div key={it.id} style={{display:"flex",alignItems:"center",gap:14,padding:"12px 20px",borderBottom:i<filtered.length-1?`1px solid ${C.gray50}`:"none",cursor:"pointer",transition:"background .15s"}}
                 onMouseEnter={e=>e.currentTarget.style.background=C.gray50} onMouseLeave={e=>e.currentTarget.style.background="transparent"}
                 onClick={()=>openEdit(it)}>
-                {it.iconUrl
-                  ? <img src={it.iconUrl} alt="" style={{width:40,height:40,objectFit:"cover",borderRadius:10,border:`1px solid ${C.gray100}`,flexShrink:0}}/>
+                {it.icon
+                  ? <img src={it.icon} alt="" style={{width:40,height:40,objectFit:"cover",borderRadius:10,border:`1px solid ${C.gray100}`,flexShrink:0}}/>
                   : <div style={{width:40,height:40,borderRadius:10,background:`${C.orange}12`,border:`1px solid ${C.orangeBorder}`,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><IcPlugin size={16} color={C.orange}/></div>
                 }
                 <div style={{flex:1,minWidth:0}}>
@@ -781,7 +781,7 @@ const PluginsSection = () => {
           </div>
           <div style={{padding:"22px",flex:1,display:"flex",flexDirection:"column",gap:16}}>
             <div style={{display:"flex",gap:16,alignItems:"flex-end"}}>
-              <ImageUpload value={form.iconUrl} onChange={v=>setForm({...form,iconUrl:v})} label="Ícone / Logo" hint="" aspect="square"/>
+              <ImageUpload value={form.icon} onChange={v=>setForm({...form,icon:v})} label="Ícone / Logo" hint="" aspect="square"/>
               <div style={{flex:1}}>
                 <Field label="Nome *">
                   <Inp value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Ex: Comissão de Vendas"/>

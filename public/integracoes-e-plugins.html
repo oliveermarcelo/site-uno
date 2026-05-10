@@ -872,8 +872,8 @@ function App() {
     const loadData = async () => {
       try {
         const [intData, plData] = await Promise.all([
-          fetch(API+"/integrations/all").then(r=>r.ok?r.json():[]).catch(()=>[]),
-          fetch(API+"/plugins/all").then(r=>r.ok?r.json():[]).catch(()=>[]),
+          fetch(API+"/integrations").then(r=>r.ok?r.json():[]).catch(()=>[]),
+          fetch(API+"/plugins").then(r=>r.ok?r.json():[]).catch(()=>[]),
         ]);
         setIntegrations((intData||[]).length > 0 ? intData.filter(i=>i.active) : SEED_INTEGRATIONS);
         setPlugins((plData||[]).length > 0 ? plData.filter(p=>p.active) : SEED_PLUGINS);
