@@ -9,7 +9,11 @@
       "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" log --oneline -5)",
       "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" add public/suporte-tecnico.html)",
       "Bash(git -C 'f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project' commit -m ' *)",
-      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" push)"
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" push)",
+      "Bash(npx prisma *)",
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" add prisma/schema.prisma prisma/migrations/ src/routes/integrations.js src/routes/plugins.js admin/index.html public/integracoes-e-plugins.html)",
+      "Bash(node prisma/seed.js)",
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" add prisma/seed.js admin/index.html public/integracoes-e-plugins.html)"
     ]
   }
 }
