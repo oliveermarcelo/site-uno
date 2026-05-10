@@ -1,7 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:unoerp.com.br)"
+      "WebFetch(domain:unoerp.com.br)",
+      "WebFetch(domain:consultoria.unoerp.com.br)",
+      "WebFetch(domain:blog.unoerp.com.br)",
+      "Bash(Remove-Item \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\public\\\\implantacao.html\")",
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" status)",
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" log --oneline -5)",
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" add public/suporte-tecnico.html)",
+      "Bash(git -C 'f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project' commit -m ' *)",
+      "Bash(git -C \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" push)"
     ]
   }
 }
