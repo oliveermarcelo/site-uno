@@ -38,6 +38,7 @@ model Integration {
   category    String
   icon        String?
   website     String?
+  videoUrl    String?
   active      Boolean  @default(true)
   featured    Boolean  @default(false)
   sortOrder   Int      @default(0)
@@ -52,6 +53,7 @@ model Plugin {
   description String
   module      String
   icon        String?
+  videoUrl    String?
   active      Boolean  @default(true)
   featured    Boolean  @default(false)
   sortOrder   Int      @default(0)

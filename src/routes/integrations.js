@@ -43,10 +43,10 @@ router.get("/admin/all", auth, async (req, res) => {
 
 router.post("/admin", auth, async (req, res) => {
   try {
-    const { name, description, category, icon, website, active, featured, sortOrder } = req.body;
+    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder } = req.body;
     const slug = slugify(name, { lower: true, strict: true });
     const item = await prisma.integration.create({
-      data: { name, slug, description, category, icon, website, active: active ?? true, featured: featured ?? false, sortOrder: sortOrder ?? 0 },
+      data: { name, slug, description, category, icon, website, videoUrl, active: active ?? true, featured: featured ?? false, sortOrder: sortOrder ?? 0 },
     });
     res.status(201).json(item);
   } catch (err) {
@@ -56,8 +56,8 @@ router.post("/admin", auth, async (req, res) => {
 
 router.put("/admin/:id", auth, async (req, res) => {
   try {
-    const { name, description, category, icon, website, active, featured, sortOrder } = req.body;
-    const data = { name, description, category, icon, website, active, featured, sortOrder };
+    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder } = req.body;
+    const data = { name, description, category, icon, website, videoUrl, active, featured, sortOrder };
     if (name) data.slug = slugify(name, { lower: true, strict: true });
 
     const item = await prisma.integration.update({ where: { id: parseInt(req.params.id) }, data });

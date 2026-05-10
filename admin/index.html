@@ -571,7 +571,7 @@ const IntegrationsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", category:"", website:"", logoUrl:"", active:true, featured:false, sortOrder:0 };
+  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", logoUrl:"", active:true, featured:false, sortOrder:0 };
   const [form, setForm] = useState(blank);
   const cats = ["Marketplace","E-commerce","Logística","Financeiro","Fiscal","CRM","ERP","Outros"];
 
@@ -579,7 +579,7 @@ const IntegrationsSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",logoUrl:row.logoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",logoUrl:row.logoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -668,6 +668,9 @@ const IntegrationsSection = () => {
             <Field label="Website">
               <Inp value={form.website} onChange={e=>setForm({...form,website:e.target.value})} placeholder="https://www.exemplo.com"/>
             </Field>
+            <Field label="Vídeo (YouTube ou Vimeo)">
+              <Inp value={form.videoUrl} onChange={e=>setForm({...form,videoUrl:e.target.value})} placeholder="https://www.youtube.com/watch?v=..."/>
+            </Field>
             <Field label="Descrição">
               <Textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} rows={3} placeholder="Descreva o que a integração faz…"/>
             </Field>
@@ -699,7 +702,7 @@ const PluginsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", module:"", iconUrl:"", active:true, featured:false, sortOrder:0 };
+  const blank = { name:"", description:"", module:"", iconUrl:"", videoUrl:"", active:true, featured:false, sortOrder:0 };
   const [form, setForm] = useState(blank);
   const modules = ["Comercial","Financeiro","Estoque","Produção","Fiscal","Logística","CRM","Relatórios","Outros"];
 
@@ -707,7 +710,7 @@ const PluginsSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",iconUrl:row.iconUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",iconUrl:row.iconUrl||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -794,6 +797,9 @@ const PluginsSection = () => {
             </Field>
             <Field label="Descrição">
               <Textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} rows={3} placeholder="Descreva o que o plugin faz…"/>
+            </Field>
+            <Field label="Vídeo (YouTube ou Vimeo)">
+              <Inp value={form.videoUrl} onChange={e=>setForm({...form,videoUrl:e.target.value})} placeholder="https://www.youtube.com/watch?v=..."/>
             </Field>
             <Field label="Ordem de Exibição">
               <Inp type="number" value={form.sortOrder} onChange={e=>setForm({...form,sortOrder:parseInt(e.target.value)||0})} style={{width:100}}/>

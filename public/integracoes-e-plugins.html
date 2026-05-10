@@ -523,11 +523,21 @@ const catClr = (item) =>
   CAROUSEL_CATEGORY_COLORS[item._type==="plugin"?item.module:item.category]
   || {bg:"rgba(255,95,0,.1)",bd:"rgba(255,95,0,.25)",tx:C.orange};
 
+const getEmbedUrl = (url) => {
+  if (!url) return null;
+  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0&modestbranding=1`;
+  const vi = url.match(/vimeo\.com\/(\d+)/);
+  if (vi) return `https://player.vimeo.com/video/${vi[1]}`;
+  return null;
+};
+
 /* ══ MODAL ══ */
 const IntegrationModal = ({item, onClose}) => {
   if(!item) return null;
   const isPlugin = !!item.module;
   const d = isPlugin ? PLUGIN_DETAILS[item.id] : INTEGRATION_DETAILS[item.id];
+  const embedUrl = getEmbedUrl(item.videoUrl);
   const cl = catClr({...item, _type: isPlugin?"plugin":"integration"});
   const lbl = isPlugin ? item.module : item.category;
 
@@ -563,6 +573,21 @@ const IntegrationModal = ({item, onClose}) => {
         <div style={{padding:"28px 32px"}}>
           {/* Overview */}
           <p style={{fontFamily:F.b,fontSize:15,color:C.gray600,lineHeight:1.8,margin:"0 0 28px"}}>{d?.overview || item.description}</p>
+          {/* Video */}
+          {embedUrl && (
+            <div style={{marginBottom:28}}>
+              <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.gray400,letterSpacing:1.5,textTransform:"uppercase",marginBottom:14}}>Vídeo</div>
+              <div style={{position:"relative",paddingBottom:"56.25%",borderRadius:14,overflow:"hidden",background:C.dark}}>
+                <iframe
+                  src={embedUrl}
+                  title={`Vídeo ${item.name}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  style={{position:"absolute",inset:0,width:"100%",height:"100%",border:"none"}}
+                />
+              </div>
+            </div>
+          )}
           {/* Features */}
           {d?.features?.length > 0 && (
             <div style={{marginBottom:28}}>
