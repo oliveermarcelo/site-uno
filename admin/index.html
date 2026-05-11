@@ -78,6 +78,8 @@ const IcPhone      = Ic(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-
 const IcBuilding   = Ic(<><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></>);
 const IcDownload   = Ic(<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></>);
 const IcRefresh    = Ic(<><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></>);
+const IcUsers      = Ic(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>);
+const IcKey        = Ic(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></>);
 
 /* ─── API Helper ─── */
 const api = async (path, opts = {}) => {
@@ -946,6 +948,143 @@ const LeadsSection = () => {
 };
 
 /* ════════════════════════════════════════
+   USERS SECTION
+════════════════════════════════════════ */
+const ROLES = { admin: { label:"Admin", color:C.orange, bg:C.orangeLight }, editor: { label:"Editor", color:C.blue, bg:"#eff6ff" } };
+
+const UserModal = ({ initial, currentUserId, onSave, onClose }) => {
+  const toast = useToast();
+  const editing = !!initial;
+  const [form, setForm] = useState({ name: initial?.name||"", email: initial?.email||"", password:"", role: initial?.role||"editor" });
+  const [loading, setLoading] = useState(false);
+  const set = k => e => setForm(p => ({...p, [k]: e.target.value}));
+
+  const submit = async e => {
+    e.preventDefault();
+    if (!form.name || !form.email) return toast("Nome e e-mail obrigatórios","error");
+    if (!editing && !form.password) return toast("Senha obrigatória","error");
+    setLoading(true);
+    const body = { name:form.name, email:form.email, role:form.role };
+    if (form.password) body.password = form.password;
+    const res = editing
+      ? await api(`/auth/users/${initial.id}`, { method:"PUT", body:JSON.stringify(body) })
+      : await api("/auth/users", { method:"POST", body:JSON.stringify(body) });
+    setLoading(false);
+    if (res.error) { toast(res.error,"error"); return; }
+    toast(editing ? "Usuário atualizado!" : "Usuário criado!");
+    onSave();
+  };
+
+  return (
+    <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.45)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center"}} onClick={onClose}>
+      <div style={{background:C.white,borderRadius:18,padding:"28px 28px",width:420,boxShadow:"0 24px 60px rgba(0,0,0,.15)"}} onClick={e=>e.stopPropagation()}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:22}}>
+          <div style={{fontSize:16,fontWeight:800,color:C.black}}>{editing?"Editar Usuário":"Novo Usuário"}</div>
+          <button onClick={onClose} style={{background:"none",border:"none",cursor:"pointer",color:C.gray400,display:"flex"}}><IcClose size={16}/></button>
+        </div>
+        <form onSubmit={submit}>
+          {[{l:"Nome completo",k:"name",t:"text",ph:"Ex: Maria Silva"},{l:"E-mail",k:"email",t:"email",ph:"email@empresa.com"}].map(f=>(
+            <div key={f.k} style={{marginBottom:14}}>
+              <label style={{display:"block",fontSize:12.5,fontWeight:600,color:C.gray500,marginBottom:5}}>{f.l}</label>
+              <input type={f.t} placeholder={f.ph} value={form[f.k]} onChange={set(f.k)} style={{...inp,background:C.white}}/>
+            </div>
+          ))}
+          <div style={{marginBottom:14}}>
+            <label style={{display:"block",fontSize:12.5,fontWeight:600,color:C.gray500,marginBottom:5}}>{editing?"Nova senha (deixe em branco para manter)":"Senha"}</label>
+            <input type="password" placeholder="••••••••" value={form.password} onChange={set("password")} style={{...inp,background:C.white}}/>
+          </div>
+          <div style={{marginBottom:22}}>
+            <label style={{display:"block",fontSize:12.5,fontWeight:600,color:C.gray500,marginBottom:5}}>Papel</label>
+            <select value={form.role} onChange={set("role")} style={{...inp,background:C.white,cursor:"pointer"}}>
+              <option value="admin">Admin — acesso completo</option>
+              <option value="editor">Editor — blog, integrações, plugins</option>
+            </select>
+          </div>
+          <div style={{display:"flex",gap:8}}>
+            <Btn type="button" onClick={onClose} variant="secondary" style={{flex:1,justifyContent:"center"}}>Cancelar</Btn>
+            <Btn type="submit" loading={loading} style={{flex:1,justifyContent:"center"}}>{editing?"Salvar":"Criar Usuário"}</Btn>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+const UsersSection = ({ user: currentUser }) => {
+  const toast = useToast();
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [modal, setModal] = useState(null); // null | { editing: user|null }
+
+  const load = async () => { setLoading(true); const d = await api("/auth/users"); setUsers(Array.isArray(d)?d:[]); setLoading(false); };
+  useEffect(()=>{ load(); },[]);
+
+  const del = async (u) => {
+    if (!confirm(`Excluir o usuário "${u.name}"?`)) return;
+    const r = await api(`/auth/users/${u.id}`, { method:"DELETE" });
+    if (r.error) { toast(r.error,"error"); return; }
+    toast("Usuário excluído","error"); load();
+  };
+
+  return (
+    <div style={{animation:"fadeIn .35s ease both"}}>
+      <SectionHeader title="Usuários" sub={`${users.length} usuário${users.length!==1?"s":""} cadastrado${users.length!==1?"s":""}`}
+        action={<Btn onClick={()=>setModal({editing:null})} icon={<IcPlus size={13}/>}>Novo Usuário</Btn>}/>
+
+      <div style={{background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,overflow:"hidden"}}>
+        {/* Header */}
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 100px 120px 40px",gap:12,padding:"10px 20px",borderBottom:`1px solid ${C.gray100}`,background:C.gray50}}>
+          {["Usuário","E-mail","Papel","Desde",""].map((h,i)=>(
+            <div key={i} style={{fontSize:11,fontWeight:700,color:C.gray400,textTransform:"uppercase",letterSpacing:.6}}>{h}</div>
+          ))}
+        </div>
+        {loading ? (
+          <div style={{padding:40,textAlign:"center"}}><span style={{width:24,height:24,border:`2px solid ${C.gray200}`,borderTopColor:C.orange,borderRadius:"50%",animation:"spin .7s linear infinite",display:"inline-block"}}/></div>
+        ) : users.length===0 ? (
+          <Empty icon={<IcUsers size={24}/>} title="Nenhum usuário" sub="Crie o primeiro usuário agora"/>
+        ) : users.map((u,i) => {
+          const role = ROLES[u.role] || ROLES.editor;
+          const isSelf = u.id === currentUser?.id;
+          return (
+            <div key={u.id} style={{display:"grid",gridTemplateColumns:"1fr 1fr 100px 120px 40px",gap:12,padding:"13px 20px",borderBottom:i<users.length-1?`1px solid ${C.gray50}`:"none",alignItems:"center"}}>
+              <div style={{display:"flex",alignItems:"center",gap:10}}>
+                <div style={{width:34,height:34,borderRadius:"50%",background:C.orangeLight,border:`1px solid ${C.orangeBorder}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,color:C.orange,flexShrink:0}}>
+                  {(u.name||"?")[0].toUpperCase()}
+                </div>
+                <div>
+                  <div style={{fontSize:13.5,fontWeight:600,color:C.black}}>{u.name}</div>
+                  {isSelf&&<div style={{fontSize:11,color:C.gray400}}>(você)</div>}
+                </div>
+              </div>
+              <div style={{fontSize:13,color:C.gray500,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{u.email}</div>
+              <div>
+                <span style={{fontSize:11.5,fontWeight:600,color:role.color,background:role.bg,padding:"3px 9px",borderRadius:6}}>{role.label}</span>
+              </div>
+              <div style={{fontSize:12.5,color:C.gray400}}>{u.createdAt?new Date(u.createdAt).toLocaleDateString("pt-BR"):""}</div>
+              <div style={{display:"flex",gap:4}}>
+                <button onClick={()=>setModal({editing:u})} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,display:"flex",borderRadius:6,transition:"all .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}><IcEdit size={13}/></button>
+                <button onClick={()=>del(u)} disabled={isSelf} style={{background:"none",border:"none",cursor:isSelf?"not-allowed":"pointer",color:isSelf?C.gray200:C.gray300,padding:4,display:"flex",borderRadius:6,transition:"all .15s"}}
+                  onMouseEnter={e=>{if(!isSelf)e.currentTarget.style.color=C.red}} onMouseLeave={e=>{if(!isSelf)e.currentTarget.style.color=C.gray300}}><IcTrash size={13}/></button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {modal&&(
+        <UserModal
+          initial={modal.editing}
+          currentUserId={currentUser?.id}
+          onClose={()=>setModal(null)}
+          onSave={()=>{ setModal(null); load(); }}
+        />
+      )}
+    </div>
+  );
+};
+
+/* ════════════════════════════════════════
    MAIN APP
 ════════════════════════════════════════ */
 function AdminApp() {
@@ -989,6 +1128,7 @@ function AdminApp() {
     { key:"integrations",label:"Integrações", icon:<IcInteg size={16}/> },
     { key:"plugins",   label:"Plugins",       icon:<IcPlugin size={16}/> },
     { key:"leads",     label:"Leads",         icon:<IcLeads size={16}/>, badge: counts.leads>0?counts.leads:null },
+    { key:"users",     label:"Usuários",       icon:<IcUsers size={16}/> },
   ];
 
   return (
@@ -1085,6 +1225,7 @@ function AdminApp() {
             {tab==="integrations"&&<IntegrationsSection/>}
             {tab==="plugins"&&<PluginsSection/>}
             {tab==="leads"&&<LeadsSection/>}
+            {tab==="users"&&<UsersSection user={user}/>}
           </div>
         </div>
 

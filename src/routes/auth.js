@@ -33,4 +33,58 @@ router.get("/me", auth, async (req, res) => {
   }
 });
 
+// GET /api/users — list all users
+router.get("/users", auth, async (req, res) => {
+  try {
+    const users = await prisma.user.findMany({ select: { id: true, name: true, email: true, role: true, createdAt: true }, orderBy: { createdAt: "asc" } });
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST /api/users — create user
+router.post("/users", auth, async (req, res) => {
+  try {
+    const { name, email, password, role } = req.body;
+    if (!name || !email || !password) return res.status(400).json({ error: "Nome, e-mail e senha são obrigatórios" });
+    const exists = await prisma.user.findUnique({ where: { email } });
+    if (exists) return res.status(409).json({ error: "E-mail já cadastrado" });
+    const hash = await bcrypt.hash(password, 10);
+    const user = await prisma.user.create({ data: { name, email, password: hash, role: role || "editor" }, select: { id: true, name: true, email: true, role: true, createdAt: true } });
+    res.status(201).json(user);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// PUT /api/users/:id — update user
+router.put("/users/:id", auth, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const { name, email, password, role } = req.body;
+    if (!name || !email) return res.status(400).json({ error: "Nome e e-mail são obrigatórios" });
+    const conflict = await prisma.user.findFirst({ where: { email, NOT: { id } } });
+    if (conflict) return res.status(409).json({ error: "E-mail já está em uso" });
+    const data = { name, email, role: role || "editor" };
+    if (password) data.password = await bcrypt.hash(password, 10);
+    const user = await prisma.user.update({ where: { id }, data, select: { id: true, name: true, email: true, role: true, createdAt: true } });
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// DELETE /api/users/:id — delete user (can't delete self)
+router.delete("/users/:id", auth, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    if (id === req.user.id) return res.status(400).json({ error: "Você não pode excluir sua própria conta" });
+    await prisma.user.delete({ where: { id } });
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 module.exports = router;
