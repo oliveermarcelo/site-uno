@@ -922,7 +922,7 @@ const LeadsSection = () => {
               {ic:<IcMail size={14}/>,label:"E-mail",val:selected.email},
               {ic:<IcPhone size={14}/>,label:"Telefone",val:selected.phone||selected.telefone},
               {ic:<IcBuilding size={14}/>,label:"Empresa",val:selected.company||selected.empresa},
-              {ic:<IcPlugin size={14}/>,label:"Segmento",val:selected.segment||selected.segmento},
+              {ic:<IcPlugin size={14}/>,label:selected.page==="Form Home"?"Faturamento":"Segmento",val:selected.segment||selected.segmento},
               {ic:<IcGlobe size={14}/>,label:"Página",val:selected.page},
               {ic:<IcBlog size={14}/>,label:"Mensagem",val:selected.message||selected.mensagem},
             ].filter(f=>f.val).map((f,i)=>(

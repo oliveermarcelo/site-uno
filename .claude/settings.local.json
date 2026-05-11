@@ -17,7 +17,8 @@
       "Bash(Get-ChildItem -Path \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" -Force)",
       "Bash(Select-Object Name, FullName)",
       "Bash(Get-ChildItem \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" -ErrorAction SilentlyContinue)",
-      "Bash(Select-Object Name)"
+      "Bash(Select-Object Name)",
+      "Bash(python3 -)"
     ]
   }
 }

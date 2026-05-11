@@ -212,6 +212,7 @@ input::placeholder{color:#bbb}
   .journey-brain-lg { transform: scale(0.68) !important; }
 }
 </style>
+  <script src="/rdstation-tracker.js"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -1583,7 +1584,23 @@ const Blog = () => (
 );
 
 /* ═══════════ CTA / FORM ═══════════ */
-const CTA = () => (
+const CTA = () => {
+  const [form, setForm] = React.useState({ nome: "", email: "", whatsapp: "", faturamento: "" });
+  const [status, setStatus] = React.useState(null); // null | "sending" | "ok" | "err"
+  const set = k => e => setForm(p => ({ ...p, [k]: e.target.value }));
+  const submit = async e => {
+    e.preventDefault();
+    if (!form.nome || !form.email) return;
+    setStatus("sending");
+    try {
+      const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: form.nome, email: form.email, phone: form.whatsapp, faturamento: form.faturamento, page: "Form Home" }) });
+      if (!r.ok) throw new Error();
+      setStatus("ok");
+      setForm({ nome: "", email: "", whatsapp: "", faturamento: "" });
+    } catch { setStatus("err"); }
+  };
+  return (
   <section id="contato" style={{ padding: "80px 40px", background: C.gray50 }}>
     <div className="cta-grid" style={{ maxWidth: 1240, margin: "0 auto", display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 56, alignItems: "center" }}>
       <Reveal><div>
@@ -1602,28 +1619,41 @@ const CTA = () => (
       <Reveal delay={.1}>
         <div style={{ background: C.white, borderRadius: 18, padding: "32px 28px", border: `1px solid ${C.gray100}`, boxShadow: "0 16px 60px rgba(0,0,0,.04)" }}>
           <h3 style={{ fontFamily: F.h, fontSize: 19, fontWeight: 800, color: C.black, margin: "0 0 22px" }}>Agende sua demonstração</h3>
-          {[{ l: "Nome completo", ph: "Seu nome", t: "text", id: "campo-nome" },{ l: "E-mail corporativo", ph: "email@empresa.com.br", t: "email", id: "campo-email" },{ l: "WhatsApp", ph: "(00) 00000-0000", t: "tel", id: "campo-whatsapp" }].map((f, i) => (
-            <div key={i} style={{ marginBottom: 14 }}>
-              <label htmlFor={f.id} style={{ fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.gray600, marginBottom: 5, display: "block" }}>{f.l}</label>
-              <input id={f.id} type={f.t} placeholder={f.ph} style={{ width: "100%", padding: "11px 14px", borderRadius: 9, border: `1.5px solid ${C.gray200}`, fontFamily: F.b, fontSize: 14, outline: "none", transition: "border .2s", background: C.white, color: C.black, boxSizing: "border-box" }}
-                onFocus={e => e.target.style.borderColor = C.orange} onBlur={e => e.target.style.borderColor = C.gray200} />
+          {status === "ok" ? (
+            <div style={{ textAlign: "center", padding: "32px 0" }}>
+              <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(40,200,64,.1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}><Check size={24} color="#28c840" /></div>
+              <p style={{ fontFamily: F.b, fontSize: 15, fontWeight: 600, color: C.black, margin: "0 0 6px" }}>Solicitação enviada!</p>
+              <p style={{ fontFamily: F.b, fontSize: 13, color: C.gray500, margin: 0 }}>Entraremos em contato em breve.</p>
+              <button onClick={() => setStatus(null)} style={{ marginTop: 20, fontFamily: F.b, fontSize: 13, color: C.orange, background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Enviar outro</button>
             </div>
-          ))}
-          <div style={{ marginBottom: 18 }}>
-            <label htmlFor="campo-faturamento" style={{ fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.gray600, marginBottom: 5, display: "block" }}>Faturamento mensal</label>
-            <select id="campo-faturamento" style={{ width: "100%", padding: "11px 14px", borderRadius: 9, border: `1.5px solid ${C.gray200}`, fontFamily: F.b, fontSize: 14, outline: "none", background: C.white, color: C.gray600, cursor: "pointer", boxSizing: "border-box" }}>
-              <option>Selecione uma faixa</option><option>Abaixo de R$ 200.000</option><option>R$ 200.000 a R$ 500.000</option><option>R$ 500.000 a R$ 1.000.000</option><option>Acima de R$ 1.000.000</option>
-            </select>
-          </div>
-          <button style={{ width: "100%", padding: "14px 0", borderRadius: 10, border: "none", background: C.orange, color: C.white, fontFamily: F.b, fontSize: 15, fontWeight: 700, cursor: "pointer", transition: "all .2s", boxShadow: "0 4px 16px rgba(255,95,0,.25)" }}
-            onMouseEnter={e => { e.target.style.background = C.orangeHot; }} onMouseLeave={e => { e.target.style.background = C.orange; }}>
-            Agendar Demonstração Gratuita
-          </button>
+          ) : (
+            <form onSubmit={submit}>
+              {[{ l: "Nome completo *", ph: "Seu nome", t: "text", k: "nome" },{ l: "E-mail corporativo *", ph: "email@empresa.com.br", t: "email", k: "email" },{ l: "WhatsApp", ph: "(00) 00000-0000", t: "tel", k: "whatsapp" }].map((f, i) => (
+                <div key={i} style={{ marginBottom: 14 }}>
+                  <label style={{ fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.gray600, marginBottom: 5, display: "block" }}>{f.l}</label>
+                  <input type={f.t} placeholder={f.ph} value={form[f.k]} onChange={set(f.k)} style={{ width: "100%", padding: "11px 14px", borderRadius: 9, border: `1.5px solid ${C.gray200}`, fontFamily: F.b, fontSize: 14, outline: "none", transition: "border .2s", background: C.white, color: C.black, boxSizing: "border-box" }}
+                    onFocus={e => e.target.style.borderColor = C.orange} onBlur={e => e.target.style.borderColor = C.gray200} />
+                </div>
+              ))}
+              <div style={{ marginBottom: 18 }}>
+                <label style={{ fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.gray600, marginBottom: 5, display: "block" }}>Faturamento mensal</label>
+                <select value={form.faturamento} onChange={set("faturamento")} style={{ width: "100%", padding: "11px 14px", borderRadius: 9, border: `1.5px solid ${C.gray200}`, fontFamily: F.b, fontSize: 14, outline: "none", background: C.white, color: C.gray600, cursor: "pointer", boxSizing: "border-box" }}>
+                  <option value="">Selecione uma faixa</option><option>Abaixo de R$ 200.000</option><option>R$ 200.000 a R$ 500.000</option><option>R$ 500.000 a R$ 1.000.000</option><option>Acima de R$ 1.000.000</option>
+                </select>
+              </div>
+              {status === "err" && <p style={{ fontFamily: F.b, fontSize: 13, color: "#e53e3e", marginBottom: 12 }}>Erro ao enviar. Tente novamente.</p>}
+              <button type="submit" disabled={status === "sending"} style={{ width: "100%", padding: "14px 0", borderRadius: 10, border: "none", background: status === "sending" ? C.gray200 : C.orange, color: C.white, fontFamily: F.b, fontSize: 15, fontWeight: 700, cursor: status === "sending" ? "not-allowed" : "pointer", transition: "all .2s", boxShadow: "0 4px 16px rgba(255,95,0,.25)" }}
+                onMouseEnter={e => { if (status !== "sending") e.target.style.background = C.orangeHot; }} onMouseLeave={e => { if (status !== "sending") e.target.style.background = C.orange; }}>
+                {status === "sending" ? "Enviando..." : "Agendar Demonstração Gratuita"}
+              </button>
+            </form>
+          )}
         </div>
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 /* ═══════════ FOOTER ═══════════ */
 const Footer = () => (
@@ -1653,7 +1683,7 @@ const Footer = () => (
           <div key={i}>
             <div style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.5)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 16 }}>{col.t}</div>
             {col.ls.map((l, j) => (
-              <a key={j} href={l==="Suporte"?"suporte-tecnico.html":"#"} style={{ display: "block", fontFamily: F.b, fontSize: 13, color: "rgba(255,255,255,.4)", textDecoration: "none", marginBottom: 9, transition: "color .15s" }}
+              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IAU — IA":"/iau","BI (Google)":"/bi-google","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{ display: "block", fontFamily: F.b, fontSize: 13, color: "rgba(255,255,255,.4)", textDecoration: "none", marginBottom: 9, transition: "color .15s" }}
                 onMouseEnter={e => e.target.style.color = C.orange} onMouseLeave={e => e.target.style.color = "rgba(255,255,255,.4)"}>{l}</a>
             ))}
           </div>
@@ -1671,7 +1701,7 @@ const Footer = () => (
         <span style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)" }}>© 2025 UNO ERP · Todos os direitos reservados.</span>
         <div style={{ display: "flex", gap: 20 }}>
           {["Política de Privacidade","Termos e Condições"].map((t, i) => (
-            <a key={i} href="#" style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)", textDecoration: "none" }}>{t}</a>
+            <a key={i} href={{"Política de Privacidade":"/politica-de-privacidade","Termos e Condições":"/termos-de-uso","Termos de Uso":"/termos-de-uso"}[t]||"#"} style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)", textDecoration: "none" }}>{t}</a>
           ))}
         </div>
       </div>
@@ -1705,5 +1735,6 @@ function UnoERPSite() {
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(UnoERPSite));
 </script>
 <script src="/lgpd.js"></script>
+<script src="/whatsapp-widget.js"></script>
 </body>
 </html>

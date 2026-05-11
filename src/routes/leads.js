@@ -4,6 +4,33 @@ const { auth } = require("../middleware/auth");
 
 const prisma = new PrismaClient();
 
+async function sendToRDStation({ name, email, phone, company, segment, faturamento, message, page }) {
+  const token = process.env.RDSTATION_TOKEN;
+  if (!token) return;
+  try {
+    await fetch("https://www.rdstation.com.br/api/1.3/conversions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        token_rdstation: token,
+        identificador:   page || "site-uno-erp",
+        email,
+        nome:            name,
+        telefone:        phone       || undefined,
+        empresa:         company     || undefined,
+        cargo:           segment     || undefined,
+        "Faturamento Mensal": faturamento || undefined,
+        "Mensagem":      message     || undefined,
+        traffic_source:  "Site UNO ERP",
+        traffic_medium:  "formulario",
+        traffic_campaign: page       || undefined,
+      }),
+    });
+  } catch (err) {
+    console.error("[RDStation] Falha ao enviar lead:", err.message);
+  }
+}
+
 // POST /api/leads — public, called from site forms
 router.post("/", async (req, res) => {
   try {
@@ -12,11 +39,13 @@ router.post("/", async (req, res) => {
     const email   = b.email;
     const phone   = b.phone   || b.telefone;
     const company = b.company || b.empresa;
-    const segment = b.segment || b.segmento || b.canais || b.interesse || b.necessidade;
-    const message = b.message || b.mensagem;
-    const page    = b.page;
+    const segment    = b.segment || b.segmento || b.canais || b.interesse || b.necessidade;
+    const faturamento = b.faturamento;
+    const message    = b.message || b.mensagem;
+    const page       = b.page;
     if (!name || !email) return res.status(400).json({ error: "nome e email são obrigatórios" });
-    const lead = await prisma.lead.create({ data: { name, email, phone, company, segment, message, page } });
+    const lead = await prisma.lead.create({ data: { name, email, phone, company, segment: segment || faturamento, message, page } });
+    sendToRDStation({ name, email, phone, company, segment, faturamento, message, page });
     res.status(201).json(lead);
   } catch (err) {
     res.status(500).json({ error: err.message });
