@@ -6,6 +6,7 @@ const authRoutes = require("./routes/auth");
 const blogRoutes = require("./routes/blog");
 const integrationRoutes = require("./routes/integrations");
 const pluginRoutes = require("./routes/plugins");
+const leadRoutes = require("./routes/leads");
 
 const fs = require("fs");
 
@@ -41,6 +42,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/blog", blogRoutes);
 app.use("/api/integrations", integrationRoutes);
 app.use("/api/plugins", pluginRoutes);
+app.use("/api/leads", leadRoutes);
 
 // Admin panel
 app.get("/admin*", (req, res) => {

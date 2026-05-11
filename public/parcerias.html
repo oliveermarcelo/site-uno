@@ -416,8 +416,11 @@ const Form = () => {
   const [form,setForm] = useState({faturamento:"",funcionarios:"",tipo:"",nome:"",email:"",empresa:"",telefone:""});
   const [sent,setSent] = useState(false);
   const set = k => e => setForm(f=>({...f,[k]:e.target.value}));
-  const submit = e => {
+  const submit = async e => {
     e.preventDefault();
+    try {
+      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Parcerias"})});
+    } catch {}
     setSent(true);
   };
   const inputStyle = {
@@ -471,7 +474,7 @@ const Form = () => {
                   <div className="form-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:14}}>
                     <div>
                       <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Faturamento mensal</label>
-                      <select required value={form.faturamento} onChange={set("faturamento")} style={selectStyle} onFocus={focus} onBlur={blur}>
+                      <select value={form.faturamento} onChange={set("faturamento")} style={selectStyle} onFocus={focus} onBlur={blur}>
                         <option value="">Selecione</option>
                         <option>Até R$ 50k</option>
                         <option>R$ 50k – R$ 200k</option>
@@ -481,7 +484,7 @@ const Form = () => {
                     </div>
                     <div>
                       <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Nº de funcionários</label>
-                      <select required value={form.funcionarios} onChange={set("funcionarios")} style={selectStyle} onFocus={focus} onBlur={blur}>
+                      <select value={form.funcionarios} onChange={set("funcionarios")} style={selectStyle} onFocus={focus} onBlur={blur}>
                         <option value="">Selecione</option>
                         <option>1 – 5</option>
                         <option>6 – 20</option>
@@ -492,7 +495,7 @@ const Form = () => {
                   </div>
                   <div style={{marginBottom:14}}>
                     <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Tipo de parceria de interesse</label>
-                    <select required value={form.tipo} onChange={set("tipo")} style={selectStyle} onFocus={focus} onBlur={blur}>
+                    <select value={form.tipo} onChange={set("tipo")} style={selectStyle} onFocus={focus} onBlur={blur}>
                       <option value="">Selecione</option>
                       <option>Indicação</option>
                       <option>Integração</option>

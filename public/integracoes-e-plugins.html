@@ -908,7 +908,7 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try { await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"integracoes-e-plugins"})}); } catch {}
+    try { await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Integrações & Plugins"})}); } catch {}
     setSent(true);
   };
 

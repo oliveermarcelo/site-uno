@@ -730,7 +730,13 @@ const FAQ = () => {
 const CTA = () => {
   const [form,setForm] = useState({nome:"",email:"",telefone:"",empresa:"",segmento:""});
   const [sent,setSent] = useState(false);
-  const handle = e => { e.preventDefault(); setSent(true); };
+  const handle = async e => {
+    e.preventDefault();
+    try {
+      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Site B2B"})});
+    } catch {}
+    setSent(true);
+  };
   const inp = {width:"100%",padding:"12px 14px",borderRadius:9,border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",fontFamily:F.b,fontSize:14,color:"#fff",outline:"none",boxSizing:"border-box"};
   return (
     <section id="contato" style={{padding:"80px 40px",background:"linear-gradient(135deg,#0a0704 0%,#100b04 100%)",position:"relative",overflow:"hidden"}}>
@@ -781,7 +787,7 @@ const CTA = () => {
                       <input style={inp} placeholder="Empresa" value={form.empresa} onChange={e=>setForm({...form,empresa:e.target.value})} required/>
                     </div>
                     <div style={{position:"relative"}}>
-                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.segmento} onChange={e=>setForm({...form,segmento:e.target.value})} required>
+                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.segmento} onChange={e=>setForm({...form,segmento:e.target.value})}>
                         <option value="" disabled>Segmento da empresa</option>
                         <option>Indústria</option>
                         <option>Distribuição & Atacado</option>

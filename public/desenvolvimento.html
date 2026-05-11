@@ -762,7 +762,7 @@ const CTA = () => {
   const handle = async (e) => {
     e.preventDefault();
     try {
-      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"desenvolvimento"})});
+      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Desenvolvimento"})});
     } catch {}
     setSent(true);
   };
@@ -839,7 +839,7 @@ const CTA = () => {
                         onFocus={e=>e.target.style.borderColor="rgba(255,95,0,.5)"} onBlur={e=>e.target.style.borderColor="rgba(255,255,255,.12)"}/>
                     </div>
                     <div style={{position:"relative"}}>
-                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.necessidade} onChange={e=>setForm({...form,necessidade:e.target.value})} required
+                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.necessidade} onChange={e=>setForm({...form,necessidade:e.target.value})}
                         onFocus={e=>e.target.style.borderColor="rgba(255,95,0,.5)"} onBlur={e=>e.target.style.borderColor="rgba(255,255,255,.12)"}>
                         <option value="" disabled>Tipo de desenvolvimento</option>
                         <option>Novas telas / módulos</option>

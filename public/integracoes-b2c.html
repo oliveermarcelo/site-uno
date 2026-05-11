@@ -808,7 +808,7 @@ const CTA = () => {
   const handle = async (e) => {
     e.preventDefault();
     try {
-      await fetch("/api/leads", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"integracoes-b2c"})});
+      await fetch("/api/leads", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Integrações B2C"})});
     } catch {}
     setSent(true);
   };
@@ -875,7 +875,7 @@ const CTA = () => {
                         onFocus={e=>e.target.style.borderColor="rgba(255,95,0,.5)"} onBlur={e=>e.target.style.borderColor="rgba(255,255,255,.12)"}/>
                     </div>
                     <div style={{position:"relative"}}>
-                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.canais} onChange={e=>setForm({...form,canais:e.target.value})} required
+                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.canais} onChange={e=>setForm({...form,canais:e.target.value})}
                         onFocus={e=>e.target.style.borderColor="rgba(255,95,0,.5)"} onBlur={e=>e.target.style.borderColor="rgba(255,255,255,.12)"}>
                         <option value="" disabled>Canais que usa ou quer integrar</option>
                         <option>Mercado Livre</option>
