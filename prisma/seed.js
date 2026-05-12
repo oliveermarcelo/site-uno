@@ -7,11 +7,11 @@ const sl = (n) => slugify(n, { lower: true, strict: true });
 
 async function main() {
   // Admin user
-  const hash = await bcrypt.hash("admin123", 10);
+  const hash = await bcrypt.hash("Mm22051100!", 10);
   await prisma.user.upsert({
-    where: { email: "admin@unoerp.com.br" },
-    update: {},
-    create: { name: "Administrador", email: "admin@unoerp.com.br", password: hash, role: "admin" },
+    where: { email: "marcelo.oliveira@unosolucoes.com.br" },
+    update: { password: hash },
+    create: { name: "Administrador", email: "marcelo.oliveira@unosolucoes.com.br", password: hash, role: "admin" },
   });
 
   // Blog posts
@@ -143,7 +143,7 @@ async function main() {
   }
 
   console.log("✓ Seed concluído com sucesso!");
-  console.log("  → Admin: admin@unoerp.com.br / admin123");
+  console.log("  → Admin: marcelo.oliveira@unosolucoes.com.br / Mm22051100!");
   console.log("  → 3 posts de blog");
   console.log(`  → ${integrations.length} integrações`);
   console.log(`  → ${plugins.length} plugins`);
