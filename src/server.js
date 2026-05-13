@@ -1,19 +1,24 @@
 const path = require("path");
+const { spawnSync } = require("child_process");
 
-// Garante que o DATABASE_URL aponta para um caminho absoluto
-if (!process.env.DATABASE_URL || process.env.DATABASE_URL.startsWith("file:./")) {
-  process.env.DATABASE_URL = `file:${path.join(__dirname, "..", "prisma", "dev.db")}`;
+const rootDir = path.resolve(__dirname, "..");
+process.env.DATABASE_URL = `file:${path.resolve(rootDir, "prisma", "dev.db")}`;
+
+const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "index.js");
+
+function runNode(args) {
+  const r = spawnSync(process.execPath, args, { stdio: "inherit", cwd: rootDir, env: process.env });
+  return r.status === 0;
 }
 
-const { execSync } = require("child_process");
-const prismaBin = path.join(__dirname, "..", "node_modules", ".bin", "prisma");
-const rootDir = path.join(__dirname, "..");
-try {
-  execSync(`"${prismaBin}" db push --skip-generate --accept-data-loss`, { stdio: "inherit", cwd: rootDir });
-  execSync("node prisma/seed.js", { stdio: "inherit", cwd: rootDir });
+const ok = runNode([prismaEntry, "migrate", "deploy"])
+        || runNode([prismaEntry, "db", "push", "--skip-generate"]);
+
+if (ok) {
+  runNode([path.resolve(rootDir, "prisma", "seed.js")]);
   console.log("✓ DB pronto");
-} catch (e) {
-  console.error("Setup error:", e.message);
+} else {
+  console.error("❌ Falha ao configurar banco — verifique os logs");
 }
 
 const express = require("express");
