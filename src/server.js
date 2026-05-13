@@ -7,9 +7,10 @@ if (!process.env.DATABASE_URL || process.env.DATABASE_URL.startsWith("file:./"))
 
 const { execSync } = require("child_process");
 const prismaBin = path.join(__dirname, "..", "node_modules", ".bin", "prisma");
+const rootDir = path.join(__dirname, "..");
 try {
-  execSync(`"${prismaBin}" migrate deploy`, { stdio: "inherit", cwd: path.join(__dirname, "..") });
-  execSync("node prisma/seed.js", { stdio: "inherit", cwd: path.join(__dirname, "..") });
+  execSync(`"${prismaBin}" db push --skip-generate --accept-data-loss`, { stdio: "inherit", cwd: rootDir });
+  execSync("node prisma/seed.js", { stdio: "inherit", cwd: rootDir });
   console.log("✓ DB pronto");
 } catch (e) {
   console.error("Setup error:", e.message);
