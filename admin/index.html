@@ -89,9 +89,18 @@ const api = async (path, opts = {}) => {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(isFormData ? {} : { "Content-Type": "application/json" }),
   };
-  const res = await fetch(API + path, { ...opts, headers });
-  if (res.status === 401) { localStorage.removeItem("uno_token"); window.location.reload(); }
-  return res.json().catch(() => ({}));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const res = await fetch(API + path, { ...opts, headers, signal: controller.signal });
+    clearTimeout(timer);
+    if (res.status === 401) { localStorage.removeItem("uno_token"); window.location.reload(); }
+    return res.json().catch(() => ({}));
+  } catch (err) {
+    clearTimeout(timer);
+    if (err.name === "AbortError") throw new Error("Servidor demorou para responder. Tente novamente.");
+    throw err;
+  }
 };
 
 const uploadImage = async (file) => {
