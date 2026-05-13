@@ -1,14 +1,22 @@
+const path = require("path");
+
+// Garante que o DATABASE_URL aponta para um caminho absoluto
+if (!process.env.DATABASE_URL || process.env.DATABASE_URL.startsWith("file:./")) {
+  process.env.DATABASE_URL = `file:${path.join(__dirname, "..", "prisma", "dev.db")}`;
+}
+
 const { execSync } = require("child_process");
+const prismaBin = path.join(__dirname, "..", "node_modules", ".bin", "prisma");
 try {
-  execSync("npx prisma migrate deploy", { stdio: "inherit" });
-  execSync("node prisma/seed.js", { stdio: "inherit" });
+  execSync(`"${prismaBin}" migrate deploy`, { stdio: "inherit", cwd: path.join(__dirname, "..") });
+  execSync("node prisma/seed.js", { stdio: "inherit", cwd: path.join(__dirname, "..") });
+  console.log("✓ DB pronto");
 } catch (e) {
   console.error("Setup error:", e.message);
 }
 
 const express = require("express");
 const cors = require("cors");
-const path = require("path");
 
 const authRoutes = require("./routes/auth");
 const blogRoutes = require("./routes/blog");
