@@ -1,3 +1,11 @@
+const { execSync } = require("child_process");
+try {
+  execSync("npx prisma migrate deploy", { stdio: "inherit" });
+  execSync("node prisma/seed.js", { stdio: "inherit" });
+} catch (e) {
+  console.error("Setup error:", e.message);
+}
+
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
