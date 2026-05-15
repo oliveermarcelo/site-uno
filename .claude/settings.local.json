@@ -20,7 +20,9 @@
       "Bash(Select-Object Name)",
       "Bash(python3 -)",
       "Bash(Get-Content \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\admin\\\\index.html\" -TotalCount 200)",
-      "Bash(Get-Date -Format \"yyyyMMddHHmmss\")"
+      "Bash(Get-Date -Format \"yyyyMMddHHmmss\")",
+      "Bash(node -e \"const s = require\\('./src/server.js'\\)\")",
+      "Bash(node scripts/build.js)"
     ]
   }
 }

@@ -638,7 +638,7 @@ const IntegrationsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"" };
+  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"", notes:"" };
   const [form, setForm] = useState(blank);
   const cats = ["CRM & Vendas","E-commerce","Marketplaces","Logística","Financeiro","Fiscal","Contábil","Atendimento","Serviços","PDV","Outros"];
 
@@ -646,7 +646,7 @@ const IntegrationsSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||""}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||"",notes:row.notes||""}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -783,6 +783,10 @@ const IntegrationsSection = () => {
             <Field label="">
               <Textarea value={form.longDescription} onChange={e=>setForm({...form,longDescription:e.target.value})} rows={6} placeholder="<p>Conteúdo completo da página…</p>" style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12}}/>
             </Field>
+            <Div label="Observações"/>
+            <Field label="">
+              <Textarea value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})} rows={3} placeholder="Notas internas sobre esta integração…"/>
+            </Field>
           </div>
           <div style={{padding:"16px 22px",borderTop:`1px solid ${C.gray100}`,display:"flex",gap:8,position:"sticky",bottom:0,background:C.white}}>
             <Btn onClick={save} disabled={saving} size="lg" style={{flex:1,justifyContent:"center"}}>
@@ -805,7 +809,7 @@ const PluginsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", module:"", icon:"", videoUrl:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"" };
+  const blank = { name:"", description:"", module:"", icon:"", videoUrl:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"", notes:"" };
   const [form, setForm] = useState(blank);
   const modules = ["Comercial","Financeiro","Estoque","Produção","Fiscal","Logística","CRM","BI","Serviços","Administrativo","Manutenção","Qualidade","Projetos","Aplicativos","Outros"];
 
@@ -813,7 +817,7 @@ const PluginsSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||""}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||"",notes:row.notes||""}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -945,6 +949,10 @@ const PluginsSection = () => {
             <Div label="Descrição Completa (HTML)"/>
             <Field label="">
               <Textarea value={form.longDescription} onChange={e=>setForm({...form,longDescription:e.target.value})} rows={6} placeholder="<p>Conteúdo completo da página…</p>" style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12}}/>
+            </Field>
+            <Div label="Observações"/>
+            <Field label="">
+              <Textarea value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})} rows={3} placeholder="Notas internas sobre este plugin…"/>
             </Field>
           </div>
           <div style={{padding:"16px 22px",borderTop:`1px solid ${C.gray100}`,display:"flex",gap:8,position:"sticky",bottom:0,background:C.white}}>

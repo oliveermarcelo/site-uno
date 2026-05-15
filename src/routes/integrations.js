@@ -7,7 +7,7 @@ const prisma = new PrismaClient();
 
 const DETAIL_FIELDS = [
   "longDescription", "benefits", "features", "useCases",
-  "coverImage", "metaDescription", "ctaText", "ctaUrl",
+  "coverImage", "metaDescription", "ctaText", "ctaUrl", "notes",
 ];
 
 function parseJson(str) {
@@ -72,13 +72,13 @@ router.get("/admin/all", auth, async (req, res) => {
 router.post("/admin", auth, async (req, res) => {
   try {
     const { name, description, category, icon, website, videoUrl, active, featured, sortOrder,
-            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl } = req.body;
+            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes } = req.body;
     const slug = slugify(name, { lower: true, strict: true });
     const item = await prisma.integration.create({
       data: {
         name, slug, description, category, icon, website, videoUrl,
         active: active ?? true, featured: featured ?? false, sortOrder: sortOrder ?? 0,
-        longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl,
+        longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes,
       },
     });
     res.status(201).json(item);
@@ -90,10 +90,10 @@ router.post("/admin", auth, async (req, res) => {
 router.put("/admin/:id", auth, async (req, res) => {
   try {
     const { name, description, category, icon, website, videoUrl, active, featured, sortOrder,
-            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl } = req.body;
+            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes } = req.body;
     const data = {
       name, description, category, icon, website, videoUrl, active, featured, sortOrder,
-      longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl,
+      longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes,
     };
     if (name) data.slug = slugify(name, { lower: true, strict: true });
     const item = await prisma.integration.update({ where: { id: parseInt(req.params.id) }, data });
