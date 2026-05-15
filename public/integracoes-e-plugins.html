@@ -429,8 +429,13 @@ const LogoAvatar = ({item, size=48, radius=14}) => {
       </div>;
 };
 
+/* ══ SLUG HELPER ══ */
+const toSlug = (name) => (name||"").toLowerCase()
+  .normalize("NFD").replace(/[̀-ͯ]/g,"")
+  .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+
 /* ══ INTEGRATION CARD ══ */
-const IntCard = ({item, onOpen}) => (
+const IntCard = ({item}) => (
   <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
@@ -454,18 +459,18 @@ const IntCard = ({item, onOpen}) => (
           <Globe size={12}/>Visitar site<ArrowUpRight size={11}/>
         </a>
       ):<span/>}
-      <button onClick={()=>onOpen&&onOpen(item)}
-        style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 11px",cursor:"pointer",transition:"all .15s"}}
+      <a href={"/integracoes/"+(item.slug||toSlug(item.name))}
+        style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 11px",cursor:"pointer",transition:"all .15s",textDecoration:"none"}}
         onMouseEnter={e=>{e.currentTarget.style.background=C.orange;e.currentTarget.style.color=C.white;e.currentTarget.style.borderColor=C.orange;}}
         onMouseLeave={e=>{e.currentTarget.style.background=C.orangeSoft;e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor=C.orangeBorder;}}>
         Saiba mais <ArrowRight size={11}/>
-      </button>
+      </a>
     </div>
   </div>
 );
 
 /* ══ PLUGIN CARD ══ */
-const PlCard = ({item, onOpen}) => (
+const PlCard = ({item}) => (
   <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
@@ -488,12 +493,12 @@ const PlCard = ({item, onOpen}) => (
     </div>
     <p style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.6,flex:1}}>{item.description}</p>
     <div style={{display:"flex",justifyContent:"flex-end"}}>
-      <button onClick={()=>onOpen&&onOpen(item)}
-        style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 11px",cursor:"pointer",transition:"all .15s"}}
+      <a href={"/plugins/"+(item.slug||toSlug(item.name))}
+        style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 11px",cursor:"pointer",transition:"all .15s",textDecoration:"none"}}
         onMouseEnter={e=>{e.currentTarget.style.background=C.orange;e.currentTarget.style.color=C.white;e.currentTarget.style.borderColor=C.orange;}}
         onMouseLeave={e=>{e.currentTarget.style.background=C.orangeSoft;e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor=C.orangeBorder;}}>
         Saiba mais <ArrowRight size={11}/>
-      </button>
+      </a>
     </div>
   </div>
 );
@@ -1005,7 +1010,7 @@ function App() {
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredInts.map((item,i)=>(
                         <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
-                          <IntCard item={item} onOpen={setSelectedItem}/>
+                          <IntCard item={item}/>
                         </div>
                       ))}
                     </div>
@@ -1016,7 +1021,7 @@ function App() {
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredPls.map((item,i)=>(
                         <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
-                          <PlCard item={item} onOpen={setSelectedItem}/>
+                          <PlCard item={item}/>
                         </div>
                       ))}
                     </div>

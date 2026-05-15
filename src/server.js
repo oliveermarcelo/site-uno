@@ -1,24 +1,42 @@
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { execSync } = require("child_process");
 
 const rootDir = path.resolve(__dirname, "..");
-process.env.DATABASE_URL = `file:${path.resolve(rootDir, "prisma", "dev.db")}`;
+const dbPath = path.resolve(rootDir, "prisma", "dev.db");
+process.env.DATABASE_URL = `file:${dbPath}`;
 
 const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "index.js");
+const seedScript = path.resolve(rootDir, "prisma", "seed.js");
+const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-function runNode(args) {
-  const r = spawnSync(process.execPath, args, { stdio: "inherit", cwd: rootDir, env: process.env });
-  return r.status === 0;
+console.log(`\n⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
+
+let migrated = false;
+try {
+  execSync(`node "${prismaEntry}" migrate deploy`, opts);
+  console.log("✓ migrate deploy OK");
+  migrated = true;
+} catch (e1) {
+  console.warn("⚠️  migrate deploy falhou, tentando db push...");
+  try {
+    execSync(`node "${prismaEntry}" db push --skip-generate --accept-data-loss`, opts);
+    console.log("✓ db push OK");
+    migrated = true;
+  } catch (e2) {
+    console.error("❌ db push também falhou:", e2.message);
+  }
 }
 
-const ok = runNode([prismaEntry, "migrate", "deploy"])
-        || runNode([prismaEntry, "db", "push", "--skip-generate"]);
-
-if (ok) {
-  runNode([path.resolve(rootDir, "prisma", "seed.js")]);
-  console.log("✓ DB pronto");
+if (migrated) {
+  try {
+    execSync(`node "${seedScript}"`, opts);
+    console.log("✓ Seed OK");
+  } catch (e) {
+    console.warn("⚠️  Seed falhou (pode ser normal se dados já existem):", e.message);
+  }
+  console.log("✓ DB pronto\n");
 } else {
-  console.error("❌ Falha ao configurar banco — verifique os logs");
+  console.error("❌ Falha ao configurar banco — a aplicação pode não funcionar corretamente\n");
 }
 
 const express = require("express");
@@ -87,6 +105,15 @@ htmlPages.forEach(page => {
   app.get(`/${page}`,      (_, res) => res.sendFile(file()));
   app.get(`/${page}.html`, (_, res) => res.sendFile(file()));
 });
+
+// Detail pages — served by slug, template fetches data via API
+const detailTemplate = (name) => {
+  const dist = path.join(distDir, `${name}.html`);
+  const src  = path.join(srcDir,  `${name}.html`);
+  return fs.existsSync(dist) ? dist : src;
+};
+app.get("/integracoes/:slug", (_, res) => res.sendFile(detailTemplate("integracao-detalhe")));
+app.get("/plugins/:slug",     (_, res) => res.sendFile(detailTemplate("plugin-detalhe")));
 
 // Fallback — home page for everything else
 app.get("*", (req, res) => {

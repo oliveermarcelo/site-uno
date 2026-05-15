@@ -5,16 +5,33 @@ const { auth } = require("../middleware/auth");
 
 const prisma = new PrismaClient();
 
-// GET /api/integrations — public
+const DETAIL_FIELDS = [
+  "longDescription", "benefits", "features", "useCases",
+  "coverImage", "metaDescription", "ctaText", "ctaUrl",
+];
+
+function parseJson(str) {
+  try { return JSON.parse(str || "[]"); } catch { return []; }
+}
+
+function enrichItem(item) {
+  return {
+    ...item,
+    benefits: parseJson(item.benefits),
+    features: parseJson(item.features),
+    useCases: parseJson(item.useCases),
+  };
+}
+
+// GET /api/integrations — public list
 router.get("/", async (req, res) => {
   try {
     const { category, featured } = req.query;
     const where = { active: true };
     if (category) where.category = category;
     if (featured === "true") where.featured = true;
-
     const items = await prisma.integration.findMany({ where, orderBy: { sortOrder: "asc" } });
-    res.json(items);
+    res.json(items.map(enrichItem));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -25,6 +42,17 @@ router.get("/categories", async (req, res) => {
   try {
     const items = await prisma.integration.findMany({ where: { active: true }, select: { category: true }, distinct: ["category"] });
     res.json(items.map(i => i.category));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/integrations/:slug — public single
+router.get("/:slug", async (req, res) => {
+  try {
+    const item = await prisma.integration.findUnique({ where: { slug: req.params.slug } });
+    if (!item || !item.active) return res.status(404).json({ error: "Integração não encontrada" });
+    res.json(enrichItem(item));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -43,10 +71,15 @@ router.get("/admin/all", auth, async (req, res) => {
 
 router.post("/admin", auth, async (req, res) => {
   try {
-    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder } = req.body;
+    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder,
+            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl } = req.body;
     const slug = slugify(name, { lower: true, strict: true });
     const item = await prisma.integration.create({
-      data: { name, slug, description, category, icon, website, videoUrl, active: active ?? true, featured: featured ?? false, sortOrder: sortOrder ?? 0 },
+      data: {
+        name, slug, description, category, icon, website, videoUrl,
+        active: active ?? true, featured: featured ?? false, sortOrder: sortOrder ?? 0,
+        longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl,
+      },
     });
     res.status(201).json(item);
   } catch (err) {
@@ -56,10 +89,13 @@ router.post("/admin", auth, async (req, res) => {
 
 router.put("/admin/:id", auth, async (req, res) => {
   try {
-    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder } = req.body;
-    const data = { name, description, category, icon, website, videoUrl, active, featured, sortOrder };
+    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder,
+            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl } = req.body;
+    const data = {
+      name, description, category, icon, website, videoUrl, active, featured, sortOrder,
+      longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl,
+    };
     if (name) data.slug = slugify(name, { lower: true, strict: true });
-
     const item = await prisma.integration.update({ where: { id: parseInt(req.params.id) }, data });
     res.json(item);
   } catch (err) {

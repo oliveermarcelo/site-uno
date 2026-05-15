@@ -580,6 +580,56 @@ const BlogSection = () => {
 };
 
 /* ════════════════════════════════════════
+   SHARED: List editors for detail fields
+════════════════════════════════════════ */
+const JsonListEditor = ({value, onChange, placeholder=""}) => {
+  const items = (() => { try { return JSON.parse(value||"[]"); } catch { return []; } })();
+  const upd = arr => onChange(JSON.stringify(arr));
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:6}}>
+      {items.map((it,i)=>(
+        <div key={i} style={{display:"flex",gap:6,alignItems:"center"}}>
+          <input value={it} onChange={e=>{const a=[...items];a[i]=e.target.value;upd(a);}} placeholder={placeholder}
+            style={{flex:1,padding:"8px 11px",border:`1px solid ${C.gray200}`,borderRadius:8,fontSize:13,fontFamily:"'Inter',sans-serif",outline:"none",background:"#fff"}}/>
+          <button onClick={()=>upd(items.filter((_,j)=>j!==i))}
+            style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,fontSize:18,lineHeight:1,padding:"0 4px",transition:"color .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.color=C.red} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}>×</button>
+        </div>
+      ))}
+      <button onClick={()=>upd([...items,""])}
+        style={{alignSelf:"flex-start",fontSize:12,fontWeight:600,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 12px",cursor:"pointer",transition:"all .15s"}}>
+        + Adicionar item
+      </button>
+    </div>
+  );
+};
+
+const JsonFeaturesEditor = ({value, onChange}) => {
+  const items = (() => { try { return JSON.parse(value||"[]"); } catch { return []; } })();
+  const upd = arr => onChange(JSON.stringify(arr));
+  const inpStyle = {padding:"7px 10px",border:`1px solid ${C.gray200}`,borderRadius:7,fontSize:12.5,fontFamily:"'Inter',sans-serif",outline:"none",background:"#fff",width:"100%",boxSizing:"border-box"};
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+      {items.map((it,i)=>(
+        <div key={i} style={{background:C.gray50,borderRadius:10,padding:"10px 12px",display:"flex",flexDirection:"column",gap:6,border:`1px solid ${C.gray100}`}}>
+          <input value={it.title||""} onChange={e=>{const a=[...items];a[i]={...a[i],title:e.target.value};upd(a);}} placeholder="Título da funcionalidade" style={inpStyle}/>
+          <textarea value={it.description||""} onChange={e=>{const a=[...items];a[i]={...a[i],description:e.target.value};upd(a);}} placeholder="Descrição…" rows={2}
+            style={{...inpStyle,resize:"vertical"}}/>
+          <button onClick={()=>upd(items.filter((_,j)=>j!==i))}
+            style={{alignSelf:"flex-end",fontSize:11,fontWeight:600,color:C.red,background:"none",border:"none",cursor:"pointer",padding:"2px 6px"}}>
+            Remover
+          </button>
+        </div>
+      ))}
+      <button onClick={()=>upd([...items,{title:"",description:""}])}
+        style={{alignSelf:"flex-start",fontSize:12,fontWeight:600,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:7,padding:"5px 12px",cursor:"pointer",transition:"all .15s"}}>
+        + Adicionar funcionalidade
+      </button>
+    </div>
+  );
+};
+
+/* ════════════════════════════════════════
    INTEGRAÇÕES
 ════════════════════════════════════════ */
 const IntegrationsSection = () => {
@@ -588,15 +638,15 @@ const IntegrationsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0 };
+  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"" };
   const [form, setForm] = useState(blank);
-  const cats = ["Marketplace","E-commerce","Logística","Financeiro","Fiscal","CRM","ERP","Outros"];
+  const cats = ["CRM & Vendas","E-commerce","Marketplaces","Logística","Financeiro","Fiscal","Contábil","Atendimento","Serviços","PDV","Outros"];
 
   const load = async () => { const d = await api("/integrations/admin/all"); setItems(d||[]); };
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||""}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -697,6 +747,42 @@ const IntegrationsSection = () => {
             <Div label="Visibilidade"/>
             <Toggle checked={form.active} onChange={v=>setForm({...form,active:v})} label={form.active?"Ativa — visível no site":"Inativa — oculta"}/>
             <Toggle checked={form.featured} onChange={v=>setForm({...form,featured:v})} label="Destaque — aparece em primeiro"/>
+            <Div label="Página de Detalhe"/>
+            {panel&&panel!=="new"&&(
+              <div style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",background:C.gray50,borderRadius:8,border:`1px solid ${C.gray100}`}}>
+                <span style={{fontSize:12,color:C.gray500,flex:1}}>URL: <strong>/integracoes/{(panel.slug||"")}</strong></span>
+                <a href={"/integracoes/"+(panel.slug||"")} target="_blank" rel="noopener noreferrer" style={{fontSize:12,color:C.orange,textDecoration:"none",fontWeight:600}}>Ver página →</a>
+              </div>
+            )}
+            <Field label="Imagem de Capa (hero)">
+              <ImageUpload value={form.coverImage} onChange={v=>setForm({...form,coverImage:v})} label="" hint="Recomendado 1440×600px" aspect="wide"/>
+            </Field>
+            <Field label="Meta Descrição (SEO)">
+              <Inp value={form.metaDescription} onChange={e=>setForm({...form,metaDescription:e.target.value})} placeholder="Descrição para mecanismos de busca (150 chars)"/>
+            </Field>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+              <Field label="Texto do CTA">
+                <Inp value={form.ctaText} onChange={e=>setForm({...form,ctaText:e.target.value})} placeholder="Ex: Solicitar Demo"/>
+              </Field>
+              <Field label="URL do CTA">
+                <Inp value={form.ctaUrl} onChange={e=>setForm({...form,ctaUrl:e.target.value})} placeholder="/#contato"/>
+              </Field>
+            </div>
+            <Div label="Benefícios"/>
+            <JsonListEditor
+              value={form.benefits} onChange={v=>setForm({...form,benefits:v})}
+              placeholder="Ex: Sincronização em tempo real"/>
+            <Div label="Funcionalidades"/>
+            <JsonFeaturesEditor
+              value={form.features} onChange={v=>setForm({...form,features:v})}/>
+            <Div label="Casos de Uso"/>
+            <JsonListEditor
+              value={form.useCases} onChange={v=>setForm({...form,useCases:v})}
+              placeholder="Ex: Gestão de pedidos multicanal"/>
+            <Div label="Descrição Completa (HTML)"/>
+            <Field label="">
+              <Textarea value={form.longDescription} onChange={e=>setForm({...form,longDescription:e.target.value})} rows={6} placeholder="<p>Conteúdo completo da página…</p>" style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12}}/>
+            </Field>
           </div>
           <div style={{padding:"16px 22px",borderTop:`1px solid ${C.gray100}`,display:"flex",gap:8,position:"sticky",bottom:0,background:C.white}}>
             <Btn onClick={save} disabled={saving} size="lg" style={{flex:1,justifyContent:"center"}}>
@@ -719,15 +805,15 @@ const PluginsSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", module:"", icon:"", videoUrl:"", active:true, featured:false, sortOrder:0 };
+  const blank = { name:"", description:"", module:"", icon:"", videoUrl:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"" };
   const [form, setForm] = useState(blank);
-  const modules = ["Comercial","Financeiro","Estoque","Produção","Fiscal","Logística","CRM","Relatórios","Outros"];
+  const modules = ["Comercial","Financeiro","Estoque","Produção","Fiscal","Logística","CRM","BI","Serviços","Administrativo","Manutenção","Qualidade","Projetos","Aplicativos","Outros"];
 
   const load = async () => { const d = await api("/plugins/admin/all"); setItems(d||[]); };
   useEffect(()=>{ load(); },[]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||""}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -824,6 +910,42 @@ const PluginsSection = () => {
             <Div label="Visibilidade"/>
             <Toggle checked={form.active} onChange={v=>setForm({...form,active:v})} label={form.active?"Ativo — visível no site":"Inativo — oculto"}/>
             <Toggle checked={form.featured} onChange={v=>setForm({...form,featured:v})} label="Destaque — aparece em primeiro"/>
+            <Div label="Página de Detalhe"/>
+            {panel&&panel!=="new"&&(
+              <div style={{display:"flex",alignItems:"center",gap:8,padding:"8px 12px",background:C.gray50,borderRadius:8,border:`1px solid ${C.gray100}`}}>
+                <span style={{fontSize:12,color:C.gray500,flex:1}}>URL: <strong>/plugins/{(panel.slug||"")}</strong></span>
+                <a href={"/plugins/"+(panel.slug||"")} target="_blank" rel="noopener noreferrer" style={{fontSize:12,color:C.orange,textDecoration:"none",fontWeight:600}}>Ver página →</a>
+              </div>
+            )}
+            <Field label="Imagem de Capa (hero)">
+              <ImageUpload value={form.coverImage} onChange={v=>setForm({...form,coverImage:v})} label="" hint="Recomendado 1440×600px" aspect="wide"/>
+            </Field>
+            <Field label="Meta Descrição (SEO)">
+              <Inp value={form.metaDescription} onChange={e=>setForm({...form,metaDescription:e.target.value})} placeholder="Descrição para mecanismos de busca (150 chars)"/>
+            </Field>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+              <Field label="Texto do CTA">
+                <Inp value={form.ctaText} onChange={e=>setForm({...form,ctaText:e.target.value})} placeholder="Ex: Solicitar Demo"/>
+              </Field>
+              <Field label="URL do CTA">
+                <Inp value={form.ctaUrl} onChange={e=>setForm({...form,ctaUrl:e.target.value})} placeholder="/#contato"/>
+              </Field>
+            </div>
+            <Div label="Benefícios"/>
+            <JsonListEditor
+              value={form.benefits} onChange={v=>setForm({...form,benefits:v})}
+              placeholder="Ex: Redução de horas manuais"/>
+            <Div label="Funcionalidades"/>
+            <JsonFeaturesEditor
+              value={form.features} onChange={v=>setForm({...form,features:v})}/>
+            <Div label="Casos de Uso"/>
+            <JsonListEditor
+              value={form.useCases} onChange={v=>setForm({...form,useCases:v})}
+              placeholder="Ex: Empresas com múltiplas filiais"/>
+            <Div label="Descrição Completa (HTML)"/>
+            <Field label="">
+              <Textarea value={form.longDescription} onChange={e=>setForm({...form,longDescription:e.target.value})} rows={6} placeholder="<p>Conteúdo completo da página…</p>" style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12}}/>
+            </Field>
           </div>
           <div style={{padding:"16px 22px",borderTop:`1px solid ${C.gray100}`,display:"flex",gap:8,position:"sticky",bottom:0,background:C.white}}>
             <Btn onClick={save} disabled={saving} size="lg" style={{flex:1,justifyContent:"center"}}>

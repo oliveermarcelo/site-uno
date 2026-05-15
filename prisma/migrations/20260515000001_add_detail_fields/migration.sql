@@ -1,0 +1,19 @@
+-- AlterTable Integration: add detail page fields
+ALTER TABLE "Integration" ADD COLUMN "longDescription" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "benefits" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "features" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "useCases" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "coverImage" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "metaDescription" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "ctaText" TEXT;
+ALTER TABLE "Integration" ADD COLUMN "ctaUrl" TEXT;
+
+-- AlterTable Plugin: add detail page fields
+ALTER TABLE "Plugin" ADD COLUMN "longDescription" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "benefits" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "features" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "useCases" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "coverImage" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "metaDescription" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "ctaText" TEXT;
+ALTER TABLE "Plugin" ADD COLUMN "ctaUrl" TEXT;

@@ -18,7 +18,9 @@
       "Bash(Select-Object Name, FullName)",
       "Bash(Get-ChildItem \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\" -ErrorAction SilentlyContinue)",
       "Bash(Select-Object Name)",
-      "Bash(python3 -)"
+      "Bash(python3 -)",
+      "Bash(Get-Content \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\admin\\\\index.html\" -TotalCount 200)",
+      "Bash(Get-Date -Format \"yyyyMMddHHmmss\")"
     ]
   }
 }

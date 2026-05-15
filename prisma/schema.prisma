@@ -31,34 +31,50 @@ model BlogPost {
 }
 
 model Integration {
-  id          Int      @id @default(autoincrement())
-  name        String
-  slug        String   @unique
-  description String
-  category    String
-  icon        String?
-  website     String?
-  videoUrl    String?
-  active      Boolean  @default(true)
-  featured    Boolean  @default(false)
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id              Int      @id @default(autoincrement())
+  name            String
+  slug            String   @unique
+  description     String
+  category        String
+  icon            String?
+  website         String?
+  videoUrl        String?
+  active          Boolean  @default(true)
+  featured        Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  longDescription String?
+  benefits        String?
+  features        String?
+  useCases        String?
+  coverImage      String?
+  metaDescription String?
+  ctaText         String?
+  ctaUrl          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 model Plugin {
-  id          Int      @id @default(autoincrement())
-  name        String
-  slug        String   @unique
-  description String
-  module      String
-  icon        String?
-  videoUrl    String?
-  active      Boolean  @default(true)
-  featured    Boolean  @default(false)
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id              Int      @id @default(autoincrement())
+  name            String
+  slug            String   @unique
+  description     String
+  module          String
+  icon            String?
+  videoUrl        String?
+  active          Boolean  @default(true)
+  featured        Boolean  @default(false)
+  sortOrder       Int      @default(0)
+  longDescription String?
+  benefits        String?
+  features        String?
+  useCases        String?
+  coverImage      String?
+  metaDescription String?
+  ctaText         String?
+  ctaUrl          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 model Lead {
