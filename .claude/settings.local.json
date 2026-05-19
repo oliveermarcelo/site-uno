@@ -22,7 +22,22 @@
       "Bash(Get-Content \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\admin\\\\index.html\" -TotalCount 200)",
       "Bash(Get-Date -Format \"yyyyMMddHHmmss\")",
       "Bash(node -e \"const s = require\\('./src/server.js'\\)\")",
-      "Bash(node scripts/build.js)"
+      "Bash(node scripts/build.js)",
+      "Bash(dir \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\")",
+      "Bash(dir \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\src\")",
+      "Bash(dir \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\admin\")",
+      "Bash(dir \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\uploads\")",
+      "Bash(dir \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\dist\\\\public\")",
+      "PowerShell(Copy-Item \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\public\\\\index.html\" \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\dist\\\\public\\\\index.html\" -Force)",
+      "Bash(Select-String -Pattern \"unia\")",
+      "PowerShell(Get-ChildItem \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\uploads\" | Where-Object { $_.Name -match \"unia\" })",
+      "PowerShell(Get-ChildItem \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\uploads\" | Where-Object { $_.Name -match \"jornada\" })",
+      "PowerShell(Get-ChildItem \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\uploads\" | Where-Object { $_.Name -match \"unia-bg\" })",
+      "Bash(Get-ChildItem -Recurse \"f:\\\\Projetos\\\\UNO 2.0\\\\uno-erp-project\\\\uno-erp-project\\\\public\\\\uploads\")",
+      "Bash(Select-Object FullName, Name)",
+      "Bash(python3 -c ' *)",
+      "Bash(identify \"/f/Projetos/UNO 2.0/uno-erp-project/uno-erp-project/uploads/mockup-pc-e-mobile-uno.png\")",
+      "Bash(exiftool \"/f/Projetos/UNO 2.0/uno-erp-project/uno-erp-project/uploads/mockup-pc-e-mobile-uno.png\")"
     ]
   }
 }
