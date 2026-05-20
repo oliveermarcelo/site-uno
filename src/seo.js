@@ -145,10 +145,13 @@ function buildMeta({ title, description, url, type, image, published, modified, 
 // ── Lê um template HTML e injeta as meta tags ────────────────────────────
 function injectMeta(templatePath, metaBlock) {
   const html = fs.readFileSync(templatePath, "utf8");
-  // Substitui o placeholder E o <title> genérico que veio antes
-  return html
-    .replace(/<title>[^<]*<\/title>/, "") // remove title genérico
-    .replace("<!-- SSO_META_PLACEHOLDER -->", metaBlock);
+  // Remove title genérico (o metaBlock já inclui o <title> correto)
+  const stripped = html.replace(/<title>[^<]*<\/title>/, "");
+  // Tenta substituir o placeholder; se não existir, injeta depois de <head>
+  if (stripped.includes("<!-- SSO_META_PLACEHOLDER -->")) {
+    return stripped.replace("<!-- SSO_META_PLACEHOLDER -->", metaBlock);
+  }
+  return stripped.replace("<head>", "<head>\n" + metaBlock);
 }
 
 module.exports = { blogListMeta, blogPostMeta, injectMeta };
