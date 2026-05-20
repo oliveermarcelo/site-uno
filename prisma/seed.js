@@ -1,6 +1,8 @@
 const { PrismaClient } = require("@prisma/client");
 const bcrypt = require("bcryptjs");
 const slugify = require("slugify");
+const fs = require("fs");
+const path = require("path");
 
 const prisma = new PrismaClient();
 const sl = (n) => slugify(n, { lower: true, strict: true });
@@ -14,14 +16,16 @@ async function main() {
     create: { name: "Administrador", email: "marcelo.oliveira@unosolucoes.com.br", password: hash, role: "admin" },
   });
 
-  // Blog posts
-  const posts = [
-    { title: "Como a Inteligência Artificial está transformando a gestão de PMEs", slug: "ia-transformando-gestao-pmes", excerpt: "Descubra como empresas brasileiras estão usando IA preditiva para antecipar demanda e reduzir custos operacionais.", content: "<p>A inteligência artificial deixou de ser uma promessa futurista para se tornar uma ferramenta essencial na gestão empresarial...</p>", tag: "IA", published: true },
-    { title: "5 sinais de que sua empresa precisa de um ERP especializado", slug: "5-sinais-empresa-precisa-erp", excerpt: "Planilhas, retrabalho e falta de visibilidade são sintomas. Veja como um ERP resolve cada um deles.", content: "<p>Se sua empresa ainda depende de planilhas para controlar estoque, finanças ou vendas, é hora de repensar...</p>", tag: "Gestão", published: true },
-    { title: "PCP na prática: como planejar a produção com eficiência", slug: "pcp-planejamento-producao-eficiencia", excerpt: "Do MRP ao controle de ordens de produção — como a indústria pode reduzir perdas e aumentar a produtividade.", content: "<p>O Planejamento e Controle de Produção (PCP) é o coração da operação industrial...</p>", tag: "Indústria", published: true },
-  ];
+  // Blog posts — carregados do JSON gerado pelo export-blog-seed.js
+  const blogJsonPath = path.join(__dirname, "blog-posts.json");
+  const posts = fs.existsSync(blogJsonPath) ? JSON.parse(fs.readFileSync(blogJsonPath, "utf8")) : [];
+  console.log(`  → Importando ${posts.length} posts de blog...`);
   for (const post of posts) {
-    await prisma.blogPost.upsert({ where: { slug: post.slug }, update: {}, create: post });
+    await prisma.blogPost.upsert({
+      where: { slug: post.slug },
+      update: { title: post.title, excerpt: post.excerpt, content: post.content, tag: post.tag, coverImage: post.coverImage, published: post.published },
+      create: post,
+    });
   }
 
   // Integrations — all items from the public page seed
@@ -144,7 +148,7 @@ async function main() {
 
   console.log("✓ Seed concluído com sucesso!");
   console.log("  → Admin: marcelo.oliveira@unosolucoes.com.br / Mm22051100!");
-  console.log("  → 3 posts de blog");
+  console.log(`  → ${posts.length} posts de blog`);
   console.log(`  → ${integrations.length} integrações`);
   console.log(`  → ${plugins.length} plugins`);
 }
