@@ -11,6 +11,14 @@ const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
 console.log(`\n⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
+// Garante que o Prisma Client está gerado antes de usar
+try {
+  execSync(`node "${prismaEntry}" generate`, opts);
+  console.log("✓ prisma generate OK");
+} catch (e) {
+  console.warn("⚠️  prisma generate falhou:", e.message);
+}
+
 let migrated = false;
 try {
   execSync(`node "${prismaEntry}" migrate deploy`, opts);
