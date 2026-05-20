@@ -410,8 +410,8 @@ const Dashboard = ({ counts }) => {
             ? <Empty icon={<IcBlog size={24}/>} title="Nenhum post" sub="Crie seu primeiro artigo"/>
             : recentPosts.map((p,i)=>(
               <div key={i} style={{display:"flex",alignItems:"center",gap:12,padding:"12px 20px",borderBottom:i<recentPosts.length-1?`1px solid ${C.gray50}`:"none"}}>
-                {p.imageUrl
-                  ? <img src={p.imageUrl} style={{width:40,height:40,borderRadius:8,objectFit:"cover",flexShrink:0}} alt=""/>
+                {p.coverImage
+                  ? <img src={p.coverImage} style={{width:40,height:40,borderRadius:8,objectFit:"cover",flexShrink:0}} alt=""/>
                   : <div style={{width:40,height:40,borderRadius:8,background:C.gray100,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><IcImage size={16} color={C.gray300}/></div>
                 }
                 <div style={{flex:1,minWidth:0}}>
@@ -456,14 +456,14 @@ const BlogSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null); // null | "new" | row
   const [saving, setSaving] = useState(false);
-  const blank = { title:"", slug:"", excerpt:"", content:"", tag:"", imageUrl:"", published:false };
+  const blank = { title:"", slug:"", excerpt:"", content:"", tag:"", coverImage:"", published:false };
   const [form, setForm] = useState(blank);
 
   const load = async () => { const d = await api("/blog/admin/all"); setPosts(d||[]); };
   useEffect(()=>{ load(); },[]);
 
   const openNew = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({title:row.title,slug:row.slug||"",excerpt:row.excerpt||"",content:row.content||"",tag:row.tag||"",imageUrl:row.imageUrl||"",published:!!row.published}); setPanel(row); };
+  const openEdit = (row) => { setForm({title:row.title,slug:row.slug||"",excerpt:row.excerpt||"",content:row.content||"",tag:row.tag||"",coverImage:row.coverImage||"",published:!!row.published}); setPanel(row); };
   const close = () => setPanel(null);
 
   const autoSlug = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s-]/g,"").trim().replace(/\s+/g,"-");
@@ -471,7 +471,7 @@ const BlogSection = () => {
   const save = async () => {
     if (!form.title.trim()) { toast("Título é obrigatório","error"); return; }
     setSaving(true);
-    const payload = { ...form, slug: form.slug || autoSlug(form.title) };
+    const payload = { ...form, slug: form.slug || autoSlug(form.title), coverImage: form.coverImage || null };
     const isEdit = panel && panel !== "new";
     if (isEdit) await api(`/blog/admin/${panel.id}`, { method:"PUT", body:JSON.stringify(payload) });
     else await api("/blog/admin", { method:"POST", body:JSON.stringify(payload) });
@@ -506,8 +506,8 @@ const BlogSection = () => {
                 onMouseEnter={e=>e.currentTarget.style.background=C.gray50} onMouseLeave={e=>e.currentTarget.style.background="transparent"}
                 onClick={()=>openEdit(p)}>
                 {/* Thumb */}
-                {p.imageUrl
-                  ? <img src={p.imageUrl} alt="" style={{width:56,height:40,objectFit:"cover",borderRadius:8,flexShrink:0}}/>
+                {p.coverImage
+                  ? <img src={p.coverImage} alt="" style={{width:56,height:40,objectFit:"cover",borderRadius:8,flexShrink:0}}/>
                   : <div style={{width:56,height:40,borderRadius:8,background:C.gray100,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><IcImage size={16} color={C.gray300}/></div>
                 }
                 <div style={{flex:1,minWidth:0}}>
@@ -544,7 +544,7 @@ const BlogSection = () => {
           </div>
           <div style={{padding:"22px",flex:1,display:"flex",flexDirection:"column",gap:16}}>
             {/* Cover image */}
-            <ImageUpload value={form.imageUrl} onChange={v=>setForm({...form,imageUrl:v})} label="Imagem de Capa" hint="Recomendado 1200×630px · PNG, JPG, WebP"/>
+            <ImageUpload value={form.coverImage} onChange={v=>setForm({...form,coverImage:v})} label="Imagem de Capa" hint="Recomendado 1200×630px · PNG, JPG, WebP"/>
             <Div label="Conteúdo"/>
             <Field label="Título *">
               <Inp value={form.title} onChange={e=>setForm({...form,title:e.target.value,slug:autoSlug(e.target.value)})} placeholder="Digite o título do post"/>

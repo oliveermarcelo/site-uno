@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — UNO ERP</title>
+  <!-- SSO_META_PLACEHOLDER -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{background:#141414;color:#fff;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#1a1a1a}
+    ::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#FF5F00}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    .fade-up{animation:fadeUp .5s ease both}
+    .card-hover{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+    .card-hover:hover{transform:translateY(-6px);border-color:rgba(255,95,0,.35) !important;box-shadow:0 24px 60px rgba(0,0,0,.5) !important}
+    .tag-btn{transition:all .2s}
+    .tag-btn:hover,.tag-btn.active{background:rgba(255,95,0,.15) !important;border-color:rgba(255,95,0,.45) !important;color:#FF5F00 !important}
+    @media(max-width:768px){
+      .blog-grid{grid-template-columns:1fr !important}
+      .hero-pad{padding:80px 20px 48px !important}
+      .content-pad{padding:0 20px 80px !important}
+      .filter-row{flex-wrap:wrap !important;gap:8px !important}
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const C = {
+  orange:"#FF5F00", orangeHot:"#E85500",
+  dark:"#141414", dark2:"#1a1a1a",
+  white:"#fff",
+};
+
+const mkIc = (paths) => ({ size=16, color="currentColor" } = {}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}>{paths}</svg>
+);
+const ArrowRight = mkIc(<><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>);
+const ArrowLeft  = mkIc(<><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></>);
+const Search     = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></>);
+const ChevronDown= mkIc(<path d="m6 9 6 6 6-6"/>);
+
+const Logo = () => (
+  <img src="/uploads/logo-uni-28.png" height={48} style={{display:"block",objectFit:"contain"}} alt="UNO ERP" />
+);
+
+/* ── Nav ── */
+const Nav = () => {
+  const [sc, setSc] = useState(false);
+  useEffect(() => {
+    const fn = () => setSc(window.scrollY > 30);
+    window.addEventListener("scroll", fn);
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
+  return (
+    <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.96)":"rgba(20,20,20,0.7)",backdropFilter:"blur(16px)",borderBottom:"1px solid rgba(255,255,255,0.06)",transition:"all .3s"}}>
+      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <a href="/" style={{display:"flex",alignItems:"center",gap:12,textDecoration:"none"}}>
+          <Logo />
+        </a>
+        <div style={{display:"flex",alignItems:"center",gap:24}}>
+          <a href="/" style={{fontFamily:"'Inter',sans-serif",fontSize:13.5,color:"rgba(255,255,255,.6)",textDecoration:"none",transition:"color .2s"}}
+            onMouseEnter={e=>e.currentTarget.style.color="#fff"} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.6)"}>
+            ← Voltar ao site
+          </a>
+          <a href="#contato" style={{fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:700,color:"#fff",background:C.orange,padding:"9px 22px",borderRadius:8,textDecoration:"none",transition:"all .2s"}}
+            onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
+            Fale Conosco
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+/* ── Blog Card ── */
+const BlogCard = ({ post, index }) => {
+  const date = new Date(post.createdAt).toLocaleDateString("pt-BR", { day:"2-digit", month:"short", year:"numeric" });
+  return (
+    <a href={`/blog/${post.slug}`} style={{textDecoration:"none",display:"block"}}
+       className="card-hover fade-up"
+       style={{textDecoration:"none",display:"block",animationDelay:`${index*0.06}s`,borderRadius:20,border:"1px solid rgba(255,255,255,.07)",overflow:"hidden",background:"rgba(255,255,255,.025)"}}>
+      <div style={{height:180,background:post.coverImage?"none":"rgba(255,255,255,.02)",backgroundImage:post.coverImage?`url(${post.coverImage})`:"none",backgroundSize:"cover",backgroundPosition:"center",display:"flex",alignItems:"center",justifyContent:"center",borderBottom:"1px solid rgba(255,255,255,.05)",position:"relative"}}>
+        {!post.coverImage && (
+          <span style={{fontFamily:"'Inter',sans-serif",fontSize:56,fontWeight:900,color:"rgba(255,255,255,.04)",letterSpacing:-2}}>UNO</span>
+        )}
+        <div style={{position:"absolute",top:14,left:14}}>
+          <span style={{fontFamily:"'Inter',sans-serif",fontSize:10,fontWeight:700,color:C.orange,textTransform:"uppercase",letterSpacing:1.5,background:"rgba(20,20,20,.85)",border:"1px solid rgba(255,95,0,.3)",borderRadius:50,padding:"4px 11px",backdropFilter:"blur(8px)"}}>
+            {post.tag}
+          </span>
+        </div>
+      </div>
+      <div style={{padding:"20px 22px 24px"}}>
+        <p style={{fontFamily:"'Inter',sans-serif",fontSize:11.5,color:"rgba(255,255,255,.35)",marginBottom:10}}>{date}</p>
+        <h2 style={{fontFamily:"'Inter',sans-serif",fontSize:16.5,fontWeight:700,color:"#fff",margin:"0 0 10px",lineHeight:1.38,letterSpacing:-0.3}}>{post.title}</h2>
+        <p style={{fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.38)",lineHeight:1.65,margin:"0 0 18px",display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden"}}>
+          {post.excerpt}
+        </p>
+        <span style={{fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:600,color:C.orange,display:"inline-flex",alignItems:"center",gap:5}}>
+          Ler artigo <ArrowRight size={13} color={C.orange} />
+        </span>
+      </div>
+    </a>
+  );
+};
+
+/* ── App ── */
+const App = () => {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+  const [activeTag, setActiveTag] = useState("Todos");
+  const [page, setPage] = useState(1);
+  const PER_PAGE = 12;
+
+  useEffect(() => {
+    fetch("/api/blog")
+      .then(r => r.json())
+      .then(data => { setPosts(data); setLoading(false); })
+      .catch(() => setLoading(false));
+  }, []);
+
+  const tags = ["Todos", ...Array.from(new Set(posts.map(p => p.tag).filter(Boolean))).sort()];
+
+  const filtered = posts.filter(p => {
+    const matchTag = activeTag === "Todos" || p.tag === activeTag;
+    const q = search.toLowerCase();
+    const matchSearch = !q || p.title.toLowerCase().includes(q) || (p.excerpt||"").toLowerCase().includes(q);
+    return matchTag && matchSearch;
+  });
+
+  const totalPages = Math.ceil(filtered.length / PER_PAGE);
+  const paged = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  const handleTag = (t) => { setActiveTag(t); setPage(1); };
+  const handleSearch = (e) => { setSearch(e.target.value); setPage(1); };
+
+  return (
+    <>
+      <Nav />
+
+      {/* Hero */}
+      <section className="hero-pad" style={{padding:"120px 40px 56px",textAlign:"center",background:"linear-gradient(180deg,rgba(255,95,0,.04) 0%,transparent 100%)"}}>
+        <span style={{fontFamily:"'Inter',sans-serif",fontSize:11,fontWeight:700,letterSpacing:2.5,textTransform:"uppercase",color:C.orange,display:"block",marginBottom:16}}>Blog & Insights</span>
+        <h1 style={{fontFamily:"'Inter',sans-serif",fontWeight:900,fontSize:"clamp(32px,4vw,52px)",color:"#fff",margin:"0 0 16px",letterSpacing:-2,lineHeight:1.08}}>
+          O futuro da <span style={{color:C.orange}}>gestão inteligente</span>
+        </h1>
+        <p style={{fontFamily:"'Inter',sans-serif",fontSize:16,color:"rgba(255,255,255,.42)",maxWidth:480,margin:"0 auto 40px",lineHeight:1.72}}>
+          Conteúdos, tendências e boas práticas para ajudar na gestão da sua empresa.
+        </p>
+
+        {/* Search */}
+        <div style={{maxWidth:480,margin:"0 auto",position:"relative"}}>
+          <span style={{position:"absolute",left:16,top:"50%",transform:"translateY(-50%)",pointerEvents:"none"}}>
+            <Search size={16} color="rgba(255,255,255,.3)" />
+          </span>
+          <input value={search} onChange={handleSearch} placeholder="Buscar artigos..."
+            style={{width:"100%",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:12,padding:"13px 16px 13px 44px",fontFamily:"'Inter',sans-serif",fontSize:14,color:"#fff",outline:"none",transition:"border-color .2s"}}
+            onFocus={e=>e.target.style.borderColor="rgba(255,95,0,.5)"} onBlur={e=>e.target.style.borderColor="rgba(255,255,255,.1)"} />
+        </div>
+      </section>
+
+      {/* Filters */}
+      <div className="content-pad" style={{padding:"0 40px 80px",maxWidth:1240,margin:"0 auto"}}>
+        <div className="filter-row" style={{display:"flex",gap:10,marginBottom:40,overflowX:"auto",paddingBottom:4}}>
+          {tags.map(t => (
+            <button key={t} onClick={() => handleTag(t)} className={`tag-btn${activeTag===t?" active":""}`}
+              style={{fontFamily:"'Inter',sans-serif",fontSize:12.5,fontWeight:600,padding:"7px 16px",borderRadius:50,border:"1px solid rgba(255,255,255,.12)",background:activeTag===t?"rgba(255,95,0,.12)":"transparent",color:activeTag===t?C.orange:"rgba(255,255,255,.55)",cursor:"pointer",whiteSpace:"nowrap",transition:"all .2s",borderColor:activeTag===t?"rgba(255,95,0,.4)":"rgba(255,255,255,.12)"}}>
+              {t}
+            </button>
+          ))}
+        </div>
+
+        {/* Count */}
+        {!loading && (
+          <p style={{fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.35)",marginBottom:28}}>
+            {filtered.length} {filtered.length === 1 ? "artigo encontrado" : "artigos encontrados"}
+            {activeTag !== "Todos" && ` em "${activeTag}"`}
+            {search && ` para "${search}"`}
+          </p>
+        )}
+
+        {/* Grid */}
+        {loading ? (
+          <div style={{textAlign:"center",padding:"80px 0"}}>
+            <p style={{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.3)",fontSize:14}}>Carregando artigos...</p>
+          </div>
+        ) : paged.length === 0 ? (
+          <div style={{textAlign:"center",padding:"80px 0"}}>
+            <p style={{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.3)",fontSize:15}}>Nenhum artigo encontrado.</p>
+          </div>
+        ) : (
+          <div className="blog-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
+            {paged.map((p, i) => <BlogCard key={p.id} post={p} index={i} />)}
+          </div>
+        )}
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginTop:56}}>
+            <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page===1}
+              style={{display:"flex",alignItems:"center",gap:6,padding:"9px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.12)",background:"transparent",color:page===1?"rgba(255,255,255,.2)":"rgba(255,255,255,.7)",cursor:page===1?"default":"pointer",fontFamily:"'Inter',sans-serif",fontSize:13,transition:"all .2s"}}>
+              <ArrowLeft size={14} /> Anterior
+            </button>
+            {Array.from({length:totalPages},(_,i)=>i+1).filter(n => Math.abs(n-page)<=2 || n===1 || n===totalPages).reduce((acc,n,idx,arr)=>{
+              if(idx>0 && arr[idx-1]!==n-1) acc.push("...");
+              acc.push(n);
+              return acc;
+            },[]).map((n,i) =>
+              n==="..." ? (
+                <span key={`e${i}`} style={{color:"rgba(255,255,255,.25)",fontSize:13,padding:"0 4px"}}>…</span>
+              ) : (
+                <button key={n} onClick={()=>setPage(n)}
+                  style={{width:36,height:36,borderRadius:8,border:"1px solid",borderColor:page===n?C.orange:"rgba(255,255,255,.12)",background:page===n?"rgba(255,95,0,.15)":"transparent",color:page===n?C.orange:"rgba(255,255,255,.55)",cursor:"pointer",fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:page===n?700:400}}>
+                  {n}
+                </button>
+              )
+            )}
+            <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page===totalPages}
+              style={{display:"flex",alignItems:"center",gap:6,padding:"9px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.12)",background:"transparent",color:page===totalPages?"rgba(255,255,255,.2)":"rgba(255,255,255,.7)",cursor:page===totalPages?"default":"pointer",fontFamily:"'Inter',sans-serif",fontSize:13,transition:"all .2s"}}>
+              Próxima <ArrowRight size={14} />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Footer mini */}
+      <footer style={{borderTop:"1px solid rgba(255,255,255,.06)",padding:"24px 40px",textAlign:"center"}}>
+        <span style={{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.3)"}}>© 2025 UNO ERP · Todos os direitos reservados.</span>
+      </footer>
+    </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

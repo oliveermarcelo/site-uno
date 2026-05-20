@@ -41,14 +41,17 @@ if (migrated) {
 
 const express = require("express");
 const cors = require("cors");
+const { PrismaClient } = require("@prisma/client");
 
 const authRoutes = require("./routes/auth");
 const blogRoutes = require("./routes/blog");
 const integrationRoutes = require("./routes/integrations");
 const pluginRoutes = require("./routes/plugins");
 const leadRoutes = require("./routes/leads");
+const { blogListMeta, blogPostMeta, injectMeta } = require("./seo");
 
 const fs = require("fs");
+const prisma = new PrismaClient();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -114,6 +117,72 @@ const detailTemplate = (name) => {
 };
 app.get("/integracoes/:slug", (_, res) => res.sendFile(detailTemplate("integracao-detalhe")));
 app.get("/plugins/:slug",     (_, res) => res.sendFile(detailTemplate("plugin-detalhe")));
+
+// ── Blog pages — SSR meta tags ───────────────────────────────────────────
+const baseUrl = process.env.SITE_URL || "https://unoerp.com.br";
+
+app.get("/blog.html", (_, res) => res.redirect(301, "/blog"));
+
+app.get("/blog", (_, res) => {
+  try {
+    const tpl = detailTemplate("blog");
+    const meta = blogListMeta({ baseUrl });
+    res.send(injectMeta(tpl, meta));
+  } catch {
+    res.sendFile(detailTemplate("blog"));
+  }
+});
+
+app.get("/blog/:slug", async (req, res) => {
+  try {
+    const post = await prisma.blogPost.findUnique({ where: { slug: req.params.slug } });
+    const tpl  = detailTemplate("blog-post");
+    if (!post || !post.published) {
+      res.status(404).send(injectMeta(tpl, blogPostMeta({ title: "Post não encontrado", slug: req.params.slug, tag: "" }, { baseUrl })));
+      return;
+    }
+    const meta = blogPostMeta(post, { baseUrl });
+    res.send(injectMeta(tpl, meta));
+  } catch {
+    res.sendFile(detailTemplate("blog-post"));
+  }
+});
+
+// Sitemap dinâmico
+app.get("/sitemap.xml", async (_, res) => {
+  try {
+    const posts = await prisma.blogPost.findMany({
+      where: { published: true },
+      select: { slug: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    });
+    const staticUrls = [
+      { loc: baseUrl, priority: "1.0", changefreq: "weekly" },
+      { loc: `${baseUrl}/blog`, priority: "0.9", changefreq: "daily" },
+      { loc: `${baseUrl}/integracoes-e-plugins`, priority: "0.8", changefreq: "weekly" },
+      { loc: `${baseUrl}/planos`, priority: "0.8", changefreq: "monthly" },
+      { loc: `${baseUrl}/sistema-de-gestao`, priority: "0.8", changefreq: "monthly" },
+    ];
+    const postUrls = posts.map(p => ({
+      loc: `${baseUrl}/blog/${p.slug}`,
+      lastmod: new Date(p.updatedAt).toISOString().split("T")[0],
+      priority: "0.7",
+      changefreq: "monthly",
+    }));
+    const allUrls = [...staticUrls, ...postUrls];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allUrls.map(u => `  <url>
+    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join("\n")}
+</urlset>`;
+    res.header("Content-Type", "application/xml").send(xml);
+  } catch (err) {
+    res.status(500).send("Sitemap error");
+  }
+});
 
 // Fallback — home page for everything else
 app.get("*", (req, res) => {

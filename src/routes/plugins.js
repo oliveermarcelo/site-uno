@@ -42,18 +42,7 @@ router.get("/modules", async (req, res) => {
   }
 });
 
-// GET /api/plugins/:slug — public single
-router.get("/:slug", async (req, res) => {
-  try {
-    const item = await prisma.plugin.findUnique({ where: { slug: req.params.slug } });
-    if (!item || !item.active) return res.status(404).json({ error: "Plugin não encontrado" });
-    res.json(enrichItem(item));
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// ─── ADMIN ───
+// ─── ADMIN (must come before /:slug) ───
 
 router.get("/admin/all", auth, async (req, res) => {
   try {
@@ -84,13 +73,12 @@ router.post("/admin", auth, async (req, res) => {
 
 router.put("/admin/:id", auth, async (req, res) => {
   try {
-    const { name, description, module, icon, videoUrl, active, featured, sortOrder,
-            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes } = req.body;
-    const data = {
-      name, description, module, icon, videoUrl, active, featured, sortOrder,
-      longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes,
-    };
-    if (name) data.slug = slugify(name, { lower: true, strict: true });
+    const fields = ["name","description","module","icon","videoUrl","active","featured",
+                    "sortOrder","longDescription","benefits","features","useCases","coverImage",
+                    "metaDescription","ctaText","ctaUrl","notes"];
+    const data = {};
+    fields.forEach(f => { if (req.body[f] !== undefined) data[f] = req.body[f]; });
+    if (data.name) data.slug = slugify(data.name, { lower: true, strict: true });
     const item = await prisma.plugin.update({ where: { id: parseInt(req.params.id) }, data });
     res.json(item);
   } catch (err) {
@@ -102,6 +90,17 @@ router.delete("/admin/:id", auth, async (req, res) => {
   try {
     await prisma.plugin.delete({ where: { id: parseInt(req.params.id) } });
     res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/plugins/:slug — public single (must come AFTER /admin routes)
+router.get("/:slug", async (req, res) => {
+  try {
+    const item = await prisma.plugin.findUnique({ where: { slug: req.params.slug } });
+    if (!item || !item.active) return res.status(404).json({ error: "Plugin não encontrado" });
+    res.json(enrichItem(item));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

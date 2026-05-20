@@ -24,18 +24,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET /api/blog/:slug — public
-router.get("/:slug", async (req, res) => {
-  try {
-    const post = await prisma.blogPost.findUnique({ where: { slug: req.params.slug } });
-    if (!post || !post.published) return res.status(404).json({ error: "Post não encontrado" });
-    res.json(post);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// ─── ADMIN ROUTES (auth required) ───
+// ─── ADMIN ROUTES (auth required) — must come before /:slug ───
 
 // GET /api/blog/admin/all — all posts including drafts
 router.get("/admin/all", auth, async (req, res) => {
@@ -50,10 +39,10 @@ router.get("/admin/all", auth, async (req, res) => {
 // POST /api/blog/admin
 router.post("/admin", auth, async (req, res) => {
   try {
-    const { title, excerpt, content, tag, coverImage, published } = req.body;
+    const { title, excerpt, content, tag, coverImage, imageUrl, published } = req.body;
     const slug = slugify(title, { lower: true, strict: true });
     const post = await prisma.blogPost.create({
-      data: { title, slug, excerpt, content, tag, coverImage, published: published || false },
+      data: { title, slug, excerpt: excerpt || "", content: content || "", tag: tag || "", coverImage: coverImage || imageUrl || null, published: published || false },
     });
     res.status(201).json(post);
   } catch (err) {
@@ -64,8 +53,8 @@ router.post("/admin", auth, async (req, res) => {
 // PUT /api/blog/admin/:id
 router.put("/admin/:id", auth, async (req, res) => {
   try {
-    const { title, excerpt, content, tag, coverImage, published } = req.body;
-    const data = { title, excerpt, content, tag, coverImage, published };
+    const { title, excerpt, content, tag, coverImage, imageUrl, published } = req.body;
+    const data = { title, excerpt, content, tag, coverImage: coverImage || imageUrl || null, published };
     if (title) data.slug = slugify(title, { lower: true, strict: true });
 
     const post = await prisma.blogPost.update({ where: { id: parseInt(req.params.id) }, data });
@@ -80,6 +69,17 @@ router.delete("/admin/:id", auth, async (req, res) => {
   try {
     await prisma.blogPost.delete({ where: { id: parseInt(req.params.id) } });
     res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/blog/:slug — public (must come AFTER /admin routes)
+router.get("/:slug", async (req, res) => {
+  try {
+    const post = await prisma.blogPost.findUnique({ where: { slug: req.params.slug } });
+    if (!post || !post.published) return res.status(404).json({ error: "Post não encontrado" });
+    res.json(post);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
