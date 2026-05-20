@@ -6,12 +6,20 @@ const dbPath = path.resolve(rootDir, "prisma", "dev.db");
 process.env.DATABASE_URL = `file:${dbPath}`;
 
 const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "index.js");
-const seedScript = path.resolve(rootDir, "prisma", "seed.js");
+const seedScript  = path.resolve(rootDir, "prisma", "seed.js");
+const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
 console.log(`\n⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
-// Garante que o Prisma Client está gerado antes de usar
+// 1. Cria tabelas via SQL puro (garante banco inicializado mesmo sem migrações)
+try {
+  execSync(`node "${initDbScript}"`, opts);
+} catch (e) {
+  console.warn("⚠️  init-db falhou:", e.message);
+}
+
+// 2. Garante que o Prisma Client está gerado
 try {
   execSync(`node "${prismaEntry}" generate`, opts);
   console.log("✓ prisma generate OK");
@@ -20,18 +28,24 @@ try {
 }
 
 let migrated = false;
+
+// Tenta migrate deploy primeiro (respeita histórico de migrações)
 try {
   execSync(`node "${prismaEntry}" migrate deploy`, opts);
   console.log("✓ migrate deploy OK");
   migrated = true;
 } catch (e1) {
-  console.warn("⚠️  migrate deploy falhou, tentando db push...");
+  console.warn("⚠️  migrate deploy falhou:", e1.message.split("\n")[0]);
+}
+
+// Se falhou, usa db push (cria tabelas do zero ou sincroniza schema)
+if (!migrated) {
   try {
-    execSync(`node "${prismaEntry}" db push --skip-generate --accept-data-loss`, opts);
+    execSync(`node "${prismaEntry}" db push --accept-data-loss`, opts);
     console.log("✓ db push OK");
     migrated = true;
   } catch (e2) {
-    console.error("❌ db push também falhou:", e2.message);
+    console.error("❌ db push também falhou:", e2.message.split("\n")[0]);
   }
 }
 
