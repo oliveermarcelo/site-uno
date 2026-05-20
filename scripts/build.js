@@ -228,7 +228,10 @@ function build() {
     const srcPath = path.join(publicDir, file);
     const destPath = path.join(distDir, file);
 
-    if (file.endsWith(".html")) {
+    // blog.html e blog-post.html usam SSR — o servidor injeta meta tags em runtime
+    // não devem ser processados pelo build (destruiria o SSO_META_PLACEHOLDER)
+    const ssrFiles = ["blog.html", "blog-post.html"];
+    if (file.endsWith(".html") && !ssrFiles.includes(file)) {
       process.stdout.write(`  Building ${file}...`);
       const content = fs.readFileSync(srcPath, "utf8");
       const processed = processHtml(content, file);
