@@ -78,8 +78,8 @@ const isProd = process.env.NODE_ENV === "production";
 const distDir = path.join(__dirname, "..", "dist", "public");
 const srcDir  = path.join(__dirname, "..", "public");
 
-// Usa dist/ se existir (pós-build), senão serve direto de public/
-const publicDir = (isProd && fs.existsSync(distDir)) ? distDir : srcDir;
+// Usa dist/ sempre que existir (independente de NODE_ENV)
+const publicDir = fs.existsSync(distDir) ? distDir : srcDir;
 
 // Middleware
 app.use(cors());
