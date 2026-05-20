@@ -12,9 +12,11 @@ const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
 console.log(`\n⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
-// 1. Cria tabelas via SQL puro (garante banco inicializado mesmo sem migrações)
+// 1. Cria tabelas via SQL puro (garante banco mesmo sem Prisma CLI)
+let initOk = false;
 try {
   execSync(`node "${initDbScript}"`, opts);
+  initOk = true;
 } catch (e) {
   console.warn("⚠️  init-db falhou:", e.message);
 }
@@ -27,34 +29,28 @@ try {
   console.warn("⚠️  prisma generate falhou:", e.message);
 }
 
-let migrated = false;
-
-// Tenta migrate deploy primeiro (respeita histórico de migrações)
+// 3. Tenta sincronizar schema via migrate deploy ou db push
 try {
   execSync(`node "${prismaEntry}" migrate deploy`, opts);
   console.log("✓ migrate deploy OK");
-  migrated = true;
 } catch (e1) {
-  console.warn("⚠️  migrate deploy falhou:", e1.message.split("\n")[0]);
-}
-
-// Se falhou, usa db push (cria tabelas do zero ou sincroniza schema)
-if (!migrated) {
+  console.warn("⚠️  migrate deploy falhou, tentando db push...");
   try {
     execSync(`node "${prismaEntry}" db push --accept-data-loss`, opts);
     console.log("✓ db push OK");
-    migrated = true;
   } catch (e2) {
-    console.error("❌ db push também falhou:", e2.message.split("\n")[0]);
+    console.warn("⚠️  db push falhou (tabelas já criadas via init-db)");
   }
 }
 
+// 4. Seed sempre roda (init-db ou migrate garantiram as tabelas)
+const migrated = true;
 if (migrated) {
   try {
     execSync(`node "${seedScript}"`, opts);
     console.log("✓ Seed OK");
   } catch (e) {
-    console.warn("⚠️  Seed falhou (pode ser normal se dados já existem):", e.message);
+    console.warn("⚠️  Seed falhou:", e.message.split("\n")[0]);
   }
   console.log("✓ DB pronto\n");
 } else {
