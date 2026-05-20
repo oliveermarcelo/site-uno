@@ -9,9 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth;overflow-x:hidden}
@@ -23,256 +22,210 @@
     @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
     .fade-up{animation:fadeUp .5s ease both}
 
-    /* ── Tipografia do conteúdo do post ── */
-    .post-body { max-width: 720px; margin: 0 auto; }
-    .post-body h1,.post-body h2,.post-body h3,.post-body h4 {
-      font-family:'Inter',sans-serif; font-weight:800; color:#fff;
-      margin:2em 0 .6em; letter-spacing:-0.5px; line-height:1.25;
-    }
-    .post-body h2 { font-size:clamp(20px,2.5vw,26px); }
-    .post-body h3 { font-size:clamp(17px,2vw,21px); }
-    .post-body h4 { font-size:16px; }
-    .post-body p  { font-size:16px; line-height:1.78; color:rgba(255,255,255,.72); margin:0 0 1.4em; }
-    .post-body ul,.post-body ol { padding-left:1.5em; margin:0 0 1.4em; }
-    .post-body li { font-size:15.5px; line-height:1.72; color:rgba(255,255,255,.68); margin-bottom:.5em; }
-    .post-body a  { color:#FF5F00; text-decoration:underline; text-underline-offset:3px; }
-    .post-body a:hover { color:#FF8A00; }
-    .post-body strong,.post-body b { color:rgba(255,255,255,.92); font-weight:700; }
-    .post-body em { color:rgba(255,255,255,.6); }
-    .post-body blockquote {
-      border-left:3px solid #FF5F00; margin:1.8em 0; padding:.8em 1.4em;
-      background:rgba(255,95,0,.05); border-radius:0 8px 8px 0;
-    }
-    .post-body blockquote p { color:rgba(255,255,255,.6); font-style:italic; margin:0; }
-    .post-body img { max-width:100%; border-radius:12px; margin:1.6em 0; }
-    .post-body hr { border:none; border-top:1px solid rgba(255,255,255,.08); margin:2.5em 0; }
-    .post-body table { width:100%; border-collapse:collapse; margin:1.6em 0; font-size:14.5px; }
-    .post-body th { background:rgba(255,255,255,.06); color:rgba(255,255,255,.8); font-weight:700; padding:10px 14px; border:1px solid rgba(255,255,255,.1); text-align:left; }
-    .post-body td { padding:9px 14px; border:1px solid rgba(255,255,255,.07); color:rgba(255,255,255,.6); }
-    .post-body pre,.post-body code { font-family:'JetBrains Mono',monospace; background:rgba(255,255,255,.05); border-radius:6px; }
-    .post-body pre { padding:1em 1.2em; overflow-x:auto; margin:1.4em 0; font-size:13.5px; }
-    .post-body code { padding:2px 6px; font-size:13px; }
+    .post-body{max-width:720px;margin:0 auto}
+    .post-body h1,.post-body h2,.post-body h3,.post-body h4{font-family:'Inter',sans-serif;font-weight:800;color:#fff;margin:2em 0 .6em;letter-spacing:-0.5px;line-height:1.25}
+    .post-body h2{font-size:clamp(20px,2.5vw,26px)}
+    .post-body h3{font-size:clamp(17px,2vw,21px)}
+    .post-body h4{font-size:16px}
+    .post-body p{font-size:16px;line-height:1.78;color:rgba(255,255,255,.72);margin:0 0 1.4em}
+    .post-body ul,.post-body ol{padding-left:1.5em;margin:0 0 1.4em}
+    .post-body li{font-size:15.5px;line-height:1.72;color:rgba(255,255,255,.68);margin-bottom:.5em}
+    .post-body a{color:#FF5F00;text-decoration:underline;text-underline-offset:3px}
+    .post-body a:hover{color:#FF8A00}
+    .post-body strong,.post-body b{color:rgba(255,255,255,.92);font-weight:700}
+    .post-body em{color:rgba(255,255,255,.6)}
+    .post-body blockquote{border-left:3px solid #FF5F00;margin:1.8em 0;padding:.8em 1.4em;background:rgba(255,95,0,.05);border-radius:0 8px 8px 0}
+    .post-body blockquote p{color:rgba(255,255,255,.6);font-style:italic;margin:0}
+    .post-body img{max-width:100%;border-radius:12px;margin:1.6em 0}
+    .post-body hr{border:none;border-top:1px solid rgba(255,255,255,.08);margin:2.5em 0}
+    .post-body table{width:100%;border-collapse:collapse;margin:1.6em 0;font-size:14.5px}
+    .post-body th{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);font-weight:700;padding:10px 14px;border:1px solid rgba(255,255,255,.1);text-align:left}
+    .post-body td{padding:9px 14px;border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.6)}
+    .post-body pre,.post-body code{font-family:monospace;background:rgba(255,255,255,.05);border-radius:6px}
+    .post-body pre{padding:1em 1.2em;overflow-x:auto;margin:1.4em 0;font-size:13.5px}
+    .post-body code{padding:2px 6px;font-size:13px}
 
     @media(max-width:768px){
-      .post-layout{padding:100px 20px 60px !important}
+      .post-layout{padding:100px 20px 60px!important}
       .post-body h2{font-size:20px}
     }
   </style>
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel">
-const { useState, useEffect } = React;
+<script>
+(function(){
+  var h = React.createElement;
+  var useState = React.useState;
+  var useEffect = React.useEffect;
+  var C = { orange:"#FF5F00", orangeHot:"#E85500" };
 
-const C = { orange:"#FF5F00", orangeHot:"#E85500" };
+  function Icon(d){ return h('svg',{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{display:"inline-block",verticalAlign:"middle",flexShrink:0}},d); }
+  function IconArrowL(){ return Icon([h('path',{key:1,d:"M19 12H5"}),h('path',{key:2,d:"m12 19-7-7 7-7"})]); }
+  function IconArrowR(){ return Icon([h('path',{key:1,d:"M5 12h14"}),h('path',{key:2,d:"m12 5 7 7-7 7"})]); }
+  function IconCalendar(){ return Icon([h('rect',{key:1,width:18,height:18,x:3,y:4,rx:2}),h('line',{key:2,x1:16,x2:16,y1:2,y2:6}),h('line',{key:3,x1:8,x2:8,y1:2,y2:6}),h('line',{key:4,x1:3,x2:21,y1:10,y2:10})]); }
 
-const mkIc = (paths) => ({ size=16, color="currentColor" } = {}) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}>{paths}</svg>
-);
-const ArrowLeft  = mkIc(<><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></>);
-const ArrowRight = mkIc(<><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>);
-const Calendar   = mkIc(<><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></>);
+  function Nav(props){
+    var title = props.title;
+    var scState = useState(false); var sc = scState[0]; var setSc = scState[1];
+    useEffect(function(){
+      function fn(){ setSc(window.scrollY > 30); }
+      window.addEventListener("scroll", fn);
+      return function(){ window.removeEventListener("scroll", fn); };
+    }, []);
+    return h('nav',{style:{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.97)":"rgba(20,20,20,0.7)",backdropFilter:"blur(16px)",borderBottom:"1px solid rgba(255,255,255,0.06)",transition:"all .3s"}},
+      h('div',{style:{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",gap:20}},
+        h('a',{href:"/",style:{display:"flex",alignItems:"center",textDecoration:"none",flexShrink:0}},
+          h('img',{src:"/uploads/logo-uni-28.png",height:48,style:{display:"block",objectFit:"contain"},alt:"UNO ERP"})
+        ),
+        h('div',{style:{width:1,height:24,background:"rgba(255,255,255,.12)",flexShrink:0}}),
+        h('a',{href:"/blog",style:{display:"flex",alignItems:"center",gap:6,fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.5)",textDecoration:"none",whiteSpace:"nowrap",flexShrink:0}},
+          h(IconArrowL,null), " Blog"
+        ),
+        title && h(React.Fragment,null,
+          h('div',{style:{width:1,height:18,background:"rgba(255,255,255,.08)",flexShrink:0}}),
+          h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.35)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}, title)
+        ),
+        h('div',{style:{marginLeft:"auto",flexShrink:0}},
+          h('a',{href:"/#contato",style:{fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:700,color:"#fff",background:C.orange,padding:"9px 22px",borderRadius:8,textDecoration:"none"}}, "Fale Conosco")
+        )
+      )
+    );
+  }
 
-const Logo = () => (
-  <img src="/uploads/logo-uni-28.png" height={48} style={{display:"block",objectFit:"contain"}} alt="UNO ERP" />
-);
+  function RelatedCard(props){
+    var post = props.post;
+    return h('a',{
+      href:"/blog/"+post.slug,
+      style:{textDecoration:"none",display:"block",borderRadius:16,border:"1px solid rgba(255,255,255,.07)",overflow:"hidden",background:"rgba(255,255,255,.025)",transition:"all .3s"}
+    },
+      h('div',{style:{height:120,backgroundImage:post.coverImage?"url("+post.coverImage+")":"none",backgroundSize:"cover",backgroundPosition:"center",background:post.coverImage?"none":"rgba(255,255,255,.02)",display:"flex",alignItems:"center",justifyContent:"center",borderBottom:"1px solid rgba(255,255,255,.05)"}},
+        !post.coverImage && h('span',{style:{fontSize:36,fontWeight:900,color:"rgba(255,255,255,.04)"}},"UNO")
+      ),
+      h('div',{style:{padding:"16px 18px 20px"}},
+        h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:10,fontWeight:700,color:C.orange,textTransform:"uppercase",letterSpacing:1.5,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.18)",borderRadius:50,padding:"3px 9px"}}, post.tag),
+        h('h3',{style:{fontFamily:"'Inter',sans-serif",fontSize:14.5,fontWeight:700,color:"#fff",margin:"10px 0 0",lineHeight:1.38,letterSpacing:-0.2}}, post.title)
+      )
+    );
+  }
 
-/* ── Nav ── */
-const Nav = ({ title }) => {
-  const [sc, setSc] = useState(false);
-  useEffect(() => {
-    const fn = () => setSc(window.scrollY > 30);
-    window.addEventListener("scroll", fn);
-    return () => window.removeEventListener("scroll", fn);
-  }, []);
-  return (
-    <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.97)":"rgba(20,20,20,0.7)",backdropFilter:"blur(16px)",borderBottom:"1px solid rgba(255,255,255,0.06)",transition:"all .3s"}}>
-      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",gap:20}}>
-        <a href="/" style={{display:"flex",alignItems:"center",gap:12,textDecoration:"none",flexShrink:0}}>
-          <Logo />
-        </a>
-        <div style={{width:1,height:24,background:"rgba(255,255,255,.12)",flexShrink:0}} />
-        <a href="/blog" style={{display:"flex",alignItems:"center",gap:6,fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.5)",textDecoration:"none",transition:"color .2s",whiteSpace:"nowrap",flexShrink:0}}
-          onMouseEnter={e=>e.currentTarget.style.color="#fff"} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.5)"}>
-          <ArrowLeft size={13} /> Blog
-        </a>
-        {title && (
-          <>
-            <div style={{width:1,height:18,background:"rgba(255,255,255,.08)",flexShrink:0}} />
-            <span style={{fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.35)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{title}</span>
-          </>
-        )}
-        <div style={{marginLeft:"auto",flexShrink:0}}>
-          <a href="/#contato" style={{fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:700,color:"#fff",background:C.orange,padding:"9px 22px",borderRadius:8,textDecoration:"none",transition:"all .2s"}}
-            onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
-            Fale Conosco
-          </a>
-        </div>
-      </div>
-    </nav>
-  );
-};
+  function App(){
+    var postState = useState(null); var post = postState[0]; var setPost = postState[1];
+    var relatedState = useState([]); var related = relatedState[0]; var setRelated = relatedState[1];
+    var loadingState = useState(true); var loading = loadingState[0]; var setLoading = loadingState[1];
+    var notFoundState = useState(false); var notFound = notFoundState[0]; var setNotFound = notFoundState[1];
 
-/* ── Related Card ── */
-const RelatedCard = ({ post }) => (
-  <a href={`/blog/${post.slug}`} style={{textDecoration:"none",display:"block",borderRadius:16,border:"1px solid rgba(255,255,255,.07)",overflow:"hidden",background:"rgba(255,255,255,.025)",transition:"all .3s"}}
-    onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.transform="translateY(-4px)"}}
-    onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.07)";e.currentTarget.style.transform="none"}}>
-    <div style={{height:120,background:"rgba(255,255,255,.02)",backgroundImage:post.coverImage?`url(${post.coverImage})`:"none",backgroundSize:"cover",backgroundPosition:"center",display:"flex",alignItems:"center",justifyContent:"center",borderBottom:"1px solid rgba(255,255,255,.05)"}}>
-      {!post.coverImage && <span style={{fontFamily:"'Inter',sans-serif",fontSize:36,fontWeight:900,color:"rgba(255,255,255,.04)"}}>UNO</span>}
-    </div>
-    <div style={{padding:"16px 18px 20px"}}>
-      <span style={{fontFamily:"'Inter',sans-serif",fontSize:10,fontWeight:700,color:C.orange,textTransform:"uppercase",letterSpacing:1.5,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.18)",borderRadius:50,padding:"3px 9px"}}>{post.tag}</span>
-      <h3 style={{fontFamily:"'Inter',sans-serif",fontSize:14.5,fontWeight:700,color:"#fff",margin:"10px 0 0",lineHeight:1.38,letterSpacing:-0.2}}>{post.title}</h3>
-    </div>
-  </a>
-);
+    var slug = window.location.pathname.replace(/^\/blog\//, "").replace(/\/$/, "");
 
-/* ── App ── */
-const App = () => {
-  const [post, setPost] = useState(null);
-  const [related, setRelated] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+    useEffect(function(){
+      if (!slug) { setNotFound(true); setLoading(false); return; }
+      fetch("/api/blog/"+slug)
+        .then(function(r){ if(!r.ok) throw new Error("not found"); return r.json(); })
+        .then(function(data){
+          setPost(data);
+          document.title = data.title + " — UNO ERP Blog";
+          return fetch("/api/blog?tag="+encodeURIComponent(data.tag)+"&limit=4");
+        })
+        .then(function(r){ return r.json(); })
+        .then(function(all){ setRelated(all.filter(function(p){ return p.slug !== slug; }).slice(0,3)); })
+        .catch(function(){ setNotFound(true); })
+        .finally(function(){ setLoading(false); });
+    }, []);
 
-  // Get slug from URL path: /blog/slug-do-post
-  const slug = window.location.pathname.replace(/^\/blog\//, "").replace(/\/$/, "");
+    if (loading) return h(React.Fragment,null,
+      h(Nav,null),
+      h('div',{style:{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center"}},
+        h('p',{style:{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.3)",fontSize:14}}, "Carregando...")
+      )
+    );
 
-  useEffect(() => {
-    if (!slug) { setNotFound(true); setLoading(false); return; }
-    fetch(`/api/blog/${slug}`)
-      .then(r => { if (!r.ok) throw new Error("not found"); return r.json(); })
-      .then(data => {
-        setPost(data);
-        document.title = `${data.title} — UNO ERP Blog`;
-        // Load related posts (same tag)
-        return fetch(`/api/blog?tag=${encodeURIComponent(data.tag)}&limit=4`);
-      })
-      .then(r => r.json())
-      .then(all => setRelated(all.filter(p => p.slug !== slug).slice(0, 3)))
-      .catch(() => setNotFound(true))
-      .finally(() => setLoading(false));
-  }, []);
+    if (notFound || !post) return h(React.Fragment,null,
+      h(Nav,null),
+      h('div',{style:{minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:20,padding:"40px"}},
+        h('h1',{style:{fontFamily:"'Inter',sans-serif",fontSize:40,fontWeight:900,color:"rgba(255,255,255,.15)",letterSpacing:-2}}, "404"),
+        h('p',{style:{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.4)",fontSize:15}}, "Artigo não encontrado."),
+        h('a',{href:"/blog",style:{fontFamily:"'Inter',sans-serif",fontSize:14,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:6}},
+          h(IconArrowL,null), " Ver todos os artigos"
+        )
+      )
+    );
 
-  if (loading) return (
-    <>
-      <Nav />
-      <div style={{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center"}}>
-        <p style={{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.3)",fontSize:14}}>Carregando...</p>
-      </div>
-    </>
-  );
+    var date = new Date(post.createdAt).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
 
-  if (notFound || !post) return (
-    <>
-      <Nav />
-      <div style={{minHeight:"100vh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:20,padding:"40px"}}>
-        <h1 style={{fontFamily:"'Inter',sans-serif",fontSize:40,fontWeight:900,color:"rgba(255,255,255,.15)",letterSpacing:-2}}>404</h1>
-        <p style={{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.4)",fontSize:15}}>Artigo não encontrado.</p>
-        <a href="/blog" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:6}}>
-          <ArrowLeft size={14} color={C.orange} /> Ver todos os artigos
-        </a>
-      </div>
-    </>
-  );
+    return h(React.Fragment,null,
+      h(Nav,{title:post.title}),
 
-  const date = new Date(post.createdAt).toLocaleDateString("pt-BR", { day:"2-digit", month:"long", year:"numeric" });
+      h('div',{className:"post-layout",style:{padding:"100px 40px 80px",maxWidth:1240,margin:"0 auto"}},
 
-  return (
-    <>
-      <Nav title={post.title} />
+        // Breadcrumb
+        h('div',{className:"fade-up",style:{display:"flex",alignItems:"center",gap:8,marginBottom:36,fontSize:13,color:"rgba(255,255,255,.35)",fontFamily:"'Inter',sans-serif"}},
+          h('a',{href:"/",style:{color:"rgba(255,255,255,.35)",textDecoration:"none"}}, "Início"),
+          h('span',null," / "),
+          h('a',{href:"/blog",style:{color:"rgba(255,255,255,.35)",textDecoration:"none"}}, "Blog"),
+          h('span',null," / "),
+          h('span',{style:{color:"rgba(255,255,255,.55)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:300}}, post.title)
+        ),
 
-      <div className="post-layout" style={{padding:"100px 40px 80px",maxWidth:1240,margin:"0 auto"}}>
+        // Header
+        h('div',{className:"post-body fade-up",style:{marginBottom:40}},
+          h('div',{style:{marginBottom:18,display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}},
+            h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:11,fontWeight:700,color:C.orange,textTransform:"uppercase",letterSpacing:1.5,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.2)",borderRadius:50,padding:"4px 12px"}}, post.tag),
+            h('span',{style:{display:"flex",alignItems:"center",gap:5,fontFamily:"'Inter',sans-serif",fontSize:12.5,color:"rgba(255,255,255,.35)"}},
+              h(IconCalendar,null), " "+date
+            )
+          ),
+          h('h1',{style:{fontFamily:"'Inter',sans-serif",fontWeight:900,fontSize:"clamp(26px,3.5vw,42px)",color:"#fff",margin:"0 0 20px",letterSpacing:-1.5,lineHeight:1.12}}, post.title),
+          post.excerpt && h('p',{style:{fontFamily:"'Inter',sans-serif",fontSize:17,color:"rgba(255,255,255,.45)",lineHeight:1.7,margin:"0 0 32px",borderLeft:"3px solid rgba(255,95,0,.3)",paddingLeft:16}}, post.excerpt)
+        ),
 
-        {/* Breadcrumb */}
-        <div className="fade-up" style={{display:"flex",alignItems:"center",gap:8,marginBottom:36,fontSize:13,color:"rgba(255,255,255,.35)",fontFamily:"'Inter',sans-serif"}}>
-          <a href="/" style={{color:"rgba(255,255,255,.35)",textDecoration:"none",transition:"color .2s"}}
-            onMouseEnter={e=>e.currentTarget.style.color="#fff"} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.35)"}>Início</a>
-          <span>/</span>
-          <a href="/blog" style={{color:"rgba(255,255,255,.35)",textDecoration:"none",transition:"color .2s"}}
-            onMouseEnter={e=>e.currentTarget.style.color="#fff"} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.35)"}>Blog</a>
-          <span>/</span>
-          <span style={{color:"rgba(255,255,255,.55)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",maxWidth:300}}>{post.title}</span>
-        </div>
+        // Cover image
+        post.coverImage && h('div',{className:"fade-up",style:{maxWidth:720,margin:"0 auto 48px",borderRadius:16,overflow:"hidden",border:"1px solid rgba(255,255,255,.07)"}},
+          h('img',{src:post.coverImage,alt:post.title,style:{width:"100%",display:"block",maxHeight:400,objectFit:"cover"}})
+        ),
 
-        {/* Post header */}
-        <div className="post-body fade-up" style={{marginBottom:40}}>
-          <div style={{marginBottom:18,display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-            <span style={{fontFamily:"'Inter',sans-serif",fontSize:11,fontWeight:700,color:C.orange,textTransform:"uppercase",letterSpacing:1.5,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.2)",borderRadius:50,padding:"4px 12px"}}>
-              {post.tag}
-            </span>
-            <span style={{display:"flex",alignItems:"center",gap:5,fontFamily:"'Inter',sans-serif",fontSize:12.5,color:"rgba(255,255,255,.35)"}}>
-              <Calendar size={13} color="rgba(255,255,255,.3)" /> {date}
-            </span>
-          </div>
-          <h1 style={{fontFamily:"'Inter',sans-serif",fontWeight:900,fontSize:"clamp(26px,3.5vw,42px)",color:"#fff",margin:"0 0 20px",letterSpacing:-1.5,lineHeight:1.12}}>
-            {post.title}
-          </h1>
-          {post.excerpt && (
-            <p style={{fontFamily:"'Inter',sans-serif",fontSize:17,color:"rgba(255,255,255,.45)",lineHeight:1.7,margin:"0 0 32px",borderLeft:"3px solid rgba(255,95,0,.3)",paddingLeft:16}}>
-              {post.excerpt}
-            </p>
-          )}
-        </div>
+        // Divider
+        h('div',{style:{maxWidth:720,margin:"0 auto 40px",height:1,background:"linear-gradient(90deg,transparent,rgba(255,95,0,.3),transparent)"}}),
 
-        {/* Cover image */}
-        {post.coverImage && (
-          <div className="fade-up" style={{maxWidth:720,margin:"0 auto 48px",borderRadius:16,overflow:"hidden",border:"1px solid rgba(255,255,255,.07)"}}>
-            <img src={post.coverImage} alt={post.title} style={{width:"100%",display:"block",maxHeight:400,objectFit:"cover"}} />
-          </div>
-        )}
+        // Content
+        h('div',{className:"post-body fade-up",dangerouslySetInnerHTML:{__html:post.content}}),
 
-        {/* Divider */}
-        <div style={{maxWidth:720,margin:"0 auto 40px",height:1,background:"linear-gradient(90deg,transparent,rgba(255,95,0,.3),transparent)"}} />
+        // Back
+        h('div',{style:{maxWidth:720,margin:"56px auto 0",paddingTop:32,borderTop:"1px solid rgba(255,255,255,.07)"}},
+          h('a',{href:"/blog",style:{display:"inline-flex",alignItems:"center",gap:8,fontFamily:"'Inter',sans-serif",fontSize:14,fontWeight:600,color:C.orange,textDecoration:"none",padding:"10px 20px",borderRadius:8,border:"1px solid rgba(255,95,0,.25)",background:"rgba(255,95,0,.06)"}},
+            h(IconArrowL,null), " Ver todos os artigos"
+          )
+        ),
 
-        {/* Content */}
-        <div className="post-body fade-up" dangerouslySetInnerHTML={{ __html: post.content }} />
+        // Related
+        related.length > 0 && h('div',{style:{marginTop:72}},
+          h('div',{style:{display:"flex",alignItems:"center",gap:16,marginBottom:28}},
+            h('h2',{style:{fontFamily:"'Inter',sans-serif",fontSize:20,fontWeight:800,color:"#fff",letterSpacing:-0.5}}, "Artigos relacionados"),
+            h('div',{style:{flex:1,height:1,background:"rgba(255,255,255,.07)"}})
+          ),
+          h('div',{style:{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))",gap:20}},
+            related.map(function(p){ return h(RelatedCard,{key:p.id,post:p}); })
+          )
+        )
+      ),
 
-        {/* Back link */}
-        <div style={{maxWidth:720,margin:"56px auto 0",paddingTop:32,borderTop:"1px solid rgba(255,255,255,.07)"}}>
-          <a href="/blog" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:"'Inter',sans-serif",fontSize:14,fontWeight:600,color:C.orange,textDecoration:"none",padding:"10px 20px",borderRadius:8,border:"1px solid rgba(255,95,0,.25)",background:"rgba(255,95,0,.06)",transition:"all .2s"}}
-            onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.12)";e.currentTarget.style.borderColor="rgba(255,95,0,.45)"}}
-            onMouseLeave={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.25)"}}>
-            <ArrowLeft size={14} color={C.orange} /> Ver todos os artigos
-          </a>
-        </div>
+      // CTA
+      h('section',{style:{background:"rgba(255,95,0,.05)",borderTop:"1px solid rgba(255,95,0,.1)",borderBottom:"1px solid rgba(255,95,0,.1)",padding:"52px 40px",textAlign:"center",marginTop:40}},
+        h('h2',{style:{fontFamily:"'Inter',sans-serif",fontSize:"clamp(22px,2.5vw,32px)",fontWeight:900,color:"#fff",letterSpacing:-1,marginBottom:12}}, "Pronto para transformar sua gestão?"),
+        h('p',{style:{fontFamily:"'Inter',sans-serif",fontSize:15,color:"rgba(255,255,255,.45)",marginBottom:28}}, "Conheça o UNO ERP e veja como a IA pode ajudar sua empresa."),
+        h('a',{href:"/#contato",style:{display:"inline-flex",alignItems:"center",gap:8,fontFamily:"'Inter',sans-serif",fontSize:14,fontWeight:700,color:"#fff",background:C.orange,padding:"13px 32px",borderRadius:10,textDecoration:"none"}},
+          "Agendar demonstração gratuita ", h(IconArrowR,null)
+        )
+      ),
 
-        {/* Related */}
-        {related.length > 0 && (
-          <div style={{marginTop:72}}>
-            <div style={{display:"flex",alignItems:"center",gap:16,marginBottom:28}}>
-              <h2 style={{fontFamily:"'Inter',sans-serif",fontSize:20,fontWeight:800,color:"#fff",letterSpacing:-0.5}}>Artigos relacionados</h2>
-              <div style={{flex:1,height:1,background:"rgba(255,255,255,.07)"}} />
-            </div>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(260px,1fr))",gap:20}}>
-              {related.map(p => <RelatedCard key={p.id} post={p} />)}
-            </div>
-          </div>
-        )}
-      </div>
+      // Footer
+      h('footer',{style:{borderTop:"1px solid rgba(255,255,255,.06)",padding:"24px 40px",textAlign:"center"}},
+        h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.3)"}}, "© 2025 UNO ERP · Todos os direitos reservados.")
+      )
+    );
+  }
 
-      {/* CTA */}
-      <section style={{background:"rgba(255,95,0,.05)",borderTop:"1px solid rgba(255,95,0,.1)",borderBottom:"1px solid rgba(255,95,0,.1)",padding:"52px 40px",textAlign:"center",marginTop:40}}>
-        <h2 style={{fontFamily:"'Inter',sans-serif",fontSize:"clamp(22px,2.5vw,32px)",fontWeight:900,color:"#fff",letterSpacing:-1,marginBottom:12}}>
-          Pronto para transformar sua gestão?
-        </h2>
-        <p style={{fontFamily:"'Inter',sans-serif",fontSize:15,color:"rgba(255,255,255,.45)",marginBottom:28}}>
-          Conheça o UNO ERP e veja como a IA pode ajudar sua empresa.
-        </p>
-        <a href="/#contato" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:"'Inter',sans-serif",fontSize:14,fontWeight:700,color:"#fff",background:C.orange,padding:"13px 32px",borderRadius:10,textDecoration:"none",transition:"all .2s"}}
-          onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
-          Agendar demonstração gratuita <ArrowRight size={15} color="#fff" />
-        </a>
-      </section>
-
-      <footer style={{borderTop:"1px solid rgba(255,255,255,.06)",padding:"24px 40px",textAlign:"center"}}>
-        <span style={{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.3)"}}>© 2025 UNO ERP · Todos os direitos reservados.</span>
-      </footer>
-    </>
-  );
-};
-
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  ReactDOM.createRoot(document.getElementById("root")).render(h(App, null));
+})();
 </script>
 </body>
 </html>
