@@ -90,7 +90,7 @@ const Nav = () => {
 const BlogCard = ({ post, index }) => {
   const date = new Date(post.createdAt).toLocaleDateString("pt-BR", { day:"2-digit", month:"short", year:"numeric" });
   return (
-    <a href={`/blog/${post.slug}`} style={{textDecoration:"none",display:"block"}}
+    <a href={`/blog/${post.slug}`}
        className="card-hover fade-up"
        style={{textDecoration:"none",display:"block",animationDelay:`${index*0.06}s`,borderRadius:20,border:"1px solid rgba(255,255,255,.07)",overflow:"hidden",background:"rgba(255,255,255,.025)"}}>
       <div style={{height:180,background:post.coverImage?"none":"rgba(255,255,255,.02)",backgroundImage:post.coverImage?`url(${post.coverImage})`:"none",backgroundSize:"cover",backgroundPosition:"center",display:"flex",alignItems:"center",justifyContent:"center",borderBottom:"1px solid rgba(255,255,255,.05)",position:"relative"}}>
