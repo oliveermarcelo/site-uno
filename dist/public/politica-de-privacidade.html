@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade | UNO ERP</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <meta name="description" content="UNO ERP — Sistema ERP com IA para PMEs brasileiras.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://unoerp.com.br">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Política de Privacidade | UNO ERP">
+  <meta property="og:url" content="https://unoerp.com.br">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="https://unoerp.com.br/og-image.png">
+  <meta property="og:site_name" content="UNO ERP">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Política de Privacidade | UNO ERP">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="https://unoerp.com.br/og-image.png">
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:#FDFCFA;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif;color:#0D0D0D}
+    ::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#f8f8f6}
+    ::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#FF5F00}
+    a{color:#FF5F00;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* NAV */
+    .legal-nav{position:sticky;top:0;z-index:100;background:rgba(20,20,20,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .legal-nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .legal-nav-logo span{font-size:13px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.5px}
+    .legal-nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px}
+    .legal-nav-back:hover{color:#fff;border-color:rgba(255,255,255,.25);text-decoration:none}
+    .legal-nav-links{display:flex;align-items:center;gap:12px}
+
+    /* HERO */
+    .legal-hero{background:#141414;padding:80px 40px 64px;position:relative;overflow:hidden}
+    .legal-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 10% 50%,rgba(255,95,0,.07),transparent);pointer-events:none}
+    .legal-hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+    .legal-hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,95,0,.1);border:1px solid rgba(255,95,0,.2);border-radius:100px;padding:5px 14px;margin-bottom:20px}
+    .legal-hero-badge span{font-size:11px;font-weight:700;color:#FF5F00;letter-spacing:1.5px;text-transform:uppercase}
+    .legal-hero h1{font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+    .legal-hero p{font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;max-width:560px}
+    .legal-meta{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
+    .legal-meta-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(255,255,255,.3);font-weight:500}
+    .legal-meta-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.15)}
+
+    /* LAYOUT */
+    .legal-body{max-width:1100px;margin:0 auto;padding:64px 40px;display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start}
+    .legal-toc{position:sticky;top:88px}
+    .legal-toc h4{font-size:11px;font-weight:700;color:#999;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+    .legal-toc a{display:block;font-size:13px;color:#666;padding:5px 0 5px 12px;border-left:2px solid #eee;transition:all .2s;text-decoration:none;line-height:1.4}
+    .legal-toc a:hover{color:#FF5F00;border-color:#FF5F00}
+    .legal-content{}
+    .legal-section{margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #f0ede8}
+    .legal-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .legal-section h2{font-size:20px;font-weight:800;color:#0D0D0D;margin-bottom:14px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+    .legal-section h2 .sec-num{font-size:11px;font-weight:700;color:#FF5F00;background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.15);border-radius:6px;padding:2px 8px;letter-spacing:.5px;flex-shrink:0}
+    .legal-section p{font-size:14.5px;color:#444;line-height:1.8;margin-bottom:12px}
+    .legal-section p:last-child{margin-bottom:0}
+    .legal-section ul,.legal-section ol{padding-left:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+    .legal-section ul li,.legal-section ol li{font-size:14px;color:#555;line-height:1.7;padding-left:20px;position:relative;list-style:none}
+    .legal-section ul li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#FF5F00;opacity:.7}
+    .legal-section ol{counter-reset:li}
+    .legal-section ol li{counter-increment:li}
+    .legal-section ol li::before{content:counter(li)'.';position:absolute;left:0;top:0;font-size:13px;font-weight:700;color:#FF5F00}
+    .legal-highlight{background:#FFF8F5;border:1px solid rgba(255,95,0,.15);border-left:3px solid #FF5F00;border-radius:8px;padding:16px 20px;margin:16px 0}
+    .legal-highlight p{margin-bottom:0;font-size:14px;color:#555}
+    .legal-tag{display:inline-block;background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.15);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;color:#FF5F00;margin-right:6px}
+    .contact-box{background:#141414;border-radius:14px;padding:24px 28px;margin-top:16px}
+    .contact-box p{color:rgba(255,255,255,.5)!important;font-size:13.5px!important}
+    .contact-box a{color:#FF5F00}
+    .contact-box strong{color:rgba(255,255,255,.8)!important}
+
+    /* FOOTER */
+    .legal-footer{background:#141414;padding:32px 40px;border-top:1px solid rgba(255,255,255,.07)}
+    .legal-footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .legal-footer p{font-size:12.5px;color:rgba(255,255,255,.3)}
+    .legal-footer-links{display:flex;gap:20px}
+    .legal-footer-links a{font-size:12.5px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+    .legal-footer-links a:hover{color:#FF5F00}
+
+    @media(max-width:900px){
+      .legal-body{grid-template-columns:1fr;gap:32px;padding:40px 20px}
+      .legal-toc{display:none}
+      .legal-hero{padding:60px 20px 48px}
+      .legal-nav{padding:0 20px}
+    }
+    @media(max-width:560px){
+      .legal-nav-links .legal-nav-back span{display:none}
+      .legal-footer-inner{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+  <script src="/rdstation-tracker.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="legal-nav">
+  <a href="/index.html" class="legal-nav-logo">
+    <svg viewBox="0 0 512.82 213.17" height="28" style="display:block">
+      <path d="M305.22,91.78c0,6.8-1.4,11.5-4.3,14.3s-6.6,4.2-11.1,4.2-4.3-.3-6.2-1c-1.9-.6-3.5-1.7-4.8-3.2s-2.4-3.4-3.1-5.8c-.8-2.4-1.1-5.2-1.1-8.6v-50.4h-18.8v51.9c0,4.9.7,9.4,2,13.4,1.3,4.1,3.4,7.6,6.1,10.5,2.8,2.9,6.3,5.2,10.5,6.9,4.3,1.7,9.3,2.5,15.2,2.5s11.1-.8,15.4-2.4,7.9-3.9,10.7-6.8c2.8-2.9,4.9-6.4,6.3-10.5s2-8.6,2-13.5v-51.9h-18.8v50.4h0Z" fill="#fff"/>
+      <path d="M360.72,70.18c7.1,8.3,13.7,17.1,20,26.4s12.1,18.8,17.5,28.3h15.8V41.38h-18.7v49.3c-2.9-4.3-6-8.9-9.3-13.6s-6.6-9.2-9.9-13.6-6.6-8.5-9.8-12.4c-3.2-3.9-6.1-7.1-8.8-9.8h-15.3v83.5h18.6v-54.7h-.1v.1h0Z" fill="#fff"/>
+      <path d="M441.82,115.58c3.8,3.7,8.2,6.4,13.3,8.2,5.1,1.8,10.4,2.8,16.1,2.8s11.4-.9,16.5-2.8,9.5-4.6,13.2-8.2c3.7-3.7,6.6-8.2,8.7-13.6s3.2-11.7,3.2-18.9-1.1-13.4-3.2-18.9-5.1-10-8.9-13.7-8.2-6.5-13.3-8.3-10.5-2.8-16.1-2.8-10.8.9-15.9,2.8c-5,1.8-9.4,4.6-13.3,8.3s-6.9,8.2-9.1,13.7c-2.2,5.4-3.4,11.7-3.4,18.9s1.1,13.4,3.2,18.9,5.1,10,8.9,13.6h.1,0ZM450.52,71.98c1-3.3,2.5-6.2,4.3-8.6,1.9-2.4,4.2-4.2,6.9-5.5,2.7-1.3,5.9-2,9.4-2s6.6.6,9.3,1.9,5.1,3.1,7,5.5,3.3,5.2,4.3,8.6c1,3.3,1.5,7.1,1.5,11.2s-.5,7.8-1.5,11.1-2.5,6.1-4.3,8.5c-1.9,2.4-4.2,4.2-7,5.5s-5.9,1.9-9.3,1.9-6.7-.6-9.4-1.9c-2.7-1.3-5-3.1-6.9-5.5s-3.3-5.2-4.3-8.5-1.5-7-1.5-11.1.5-7.7,1.5-11h0v-.1Z" fill="#fff"/>
+      <path d="M63.02,16.48l2.7,8.2c31-16.3,67.7-13.7,90.8,9.5,29.5,29.5,26,80.7-7.8,114.4-33.8,33.8-84.9,37.2-114.4,7.8-23.8-23.8-26.1-61.9-8.2-93.4l-8.1-2.7c-26.1,42.3-24.2,94.5,8,126.8,38.6,38.6,105.9,33.8,150.4-10.6,44.5-44.4,49.2-111.8,10.6-150.4C155.62-5.52,104.82-8.02,63.02,16.48Z" fill="#fff"/>
+      <path d="M40.82,145.58c25,25,68.8,21.9,97.8-7.1,29-29,32.2-72.8,7.2-97.8-19.6-19.6-50.6-21.8-77.1-8l2.8,8.5c15.9-6.3,33.5-4,45,7.5,16.2,16.2,14.2,44.5-4.5,63.2s-47,20.7-63.2,4.5c-12.2-12.2-14.1-31.1-6.4-47.7l-8.3-2.7c-15.3,27-13.5,59.5,6.7,79.7h0v-.1h0Z" fill="#fff"/>
+      <path d="M284.25,192.08v-43.66h28.04v6.74h-20.1v10.77h17.89v6.61h-17.89v12.79h21.61v6.74h-29.55Z" fill="#EE5820"/>
+      <path d="M377.3,147.98c6.3,0,11.12,1.16,14.46,3.46,3.34,2.31,5.01,5.84,5.01,10.58,0,5.92-2.92,9.93-8.76,12.03.8.97,1.7,2.14,2.71,3.53,1.01,1.39,2.04,2.89,3.09,4.5,1.05,1.62,2.06,3.28,3.02,4.98.97,1.7,1.83,3.37,2.58,5.01h-8.88c-.8-1.51-1.66-3.03-2.58-4.57s-1.86-3.02-2.8-4.47-1.88-2.81-2.8-4.1c-.92-1.28-1.79-2.42-2.58-3.43-.59.04-1.09.06-1.51.06h-5.04v16.51h-7.94v-43.03c1.93-.42,3.99-.7,6.17-.85,2.18-.15,4.14-.22,5.86-.22h0ZM377.87,154.85c-1.68,0-3.23.06-4.66.19v14.11h3.46c1.93,0,3.63-.1,5.1-.32,1.47-.21,2.7-.59,3.69-1.13.99-.55,1.73-1.28,2.24-2.21s.76-2.1.76-3.53c0-1.34-.25-2.48-.76-3.4s-1.23-1.66-2.17-2.21-2.07-.93-3.37-1.17c-1.3-.23-2.73-.35-4.28-.35v.02Z" fill="#EE5820"/>
+      <path d="M462.04,147.98c6.34,0,11.2,1.16,14.58,3.46,3.38,2.31,5.07,5.92,5.07,10.84,0,2.56-.45,4.76-1.35,6.58-.9,1.83-2.22,3.32-3.94,4.47-1.72,1.16-3.82,2.01-6.3,2.55-2.48.55-5.31.82-8.5.82h-3.97v15.37h-7.94v-43.03c1.85-.42,3.89-.7,6.14-.85,2.25-.15,4.32-.22,6.21-.22h0ZM462.6,154.85c-2.02,0-3.68.06-4.98.19v14.87h3.84c3.82,0,6.76-.54,8.82-1.61s3.09-3.1,3.09-6.08c0-1.43-.27-2.62-.82-3.59-.55-.97-1.3-1.72-2.27-2.27s-2.11-.93-3.43-1.17c-1.32-.23-2.74-.35-4.25-.35h0Z" fill="#EE5820"/>
+    </svg>
+  </a>
+  <div class="legal-nav-links">
+    <a href="/termos-de-uso.html" class="legal-nav-back">Termos de Uso</a>
+    <a href="/index.html" class="legal-nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <span>Voltar ao site</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="legal-hero">
+  <div class="legal-hero-inner">
+    <div class="legal-hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FF5F00" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>LGPD Compliant</span>
+    </div>
+    <h1>Política de Privacidade</h1>
+    <p>Como coletamos, usamos, compartilhamos e protegemos seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e o GDPR.</p>
+    <div class="legal-meta">
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        Atualizado em 2024
+      </div>
+      <div class="legal-meta-dot"></div>
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Conforme LGPD · GDPR
+      </div>
+      <div class="legal-meta-dot"></div>
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Leitura: ~8 min
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="legal-body">
+
+  <!-- SUMÁRIO -->
+  <aside class="legal-toc">
+    <h4>Sumário</h4>
+    <a href="#sec-intro">Introdução</a>
+    <a href="#sec-fontes">Fontes de Dados</a>
+    <a href="#sec-tipos">Tipos de Dados</a>
+    <a href="#sec-compartilhamento">Compartilhamento</a>
+    <a href="#sec-direitos">Direitos do Titular</a>
+    <a href="#sec-retencao">Retenção de Dados</a>
+    <a href="#sec-seguranca">Segurança</a>
+    <a href="#sec-uso-limitado">Uso Limitado</a>
+    <a href="#sec-contato">Contato</a>
+    <a href="#sec-alteracoes">Alterações</a>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="legal-content">
+
+    <div class="legal-section" id="sec-intro">
+      <h2><span class="sec-num">INTRO</span> Introdução</h2>
+      <p>Esta Política de Privacidade é emitida pela <strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e pela <strong>UNO ERP INFORMÁTICA LTDA.</strong> (doravante denominadas conjuntamente "UNO"), e descreve como coletamos, usamos, armazenamos e protegemos os dados pessoais dos usuários de nossos websites e serviços.</p>
+      <p>Ao utilizar nossos serviços, você concorda com as práticas descritas neste documento. Esta política está em conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong> e, quando aplicável, com o <strong>Regulamento Geral de Proteção de Dados da União Europeia (GDPR)</strong>.</p>
+      <div class="legal-highlight">
+        <p>Para dúvidas ou solicitações relacionadas à privacidade, entre em contato com nosso canal de ouvidoria: <a href="mailto:ouvidoria@unosolucoes.com.br">ouvidoria@unosolucoes.com.br</a> ou <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a>.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-fontes">
+      <h2><span class="sec-num">01</span> Fontes de Dados Pessoais</h2>
+      <p>Coletamos dados pessoais de diferentes perfis de usuários que interagem com nossas plataformas:</p>
+      <ul>
+        <li><strong>Visitantes do site:</strong> dados de navegação coletados via cookies e ferramentas como Google Analytics (páginas visitadas, tempo de permanência, origem do acesso).</li>
+        <li><strong>Leads de marketing:</strong> informações de contato fornecidas em formulários, histórico de interações com nossas comunicações e campanhas.</li>
+        <li><strong>Usuários de serviços:</strong> dados de contato, perfil profissional e informações de faturamento dos clientes que contratam o UNO ERP.</li>
+        <li><strong>Estudantes da plataforma universitária:</strong> dados de cadastro e informações de pagamento dos alunos da Universidade UNO.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-tipos">
+      <h2><span class="sec-num">02</span> Tipos de Dados Coletados</h2>
+      <p>Dependendo do seu perfil de relacionamento conosco, podemos coletar os seguintes tipos de dados:</p>
+      <ul>
+        <li>Nome completo, e-mail, telefone e cargo profissional</li>
+        <li>Dados da empresa (razão social, CNPJ, segmento)</li>
+        <li>Dados de navegação e comportamento no site (via cookies)</li>
+        <li>Histórico de interações com nossas comunicações</li>
+        <li>Dados de faturamento e informações contratuais</li>
+        <li>Informações de cadastro e pagamento (para usuários da plataforma educacional)</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-compartilhamento">
+      <h2><span class="sec-num">03</span> Compartilhamento de Dados</h2>
+      <p>A UNO não vende dados pessoais. O compartilhamento ocorre apenas nas seguintes situações:</p>
+      <ul>
+        <li><strong>Parceiros de publicidade:</strong> para veiculação de anúncios direcionados com base nos seus interesses.</li>
+        <li><strong>Prestadores de serviço:</strong> processadores de pagamento, provedores de hospedagem em nuvem e ferramentas de suporte operacional.</li>
+        <li><strong>Plataformas de analytics:</strong> para análise de desempenho e melhoria contínua dos nossos serviços.</li>
+        <li><strong>Autoridades legais:</strong> quando exigido por lei, ordem judicial ou para proteção de direitos legítimos.</li>
+      </ul>
+      <p>Todos os parceiros que recebem dados estão sujeitos a obrigações contratuais de confidencialidade e conformidade com a LGPD.</p>
+    </div>
+
+    <div class="legal-section" id="sec-direitos">
+      <h2><span class="sec-num">04</span> Direitos do Titular</h2>
+      <p>Nos termos da LGPD, você possui os seguintes direitos em relação aos seus dados pessoais:</p>
+      <ul>
+        <li><span class="legal-tag">Acesso</span> Confirmação e acesso aos dados que tratamos sobre você.</li>
+        <li><span class="legal-tag">Retificação</span> Correção de dados incompletos, inexatos ou desatualizados.</li>
+        <li><span class="legal-tag">Exclusão</span> Solicitação de eliminação dos dados, processada em até <strong>5 dias úteis</strong>.</li>
+        <li><span class="legal-tag">Confirmação</span> Confirmação da existência de tratamento de dados.</li>
+        <li><span class="legal-tag">Bloqueio</span> Bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade.</li>
+        <li><span class="legal-tag">Portabilidade</span> Portabilidade dos dados a outro fornecedor de serviço ou produto.</li>
+        <li><span class="legal-tag">Revisão</span> Revisão de decisões tomadas unicamente com base em tratamento automatizado.</li>
+        <li><span class="legal-tag">Oposição</span> Oposição ao tratamento realizado com fundamento em outras bases legais.</li>
+        <li><span class="legal-tag">Revogação</span> Revogação do consentimento a qualquer momento.</li>
+      </ul>
+      <p>Para exercer qualquer um desses direitos, entre em contato pelo e-mail <a href="mailto:ouvidoria@unosolucoes.com.br">ouvidoria@unosolucoes.com.br</a>.</p>
+    </div>
+
+    <div class="legal-section" id="sec-retencao">
+      <h2><span class="sec-num">05</span> Prazos de Retenção de Dados</h2>
+      <p>Os dados pessoais são retidos pelos seguintes períodos:</p>
+      <ul>
+        <li><strong>Contas ativas:</strong> mantidas enquanto o contrato ou relacionamento estiver ativo.</li>
+        <li><strong>Após cancelamento:</strong> dados excluídos em até <strong>60 dias</strong> a partir do encerramento.</li>
+        <li><strong>Leads de marketing:</strong> retidos por até <strong>10 anos</strong>, conforme exigência legal e legítimo interesse.</li>
+        <li><strong>Após solicitação de exclusão:</strong> dados mantidos por <strong>72 horas úteis</strong> adicionais para processamento técnico antes da eliminação definitiva.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-seguranca">
+      <h2><span class="sec-num">06</span> Segurança da Informação</h2>
+      <p>Adotamos medidas técnicas e organizacionais adequadas para proteger os dados pessoais contra acesso não autorizado, perda ou destruição:</p>
+      <ul>
+        <li>Criptografia de dados em trânsito e em repouso</li>
+        <li>Protocolos TLS para transmissão segura</li>
+        <li>Serviços em nuvem com certificações de segurança reconhecidas</li>
+        <li>Monitoramento de infraestrutura 24 horas por dia, 7 dias por semana</li>
+        <li>Firewalls e sistemas de prevenção de intrusão</li>
+        <li>Proteções anti-malware e anti-phishing</li>
+        <li>Controles de conteúdo e acesso por perfil</li>
+        <li>Infraestrutura de VPN para acessos internos</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-uso-limitado">
+      <h2><span class="sec-num">07</span> Uso Limitado</h2>
+      <p>Os dados pessoais coletados são utilizados exclusivamente para as finalidades declaradas nesta política e para as quais o consentimento foi obtido. Não utilizamos dados para finalidades incompatíveis com as originais sem novo consentimento ou base legal adequada.</p>
+      <p>Os dados coletados via Google Analytics e ferramentas similares são utilizados de forma agregada e anonimizada para fins de análise de desempenho do site.</p>
+    </div>
+
+    <div class="legal-section" id="sec-contato">
+      <h2><span class="sec-num">08</span> Contato e Encarregado de Dados</h2>
+      <p>Para exercer seus direitos, reportar incidentes ou obter esclarecimentos sobre esta política, entre em contato com nosso time:</p>
+      <div class="contact-box">
+        <p><strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e <strong>UNO ERP INFORMÁTICA LTDA.</strong></p>
+        <p style="margin-top:10px">📧 Ouvidoria: <a href="mailto:ouvidoria@unosolucoes.com.br">ouvidoria@unosolucoes.com.br</a></p>
+        <p>📧 Marketing / Privacidade: <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a></p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-alteracoes">
+      <h2><span class="sec-num">09</span> Alterações nesta Política</h2>
+      <p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir mudanças em nossas práticas, na legislação aplicável ou nos serviços oferecidos. A data da última atualização é sempre indicada no topo do documento.</p>
+      <p>Em caso de alterações substanciais que afetem seus direitos, notificaremos os usuários por e-mail ou por aviso em destaque em nosso site. O uso continuado dos serviços após a publicação das alterações implica a aceitação da política revisada.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="legal-footer">
+  <div class="legal-footer-inner">
+    <p>© 2024 UNOSOL Consultoria em Informática Ltda. / UNO ERP Informática Ltda. Todos os direitos reservados.</p>
+    <div class="legal-footer-links">
+      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="/termos-de-uso.html">Termos de Uso</a>
+      <a href="/index.html">Site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/lgpd.js"></script>
+<script src="/whatsapp-widget.js"></script>
+</body>
+</html>
