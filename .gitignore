@@ -4,5 +4,14 @@ prisma/dev.db
 prisma/dev.db-journal
 uploads/*
 !uploads/.gitkeep
+!uploads/*.png
+!uploads/*.jpg
+!uploads/*.jpeg
+!uploads/*.gif
+!uploads/*.webp
+!uploads/*.svg
+!uploads/*.pdf
+!uploads/imagens/
+!uploads/imagens/**
 .env
 *.zip
