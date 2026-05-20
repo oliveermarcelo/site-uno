@@ -136,7 +136,8 @@ app.get("/blog", (_, res) => {
     const tpl = detailTemplate("blog");
     const meta = blogListMeta({ baseUrl });
     res.send(injectMeta(tpl, meta));
-  } catch {
+  } catch (err) {
+    console.error("[blog] SSR error:", err.message);
     res.sendFile(detailTemplate("blog"));
   }
 });
@@ -151,7 +152,8 @@ app.get("/blog/:slug", async (req, res) => {
     }
     const meta = blogPostMeta(post, { baseUrl });
     res.send(injectMeta(tpl, meta));
-  } catch {
+  } catch (err) {
+    console.error("[blog/:slug] SSR error:", err.message);
     res.sendFile(detailTemplate("blog-post"));
   }
 });
