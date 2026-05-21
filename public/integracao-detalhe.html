@@ -25,16 +25,19 @@ body{background:#FDFCFA;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::-webkit-scrollbar-thumb:hover{background:#FF5F00}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:900px){
+@media(max-width:980px){
   .nav-links{display:none!important}
   .hero-content{flex-direction:column!important;text-align:center!important;align-items:center!important}
   .hero-content .hero-logo{margin:0 auto!important}
   .benefits-grid{grid-template-columns:1fr 1fr!important}
   .features-list{gap:20px!important}
   section.content-section{padding:56px 20px!important}
+  .detail-layout{grid-template-columns:1fr!important}
+  .detail-sidebar{position:static!important;order:-1}
 }
 @media(max-width:560px){
   .benefits-grid{grid-template-columns:1fr!important}
+  .feat-grid{grid-template-columns:1fr!important}
 }
 </style>
 <script src="/rdstation-tracker.js"></script>
@@ -352,174 +355,218 @@ const App = () => {
   };
   const catColor = CATEGORY_COLORS[item.category] || C.orange;
 
+  const hasExtra = features.length>0 || benefits.length>0 || useCases.length>0 || item.videoUrl || item.longDescription;
+
   return (
     <>
       <Nav/>
 
-      {/* ── HERO ── */}
+      {/* ── HERO compacto ── */}
       <section style={{
-        background: item.coverImage
-          ? `linear-gradient(to bottom, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.7) 100%), url(${item.coverImage}) center/cover no-repeat`
-          : `linear-gradient(135deg, #0D0D0D 0%, #1a1a1a 40%, #0f1420 100%)`,
-        padding:"120px 24px 80px",minHeight:480,display:"flex",alignItems:"center",position:"relative",overflow:"hidden"
+        background:`linear-gradient(135deg, #0D0D0D 0%, #1a1a1a 45%, #0f1016 100%)`,
+        padding:"108px 24px 56px",position:"relative",overflow:"hidden"
       }}>
-        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 20% 50%, rgba(255,95,0,.08) 0%, transparent 60%)",pointerEvents:"none"}}/>
-        <div style={{maxWidth:1100,margin:"0 auto",width:"100%",position:"relative"}}>
+        <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 15% 0%, rgba(255,95,0,.10) 0%, transparent 55%)",pointerEvents:"none"}}/>
+        <div style={{maxWidth:1160,margin:"0 auto",width:"100%",position:"relative"}}>
           {/* Breadcrumb */}
-          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:32,flexWrap:"wrap"}}>
-            <a href="/" style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.35)",textDecoration:"none",transition:"color .15s"}}
-              onMouseEnter={e=>e.currentTarget.style.color="rgba(255,255,255,.7)"} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.35)"}>Início</a>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:28,flexWrap:"wrap"}}>
+            <a href="/" style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.35)",textDecoration:"none"}}>Início</a>
             <span style={{color:"rgba(255,255,255,.2)",fontSize:12}}>/</span>
-            <a href="/integracoes-e-plugins" style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.35)",textDecoration:"none",transition:"color .15s"}}
-              onMouseEnter={e=>e.currentTarget.style.color="rgba(255,255,255,.7)"} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.35)"}>Integrações</a>
+            <a href="/integracoes-e-plugins" style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.35)",textDecoration:"none"}}>Integrações</a>
             <span style={{color:"rgba(255,255,255,.2)",fontSize:12}}>/</span>
             <span style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.6)"}}>{item.name}</span>
           </div>
-
-          {/* Main content */}
-          <div className="hero-content" style={{display:"flex",alignItems:"flex-start",gap:36}}>
-            <div className="hero-logo" style={{flexShrink:0,animation:"fadeUp .5s ease both"}}>
-              <LogoAvatar item={item} size={88}/>
+          <div className="hero-content" style={{display:"flex",alignItems:"center",gap:28,animation:"fadeUp .5s ease both"}}>
+            <div className="hero-logo" style={{flexShrink:0}}>
+              <div style={{padding:14,background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.08)",borderRadius:20}}>
+                <LogoAvatar item={item} size={72}/>
+              </div>
             </div>
-            <div style={{flex:1,animation:"fadeUp .5s .1s ease both"}}>
-              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:16,flexWrap:"wrap"}}>
-                <span style={{display:"inline-flex",alignItems:"center",padding:"4px 14px",borderRadius:50,background:"rgba(255,255,255,.07)",border:"1px solid rgba(255,255,255,.12)",fontFamily:F.b,fontSize:11,fontWeight:700,color:catColor,letterSpacing:.6,textTransform:"uppercase"}}>
-                  {item.category}
-                </span>
-                <span style={{display:"inline-flex",alignItems:"center",padding:"4px 14px",borderRadius:50,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",fontFamily:F.b,fontSize:11,fontWeight:700,color:C.orange,letterSpacing:.6}}>
-                  Integração nativa
-                </span>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12,flexWrap:"wrap"}}>
+                <span style={{display:"inline-flex",alignItems:"center",padding:"4px 13px",borderRadius:50,background:"rgba(255,255,255,.07)",border:"1px solid rgba(255,255,255,.12)",fontFamily:F.b,fontSize:11,fontWeight:700,color:catColor,letterSpacing:.6,textTransform:"uppercase"}}>{item.category}</span>
+                <span style={{display:"inline-flex",alignItems:"center",gap:5,padding:"4px 13px",borderRadius:50,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",fontFamily:F.b,fontSize:11,fontWeight:700,color:C.orange,letterSpacing:.5}}><Check size={11}/>Integração nativa</span>
               </div>
-              <h1 style={{fontFamily:F.h,fontSize:44,fontWeight:900,color:C.white,lineHeight:1.1,marginBottom:16,letterSpacing:"-1.5px"}}>
-                {item.name}
-              </h1>
-              <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.65)",lineHeight:1.7,maxWidth:600,marginBottom:32}}>
-                {item.description}
-              </p>
-              <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
-                <a href={ctaUrl} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",transition:"all .2s"}}
-                  onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
-                  {ctaText}<ArrowRight size={15}/>
-                </a>
-                {item.website&&item.website!=="—"&&item.website!=="#"&&(
-                  <a href={item.website} target="_blank" rel="noopener noreferrer"
-                    style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:14,fontWeight:600,color:"rgba(255,255,255,.6)",textDecoration:"none",padding:"12px 22px",border:"1px solid rgba(255,255,255,.15)",borderRadius:10,transition:"all .2s"}}
-                    onMouseEnter={e=>{e.currentTarget.style.color="#fff";e.currentTarget.style.borderColor="rgba(255,255,255,.35)";}}
-                    onMouseLeave={e=>{e.currentTarget.style.color="rgba(255,255,255,.6)";e.currentTarget.style.borderColor="rgba(255,255,255,.15)";}}>
-                    <Globe size={14}/>Visitar site<ArrowUpRight size={12}/>
-                  </a>
-                )}
-              </div>
+              <h1 style={{fontFamily:F.h,fontSize:40,fontWeight:900,color:C.white,lineHeight:1.1,letterSpacing:"-1.5px"}}>{item.name}</h1>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── VIDEO ── */}
-      {item.videoUrl&&(
-        <section className="content-section" style={{padding:"72px 24px",background:C.cream}}>
-          <div style={{maxWidth:860,margin:"0 auto"}}>
-            <h2 style={{fontFamily:F.h,fontSize:26,fontWeight:800,color:C.black,marginBottom:24,textAlign:"center"}}>Veja como funciona</h2>
-            <VideoEmbed url={item.videoUrl}/>
-          </div>
-        </section>
-      )}
+      {/* ── LAYOUT: conteúdo + sidebar ── */}
+      <section style={{background:C.cream,padding:"48px 24px 72px"}}>
+        <div className="detail-layout" style={{maxWidth:1160,margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 340px",gap:32,alignItems:"start"}}>
 
-      {/* ── BENEFITS ── */}
-      {benefits.length>0&&(
-        <section className="content-section" style={{padding:"72px 24px",background:C.white}}>
-          <div style={{maxWidth:1100,margin:"0 auto"}}>
-            <div style={{textAlign:"center",marginBottom:48}}>
-              <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:50,padding:"4px 14px",letterSpacing:.6,marginBottom:12}}>
-                <Zap size={12}/>BENEFÍCIOS
-              </span>
-              <h2 style={{fontFamily:F.h,fontSize:32,fontWeight:900,color:C.black,letterSpacing:"-1px"}}>Por que integrar {item.name} ao UNO ERP?</h2>
+          {/* ── COLUNA PRINCIPAL ── */}
+          <div style={{display:"flex",flexDirection:"column",gap:20,minWidth:0}}>
+
+            {/* Sobre */}
+            <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"30px 32px"}}>
+              <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14}}>
+                <div style={{width:26,height:26,borderRadius:8,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center"}}><Zap size={14} color={C.orange}/></div>
+                <h2 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black}}>Sobre a integração</h2>
+              </div>
+              <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray600,lineHeight:1.75}}>{item.description}</p>
+              {item.longDescription&&(
+                <div style={{fontFamily:F.b,fontSize:14.5,color:C.gray500,lineHeight:1.8,marginTop:16,paddingTop:16,borderTop:`1px solid ${C.gray100}`}}
+                  dangerouslySetInnerHTML={{__html:item.longDescription}}/>
+              )}
             </div>
-            <div className="benefits-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}}>
-              {benefits.map((b,i)=>(
-                <div key={i} style={{background:C.cream,borderRadius:16,padding:"24px 22px",border:`1px solid ${C.gray100}`,display:"flex",gap:14,alignItems:"flex-start",animation:`fadeUp .4s ${i*.07}s ease both`}}>
-                  <div style={{width:36,height:36,borderRadius:10,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <Check size={16} color={C.orange}/>
-                  </div>
-                  <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.65,fontWeight:500}}>{b}</p>
+
+            {/* Vídeo */}
+            {item.videoUrl&&(
+              <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"30px 32px"}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:16}}>
+                  <div style={{width:26,height:26,borderRadius:8,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center"}}><Layers size={14} color={C.orange}/></div>
+                  <h2 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black}}>Veja como funciona</h2>
+                </div>
+                <VideoEmbed url={item.videoUrl}/>
+              </div>
+            )}
+
+            {/* Funcionalidades */}
+            {features.length>0&&(
+              <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"30px 32px"}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:20}}>
+                  <div style={{width:26,height:26,borderRadius:8,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center"}}><Layers size={14} color={C.orange}/></div>
+                  <h2 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black}}>O que a integração oferece</h2>
+                </div>
+                <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+                  {features.map((f,i)=>(
+                    <div key={i} style={{background:C.cream,borderRadius:14,padding:"18px 18px",border:`1px solid ${C.gray100}`,animation:`fadeUp .4s ${i*.05}s ease both`}}>
+                      <div style={{width:32,height:32,borderRadius:9,background:`linear-gradient(135deg, ${C.orange}, ${C.orangeWarm})`,display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",fontFamily:F.h,fontSize:12,fontWeight:800,marginBottom:11}}>{String(i+1).padStart(2,"0")}</div>
+                      <h3 style={{fontFamily:F.h,fontSize:14.5,fontWeight:700,color:C.black,marginBottom:5}}>{f.title}</h3>
+                      <p style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.65}}>{f.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Benefícios */}
+            {benefits.length>0&&(
+              <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"30px 32px"}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:18}}>
+                  <div style={{width:26,height:26,borderRadius:8,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center"}}><Check size={14} color={C.orange}/></div>
+                  <h2 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black}}>Benefícios</h2>
+                </div>
+                <div style={{display:"flex",flexDirection:"column",gap:11}}>
+                  {benefits.map((b,i)=>(
+                    <div key={i} style={{display:"flex",gap:11,alignItems:"flex-start"}}>
+                      <div style={{width:22,height:22,borderRadius:7,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}><Check size={12} color={C.orange}/></div>
+                      <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.6}}>{b}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Casos de uso */}
+            {useCases.length>0&&(
+              <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"30px 32px"}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:16}}>
+                  <div style={{width:26,height:26,borderRadius:8,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center"}}><Target size={14} color={C.orange}/></div>
+                  <h2 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black}}>Casos de uso</h2>
+                </div>
+                <div style={{display:"flex",flexWrap:"wrap",gap:9}}>
+                  {useCases.map((u,i)=>(
+                    <div key={i} style={{display:"inline-flex",alignItems:"center",gap:7,background:C.cream,border:`1px solid ${C.gray200}`,borderRadius:50,padding:"8px 16px",fontFamily:F.b,fontSize:13,color:C.gray600,fontWeight:500}}>
+                      <Check size={13} color={C.orange}/>{u}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Bloco extra quando não há conteúdo adicional — mantém a página com presença */}
+            {!hasExtra&&(
+              <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"30px 32px"}}>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:18}}>
+                  <div style={{width:26,height:26,borderRadius:8,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center"}}><Check size={14} color={C.orange}/></div>
+                  <h2 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black}}>Integração nativa ao UNO ERP</h2>
+                </div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+                  {[
+                    {ic:<Zap size={15}/>,t:"Sincronização automática",d:"Dados fluem entre os sistemas sem digitação manual."},
+                    {ic:<Check size={15}/>,t:"Sem retrabalho",d:"Informações sempre atualizadas e consistentes."},
+                    {ic:<Layers size={15}/>,t:"Operação centralizada",d:"Gerencie tudo a partir de um único painel no UNO ERP."},
+                    {ic:<Target size={15}/>,t:"Suporte especializado",d:"Time UNO acompanha a ativação e o uso da integração."},
+                  ].map((x,i)=>(
+                    <div key={i} style={{background:C.cream,borderRadius:14,padding:"18px",border:`1px solid ${C.gray100}`}}>
+                      <div style={{width:32,height:32,borderRadius:9,background:C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center",color:C.orange,marginBottom:10}}>{x.ic}</div>
+                      <h3 style={{fontFamily:F.h,fontSize:14,fontWeight:700,color:C.black,marginBottom:4}}>{x.t}</h3>
+                      <p style={{fontFamily:F.b,fontSize:12.5,color:C.gray500,lineHeight:1.6}}>{x.d}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* ── SIDEBAR ── */}
+          <aside className="detail-sidebar" style={{position:"sticky",top:96,display:"flex",flexDirection:"column",gap:16}}>
+            {/* Card de ação */}
+            <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"26px 24px",boxShadow:"0 8px 30px rgba(0,0,0,.05)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:13,marginBottom:18}}>
+                <LogoAvatar item={item} size={48}/>
+                <div style={{minWidth:0}}>
+                  <div style={{fontFamily:F.h,fontSize:16,fontWeight:800,color:C.black}}>{item.name}</div>
+                  <div style={{fontFamily:F.b,fontSize:12,color:catColor,fontWeight:600}}>{item.category}</div>
+                </div>
+              </div>
+              <a href={ctaUrl} style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"13px 0",borderRadius:10,textDecoration:"none",transition:"all .2s",marginBottom:10}}
+                onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
+                {ctaText}<ArrowRight size={15}/>
+              </a>
+              {item.website&&item.website!=="—"&&item.website!=="#"&&(
+                <a href={item.website} target="_blank" rel="noopener noreferrer"
+                  style={{display:"flex",alignItems:"center",justifyContent:"center",gap:7,fontFamily:F.b,fontSize:13.5,fontWeight:600,color:C.gray600,textDecoration:"none",padding:"11px 0",border:`1px solid ${C.gray200}`,borderRadius:10,transition:"all .2s"}}
+                  onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orange;e.currentTarget.style.color=C.orange;}}
+                  onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray200;e.currentTarget.style.color=C.gray600;}}>
+                  <Globe size={14}/>Visitar site oficial<ArrowUpRight size={12}/>
+                </a>
+              )}
+            </div>
+
+            {/* Card de informações */}
+            <div style={{background:C.white,borderRadius:18,border:`1px solid ${C.gray100}`,padding:"22px 24px"}}>
+              <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.gray400,textTransform:"uppercase",letterSpacing:1,marginBottom:14}}>Detalhes</div>
+              {[
+                {l:"Categoria",v:item.category},
+                {l:"Tipo",v:"Integração nativa"},
+                {l:"Disponibilidade",v:"Todos os planos"},
+              ].map((x,i,arr)=>(
+                <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"9px 0",borderBottom:i<arr.length-1?`1px solid ${C.gray50}`:"none"}}>
+                  <span style={{fontFamily:F.b,fontSize:13,color:C.gray400}}>{x.l}</span>
+                  <span style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.black,textAlign:"right"}}>{x.v}</span>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
 
-      {/* ── FEATURES ── */}
-      {features.length>0&&(
-        <section className="content-section" style={{padding:"72px 24px",background:C.cream}}>
-          <div style={{maxWidth:900,margin:"0 auto"}}>
-            <div style={{textAlign:"center",marginBottom:48}}>
-              <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:50,padding:"4px 14px",letterSpacing:.6,marginBottom:12}}>
-                <Layers size={12}/>FUNCIONALIDADES
-              </span>
-              <h2 style={{fontFamily:F.h,fontSize:32,fontWeight:900,color:C.black,letterSpacing:"-1px"}}>O que a integração oferece</h2>
+            {/* Card de ajuda */}
+            <div style={{background:`linear-gradient(135deg, #1a1a1a, #0D0D0D)`,borderRadius:18,padding:"22px 24px"}}>
+              <h3 style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.white,marginBottom:6}}>Tem dúvidas?</h3>
+              <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.5)",lineHeight:1.6,marginBottom:14}}>Nosso time ajuda a configurar essa integração para a sua operação.</p>
+              <a href="/#contato" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,textDecoration:"none"}}>
+                Falar com especialista<ArrowRight size={13}/>
+              </a>
             </div>
-            <div className="features-list" style={{display:"flex",flexDirection:"column",gap:16}}>
-              {features.map((f,i)=>(
-                <div key={i} style={{background:C.white,borderRadius:16,padding:"24px 26px",border:`1px solid ${C.gray100}`,display:"flex",gap:20,alignItems:"flex-start",transition:"box-shadow .2s",animation:`fadeUp .4s ${i*.06}s ease both`}}
-                  onMouseEnter={e=>e.currentTarget.style.boxShadow="0 6px 24px rgba(0,0,0,.06)"} onMouseLeave={e=>e.currentTarget.style.boxShadow="none"}>
-                  <div style={{width:40,height:40,borderRadius:12,background:`linear-gradient(135deg, ${C.orange}, ${C.orangeWarm})`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,color:"#fff",fontFamily:F.h,fontSize:14,fontWeight:800}}>
-                    {String(i+1).padStart(2,"0")}
-                  </div>
-                  <div>
-                    <h3 style={{fontFamily:F.h,fontSize:16,fontWeight:700,color:C.black,marginBottom:6}}>{f.title}</h3>
-                    <p style={{fontFamily:F.b,fontSize:14,color:C.gray500,lineHeight:1.7}}>{f.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+          </aside>
+        </div>
+      </section>
 
-      {/* ── USE CASES ── */}
-      {useCases.length>0&&(
-        <section className="content-section" style={{padding:"72px 24px",background:C.white}}>
-          <div style={{maxWidth:900,margin:"0 auto"}}>
-            <div style={{textAlign:"center",marginBottom:40}}>
-              <span style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:50,padding:"4px 14px",letterSpacing:.6,marginBottom:12}}>
-                <Target size={12}/>CASOS DE USO
-              </span>
-              <h2 style={{fontFamily:F.h,fontSize:32,fontWeight:900,color:C.black,letterSpacing:"-1px"}}>Quem usa essa integração?</h2>
-            </div>
-            <div style={{display:"flex",flexWrap:"wrap",gap:12,justifyContent:"center"}}>
-              {useCases.map((u,i)=>(
-                <div key={i} style={{display:"inline-flex",alignItems:"center",gap:8,background:C.cream,border:`1px solid ${C.gray200}`,borderRadius:50,padding:"10px 20px",fontFamily:F.b,fontSize:14,color:C.gray600,fontWeight:500,animation:`fadeUp .3s ${i*.05}s ease both`}}>
-                  <Check size={14} color={C.orange}/>{u}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ── LONG DESCRIPTION ── */}
-      {item.longDescription&&(
-        <section className="content-section" style={{padding:"72px 24px",background:C.cream}}>
-          <div style={{maxWidth:800,margin:"0 auto"}}>
-            <div style={{fontFamily:F.b,fontSize:15,color:C.gray600,lineHeight:1.85}}
-              dangerouslySetInnerHTML={{__html:item.longDescription}}/>
-          </div>
-        </section>
-      )}
-
-      {/* ── CTA SECTION ── */}
-      <section style={{padding:"80px 24px",background:`linear-gradient(135deg, #0D0D0D 0%, #1a0800 100%)`,position:"relative",overflow:"hidden"}}>
+      {/* ── CTA final ── */}
+      <section style={{padding:"72px 24px",background:`linear-gradient(135deg, #0D0D0D 0%, #1a0800 100%)`,position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse at 50% 50%, rgba(255,95,0,.12) 0%, transparent 65%)",pointerEvents:"none"}}/>
-        <div style={{maxWidth:700,margin:"0 auto",textAlign:"center",position:"relative"}}>
+        <div style={{maxWidth:680,margin:"0 auto",textAlign:"center",position:"relative"}}>
           <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",borderRadius:50,padding:"5px 16px",marginBottom:20}}>
             <LogoAvatar item={item} size={20}/>
             <span style={{fontFamily:F.b,fontSize:12,fontWeight:700,color:C.orange,letterSpacing:.6}}>{item.name} + UNO ERP</span>
           </div>
-          <h2 style={{fontFamily:F.h,fontSize:38,fontWeight:900,color:C.white,marginBottom:16,letterSpacing:"-1.5px",lineHeight:1.1}}>
+          <h2 style={{fontFamily:F.h,fontSize:36,fontWeight:900,color:C.white,marginBottom:14,letterSpacing:"-1.5px",lineHeight:1.12}}>
             Pronto para integrar {item.name}?
           </h2>
-          <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.55)",marginBottom:36,lineHeight:1.7}}>
+          <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.55)",marginBottom:32,lineHeight:1.7}}>
             Fale com nosso time e descubra como essa integração pode transformar a sua operação.
           </p>
           <div style={{display:"flex",gap:14,justifyContent:"center",flexWrap:"wrap"}}>
