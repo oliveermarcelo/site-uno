@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v18-mysql";
+const BUILD_VERSION = "2026-05-21-v19-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -285,4 +285,19 @@ app.listen(PORT, () => {
   console.log(`\n🚀 UNO ERP rodando em http://localhost:${PORT}`);
   console.log(`📋 Admin: http://localhost:${PORT}/admin`);
   console.log(`📡 API:   http://localhost:${PORT}/api\n`);
+
+  // Garante colunas de imagem em LONGTEXT (idempotente — não falha se já estiver)
+  setTimeout(async () => {
+    const alters = [
+      "ALTER TABLE Integration MODIFY icon LONGTEXT",
+      "ALTER TABLE Integration MODIFY coverImage LONGTEXT",
+      "ALTER TABLE Plugin MODIFY icon LONGTEXT",
+      "ALTER TABLE Plugin MODIFY coverImage LONGTEXT",
+      "ALTER TABLE BlogPost MODIFY coverImage LONGTEXT",
+    ];
+    for (const sql of alters) {
+      try { await query(sql); } catch (e) { console.warn("⚠️  ALTER:", e.message.split("\n")[0]); }
+    }
+    console.log("✓ Colunas de imagem verificadas (LONGTEXT)");
+  }, 3000);
 });
