@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v10-mysql";
+const BUILD_VERSION = "2026-05-21-v11-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -43,7 +43,8 @@ app.get("/api/debug", async (_, res) => {
     }
     const postCount = await prisma.blogPost.count();
     const userCount = await prisma.user.count();
-    res.json({ version: BUILD_VERSION, dbFile, dbExists, blogJsonExists, blogJsonCount, postCount, userCount, DATABASE_URL: process.env.DATABASE_URL });
+    const sockets = ["/var/run/mysqld/mysqld.sock","/tmp/mysql.sock","/var/lib/mysql/mysql.sock","/run/mysqld/mysqld.sock"].map(s => ({ path: s, exists: fs.existsSync(s) }));
+    res.json({ version: BUILD_VERSION, dbFile, dbExists, blogJsonExists, blogJsonCount, postCount, userCount, DATABASE_URL: process.env.DATABASE_URL, sockets });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
@@ -63,11 +64,16 @@ app.get("/api/seed-now", async (_, res) => {
       password: decodeURIComponent(url.password),
       database: url.pathname.slice(1),
     };
-    // Hostinger MySQL só aceita socket Unix — tenta socket primeiro, fallback TCP
-    const socketPath = `/var/run/mysqld/mysqld.sock`;
-    const fs2 = require("fs");
-    if (fs2.existsSync(socketPath)) {
-      connConfig.socketPath = socketPath;
+    // Tenta vários socket paths comuns em hosting compartilhado
+    const socketCandidates = [
+      "/var/run/mysqld/mysqld.sock",
+      "/tmp/mysql.sock",
+      "/var/lib/mysql/mysql.sock",
+      "/run/mysqld/mysqld.sock",
+    ];
+    const foundSocket = socketCandidates.find(s => fs.existsSync(s));
+    if (foundSocket) {
+      connConfig.socketPath = foundSocket;
     } else {
       connConfig.host = "localhost";
       connConfig.port = parseInt(url.port) || 3306;
