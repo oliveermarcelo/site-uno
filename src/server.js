@@ -14,20 +14,15 @@ const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "in
 const seedScript  = path.resolve(rootDir, "prisma", "seed.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-const BUILD_VERSION = "2026-05-21-v1-mysql";
+const BUILD_VERSION = "2026-05-21-v2-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL.replace(/:([^:@]+)@/, ":***@")}`);
 
 // 1. Gera Prisma Client
 try { execSync(`node "${prismaEntry}" generate`, opts); console.log("✓ prisma generate OK"); } catch (e) { console.warn("⚠️  prisma generate:", e.message); }
 
-// 2. Cria/migra tabelas
-try {
-  execSync(`node "${prismaEntry}" migrate deploy`, opts);
-  console.log("✓ migrate deploy OK");
-} catch {
-  try { execSync(`node "${prismaEntry}" db push --accept-data-loss`, opts); console.log("✓ db push OK"); } catch (e) { console.warn("⚠️  db push:", e.message); }
-}
+// 2. Cria tabelas (db push é mais tolerante que migrate deploy em ambientes sem migration history)
+try { execSync(`node "${prismaEntry}" db push --accept-data-loss --skip-generate`, opts); console.log("✓ db push OK"); } catch (e) { console.warn("⚠️  db push:", e.message.split("\n")[0]); }
 
 // 3. Seed
 try { execSync(`node "${seedScript}"`, opts); console.log("✓ Seed OK"); } catch (e) { console.warn("⚠️  Seed:", e.message.split("\n")[0]); }
