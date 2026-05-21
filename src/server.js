@@ -14,19 +14,12 @@ const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "in
 const seedScript  = path.resolve(rootDir, "prisma", "seed.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-const BUILD_VERSION = "2026-05-21-v2-mysql";
+const BUILD_VERSION = "2026-05-21-v3-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL.replace(/:([^:@]+)@/, ":***@")}`);
 
-// 1. Gera Prisma Client
+// Gera Prisma Client (síncrono — rápido, só lê arquivos locais)
 try { execSync(`node "${prismaEntry}" generate`, opts); console.log("✓ prisma generate OK"); } catch (e) { console.warn("⚠️  prisma generate:", e.message); }
-
-// 2. Cria tabelas (db push é mais tolerante que migrate deploy em ambientes sem migration history)
-try { execSync(`node "${prismaEntry}" db push --accept-data-loss --skip-generate`, opts); console.log("✓ db push OK"); } catch (e) { console.warn("⚠️  db push:", e.message.split("\n")[0]); }
-
-// 3. Seed
-try { execSync(`node "${seedScript}"`, opts); console.log("✓ Seed OK"); } catch (e) { console.warn("⚠️  Seed:", e.message.split("\n")[0]); }
-console.log("✓ DB pronto\n");
 
 const express = require("express");
 const cors    = require("cors");
@@ -203,4 +196,12 @@ app.listen(PORT, () => {
   console.log(`\n🚀 UNO ERP rodando em http://localhost:${PORT}`);
   console.log(`📋 Admin: http://localhost:${PORT}/admin`);
   console.log(`📡 API:   http://localhost:${PORT}/api\n`);
+
+  // DB setup em background — não bloqueia o startup do servidor
+  setTimeout(() => {
+    console.log("⏳ Iniciando setup do banco em background...");
+    try { execSync(`node "${prismaEntry}" db push --accept-data-loss --skip-generate`, { ...opts, timeout: 60000 }); console.log("✓ db push OK"); } catch (e) { console.warn("⚠️  db push:", e.message.split("\n")[0]); }
+    try { execSync(`node "${seedScript}"`, { ...opts, timeout: 120000 }); console.log("✓ Seed OK"); } catch (e) { console.warn("⚠️  Seed:", e.message.split("\n")[0]); }
+    console.log("✓ DB setup concluído");
+  }, 2000);
 });
