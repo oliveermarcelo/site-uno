@@ -36,15 +36,21 @@ async function main() {
       db.close();
       console.log(`  → ${inserted} posts inseridos`);
     } catch (e) {
+      console.warn("  ⚠️  node:sqlite falhou:", e.message);
       // fallback: upsert em loop (mais lento mas sempre funciona)
-      console.log("  → fallback upsert...");
+      console.log("  → fallback upsert loop...");
+      let count = 0;
       for (const post of posts) {
-        await prisma.blogPost.upsert({
-          where: { slug: post.slug },
-          update: {},
-          create: post,
-        });
+        try {
+          const r = await prisma.blogPost.upsert({
+            where: { slug: post.slug },
+            update: {},
+            create: { title: post.title, slug: post.slug, excerpt: post.excerpt||"", content: post.content||"", tag: post.tag||"Blog", coverImage: post.coverImage||null, published: post.published||false },
+          });
+          count++;
+        } catch (ue) { console.warn("  upsert err:", post.slug, ue.message); }
       }
+      console.log(`  → ${count} posts via upsert`);
     }
   }
 

@@ -10,7 +10,7 @@ const seedScript   = path.resolve(rootDir, "prisma", "seed.js");
 const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-const BUILD_VERSION = "2026-05-20-v12";
+const BUILD_VERSION = "2026-05-20-v13";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
@@ -60,6 +60,24 @@ app.use(express.urlencoded({ extended: true }));
 
 // ── Diagnóstico ───────────────────────────────────────────────────────────────
 app.get("/version", (_, res) => res.json({ version: BUILD_VERSION, distExists: fs.existsSync(distDir), publicDir, node: process.version }));
+
+app.get("/api/debug", async (_, res) => {
+  try {
+    const dbFile = process.env.DATABASE_URL.replace(/^file:/, "");
+    const dbExists = fs.existsSync(dbFile);
+    const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
+    const blogJsonExists = fs.existsSync(blogJsonPath);
+    let blogJsonCount = 0;
+    if (blogJsonExists) {
+      try { blogJsonCount = JSON.parse(fs.readFileSync(blogJsonPath, "utf8")).length; } catch {}
+    }
+    const postCount = await prisma.blogPost.count();
+    const userCount = await prisma.user.count();
+    res.json({ version: BUILD_VERSION, dbFile, dbExists, blogJsonExists, blogJsonCount, postCount, userCount, DATABASE_URL: process.env.DATABASE_URL });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
 
 // ── API routes (antes do static) ─────────────────────────────────────────────
 app.use("/api/auth",         authRoutes);
