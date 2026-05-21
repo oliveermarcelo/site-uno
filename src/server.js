@@ -10,7 +10,7 @@ const seedScript   = path.resolve(rootDir, "prisma", "seed.js");
 const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-const BUILD_VERSION = "2026-05-20-v13";
+const BUILD_VERSION = "2026-05-20-v14";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
@@ -74,6 +74,30 @@ app.get("/api/debug", async (_, res) => {
     const postCount = await prisma.blogPost.count();
     const userCount = await prisma.user.count();
     res.json({ version: BUILD_VERSION, dbFile, dbExists, blogJsonExists, blogJsonCount, postCount, userCount, DATABASE_URL: process.env.DATABASE_URL });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// ── Seed manual endpoint ──────────────────────────────────────────────────────
+app.get("/api/seed-now", async (_, res) => {
+  try {
+    const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
+    if (!fs.existsSync(blogJsonPath)) return res.status(404).json({ error: "blog-posts.json not found" });
+    const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
+    let inserted = 0, skipped = 0, errors = [];
+    for (const p of posts) {
+      try {
+        const existing = await prisma.blogPost.findUnique({ where: { slug: p.slug } });
+        if (existing) { skipped++; continue; }
+        await prisma.blogPost.create({
+          data: { title: p.title, slug: p.slug, excerpt: p.excerpt||"", content: p.content||"", tag: p.tag||"Blog", coverImage: p.coverImage||null, published: p.published||false }
+        });
+        inserted++;
+      } catch (e) { errors.push({ slug: p.slug, err: e.message }); }
+    }
+    const total = await prisma.blogPost.count();
+    res.json({ ok: true, inserted, skipped, errors: errors.slice(0,5), totalInDb: total });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
