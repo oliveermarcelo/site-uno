@@ -24,6 +24,7 @@ const blogRoutes        = require("./routes/blog");
 const integrationRoutes = require("./routes/integrations");
 const pluginRoutes      = require("./routes/plugins");
 const leadRoutes        = require("./routes/leads");
+const auditRoutes       = require("./routes/audit");
 const app    = express();
 const PORT   = process.env.PORT || 3000;
 
@@ -220,6 +221,7 @@ app.use("/api/blog",         blogRoutes);
 app.use("/api/integrations", integrationRoutes);
 app.use("/api/plugins",      pluginRoutes);
 app.use("/api/leads",        leadRoutes);
+app.use("/api/audit",        auditRoutes);
 
 // ── Blog — servido como estático, sem SSR ────────────────────────────────────
 app.get("/blog",      (_, res) => res.sendFile(blogTpl));
@@ -286,7 +288,7 @@ app.listen(PORT, () => {
   console.log(`📋 Admin: http://localhost:${PORT}/admin`);
   console.log(`📡 API:   http://localhost:${PORT}/api\n`);
 
-  // Garante colunas de imagem em LONGTEXT (idempotente — não falha se já estiver)
+  // Setup de banco no boot (idempotente — não falha se já existir)
   setTimeout(async () => {
     const alters = [
       "ALTER TABLE Integration MODIFY icon LONGTEXT",
@@ -299,5 +301,22 @@ app.listen(PORT, () => {
       try { await query(sql); } catch (e) { console.warn("⚠️  ALTER:", e.message.split("\n")[0]); }
     }
     console.log("✓ Colunas de imagem verificadas (LONGTEXT)");
+
+    // Tabela de auditoria
+    try {
+      await query(`CREATE TABLE IF NOT EXISTS AuditLog (
+        id INTEGER NOT NULL AUTO_INCREMENT,
+        userId INTEGER NULL,
+        userName VARCHAR(191) NULL,
+        userEmail VARCHAR(191) NULL,
+        action VARCHAR(32) NOT NULL,
+        entity VARCHAR(32) NOT NULL,
+        target VARCHAR(255) NULL,
+        createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        PRIMARY KEY (id),
+        INDEX AuditLog_createdAt_idx (createdAt)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+      console.log("✓ Tabela AuditLog verificada");
+    } catch (e) { console.warn("⚠️  AuditLog:", e.message.split("\n")[0]); }
   }, 3000);
 });

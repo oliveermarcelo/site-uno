@@ -2,6 +2,7 @@ const router = require("express").Router();
 const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
 const { query, queryOne } = require("../db");
+const { audit } = require("../audit");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 const fixPost = (p) => p ? { ...p, published: !!p.published } : p;
@@ -45,6 +46,7 @@ router.post("/admin", auth, async (req, res) => {
       [title, slug, excerpt || "", content || "", tag || "", coverImage || imageUrl || null, published ? 1 : 0, ts, ts]
     );
     const post = await queryOne("SELECT * FROM BlogPost WHERE id = ?", [result.insertId]);
+    await audit(req, "criar", "post", post.title);
     res.status(201).json(fixPost(post));
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -69,6 +71,7 @@ router.put("/admin/:id", auth, async (req, res) => {
     params.push(id);
     await query(`UPDATE BlogPost SET ${fields.join(", ")} WHERE id = ?`, params);
     const post = await queryOne("SELECT * FROM BlogPost WHERE id = ?", [id]);
+    await audit(req, "editar", "post", post ? post.title : `#${id}`);
     res.json(fixPost(post));
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -78,7 +81,10 @@ router.put("/admin/:id", auth, async (req, res) => {
 // DELETE /api/blog/admin/:id
 router.delete("/admin/:id", auth, async (req, res) => {
   try {
-    await query("DELETE FROM BlogPost WHERE id = ?", [parseInt(req.params.id)]);
+    const id = parseInt(req.params.id);
+    const post = await queryOne("SELECT title FROM BlogPost WHERE id = ?", [id]);
+    await query("DELETE FROM BlogPost WHERE id = ?", [id]);
+    await audit(req, "excluir", "post", post ? post.title : `#${id}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

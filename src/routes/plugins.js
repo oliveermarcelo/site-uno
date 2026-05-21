@@ -2,6 +2,7 @@ const router = require("express").Router();
 const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
 const { query, queryOne } = require("../db");
+const { audit } = require("../audit");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
@@ -75,6 +76,7 @@ router.post("/admin", auth, async (req, res) => {
        b.ctaUrl||null, b.notes||null, ts, ts]
     );
     const item = await queryOne("SELECT * FROM Plugin WHERE id = ?", [result.insertId]);
+    await audit(req, "criar", "plugin", item.name);
     res.status(201).json(enrichItem(item));
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -98,6 +100,7 @@ router.put("/admin/:id", auth, async (req, res) => {
     params.push(id);
     await query(`UPDATE Plugin SET ${fields.join(", ")} WHERE id = ?`, params);
     const item = await queryOne("SELECT * FROM Plugin WHERE id = ?", [id]);
+    await audit(req, "editar", "plugin", item ? item.name : `#${id}`);
     res.json(enrichItem(item));
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -106,7 +109,10 @@ router.put("/admin/:id", auth, async (req, res) => {
 
 router.delete("/admin/:id", auth, async (req, res) => {
   try {
-    await query("DELETE FROM Plugin WHERE id = ?", [parseInt(req.params.id)]);
+    const id = parseInt(req.params.id);
+    const item = await queryOne("SELECT name FROM Plugin WHERE id = ?", [id]);
+    await query("DELETE FROM Plugin WHERE id = ?", [id]);
+    await audit(req, "excluir", "plugin", item ? item.name : `#${id}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

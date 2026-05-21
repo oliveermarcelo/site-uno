@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { auth, SECRET } = require("../middleware/auth");
 const { query, queryOne } = require("../db");
+const { audit } = require("../audit");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
@@ -17,6 +18,7 @@ router.post("/login", async (req, res) => {
     if (!valid) return res.status(401).json({ error: "Credenciais inválidas" });
 
     const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, SECRET, { expiresIn: "7d" });
+    await audit({ user: { id: user.id, name: user.name, email: user.email } }, "login", "sessão", user.name);
     res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -57,6 +59,7 @@ router.post("/users", auth, async (req, res) => {
       [name, email, hash, role || "editor", ts, ts]
     );
     const user = await queryOne("SELECT id, name, email, role, createdAt FROM User WHERE id = ?", [result.insertId]);
+    await audit(req, "criar", "usuário", user.name);
     res.status(201).json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -77,6 +80,7 @@ router.put("/users/:id", auth, async (req, res) => {
     params.push(id);
     await query(`UPDATE User SET ${fields.join(", ")} WHERE id = ?`, params);
     const user = await queryOne("SELECT id, name, email, role, createdAt FROM User WHERE id = ?", [id]);
+    await audit(req, "editar", "usuário", user ? user.name : `#${id}`);
     res.json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -88,7 +92,9 @@ router.delete("/users/:id", auth, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     if (id === req.user.id) return res.status(400).json({ error: "Você não pode excluir sua própria conta" });
+    const target = await queryOne("SELECT name FROM User WHERE id = ?", [id]);
     await query("DELETE FROM User WHERE id = ?", [id]);
+    await audit(req, "excluir", "usuário", target ? target.name : `#${id}`);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
