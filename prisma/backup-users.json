@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Administrador",
+    "email": "admin@unoerp.com.br",
+    "role": "admin",
+    "createdAt": 1775429103739
+  },
+  {
+    "id": 2,
+    "name": "Administrador",
+    "email": "marcelo.oliveira@unosolucoes.com.br",
+    "role": "admin",
+    "createdAt": 1778609643718
+  }
+]
