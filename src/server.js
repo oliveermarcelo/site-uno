@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v17-mysql";
+const BUILD_VERSION = "2026-05-21-v18-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -108,7 +108,7 @@ app.get("/api/migrate-images", async (_, res) => {
 });
 
 // ── Seed manual endpoint ──────────────────────────────────────────────────────
-app.get("/api/seed-now", async (_, res) => {
+app.get("/api/seed-now", async (_req, res) => {
   try {
     const mysql2 = require("mysql2/promise");
     const bcrypt = require("bcryptjs");
@@ -137,19 +137,28 @@ app.get("/api/seed-now", async (_, res) => {
     }
     const conn = await mysql2.createConnection(connConfig);
 
-    // Admin user
+    // Admin user — sempre garante que existe (não destrói nada)
     const hash = await bcrypt.hash("Mm22051100!", 10);
     await conn.execute(
       "INSERT INTO User (name, email, password, role) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE password = VALUES(password)",
       ["Administrador", "marcelo.oliveira@unosolucoes.com.br", hash, "admin"]
     );
 
+    // ── TRAVA DE SEGURANÇA ──────────────────────────────────────────────────
+    // Cada tabela só é populada se estiver VAZIA. Se já tem conteúdo, pula —
+    // assim o seed nunca recria algo que foi editado/deletado pelo time.
+    const force = _req && _req.query && _req.query.force === "sim";
+    const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+    const skipped = [];
+
     // Blog posts
-    const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
+    const [[{ c: blogCount }]] = await conn.execute("SELECT COUNT(*) as c FROM BlogPost");
     let postsInserted = 0;
-    if (fs.existsSync(blogJsonPath)) {
+    const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
+    if (blogCount > 0 && !force) {
+      skipped.push(`BlogPost (já tem ${blogCount} registros)`);
+    } else if (fs.existsSync(blogJsonPath)) {
       const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
-      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
       for (const p of posts) {
         const [r] = await conn.execute(
           "INSERT IGNORE INTO BlogPost (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -160,11 +169,13 @@ app.get("/api/seed-now", async (_, res) => {
     }
 
     // Integrations
-    const intJsonPath = path.resolve(rootDir, "prisma", "integrations.json");
+    const [[{ c: intCount }]] = await conn.execute("SELECT COUNT(*) as c FROM Integration");
     let intInserted = 0;
-    if (fs.existsSync(intJsonPath)) {
+    const intJsonPath = path.resolve(rootDir, "prisma", "integrations.json");
+    if (intCount > 0 && !force) {
+      skipped.push(`Integration (já tem ${intCount} registros)`);
+    } else if (fs.existsSync(intJsonPath)) {
       const items = JSON.parse(fs.readFileSync(intJsonPath, "utf8"));
-      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
       for (const i of items) {
         const [r] = await conn.execute(
           "INSERT IGNORE INTO Integration (name, slug, description, category, website, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -175,11 +186,13 @@ app.get("/api/seed-now", async (_, res) => {
     }
 
     // Plugins
-    const plugJsonPath = path.resolve(rootDir, "prisma", "plugins.json");
+    const [[{ c: plugCount }]] = await conn.execute("SELECT COUNT(*) as c FROM Plugin");
     let plugInserted = 0;
-    if (fs.existsSync(plugJsonPath)) {
+    const plugJsonPath = path.resolve(rootDir, "prisma", "plugins.json");
+    if (plugCount > 0 && !force) {
+      skipped.push(`Plugin (já tem ${plugCount} registros)`);
+    } else if (fs.existsSync(plugJsonPath)) {
       const items = JSON.parse(fs.readFileSync(plugJsonPath, "utf8"));
-      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
       for (const i of items) {
         const [r] = await conn.execute(
           "INSERT IGNORE INTO Plugin (name, slug, description, module, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -194,7 +207,8 @@ app.get("/api/seed-now", async (_, res) => {
     const [[{ totalPlug }]]  = await conn.execute("SELECT COUNT(*) as totalPlug FROM Plugin");
     await conn.end();
 
-    res.json({ ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug });
+    res.json({ ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug, skipped,
+      nota: skipped.length ? "Tabelas com conteúdo foram puladas (proteção). Use ?force=sim só se quiser repopular." : undefined });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
