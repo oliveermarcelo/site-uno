@@ -36,6 +36,7 @@ select{appearance:none}
 @media(max-width:900px){
   .nav-links{display:none!important}
   .nav-mobile-btn{display:flex!important}
+  .top-bar > div{padding-left:20px!important;padding-right:20px!important}
   .hero-inner{padding:100px 16px 60px!important}
   .hero-inner h1{font-size:34px!important;letter-spacing:-1px!important}
   .cards-grid{grid-template-columns:1fr 1fr!important}
@@ -323,7 +324,21 @@ const Nav = () => {
   useEffect(()=>{const fn=()=>setSc(window.scrollY>30);window.addEventListener("scroll",fn);return()=>window.removeEventListener("scroll",fn);},[]);
   const isBig = open==="Soluções";
   return (
-    <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.95)":"transparent",backdropFilter:sc?"blur(16px)":"none",borderBottom:sc?"1px solid rgba(255,255,255,0.06)":"1px solid transparent",transition:"all .3s"}}>
+    <>
+    <div className="top-bar" style={{position:"fixed",top:0,left:0,right:0,zIndex:1001,background:"rgba(13,13,13,0.97)",backdropFilter:"blur(12px)",borderBottom:"1px solid rgba(255,255,255,0.07)",height:36}}>
+      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:36,display:"flex",alignItems:"center",justifyContent:"flex-end",gap:22}}>
+        <a href="mailto:contato@unoerp.com.br" style={{display:"flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:500,color:"rgba(255,255,255,.55)",textDecoration:"none",transition:"color .15s"}}
+          onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.55)"}>
+          <Mail size={13} aria-hidden="true" />contato@unoerp.com.br
+        </a>
+        <span aria-hidden="true" style={{width:1,height:14,background:"rgba(255,255,255,.12)"}} />
+        <a href="/blog" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:"rgba(255,255,255,.55)",textDecoration:"none",transition:"color .15s"}}
+          onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.55)"}>
+          Blog
+        </a>
+      </div>
+    </div>
+    <nav style={{position:"fixed",top:36,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.95)":"transparent",backdropFilter:sc?"blur(16px)":"none",borderBottom:sc?"1px solid rgba(255,255,255,0.06)":"1px solid transparent",transition:"all .3s"}}>
       <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
         <a href="index.html" style={{display:"flex",alignItems:"center",textDecoration:"none"}}><Logo height={56}/></a>
         <button className="nav-mobile-btn" onClick={()=>setOpen(open==="mobile"?null:"mobile")} style={{display:"none",background:"none",border:"none",color:C.white,cursor:"pointer",padding:8}}>
@@ -402,6 +417,7 @@ const Nav = () => {
         </div>
       )}
     </nav>
+    </>
   );
 };
 
@@ -912,7 +928,7 @@ function App() {
       <Nav/>
 
       {/* ── HERO ── */}
-      <section className="hero-inner" style={{background:"linear-gradient(160deg,#0c0b09 0%,#130e06 50%,#0c0b09 100%)",padding:"120px 40px 80px",position:"relative",overflow:"hidden"}}>
+      <section className="hero-inner" style={{background:"linear-gradient(160deg,#0c0b09 0%,#130e06 50%,#0c0b09 100%)",padding:"140px 40px 80px",position:"relative",overflow:"hidden"}}>
         <div style={{position:"absolute",top:"20%",left:"50%",transform:"translateX(-50%)",width:700,height:400,background:"radial-gradient(ellipse,rgba(255,95,0,.08) 0%,transparent 65%)",pointerEvents:"none"}}/>
         <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px)",backgroundSize:"48px 48px",pointerEvents:"none"}}/>
         <div style={{maxWidth:900,margin:"0 auto",textAlign:"center",position:"relative",animation:"heroFadeUp .8s ease both"}}>
