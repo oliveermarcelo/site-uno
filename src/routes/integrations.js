@@ -1,7 +1,9 @@
 const router = require("express").Router();
 const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
-const prisma = require("../prisma");
+const { query, queryOne } = require("../db");
+
+const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
 function parseJson(str) {
   try { return JSON.parse(str || "[]"); } catch { return []; }
@@ -16,14 +18,20 @@ function enrichItem(item) {
   };
 }
 
+const COLS = ["name","description","category","icon","website","videoUrl","active","featured",
+  "sortOrder","longDescription","benefits","features","useCases","coverImage",
+  "metaDescription","ctaText","ctaUrl","notes"];
+
 // GET /api/integrations — public list
 router.get("/", async (req, res) => {
   try {
     const { category, featured } = req.query;
-    const where = { active: true };
-    if (category) where.category = category;
-    if (featured === "true") where.featured = true;
-    const items = await prisma.integration.findMany({ where, orderBy: { sortOrder: "asc" } });
+    let sql = "SELECT * FROM Integration WHERE active = 1";
+    const params = [];
+    if (category) { sql += " AND category = ?"; params.push(category); }
+    if (featured === "true") sql += " AND featured = 1";
+    sql += " ORDER BY sortOrder ASC";
+    const items = await query(sql, params);
     res.json(items.map(enrichItem));
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -33,7 +41,7 @@ router.get("/", async (req, res) => {
 // GET /api/integrations/categories — public
 router.get("/categories", async (req, res) => {
   try {
-    const items = await prisma.integration.findMany({ where: { active: true }, select: { category: true }, distinct: ["category"] });
+    const items = await query("SELECT DISTINCT category FROM Integration WHERE active = 1");
     res.json(items.map(i => i.category));
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -44,7 +52,7 @@ router.get("/categories", async (req, res) => {
 
 router.get("/admin/all", auth, async (req, res) => {
   try {
-    const items = await prisma.integration.findMany({ orderBy: { sortOrder: "asc" } });
+    const items = await query("SELECT * FROM Integration ORDER BY sortOrder ASC");
     res.json(items);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -53,16 +61,18 @@ router.get("/admin/all", auth, async (req, res) => {
 
 router.post("/admin", auth, async (req, res) => {
   try {
-    const { name, description, category, icon, website, videoUrl, active, featured, sortOrder,
-            longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes } = req.body;
-    const slug = slugify(name, { lower: true, strict: true });
-    const item = await prisma.integration.create({
-      data: {
-        name, slug, description, category, icon, website, videoUrl,
-        active: active ?? true, featured: featured ?? false, sortOrder: sortOrder ?? 0,
-        longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes,
-      },
-    });
+    const b = req.body;
+    const slug = slugify(b.name, { lower: true, strict: true });
+    const ts = now();
+    const result = await query(
+      `INSERT INTO Integration (name, slug, description, category, icon, website, videoUrl, active, featured, sortOrder, longDescription, benefits, features, useCases, coverImage, metaDescription, ctaText, ctaUrl, notes, createdAt, updatedAt)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [b.name, slug, b.description||"", b.category||"", b.icon||null, b.website||null, b.videoUrl||null,
+       b.active===false?0:1, b.featured?1:0, b.sortOrder||0, b.longDescription||null, b.benefits||null,
+       b.features||null, b.useCases||null, b.coverImage||null, b.metaDescription||null, b.ctaText||null,
+       b.ctaUrl||null, b.notes||null, ts, ts]
+    );
+    const item = await queryOne("SELECT * FROM Integration WHERE id = ?", [result.insertId]);
     res.status(201).json(item);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -71,13 +81,21 @@ router.post("/admin", auth, async (req, res) => {
 
 router.put("/admin/:id", auth, async (req, res) => {
   try {
-    const fields = ["name","description","category","icon","website","videoUrl","active","featured",
-                    "sortOrder","longDescription","benefits","features","useCases","coverImage",
-                    "metaDescription","ctaText","ctaUrl","notes"];
-    const data = {};
-    fields.forEach(f => { if (req.body[f] !== undefined) data[f] = req.body[f]; });
-    if (data.name) data.slug = slugify(data.name, { lower: true, strict: true });
-    const item = await prisma.integration.update({ where: { id: parseInt(req.params.id) }, data });
+    const id = parseInt(req.params.id);
+    const fields = [];
+    const params = [];
+    COLS.forEach(c => {
+      if (req.body[c] !== undefined) {
+        let v = req.body[c];
+        if (c === "active" || c === "featured") v = v ? 1 : 0;
+        fields.push(`${c} = ?`); params.push(v);
+      }
+    });
+    if (req.body.name) { fields.push("slug = ?"); params.push(slugify(req.body.name, { lower: true, strict: true })); }
+    fields.push("updatedAt = ?"); params.push(now());
+    params.push(id);
+    await query(`UPDATE Integration SET ${fields.join(", ")} WHERE id = ?`, params);
+    const item = await queryOne("SELECT * FROM Integration WHERE id = ?", [id]);
     res.json(item);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -86,7 +104,7 @@ router.put("/admin/:id", auth, async (req, res) => {
 
 router.delete("/admin/:id", auth, async (req, res) => {
   try {
-    await prisma.integration.delete({ where: { id: parseInt(req.params.id) } });
+    await query("DELETE FROM Integration WHERE id = ?", [parseInt(req.params.id)]);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -96,7 +114,7 @@ router.delete("/admin/:id", auth, async (req, res) => {
 // GET /api/integrations/:slug — public single (must come AFTER /admin routes)
 router.get("/:slug", async (req, res) => {
   try {
-    const item = await prisma.integration.findUnique({ where: { slug: req.params.slug } });
+    const item = await queryOne("SELECT * FROM Integration WHERE slug = ?", [req.params.slug]);
     if (!item || !item.active) return res.status(404).json({ error: "Integração não encontrada" });
     res.json(enrichItem(item));
   } catch (err) {

@@ -1,21 +1,20 @@
 const router = require("express").Router();
 const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
-const prisma = require("../prisma");
+const { query, queryOne } = require("../db");
+
+const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
 // GET /api/blog — public, published only
 router.get("/", async (req, res) => {
   try {
     const { tag, limit } = req.query;
-    const where = { published: true };
-    if (tag) where.tag = tag;
-
-    const posts = await prisma.blogPost.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      take: limit ? parseInt(limit) : undefined,
-      select: { id: true, title: true, slug: true, excerpt: true, tag: true, coverImage: true, createdAt: true },
-    });
+    let sql = "SELECT id, title, slug, excerpt, tag, coverImage, createdAt FROM BlogPost WHERE published = 1";
+    const params = [];
+    if (tag) { sql += " AND tag = ?"; params.push(tag); }
+    sql += " ORDER BY createdAt DESC";
+    if (limit) { sql += " LIMIT ?"; params.push(parseInt(limit)); }
+    const posts = await query(sql, params);
     res.json(posts);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -27,7 +26,7 @@ router.get("/", async (req, res) => {
 // GET /api/blog/admin/all — all posts including drafts
 router.get("/admin/all", auth, async (req, res) => {
   try {
-    const posts = await prisma.blogPost.findMany({ orderBy: { createdAt: "desc" } });
+    const posts = await query("SELECT * FROM BlogPost ORDER BY createdAt DESC");
     res.json(posts);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -39,9 +38,12 @@ router.post("/admin", auth, async (req, res) => {
   try {
     const { title, excerpt, content, tag, coverImage, imageUrl, published } = req.body;
     const slug = slugify(title, { lower: true, strict: true });
-    const post = await prisma.blogPost.create({
-      data: { title, slug, excerpt: excerpt || "", content: content || "", tag: tag || "", coverImage: coverImage || imageUrl || null, published: published || false },
-    });
+    const ts = now();
+    const result = await query(
+      "INSERT INTO BlogPost (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [title, slug, excerpt || "", content || "", tag || "", coverImage || imageUrl || null, published ? 1 : 0, ts, ts]
+    );
+    const post = await queryOne("SELECT * FROM BlogPost WHERE id = ?", [result.insertId]);
     res.status(201).json(post);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -52,10 +54,20 @@ router.post("/admin", auth, async (req, res) => {
 router.put("/admin/:id", auth, async (req, res) => {
   try {
     const { title, excerpt, content, tag, coverImage, imageUrl, published } = req.body;
-    const data = { title, excerpt, content, tag, coverImage: coverImage || imageUrl || null, published };
-    if (title) data.slug = slugify(title, { lower: true, strict: true });
-
-    const post = await prisma.blogPost.update({ where: { id: parseInt(req.params.id) }, data });
+    const id = parseInt(req.params.id);
+    const slug = title ? slugify(title, { lower: true, strict: true }) : null;
+    const fields = [];
+    const params = [];
+    if (title !== undefined)   { fields.push("title = ?", "slug = ?"); params.push(title, slug); }
+    if (excerpt !== undefined) { fields.push("excerpt = ?"); params.push(excerpt); }
+    if (content !== undefined) { fields.push("content = ?"); params.push(content); }
+    if (tag !== undefined)     { fields.push("tag = ?"); params.push(tag); }
+    fields.push("coverImage = ?"); params.push(coverImage || imageUrl || null);
+    if (published !== undefined) { fields.push("published = ?"); params.push(published ? 1 : 0); }
+    fields.push("updatedAt = ?"); params.push(now());
+    params.push(id);
+    await query(`UPDATE BlogPost SET ${fields.join(", ")} WHERE id = ?`, params);
+    const post = await queryOne("SELECT * FROM BlogPost WHERE id = ?", [id]);
     res.json(post);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -65,7 +77,7 @@ router.put("/admin/:id", auth, async (req, res) => {
 // DELETE /api/blog/admin/:id
 router.delete("/admin/:id", auth, async (req, res) => {
   try {
-    await prisma.blogPost.delete({ where: { id: parseInt(req.params.id) } });
+    await query("DELETE FROM BlogPost WHERE id = ?", [parseInt(req.params.id)]);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -75,7 +87,7 @@ router.delete("/admin/:id", auth, async (req, res) => {
 // GET /api/blog/:slug — public (must come AFTER /admin routes)
 router.get("/:slug", async (req, res) => {
   try {
-    const post = await prisma.blogPost.findUnique({ where: { slug: req.params.slug } });
+    const post = await queryOne("SELECT * FROM BlogPost WHERE slug = ?", [req.params.slug]);
     if (!post || !post.published) return res.status(404).json({ error: "Post não encontrado" });
     res.json(post);
   } catch (err) {

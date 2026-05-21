@@ -1,6 +1,8 @@
 const router = require("express").Router();
 const { auth } = require("../middleware/auth");
-const prisma = require("../prisma");
+const { query, queryOne } = require("../db");
+
+const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
 async function sendToRDStation({ name, email, phone, company, segment, faturamento, message, page }) {
   const token = process.env.RDSTATION_TOKEN;
@@ -42,7 +44,11 @@ router.post("/", async (req, res) => {
     const message    = b.message || b.mensagem;
     const page       = b.page;
     if (!name || !email) return res.status(400).json({ error: "nome e email são obrigatórios" });
-    const lead = await prisma.lead.create({ data: { name, email, phone, company, segment: segment || faturamento, message, page } });
+    const result = await query(
+      "INSERT INTO Lead (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      [name, email, phone||null, company||null, segment||faturamento||null, message||null, page||null, now()]
+    );
+    const lead = await queryOne("SELECT * FROM Lead WHERE id = ?", [result.insertId]);
     sendToRDStation({ name, email, phone, company, segment, faturamento, message, page });
     res.status(201).json(lead);
   } catch (err) {
@@ -53,7 +59,7 @@ router.post("/", async (req, res) => {
 // GET /api/leads/admin/all — protected
 router.get("/admin/all", auth, async (req, res) => {
   try {
-    const leads = await prisma.lead.findMany({ orderBy: { createdAt: "desc" } });
+    const leads = await query("SELECT * FROM Lead ORDER BY createdAt DESC");
     res.json(leads);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -63,7 +69,7 @@ router.get("/admin/all", auth, async (req, res) => {
 // DELETE /api/leads/admin/:id — protected
 router.delete("/admin/:id", auth, async (req, res) => {
   try {
-    await prisma.lead.delete({ where: { id: parseInt(req.params.id) } });
+    await query("DELETE FROM Lead WHERE id = ?", [parseInt(req.params.id)]);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

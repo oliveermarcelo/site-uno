@@ -2,13 +2,15 @@ const router = require("express").Router();
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { auth, SECRET } = require("../middleware/auth");
-const prisma = require("../prisma");
+const { query, queryOne } = require("../db");
+
+const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
 // POST /api/auth/login
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await prisma.user.findUnique({ where: { email } });
+    const user = await queryOne("SELECT * FROM User WHERE email = ?", [email]);
     if (!user) return res.status(401).json({ error: "Credenciais inválidas" });
 
     const valid = await bcrypt.compare(password, user.password);
@@ -24,7 +26,7 @@ router.post("/login", async (req, res) => {
 // GET /api/auth/me
 router.get("/me", auth, async (req, res) => {
   try {
-    const user = await prisma.user.findUnique({ where: { id: req.user.id }, select: { id: true, name: true, email: true, role: true } });
+    const user = await queryOne("SELECT id, name, email, role FROM User WHERE id = ?", [req.user.id]);
     res.json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -34,7 +36,7 @@ router.get("/me", auth, async (req, res) => {
 // GET /api/users — list all users
 router.get("/users", auth, async (req, res) => {
   try {
-    const users = await prisma.user.findMany({ select: { id: true, name: true, email: true, role: true, createdAt: true }, orderBy: { createdAt: "asc" } });
+    const users = await query("SELECT id, name, email, role, createdAt FROM User ORDER BY createdAt ASC");
     res.json(users);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -46,10 +48,15 @@ router.post("/users", auth, async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
     if (!name || !email || !password) return res.status(400).json({ error: "Nome, e-mail e senha são obrigatórios" });
-    const exists = await prisma.user.findUnique({ where: { email } });
+    const exists = await queryOne("SELECT id FROM User WHERE email = ?", [email]);
     if (exists) return res.status(409).json({ error: "E-mail já cadastrado" });
     const hash = await bcrypt.hash(password, 10);
-    const user = await prisma.user.create({ data: { name, email, password: hash, role: role || "editor" }, select: { id: true, name: true, email: true, role: true, createdAt: true } });
+    const ts = now();
+    const result = await query(
+      "INSERT INTO User (name, email, password, role, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?)",
+      [name, email, hash, role || "editor", ts, ts]
+    );
+    const user = await queryOne("SELECT id, name, email, role, createdAt FROM User WHERE id = ?", [result.insertId]);
     res.status(201).json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -62,11 +69,14 @@ router.put("/users/:id", auth, async (req, res) => {
     const id = parseInt(req.params.id);
     const { name, email, password, role } = req.body;
     if (!name || !email) return res.status(400).json({ error: "Nome e e-mail são obrigatórios" });
-    const conflict = await prisma.user.findFirst({ where: { email, NOT: { id } } });
+    const conflict = await queryOne("SELECT id FROM User WHERE email = ? AND id != ?", [email, id]);
     if (conflict) return res.status(409).json({ error: "E-mail já está em uso" });
-    const data = { name, email, role: role || "editor" };
-    if (password) data.password = await bcrypt.hash(password, 10);
-    const user = await prisma.user.update({ where: { id }, data, select: { id: true, name: true, email: true, role: true, createdAt: true } });
+    const fields = ["name = ?", "email = ?", "role = ?", "updatedAt = ?"];
+    const params = [name, email, role || "editor", now()];
+    if (password) { fields.push("password = ?"); params.push(await bcrypt.hash(password, 10)); }
+    params.push(id);
+    await query(`UPDATE User SET ${fields.join(", ")} WHERE id = ?`, params);
+    const user = await queryOne("SELECT id, name, email, role, createdAt FROM User WHERE id = ?", [id]);
     res.json(user);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -78,7 +88,7 @@ router.delete("/users/:id", auth, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
     if (id === req.user.id) return res.status(400).json({ error: "Você não pode excluir sua própria conta" });
-    await prisma.user.delete({ where: { id } });
+    await query("DELETE FROM User WHERE id = ?", [id]);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

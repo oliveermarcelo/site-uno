@@ -1,13 +1,13 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v12-mysql";
+const BUILD_VERSION = "2026-05-21-v13-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
 const express = require("express");
 const cors    = require("cors");
-const prisma  = require("./prisma");
+const { query } = require("./db");
 
 const authRoutes        = require("./routes/auth");
 const blogRoutes        = require("./routes/blog");
@@ -184,9 +184,10 @@ app.get("/integracoes/:slug", (_, res) => res.sendFile(detailTpl("integracao-det
 app.get("/plugins/:slug",     (_, res) => res.sendFile(detailTpl("plugin-detalhe")));
 
 // ── Sitemap dinâmico ──────────────────────────────────────────────────────────
+const baseUrl = "https://unoerp.com.br";
 app.get("/sitemap.xml", async (_, res) => {
   try {
-    const posts = await prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true }, orderBy: { updatedAt: "desc" } });
+    const posts = await query("SELECT slug, updatedAt FROM BlogPost WHERE published = 1 ORDER BY updatedAt DESC");
     const staticUrls = [
       { loc: baseUrl,                              priority: "1.0", changefreq: "weekly"  },
       { loc: `${baseUrl}/blog`,                    priority: "0.9", changefreq: "daily"   },
