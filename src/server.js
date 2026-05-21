@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v16-mysql";
+const BUILD_VERSION = "2026-05-21-v17-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -24,7 +24,6 @@ const blogRoutes        = require("./routes/blog");
 const integrationRoutes = require("./routes/integrations");
 const pluginRoutes      = require("./routes/plugins");
 const leadRoutes        = require("./routes/leads");
-const uploadRoutes      = require("./routes/upload");
 const app    = express();
 const PORT   = process.env.PORT || 3000;
 
@@ -68,6 +67,43 @@ app.get("/api/debug", async (_, res) => {
     res.json({ version: BUILD_VERSION, DATABASE_URL: (process.env.DATABASE_URL||"").replace(/:([^:@]+)@/,":***@"), blogJsonExists, blogJsonCount, sockets });
   } catch (e) {
     res.status(500).json({ error: e.message });
+  }
+});
+
+// ── Migração: campos de imagem para LONGTEXT + limpeza de base64 truncado ─────
+app.get("/api/migrate-images", async (_, res) => {
+  const done = [];
+  try {
+    // Amplia colunas de imagem para LONGTEXT (suporta base64)
+    const alters = [
+      "ALTER TABLE Integration MODIFY icon LONGTEXT",
+      "ALTER TABLE Integration MODIFY coverImage LONGTEXT",
+      "ALTER TABLE Plugin MODIFY icon LONGTEXT",
+      "ALTER TABLE Plugin MODIFY coverImage LONGTEXT",
+      "ALTER TABLE BlogPost MODIFY coverImage LONGTEXT",
+    ];
+    for (const sql of alters) {
+      try { await query(sql); done.push(sql.replace("ALTER TABLE ", "").replace(" MODIFY", ":")); }
+      catch (e) { done.push(`ERRO ${sql}: ${e.message}`); }
+    }
+    // Limpa base64 truncado (data URLs cortadas que não têm a vírgula completa)
+    const fixTruncated = async (table, col) => {
+      // base64 válido começa com "data:image" e contém vírgula; truncado em VARCHAR(191) raramente fecha
+      const r = await query(
+        `UPDATE ${table} SET ${col} = NULL WHERE ${col} LIKE 'data:image%' AND LENGTH(${col}) <= 191`
+      );
+      return r.affectedRows;
+    };
+    const cleaned = {
+      integrationIcon: await fixTruncated("Integration", "icon"),
+      integrationCover: await fixTruncated("Integration", "coverImage"),
+      pluginIcon: await fixTruncated("Plugin", "icon"),
+      pluginCover: await fixTruncated("Plugin", "coverImage"),
+      blogCover: await fixTruncated("BlogPost", "coverImage"),
+    };
+    res.json({ ok: true, altered: done, cleanedTruncated: cleaned });
+  } catch (e) {
+    res.status(500).json({ error: e.message, done });
   }
 });
 
@@ -170,7 +206,6 @@ app.use("/api/blog",         blogRoutes);
 app.use("/api/integrations", integrationRoutes);
 app.use("/api/plugins",      pluginRoutes);
 app.use("/api/leads",        leadRoutes);
-app.use("/api/upload",       uploadRoutes);
 
 // ── Blog — servido como estático, sem SSR ────────────────────────────────────
 app.get("/blog",      (_, res) => res.sendFile(blogTpl));

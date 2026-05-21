@@ -25,7 +25,7 @@ model BlogPost {
   excerpt     String
   content     String
   tag         String
-  coverImage  String?
+  coverImage  String?  @db.LongText
   published   Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -37,7 +37,7 @@ model Integration {
   slug            String   @unique
   description     String
   category        String
-  icon            String?
+  icon            String?  @db.LongText
   website         String?
   videoUrl        String?
   active          Boolean  @default(true)
@@ -47,7 +47,7 @@ model Integration {
   benefits        String?
   features        String?
   useCases        String?
-  coverImage      String?
+  coverImage      String?  @db.LongText
   metaDescription String?
   ctaText         String?
   ctaUrl          String?
@@ -62,7 +62,7 @@ model Plugin {
   slug            String   @unique
   description     String
   module          String
-  icon            String?
+  icon            String?  @db.LongText
   videoUrl        String?
   active          Boolean  @default(true)
   featured        Boolean  @default(false)
@@ -71,7 +71,7 @@ model Plugin {
   benefits        String?
   features        String?
   useCases        String?
-  coverImage      String?
+  coverImage      String?  @db.LongText
   metaDescription String?
   ctaText         String?
   ctaUrl          String?
