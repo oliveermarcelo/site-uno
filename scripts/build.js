@@ -228,10 +228,11 @@ function build() {
     const srcPath = path.join(publicDir, file);
     const destPath = path.join(distDir, file);
 
-    // blog.html e blog-post.html usam SSR — o servidor injeta meta tags em runtime
-    // não devem ser processados pelo build (destruiria o SSO_META_PLACEHOLDER)
+    // blog.html e blog-post.html são servidos via SSR pelo Express — nunca vão para dist/
     const ssrFiles = ["blog.html", "blog-post.html"];
-    if (file.endsWith(".html") && !ssrFiles.includes(file)) {
+    if (ssrFiles.includes(file)) {
+      // ignorar — Express serve direto de public/ com SSR
+    } else if (file.endsWith(".html")) {
       process.stdout.write(`  Building ${file}...`);
       const content = fs.readFileSync(srcPath, "utf8");
       const processed = processHtml(content, file);
