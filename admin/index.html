@@ -496,7 +496,7 @@ const BlogSection = () => {
   const filtered = posts.filter(p => !search || p.title?.toLowerCase().includes(search.toLowerCase()) || p.tag?.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div style={{display:"flex",gap:24,height:"100%",animation:"fadeIn .35s ease both"}}>
+    <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
       {/* List */}
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Blog" sub={`${posts.length} posts no total`}
@@ -545,7 +545,7 @@ const BlogSection = () => {
 
       {/* Side Panel */}
       {panel!==null&&(
-        <div style={{width:"42%",minWidth:560,maxWidth:760,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
+        <div style={{flex:"0 0 48%",minWidth:600,maxWidth:820,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
           {/* Header */}
           <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,background:C.white,zIndex:1}}>
             <div style={{fontSize:15,fontWeight:800,color:C.black}}>{panel==="new"?"Novo Post":"Editar Post"}</div>
@@ -676,7 +676,7 @@ const IntegrationsSection = () => {
   const filtered = items.filter(p => !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.category?.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div style={{display:"flex",gap:24,height:"100%",animation:"fadeIn .35s ease both"}}>
+    <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Integrações" sub={`${items.length} integrações cadastradas`}
           action={<Btn onClick={openNew} icon={<IcPlus size={14}/>}>Nova Integração</Btn>}/>
@@ -719,7 +719,7 @@ const IntegrationsSection = () => {
       </div>
 
       {panel!==null&&(
-        <div style={{width:"42%",minWidth:560,maxWidth:760,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
+        <div style={{flex:"0 0 48%",minWidth:600,maxWidth:820,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
           <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,background:C.white,zIndex:1}}>
             <div style={{fontSize:15,fontWeight:800,color:C.black}}>{panel==="new"?"Nova Integração":"Editar Integração"}</div>
             <button onClick={close} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,display:"flex",padding:4}}><IcClose size={16}/></button>
@@ -847,7 +847,7 @@ const PluginsSection = () => {
   const filtered = items.filter(p => !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.module?.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <div style={{display:"flex",gap:24,height:"100%",animation:"fadeIn .35s ease both"}}>
+    <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Plugins" sub={`${items.length} plugins cadastrados`}
           action={<Btn onClick={openNew} icon={<IcPlus size={14}/>}>Novo Plugin</Btn>}/>
@@ -890,7 +890,7 @@ const PluginsSection = () => {
       </div>
 
       {panel!==null&&(
-        <div style={{width:"42%",minWidth:560,maxWidth:760,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
+        <div style={{flex:"0 0 48%",minWidth:600,maxWidth:820,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
           <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,background:C.white,zIndex:1}}>
             <div style={{fontSize:15,fontWeight:800,color:C.black}}>{panel==="new"?"Novo Plugin":"Editar Plugin"}</div>
             <button onClick={close} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,display:"flex",padding:4}}><IcClose size={16}/></button>
@@ -1007,7 +1007,7 @@ const LeadsSection = () => {
   const filtered = leads.filter(l => !search || [l.name||l.nome,l.email,l.company||l.empresa].some(v=>v?.toLowerCase().includes(search.toLowerCase())));
 
   return (
-    <div style={{display:"flex",gap:24,height:"100%",animation:"fadeIn .35s ease both"}}>
+    <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Leads & Contatos" sub={`${leads.length} contatos recebidos`}
           action={
