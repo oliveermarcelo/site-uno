@@ -10,7 +10,9 @@ const seedScript   = path.resolve(rootDir, "prisma", "seed.js");
 const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-console.log(`\n⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
+const BUILD_VERSION = "2026-05-20-v12";
+console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
+console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
 // 1. Cria tabelas via SQL puro
 try { execSync(`node "${initDbScript}"`, opts); } catch (e) { console.warn("⚠️  init-db:", e.message); }
@@ -56,6 +58,9 @@ const blogPostTpl = fs.existsSync(path.join(srcDir, "blog-post.html")) ? path.jo
 app.use(cors());
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
+
+// ── Diagnóstico ───────────────────────────────────────────────────────────────
+app.get("/version", (_, res) => res.json({ version: BUILD_VERSION, distExists: fs.existsSync(distDir), publicDir, node: process.version }));
 
 // ── API routes (antes do static) ─────────────────────────────────────────────
 app.use("/api/auth",         authRoutes);
