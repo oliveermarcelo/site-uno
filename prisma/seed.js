@@ -16,16 +16,36 @@ async function main() {
     create: { name: "Administrador", email: "marcelo.oliveira@unosolucoes.com.br", password: hash, role: "admin" },
   });
 
-  // Blog posts — carregados do JSON gerado pelo export-blog-seed.js
+  // Blog posts — inseridos via SQL direto (INSERT OR IGNORE) para máxima velocidade
   const blogJsonPath = path.join(__dirname, "blog-posts.json");
   const posts = fs.existsSync(blogJsonPath) ? JSON.parse(fs.readFileSync(blogJsonPath, "utf8")) : [];
   console.log(`  → Importando ${posts.length} posts de blog...`);
-  for (const post of posts) {
-    await prisma.blogPost.upsert({
-      where: { slug: post.slug },
-      update: { title: post.title, excerpt: post.excerpt, content: post.content, tag: post.tag, coverImage: post.coverImage, published: post.published },
-      create: post,
-    });
+  if (posts.length > 0) {
+    // Usa node:sqlite para INSERT OR IGNORE em batch — muito mais rápido que upsert em loop
+    try {
+      const { DatabaseSync } = require("node:sqlite");
+      const dbPath = process.env.DATABASE_URL.replace(/^file:/, "");
+      const db = new DatabaseSync(dbPath);
+      const stmt = db.prepare(`INSERT OR IGNORE INTO "BlogPost" (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+      const now = new Date().toISOString();
+      let inserted = 0;
+      for (const p of posts) {
+        const r = stmt.run(p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now);
+        if (r.changes) inserted++;
+      }
+      db.close();
+      console.log(`  → ${inserted} posts inseridos`);
+    } catch (e) {
+      // fallback: upsert em loop (mais lento mas sempre funciona)
+      console.log("  → fallback upsert...");
+      for (const post of posts) {
+        await prisma.blogPost.upsert({
+          where: { slug: post.slug },
+          update: {},
+          create: post,
+        });
+      }
+    }
   }
 
   // Integrations — all items from the public page seed
