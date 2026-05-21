@@ -15,168 +15,57 @@ async function main() {
     update: { password: hash },
     create: { name: "Administrador", email: "marcelo.oliveira@unosolucoes.com.br", password: hash, role: "admin" },
   });
+  console.log("  → Admin user OK");
 
-  // Blog posts — inseridos via SQL direto (INSERT OR IGNORE) para máxima velocidade
+  // Blog posts via createMany (MySQL suporta skipDuplicates)
   const blogJsonPath = path.join(__dirname, "blog-posts.json");
-  const posts = fs.existsSync(blogJsonPath) ? JSON.parse(fs.readFileSync(blogJsonPath, "utf8")) : [];
-  console.log(`  → Importando ${posts.length} posts de blog...`);
-  if (posts.length > 0) {
-    // Usa node:sqlite para INSERT OR IGNORE em batch — muito mais rápido que upsert em loop
-    try {
-      const { DatabaseSync } = require("node:sqlite");
-      const dbPath = process.env.DATABASE_URL.replace(/^file:/, "");
-      const db = new DatabaseSync(dbPath);
-      const stmt = db.prepare(`INSERT OR IGNORE INTO "BlogPost" (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-      const now = new Date().toISOString();
-      let inserted = 0;
-      for (const p of posts) {
-        const r = stmt.run(p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now);
-        if (r.changes) inserted++;
-      }
-      db.close();
-      console.log(`  → ${inserted} posts inseridos`);
-    } catch (e) {
-      console.warn("  ⚠️  node:sqlite falhou:", e.message);
-      // fallback: upsert em loop (mais lento mas sempre funciona)
-      console.log("  → fallback upsert loop...");
-      let count = 0;
-      for (const post of posts) {
-        try {
-          const r = await prisma.blogPost.upsert({
-            where: { slug: post.slug },
-            update: {},
-            create: { title: post.title, slug: post.slug, excerpt: post.excerpt||"", content: post.content||"", tag: post.tag||"Blog", coverImage: post.coverImage||null, published: post.published||false },
-          });
-          count++;
-        } catch (ue) { console.warn("  upsert err:", post.slug, ue.message); }
-      }
-      console.log(`  → ${count} posts via upsert`);
-    }
+  if (fs.existsSync(blogJsonPath)) {
+    const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
+    const data = posts.map(p => ({
+      title: p.title,
+      slug: p.slug,
+      excerpt: p.excerpt || "",
+      content: p.content || "",
+      tag: p.tag || "Blog",
+      coverImage: p.coverImage || null,
+      published: p.published || false,
+    }));
+    const result = await prisma.blogPost.createMany({ data, skipDuplicates: true });
+    console.log(`  → ${result.count} posts de blog inseridos`);
   }
 
-  // Integrations — all items from the public page seed
-  const integrations = [
-    { name:"HubSpot",              category:"CRM & Vendas",  description:"Integração bidirecional avançada entre o HubSpot e o UNO ERP. Automatize leads, pipeline e clientes em tempo real.",                                                                                                                website:"https://hubspot.com",             featured:true,  active:true, sortOrder:1  },
-    { name:"RD Station",           category:"CRM & Vendas",  description:"Conecte o RD Station Marketing ao UNO ERP para automação de marketing, nutrição de leads e análise de campanhas.",                                                                                                                      website:"https://rdstation.com",           featured:false, active:true, sortOrder:2  },
-    { name:"Mercos",               category:"CRM & Vendas",  description:"Integração com a plataforma Mercos para operações comerciais mais eficientes, automatizadas e centralizadas.",                                                                                                                          website:"https://mercos.com",              featured:false, active:true, sortOrder:3  },
-    { name:"Nuvemshop",            category:"E-commerce",    description:"Sincronização automática de produtos, preços, estoque, pedidos e clientes com a Nuvemshop em tempo real.",                                                                                                                             website:"https://nuvemshop.com.br",        featured:true,  active:true, sortOrder:4  },
-    { name:"Tray",                 category:"E-commerce",    description:"Integração bidirecional com a plataforma Tray. Catálogo, pedidos, NF-e e rastreio gerenciados pelo ERP.",                                                                                                                             website:"https://tray.com.br",             featured:false, active:true, sortOrder:5  },
-    { name:"Loja Integrada",       category:"E-commerce",    description:"Sincronize catálogo, pedidos e clientes entre a Loja Integrada e o UNO ERP com atualização automática.",                                                                                                                               website:"https://lojaintegrada.com.br",    featured:false, active:true, sortOrder:6  },
-    { name:"WooCommerce",          category:"E-commerce",    description:"Integração via API com lojas WooCommerce. Estoque, pedidos e NF-e gerenciados centralmente no ERP.",                                                                                                                                   website:"https://woocommerce.com",         featured:false, active:true, sortOrder:7  },
-    { name:"Shopify",              category:"E-commerce",    description:"Conecte sua loja Shopify ao UNO ERP para sincronização de inventário, pedidos e dados de clientes.",                                                                                                                                   website:"https://shopify.com",             featured:false, active:true, sortOrder:8  },
-    { name:"Anymarket",            category:"Marketplaces",  description:"Hub de integração com múltiplos marketplaces. Gerencie todos os canais B2C a partir do UNO ERP.",                                                                                                                                     website:"https://anymarket.com.br",        featured:true,  active:true, sortOrder:9  },
-    { name:"Skyhub",               category:"Marketplaces",  description:"Hub de integração com marketplaces. Centraliza pedidos de Mercado Livre, Amazon, Shopee e outros.",                                                                                                                                   website:"https://skyhub.com.br",           featured:false, active:true, sortOrder:10 },
-    { name:"Ideris",               category:"Marketplaces",  description:"Plataforma de gestão de marketplaces com integração nativa ao UNO ERP para controle unificado.",                                                                                                                                      website:"https://ideris.com.br",           featured:false, active:true, sortOrder:11 },
-    { name:"Intelipost",           category:"Logística",     description:"Eficiência logística com simulação de frete, rastreamento e automação de processos integrados ao ERP.",                                                                                                                               website:"https://intelipost.com.br",       featured:false, active:true, sortOrder:12 },
-    { name:"Melhor Envio",         category:"Logística",     description:"Cotação e emissão de etiquetas de frete com múltiplas transportadoras integradas diretamente ao UNO ERP.",                                                                                                                            website:"https://melhorenvio.com.br",      featured:false, active:true, sortOrder:13 },
-    { name:"Jadlog",               category:"Logística",     description:"Integração com a Jadlog para processos logísticos de transportes de cargas expressas e rastreio automático.",                                                                                                                         website:"https://jadlog.com.br",           featured:false, active:true, sortOrder:14 },
-    { name:"Banco Cora",           category:"Financeiro",    description:"Emita boletos com a taxa mais competitiva do mercado. Banco digital totalmente integrado ao UNO ERP.",                                                                                                                                website:"https://cora.com.br",             featured:true,  active:true, sortOrder:15 },
-    { name:"Concil",               category:"Financeiro",    description:"Solução de conciliação de cartão de crédito e débito integrada ao financeiro do UNO ERP.",                                                                                                                                            website:"https://concil.com.br",           featured:false, active:true, sortOrder:16 },
-    { name:"Contmatic",            category:"Contábil",      description:"Integração com a solução contábil Contmatic para exportação automática de lançamentos e fechamento contábil.",                                                                                                                        website:"https://contmatic.com.br",        featured:false, active:true, sortOrder:17 },
-    { name:"Folhamatic",           category:"Contábil",      description:"Exportação automática de dados contábeis e folha de pagamento para o sistema Folhamatic.",                                                                                                                                             website:"https://folhamatic.com.br",       featured:false, active:true, sortOrder:18 },
-    { name:"Zenvia",               category:"Atendimento",   description:"Automação de atendimento ao cliente via WhatsApp, SMS e e-mail integrada às operações do UNO ERP.",                                                                                                                                   website:"https://zenvia.com",              featured:false, active:true, sortOrder:19 },
-    { name:"NF-e SPED",            category:"Fiscal",        description:"Integração completa com SPED para emissão de NF-e, NFS-e e NFC-e e escrituração fiscal digital.",                                                                                                                                     website:"#",                               featured:true,  active:true, sortOrder:20 },
-    { name:"Mandaê",               category:"Logística",     description:"Simulação de frete e geração automática de etiquetas com a Mandaê integrada ao fluxo de pedidos do UNO ERP.",                                                                                                                        website:"https://mandae.com.br",           featured:false, active:true, sortOrder:21 },
-    { name:"SerraPark",            category:"Logística",     description:"Integração completa com a SerraPark para automação de processos logísticos e controle de movimentação de cargas.",                                                                                                                    website:"#",                               featured:false, active:true, sortOrder:22 },
-    { name:"Grupo Enar Logistica", category:"Logística",     description:"Integração logística com o Grupo Enar para gestão de fretes, coletas e rastreamento de entregas integrados ao ERP.",                                                                                                                  website:"#",                               featured:false, active:true, sortOrder:23 },
-    { name:"Central do Frete",     category:"Logística",     description:"Integração completa de dados logísticos para comparação e gestão de fretes com múltiplas transportadoras a partir do UNO ERP.",                                                                                                       website:"#",                               featured:false, active:true, sortOrder:24 },
-    { name:"EDI Transportadora",   category:"Logística",     description:"Importação automática de arquivos CONEMB e DOCCOB de transportadoras via EDI para conciliação de conhecimentos de frete.",                                                                                                            website:"#",                               featured:false, active:true, sortOrder:25 },
-    { name:"Magento Bizcommerce",  category:"E-commerce",    description:"Integração com lojas Magento via Bizcommerce para sincronização automática de catálogo, pedidos e estoque.",                                                                                                                           website:"https://bizcommerce.com.br",      featured:false, active:true, sortOrder:26 },
-    { name:"Magento bis2bis",      category:"E-commerce",    description:"Sincronização automática de lojas Magento via parceiro bis2bis com produtos, preços, estoque e pedidos centralizados no ERP.",                                                                                                         website:"https://bis2bis.com.br",          featured:false, active:true, sortOrder:27 },
-    { name:"Flexy",                category:"E-commerce",    description:"Integração com a plataforma Flexy para agilidade nas vendas online com sincronização de pedidos e estoque em tempo real.",                                                                                                             website:"#",                               featured:false, active:true, sortOrder:28 },
-    { name:"Madeira Madeira",      category:"Marketplaces",  description:"Integração de produtos, preços e pedidos com o marketplace Madeira Madeira para gestão centralizada no UNO ERP.",                                                                                                                     website:"https://madeiramadeira.com.br",   featured:false, active:true, sortOrder:29 },
-    { name:"Bling",                category:"Marketplaces",  description:"Integração com o Bling para gestão unificada de pedidos de múltiplos marketplaces e e-commerces centralizados no UNO ERP.",                                                                                                           website:"https://bling.com.br",            featured:false, active:true, sortOrder:30 },
-    { name:"Prosoft",              category:"Contábil",      description:"Exportação automática de lançamentos contábeis e dados fiscais para o sistema Prosoft, eliminando redigitação entre ERP e contabilidade.",                                                                                              website:"#",                               featured:false, active:true, sortOrder:31 },
-    { name:"Asterisk",             category:"Atendimento",   description:"Integração do PABX Asterisk ao UNO ERP para gestão de chamadas, identificação automática de clientes e histórico de atendimentos.",                                                                                                   website:"https://asterisk.org",            featured:false, active:true, sortOrder:32 },
-    { name:"SMS Corporativo",      category:"Atendimento",   description:"Comunicação via SMS com clientes integrada ao UNO ERP via parceria com a Facilita Móvel. Dispare notificações automáticas de pedidos, cobranças e alertas operacionais.",                                                              website:"#",                               featured:false, active:true, sortOrder:33 },
-    { name:"Field Control",        category:"Serviços",      description:"Gestão de equipes externas com geolocalização integrada ao UNO ERP. Acompanhe técnicos em campo, registre ocorrências e controle ordens de serviço em tempo real.",                                                                   website:"https://fieldcontrol.com.br",     featured:false, active:true, sortOrder:34 },
-    { name:"Peoplenect",           category:"Serviços",      description:"Integração bidirecional com a plataforma Peoplenect para gestão de vagas, ocorrências e comunicação entre equipes integrada ao UNO ERP.",                                                                                              website:"#",                               featured:false, active:true, sortOrder:35 },
-    { name:"GSC CAIXA",            category:"PDV",           description:"Integração com o sistema GSC SIGSC para sincronização de Ordens de Serviço e operações de caixa PDV diretamente com o UNO ERP.",                                                                                                      website:"#",                               featured:false, active:true, sortOrder:36 },
-    { name:"Systax",               category:"Fiscal",        description:"Integração com a Systax para cálculo automático de tributos em vendas e compras, garantindo conformidade fiscal em operações de todo o Brasil.",                                                                                        website:"https://systax.com.br",           featured:false, active:true, sortOrder:37 },
-    { name:"Sigep Correios",       category:"Logística",     description:"Integração com o SIGEP Web dos Correios para gestão de postagens, rastreamento de encomendas e emissão de etiquetas diretamente do UNO ERP.",                                                                                          website:"https://www.correios.com.br",     featured:false, active:true, sortOrder:38 },
-    { name:"Neogrid",              category:"Logística",     description:"Integração Neogrid para exportação automática de dados de vendas e estoque para redes varejistas e indústrias, com treinamento e suporte dedicados.",                                                                                   website:"https://neogrid.com",             featured:false, active:true, sortOrder:39 },
-    { name:"Bomi",                 category:"Logística",     description:"Integração do UNO ERP com o centro logístico Bomi. Permita que usuários indiquem quais produtos precisam ser despachados com rastreamento centralizado.",                                                                               website:"#",                               featured:false, active:true, sortOrder:40 },
-    { name:"Eximbiz",              category:"Logística",     description:"Integração Eximbiz para logística e notas fiscais. Conecte diretamente seus pedidos de exportação ao UNO ERP com conformidade fiscal automática.",                                                                                      website:"#",                               featured:false, active:true, sortOrder:41 },
-    { name:"Fastcommerce",         category:"E-commerce",    description:"Integração com a plataforma Fastcommerce para sincronização de catálogo, pedidos e estoque com o UNO ERP em tempo real.",                                                                                                              website:"https://fastcommerce.com.br",     featured:false, active:true, sortOrder:42 },
-    { name:"VTEX",                 category:"E-commerce",    description:"Integração completa com a plataforma VTEX para sincronização automática de produtos, pedidos, estoque e clientes com o UNO ERP.",                                                                                                      website:"https://vtex.com",                featured:false, active:true, sortOrder:43 },
-    { name:"Auryn",                category:"E-commerce",    description:"Integração Auryn e UNO ERP para otimização do seu e-commerce. Sincronize sua plataforma de e-commerce de forma eficiente e automatizada.",                                                                                             website:"#",                               featured:false, active:true, sortOrder:44 },
-    { name:"PDV Infototal",        category:"PDV",           description:"Sincronização de vendas, estoque e preços em tempo real com o PDV Infototal integrado ao UNO ERP para gestão unificada do ponto de venda.",                                                                                            website:"#",                               featured:false, active:true, sortOrder:45 },
-    { name:"Nooven Contabil",      category:"Contábil",      description:"Integração com o software contábil Nooven, plataforma 100% web, para exportação automática de lançamentos e fechamento contábil do UNO ERP.",                                                                                          website:"#",                               featured:false, active:true, sortOrder:46 },
-    { name:"Mercado Livre",        category:"Marketplaces",  description:"Integração direta com o Mercado Livre para controle de estoque, cadastro de produtos, pedidos e NF-e gerenciados centralmente no UNO ERP.",                                                                                            website:"https://mercadolivre.com.br",     featured:true,  active:true, sortOrder:47 },
-    { name:"APP Abastecimento Aeronave", category:"Serviços",description:"Solução integrada ao UNO ERP para cadastro e consulta de clientes e aeronaves, emissão de notas fiscais e controle de abastecimento em campo.",                                                                                        website:"#",                               featured:false, active:true, sortOrder:48 },
-    { name:"APP Entregas",         category:"Logística",     description:"Automação de entregas integrada ao UNO ERP. App para motoristas e motoboys para controle de pedidos a entregar, confirmação e roteirização.",                                                                                          website:"#",                               featured:false, active:true, sortOrder:49 },
-  ];
-
-  for (const item of integrations) {
-    const slug = sl(item.name);
-    await prisma.integration.upsert({ where: { slug }, update: { description:item.description, category:item.category, website:item.website, featured:item.featured, active:item.active, sortOrder:item.sortOrder }, create: { ...item, slug } });
+  // Integrations
+  const intJsonPath = path.join(__dirname, "integrations.json");
+  if (fs.existsSync(intJsonPath)) {
+    const items = JSON.parse(fs.readFileSync(intJsonPath, "utf8"));
+    const result = await prisma.integration.createMany({
+      data: items.map(i => ({
+        name: i.name, slug: i.slug, description: i.description || "",
+        category: i.category || "", website: i.website || null,
+        featured: i.featured || false, active: i.active !== false,
+        sortOrder: i.sortOrder || 0,
+      })),
+      skipDuplicates: true,
+    });
+    console.log(`  → ${result.count} integrações inseridas`);
   }
 
-  // Plugins — all items from the public page seed
-  const plugins = [
-    { name:"Comissão de Vendas",                    module:"Comercial",      description:"Cálculo automático de comissões por vendedor, produto, categoria, margem ou faturamento. Suporta regras escalonadas.",                                                                                                featured:true,  active:true, sortOrder:1  },
-    { name:"Força de Vendas",                        module:"Comercial",      description:"App mobile para representantes e vendedores externos. Catálogo, pedidos, clientes e metas na palma da mão.",                                                                                                          featured:true,  active:true, sortOrder:2  },
-    { name:"Metas e Ranking",                        module:"Comercial",      description:"Defina metas por vendedor, equipe ou filial. Acompanhe em tempo real e motive sua equipe com ranking visual.",                                                                                                        featured:false, active:true, sortOrder:3  },
-    { name:"Centralização de CP",                    module:"Financeiro",     description:"Centralize contas a pagar de múltiplas filiais ou CNPJs em uma única visão gerencial no UNO ERP.",                                                                                                                   featured:false, active:true, sortOrder:4  },
-    { name:"Centralização de CR",                    module:"Financeiro",     description:"Consolide contas a receber de várias empresas ou filiais em um painel financeiro unificado.",                                                                                                                         featured:false, active:true, sortOrder:5  },
-    { name:"Conciliação OFX",                        module:"Financeiro",     description:"Importe arquivos OFX do internet banking para conciliar automaticamente extratos com lançamentos do ERP.",                                                                                                            featured:true,  active:true, sortOrder:6  },
-    { name:"Conciliação DDA",                        module:"Financeiro",     description:"Conciliação automática de boletos via DDA (Débito Direto Autorizado) integrado ao Itaú e outros bancos.",                                                                                                            featured:false, active:true, sortOrder:7  },
-    { name:"Automação XML DI",                       module:"Fiscal",         description:"Importação automatizada de dados via XML de Declaração de Importação (DI) para lançamentos fiscais.",                                                                                                                featured:false, active:true, sortOrder:8  },
-    { name:"NFC-e Emissor",                          module:"Fiscal",         description:"Emissão de Nota Fiscal do Consumidor Eletrônica para operações de varejo e PDV integrado ao ERP.",                                                                                                                   featured:false, active:true, sortOrder:9  },
-    { name:"Estrutura de Produto",                   module:"Produção",       description:"Gerenciamento completo de ficha técnica, listas de materiais (BOM) e estrutura multinível de produtos.",                                                                                                             featured:false, active:true, sortOrder:10 },
-    { name:"Planejamento de Produção",               module:"Produção",       description:"MRP simplificado para PMEs: planeje ordens de produção, gerencie insumos e acompanhe o chão de fábrica.",                                                                                                            featured:true,  active:true, sortOrder:11 },
-    { name:"WMS Avançado",                           module:"Logística",      description:"Módulo avançado de gerenciamento de armazém com endereçamento, separação por onda e conferência.",                                                                                                                   featured:false, active:true, sortOrder:12 },
-    { name:"EDI Exportação",                         module:"Logística",      description:"Plugin Genexis para exportação automática de arquivos no formato EDI para montadoras e grandes varejos.",                                                                                                             featured:false, active:true, sortOrder:13 },
-    { name:"Ordem de Serviço",                       module:"Serviços",       description:"Gestão completa de OS: abertura, atribuição, execução, aprovação e faturamento integrado ao financeiro.",                                                                                                            featured:false, active:true, sortOrder:14 },
-    { name:"Dashboard Executivo",                    module:"BI",             description:"Painel executivo com KPIs de vendas, financeiro, produção e logística integrado ao BigQuery e Looker.",                                                                                                              featured:true,  active:true, sortOrder:15 },
-    { name:"Pagamento Escritural",                   module:"Financeiro",     description:"Agendamento automático de pagamentos a fornecedores via arquivos de remessa bancária CNAB, com aprovação por alçada e conciliação integrada.",                                                                        featured:false, active:true, sortOrder:16 },
-    { name:"Boleto CNAB",                            module:"Financeiro",     description:"Emissão e homologação de boletos bancários no padrão CNAB 240/400 com múltiplos bancos, remessa automática e baixa por retorno.",                                                                                    featured:false, active:true, sortOrder:17 },
-    { name:"GNRE",                                   module:"Fiscal",         description:"Geração automática da Guia Nacional de Recolhimento de Tributos Estaduais para operações interestaduais, integrada ao fluxo de emissão de NF-e.",                                                                    featured:false, active:true, sortOrder:18 },
-    { name:"Migração Plano de Contas",               module:"Administrativo", description:"Ferramenta para transição e migração para novo plano de contas contábil, com remapeamento automático de lançamentos e histórico preservado.",                                                                         featured:false, active:true, sortOrder:19 },
-    { name:"Propostas e Contratos Word",             module:"Administrativo", description:"Criação automatizada de propostas comerciais e contratos em formato Word a partir dos dados do ERP, com modelos personalizáveis por segmento.",                                                                       featured:false, active:true, sortOrder:20 },
-    { name:"Importação EDI",                         module:"Administrativo", description:"Importação de dados via layouts padrão EDI para clientes, produtos, estruturas de produto e contas a pagar, com validação automática de registros.",                                                                 featured:false, active:true, sortOrder:21 },
-    { name:"Extranet",                               module:"Serviços",       description:"Portal web para abertura, acompanhamento e consulta de chamados de suporte por clientes, integrado ao módulo de atendimento do UNO ERP.",                                                                             featured:false, active:true, sortOrder:22 },
-    { name:"Comex",                                  module:"Fiscal",         description:"Facilite suas exportações com o plugin Comex do UNO ERP. Gere automaticamente as exportações exigidas pela Secretaria da Fazenda e integre toda a operação de comércio exterior.",                                   featured:false, active:true, sortOrder:23 },
-    { name:"E-mail NFSe e Boletos Unificados",       module:"Fiscal",         description:"Envio unificado de notas fiscais e boletos em um único e-mail ao cliente. Rotina automática que consolida NF-e, NFS-e e boleto bancário em uma única comunicação.",                                                  featured:false, active:true, sortOrder:24 },
-    { name:"Radar de Monitoramento NFE",             module:"Fiscal",         description:"Gestão fiscal eficiente com monitoramento em tempo real de NF-e de entrada. Acompanhe manifestações da SEFAZ e processe automaticamente os XMLs recebidos.",                                                         featured:false, active:true, sortOrder:25 },
-    { name:"Unidade de Medida Alternativa",          module:"Estoque",        description:"Conversão automática de unidades de medida no UNO ERP. Gerencie produtos com múltiplas unidades de venda e compra sem perder o controle de estoque.",                                                                featured:false, active:true, sortOrder:26 },
-    { name:"Gráfico de Gantt e Painel de Projetos",  module:"Projetos",       description:"Plugin de produtividade com gráfico de Gantt visual para planejamento de projetos, tarefas e categorias integrado ao UNO ERP.",                                                                                      featured:false, active:true, sortOrder:27 },
-    { name:"Unificação de Estoque",                  module:"Estoque",        description:"Gestão integrada de estoques de múltiplas filiais ou unidades em uma visão consolidada. Controle transferências, saldos e movimentações entre CNPJs pelo UNO ERP.",                                                  featured:false, active:true, sortOrder:28 },
-    { name:"Unidade de Armazenagem",                 module:"Logística",      description:"Plugin para simplificar e agilizar o processo de armazenagem no UNO ERP. Controle posições de armazém, entradas e saídas por unidade de armazenagem.",                                                              featured:false, active:true, sortOrder:29 },
-    { name:"Controle de Fretes",                     module:"Logística",      description:"Mecânica de Frete e Vendas integrada ao UNO ERP para cálculo preciso de fretes por peso, distância, tabela ou percentual sobre o valor do pedido.",                                                                 featured:false, active:true, sortOrder:30 },
-    { name:"Gestão de Frotas e Viagens",             module:"Logística",      description:"Conjunto completo de ferramentas para gestão de frotas e viagens integrado ao UNO ERP. Controle veículos, motoristas, rotas, consumo e custos de transporte.",                                                       featured:false, active:true, sortOrder:31 },
-    { name:"Manutenção Preventiva",                  module:"Manutenção",     description:"Gestão eficaz de planos de manutenção preventiva no UNO ERP. Programação automática de revisões, controle de peças e histórico de manutenções por equipamento.",                                                     featured:false, active:true, sortOrder:32 },
-    { name:"Normas e Certificados de Qualidade",     module:"Qualidade",      description:"Gestão automática de normas e certificados de qualidade integrada ao UNO ERP. Controle validades, aprovações e conformidade de produtos e fornecedores.",                                                             featured:false, active:true, sortOrder:33 },
-    { name:"MPS Plano Mestre de Produção",           module:"Produção",       description:"Mapa de Produção do UNO ERP para planejamento mestre de produção (MPS). Defina o plano de produção por período, produto e recurso com visão integrada ao estoque e pedidos.",                                        featured:false, active:true, sortOrder:34 },
-    { name:"App Separação de Estoque Mobile",        module:"Logística",      description:"Plugin mobile de separação (picking) para estoquistas. Otimize o trabalho dos separadores ao permitir que consultem e confirmem o picking pelo celular integrado ao UNO ERP.",                                        featured:false, active:true, sortOrder:35 },
-    { name:"Transferência de Estoque",               module:"Estoque",        description:"App mobile para transferência de estoque e inventário entre filiais. Agilize o processo de movimentação física com leitura de código de barras e confirmação online.",                                                featured:false, active:true, sortOrder:36 },
-    { name:"APP Ocorrência",                         module:"Serviços",       description:"Plugin de ocorrências do UNO ERP que oferece aos clientes uma solução prática para abertura e acompanhamento de chamados, reclamações e solicitações via app.",                                                       featured:false, active:true, sortOrder:37 },
-    { name:"Força de Vendas Offline",                module:"Comercial",      description:"Trabalhe em qualquer lugar, mesmo sem internet. A Força de Vendas Offline sincroniza pedidos, clientes e catálogo quando a conexão é restabelecida.",                                                                 featured:false, active:true, sortOrder:38 },
-    { name:"NF 21 22",                               module:"Fiscal",         description:"Emissão automatizada de NF-e Modelo 21 e 22 (Serviço de Comunicação e Telecomunicação) integrada ao fluxo de faturamento do UNO ERP.",                                                                               featured:false, active:true, sortOrder:39 },
-    { name:"NFS-e",                                  module:"Fiscal",         description:"Otimize a emissão de Notas Fiscais de Serviço Eletrônica (NFS-e) com integração direta ao UNO ERP e às prefeituras. Elimine retrabalho e garanta conformidade fiscal.",                                               featured:false, active:true, sortOrder:40 },
-    { name:"Revenda",                                module:"Comercial",      description:"UNO ERP para Loja Virtual de Revendas com canal de comunicação direta entre revendedores e a empresa. Gerencie pedidos, preços e comissões de revendas pelo ERP.",                                                    featured:false, active:true, sortOrder:41 },
-    { name:"EIS",                                    module:"BI",             description:"Ferramenta de Business Intelligence com acesso a relatórios gerenciais em tempo real. Formatos compatíveis com Excel e BI para exportação e análise dos dados do UNO ERP.",                                           featured:false, active:true, sortOrder:42 },
-    { name:"App UNO",                                module:"Aplicativos",    description:"Aplicativos nativos e operacionais que levam o UNO ERP para o campo ou para o celular. Visão geral dos módulos mobile disponíveis para operação externa.",                                                             featured:false, active:true, sortOrder:43 },
-    { name:"FCI Ficha de Conteúdo de Importação",    module:"Fiscal",         description:"Automatize o cálculo e a geração do arquivo FCI (Ficha de Conteúdo de Importação) exigido pelo SEFAZ para produtos com componentes importados.",                                                                      featured:false, active:true, sortOrder:44 },
-    { name:"Pedidos de Compras Franqueados",          module:"Comercial",      description:"Gestão simplificada de pedidos de compras franqueados. Facilite o relacionamento entre franqueadores e franqueados com fluxo de pedidos integrado ao UNO ERP.",                                                       featured:false, active:true, sortOrder:45 },
-    { name:"Fechamento HH",                          module:"Serviços",       description:"Fechamento de horas trabalhadas integrado ao UNO ERP. Considere tabela de horas, apontamentos de técnicos e faturamento de serviços por hora de forma precisa.",                                                      featured:false, active:true, sortOrder:46 },
-    { name:"Configurador de Produtos",               module:"Comercial",      description:"Personalize pedidos finais de venda com facilidade. O Configurador de Produtos permite montar produtos com componentes separados e variações para atender pedidos sob medida.",                                        featured:false, active:true, sortOrder:47 },
-    { name:"Centralização de Operações Financeiras", module:"Financeiro",     description:"Visão centralizada e consolidada de todas as operações financeiras de múltiplas empresas ou filiais no UNO ERP — fluxo de caixa, DRE e posição financeira integrados em um único painel.",                           featured:false, active:true, sortOrder:48 },
-    { name:"Contratos Automatizados",                module:"Administrativo", description:"Geração e gestão automatizada de contratos recorrentes integrada ao UNO ERP. Controle vigências, reajustes, renovações e faturamento recorrente a partir dos dados do sistema.",                                      featured:false, active:true, sortOrder:49 },
-    { name:"Importação de Banco de Dados",           module:"Administrativo", description:"Ferramenta para importação em massa de dados históricos para o UNO ERP. Importe clientes, fornecedores, produtos, saldos e histórico a partir de planilhas ou banco de dados legado.",                               featured:false, active:true, sortOrder:50 },
-    { name:"Gestão de Ocorrências",                  module:"Serviços",       description:"Módulo de gestão de ocorrências do UNO ERP para registro, acompanhamento e resolução de incidentes operacionais. Classifique, atribua e monitore o ciclo de vida de cada ocorrência.",                                featured:false, active:true, sortOrder:51 },
-  ];
-
-  for (const item of plugins) {
-    const slug = sl(item.name);
-    await prisma.plugin.upsert({ where: { slug }, update: { description:item.description, module:item.module, featured:item.featured, active:item.active, sortOrder:item.sortOrder }, create: { ...item, slug } });
+  // Plugins
+  const plugJsonPath = path.join(__dirname, "plugins.json");
+  if (fs.existsSync(plugJsonPath)) {
+    const items = JSON.parse(fs.readFileSync(plugJsonPath, "utf8"));
+    const result = await prisma.plugin.createMany({
+      data: items.map(i => ({
+        name: i.name, slug: i.slug, description: i.description || "",
+        module: i.module || "", featured: i.featured || false,
+        active: i.active !== false, sortOrder: i.sortOrder || 0,
+      })),
+      skipDuplicates: true,
+    });
+    console.log(`  → ${result.count} plugins inseridos`);
   }
 
-  console.log("✓ Seed concluído com sucesso!");
-  console.log("  → Admin: marcelo.oliveira@unosolucoes.com.br / Mm22051100!");
-  console.log(`  → ${posts.length} posts de blog`);
-  console.log(`  → ${integrations.length} integrações`);
-  console.log(`  → ${plugins.length} plugins`);
+  console.log("✓ Seed concluído!");
 }
 
 main()

@@ -1,94 +1,35 @@
 const path = require("path");
 const { execSync } = require("child_process");
+const fs = require("fs");
 
 const rootDir = path.resolve(__dirname, "..");
-const dbPath = path.resolve(rootDir, "prisma", "dev.db");
-process.env.DATABASE_URL = `file:${dbPath}`;
 
-const prismaEntry  = path.resolve(rootDir, "node_modules", "prisma", "build", "index.js");
-const seedScript   = path.resolve(rootDir, "prisma", "seed.js");
-const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
-const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
-
-const BUILD_VERSION = "2026-05-20-v18";
-console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
-console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
-
-// 1. Cria tabelas e seed via node:sqlite direto (rápido, sem Prisma CLI)
-try {
-  const { DatabaseSync } = require("node:sqlite");
-  const db = new DatabaseSync(dbPath);
-  db.exec(`CREATE TABLE IF NOT EXISTS "User" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"name" TEXT NOT NULL,"email" TEXT NOT NULL,"password" TEXT NOT NULL,"role" TEXT NOT NULL DEFAULT 'admin',"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email")`);
-  db.exec(`CREATE TABLE IF NOT EXISTS "BlogPost" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"title" TEXT NOT NULL,"slug" TEXT NOT NULL,"excerpt" TEXT NOT NULL DEFAULT '',"content" TEXT NOT NULL DEFAULT '',"tag" TEXT NOT NULL DEFAULT 'Blog',"coverImage" TEXT,"published" BOOLEAN NOT NULL DEFAULT 0,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "BlogPost_slug_key" ON "BlogPost"("slug")`);
-  db.exec(`CREATE TABLE IF NOT EXISTS "Integration" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"name" TEXT NOT NULL,"slug" TEXT NOT NULL,"description" TEXT NOT NULL DEFAULT '',"category" TEXT NOT NULL DEFAULT '',"icon" TEXT,"website" TEXT,"videoUrl" TEXT,"active" BOOLEAN NOT NULL DEFAULT 1,"featured" BOOLEAN NOT NULL DEFAULT 0,"sortOrder" INTEGER NOT NULL DEFAULT 0,"longDescription" TEXT,"benefits" TEXT,"features" TEXT,"useCases" TEXT,"coverImage" TEXT,"metaDescription" TEXT,"ctaText" TEXT,"ctaUrl" TEXT,"notes" TEXT,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "Integration_slug_key" ON "Integration"("slug")`);
-  db.exec(`CREATE TABLE IF NOT EXISTS "Plugin" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"name" TEXT NOT NULL,"slug" TEXT NOT NULL,"description" TEXT NOT NULL DEFAULT '',"module" TEXT NOT NULL DEFAULT '',"icon" TEXT,"videoUrl" TEXT,"active" BOOLEAN NOT NULL DEFAULT 1,"featured" BOOLEAN NOT NULL DEFAULT 0,"sortOrder" INTEGER NOT NULL DEFAULT 0,"longDescription" TEXT,"benefits" TEXT,"features" TEXT,"useCases" TEXT,"coverImage" TEXT,"metaDescription" TEXT,"ctaText" TEXT,"ctaUrl" TEXT,"notes" TEXT,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "Plugin_slug_key" ON "Plugin"("slug")`);
-  db.exec(`CREATE TABLE IF NOT EXISTS "Lead" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"name" TEXT NOT NULL,"email" TEXT NOT NULL,"phone" TEXT,"company" TEXT,"segment" TEXT,"message" TEXT,"page" TEXT,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-  console.log("✓ Tabelas verificadas (node:sqlite)");
-
-  // Seed admin user (hash pré-computado de Mm22051100!)
-  const adminHash = "$2a$10$eee69gE7j88lwTa3/JUYu.r9ANE0APasR5tSP9sL33a3fs/2Xdyem";
-  db.prepare(`INSERT OR IGNORE INTO "User" (name, email, password, role) VALUES (?, ?, ?, ?)`)
-    .run("Administrador", "marcelo.oliveira@unosolucoes.com.br", adminHash, "admin");
-  // Garante que a senha está atualizada mesmo se o user já existe
-  db.prepare(`UPDATE "User" SET password = ? WHERE email = ?`)
-    .run(adminHash, "marcelo.oliveira@unosolucoes.com.br");
-  console.log("✓ Admin user verificado");
-
-  const now = new Date().toISOString();
-
-  // Seed blog posts
-  const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
-  if (fs.existsSync(blogJsonPath)) {
-    const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
-    const stmt = db.prepare(`INSERT OR IGNORE INTO "BlogPost" (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    let inserted = 0;
-    for (const p of posts) { const r = stmt.run(p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now); if (r.changes) inserted++; }
-    if (inserted > 0) console.log(`✓ Blog seed: ${inserted} posts inseridos`);
-  }
-
-  // Seed integrations
-  const intJsonPath = path.resolve(rootDir, "prisma", "integrations.json");
-  if (fs.existsSync(intJsonPath)) {
-    const items = JSON.parse(fs.readFileSync(intJsonPath, "utf8"));
-    const stmt = db.prepare(`INSERT OR IGNORE INTO "Integration" (name, slug, description, category, website, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    let inserted = 0;
-    for (const i of items) { const r = stmt.run(i.name, i.slug, i.description||"", i.category||"", i.website||"", i.featured?1:0, i.active?1:0, i.sortOrder||0, now, now); if (r.changes) inserted++; }
-    if (inserted > 0) console.log(`✓ Integrations seed: ${inserted} inseridas`);
-  }
-
-  // Seed plugins
-  const plugJsonPath = path.resolve(rootDir, "prisma", "plugins.json");
-  if (fs.existsSync(plugJsonPath)) {
-    const items = JSON.parse(fs.readFileSync(plugJsonPath, "utf8"));
-    const stmt = db.prepare(`INSERT OR IGNORE INTO "Plugin" (name, slug, description, module, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    let inserted = 0;
-    for (const i of items) { const r = stmt.run(i.name, i.slug, i.description||"", i.module||"", i.featured?1:0, i.active?1:0, i.sortOrder||0, now, now); if (r.changes) inserted++; }
-    if (inserted > 0) console.log(`✓ Plugins seed: ${inserted} inseridos`);
-  }
-
-  db.close();
-} catch (e) {
-  console.warn("⚠️  node:sqlite init:", e.message);
-  // Fallback: scripts externos
-  try { execSync(`node "${initDbScript}"`, opts); } catch (e2) { console.warn("⚠️  init-db:", e2.message); }
+// DATABASE_URL vem da variável de ambiente da Hostinger (MySQL)
+// Fallback local para desenvolvimento
+if (!process.env.DATABASE_URL) {
+  process.env.DATABASE_URL = "mysql://u160691198_uno_erp:Mm22051100!%4022051100!@localhost:3306/u160691198_uno_erp";
 }
 
-// 2. Gera Prisma Client
+const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "index.js");
+const seedScript  = path.resolve(rootDir, "prisma", "seed.js");
+const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
+
+const BUILD_VERSION = "2026-05-21-v1-mysql";
+console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
+console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL.replace(/:([^:@]+)@/, ":***@")}`);
+
+// 1. Gera Prisma Client
 try { execSync(`node "${prismaEntry}" generate`, opts); console.log("✓ prisma generate OK"); } catch (e) { console.warn("⚠️  prisma generate:", e.message); }
 
-// 3. Migra schema (best-effort)
+// 2. Cria/migra tabelas
 try {
   execSync(`node "${prismaEntry}" migrate deploy`, opts);
   console.log("✓ migrate deploy OK");
 } catch {
-  try { execSync(`node "${prismaEntry}" db push --accept-data-loss`, opts); console.log("✓ db push OK"); } catch {}
+  try { execSync(`node "${prismaEntry}" db push --accept-data-loss`, opts); console.log("✓ db push OK"); } catch (e) { console.warn("⚠️  db push:", e.message); }
 }
 
-// 4. Seed restante (user admin, integrations, plugins)
+// 3. Seed
 try { execSync(`node "${seedScript}"`, opts); console.log("✓ Seed OK"); } catch (e) { console.warn("⚠️  Seed:", e.message.split("\n")[0]); }
 console.log("✓ DB pronto\n");
 
