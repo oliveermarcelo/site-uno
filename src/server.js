@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v20-mysql";
+const BUILD_VERSION = "2026-05-21-v21-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -41,7 +41,22 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
 // ── Diagnóstico ───────────────────────────────────────────────────────────────
-app.get("/version", (_, res) => res.json({ version: BUILD_VERSION, distExists: fs.existsSync(distDir), publicDir, node: process.version }));
+app.get("/version", (_, res) => {
+  let served = "?", hasBabel = null, prerendered = null;
+  try {
+    const idx = path.join(publicDir, "index.html");
+    if (fs.existsSync(idx)) {
+      const html = fs.readFileSync(idx, "utf8");
+      served = publicDir === distDir ? "dist (otimizado)" : "public (fonte)";
+      hasBabel = html.includes("babel");
+      prerendered = !/<div id="root">\s*<\/div>/.test(html);
+    }
+  } catch {}
+  res.json({
+    version: BUILD_VERSION, distExists: fs.existsSync(distDir), publicDir,
+    served, hasBabel, prerendered, node: process.version,
+  });
+});
 
 app.get("/api/crashlog", (_, res) => {
   try {
