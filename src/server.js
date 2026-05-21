@@ -1,29 +1,12 @@
 const path = require("path");
-const { execSync } = require("child_process");
-const fs = require("fs");
+const fs   = require("fs");
 
-const rootDir = path.resolve(__dirname, "..");
-
-// DATABASE_URL vem da variável de ambiente da Hostinger (MySQL)
-// Fallback local para desenvolvimento
-if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL = "mysql://u160691198_uno_erp:Mm22051100!%4022051100!@localhost:3306/u160691198_uno_erp";
-}
-
-const prismaEntry = path.resolve(rootDir, "node_modules", "prisma", "build", "index.js");
-const seedScript  = path.resolve(rootDir, "prisma", "seed.js");
-const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
-
-const BUILD_VERSION = "2026-05-21-v3-mysql";
+const BUILD_VERSION = "2026-05-21-v4-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
-console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL.replace(/:([^:@]+)@/, ":***@")}`);
-
-// Gera Prisma Client (síncrono — rápido, só lê arquivos locais)
-try { execSync(`node "${prismaEntry}" generate`, opts); console.log("✓ prisma generate OK"); } catch (e) { console.warn("⚠️  prisma generate:", e.message); }
+console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
 const express = require("express");
 const cors    = require("cors");
-const fs      = require("fs");
 const { PrismaClient } = require("@prisma/client");
 
 const authRoutes        = require("./routes/auth");
@@ -196,12 +179,4 @@ app.listen(PORT, () => {
   console.log(`\n🚀 UNO ERP rodando em http://localhost:${PORT}`);
   console.log(`📋 Admin: http://localhost:${PORT}/admin`);
   console.log(`📡 API:   http://localhost:${PORT}/api\n`);
-
-  // DB setup em background — não bloqueia o startup do servidor
-  setTimeout(() => {
-    console.log("⏳ Iniciando setup do banco em background...");
-    try { execSync(`node "${prismaEntry}" db push --accept-data-loss --skip-generate`, { ...opts, timeout: 60000 }); console.log("✓ db push OK"); } catch (e) { console.warn("⚠️  db push:", e.message.split("\n")[0]); }
-    try { execSync(`node "${seedScript}"`, { ...opts, timeout: 120000 }); console.log("✓ Seed OK"); } catch (e) { console.warn("⚠️  Seed:", e.message.split("\n")[0]); }
-    console.log("✓ DB setup concluído");
-  }, 2000);
 });
