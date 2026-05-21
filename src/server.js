@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v19-mysql";
+const BUILD_VERSION = "2026-05-21-v20-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -25,6 +25,7 @@ const integrationRoutes = require("./routes/integrations");
 const pluginRoutes      = require("./routes/plugins");
 const leadRoutes        = require("./routes/leads");
 const auditRoutes       = require("./routes/audit");
+const optimizeRoutes    = require("./routes/optimize");
 const app    = express();
 const PORT   = process.env.PORT || 3000;
 
@@ -222,6 +223,7 @@ app.use("/api/integrations", integrationRoutes);
 app.use("/api/plugins",      pluginRoutes);
 app.use("/api/leads",        leadRoutes);
 app.use("/api/audit",        auditRoutes);
+app.use("/api/optimize",     optimizeRoutes);
 
 // ── Blog — servido como estático, sem SSR ────────────────────────────────────
 app.get("/blog",      (_, res) => res.sendFile(blogTpl));

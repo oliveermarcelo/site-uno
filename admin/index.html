@@ -104,38 +104,40 @@ const api = async (path, opts = {}) => {
   }
 };
 
-// Otimiza a imagem no navegador: redimensiona, comprime e converte para WebP.
-// O resultado (base64) é salvo no banco (LONGTEXT) — leve e sem perda visível.
-// maxSize: largura/altura máxima em px (512 p/ ícones, 1600 p/ capas).
+// Núcleo da otimização — recebe uma data URL (base64) e devolve WebP redimensionado.
+const optimizeDataUrl = (dataUrl, maxSize = 1600, quality = 0.85) =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onerror = () => reject(new Error("Arquivo de imagem inválido"));
+    img.onload = () => {
+      let { width, height } = img;
+      if (width > maxSize || height > maxSize) {
+        if (width >= height) { height = Math.round(height * maxSize / width); width = maxSize; }
+        else                 { width = Math.round(width * maxSize / height); height = maxSize; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, width, height);
+      let out = canvas.toDataURL("image/webp", quality);
+      if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/png");
+      resolve(out);
+    };
+    img.src = dataUrl;
+  });
+
+// Otimiza um arquivo enviado: lê → otimiza → WebP. O resultado (base64) é
+// salvo no banco (LONGTEXT) — leve e sem perda visível.
+// maxSize: 512 p/ ícones, 1600 p/ capas.
 const optimizeImage = (file, maxSize = 1600, quality = 0.85) =>
   new Promise((resolve, reject) => {
     if (file.size > 10 * 1024 * 1024) return reject(new Error("Imagem muito grande (máx. 10MB)"));
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("Falha ao ler o arquivo"));
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Arquivo de imagem inválido"));
-      img.onload = () => {
-        let { width, height } = img;
-        // Redimensiona mantendo proporção, só se exceder o limite
-        if (width > maxSize || height > maxSize) {
-          if (width >= height) { height = Math.round(height * maxSize / width); width = maxSize; }
-          else                 { width = Math.round(width * maxSize / height); height = maxSize; }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(img, 0, 0, width, height);
-        // Converte para WebP; se o navegador não suportar, cai para PNG
-        let out = canvas.toDataURL("image/webp", quality);
-        if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/png");
-        resolve(out);
-      };
-      img.src = e.target.result;
-    };
+    reader.onload = (e) => optimizeDataUrl(e.target.result, maxSize, quality).then(resolve, reject);
     reader.readAsDataURL(file);
   });
 
@@ -1275,6 +1277,74 @@ const UsersSection = ({ user: currentUser }) => {
   );
 };
 
+/* ─── Ferramenta: otimizar imagens existentes ─── */
+const OptimizeTool = () => {
+  const toast = useToast();
+  const [status, setStatus] = useState("idle"); // idle | running | done
+  const [progress, setProgress] = useState({ done:0, total:0, errors:0 });
+
+  const run = async () => {
+    setStatus("running");
+    setProgress({ done:0, total:0, errors:0 });
+    try {
+      const data = await api("/optimize/list");
+      const pending = data?.pending || [];
+      if (pending.length === 0) {
+        setStatus("done");
+        setProgress({ done:0, total:0, errors:0 });
+        toast("Todas as imagens já estão otimizadas","info");
+        return;
+      }
+      let done = 0, errors = 0;
+      setProgress({ done:0, total:pending.length, errors:0 });
+      for (const it of pending) {
+        try {
+          const maxSize = it.col === "icon" ? 512 : 1600;
+          const optimized = await optimizeDataUrl(it.img, maxSize, 0.85);
+          // Só salva se realmente ficou menor
+          if (optimized.length < it.img.length) {
+            await api("/optimize/save", { method:"POST", body:JSON.stringify({ table:it.table, col:it.col, id:it.id, img:optimized }) });
+          }
+          done++;
+        } catch { errors++; }
+        setProgress({ done, total:pending.length, errors });
+      }
+      setStatus("done");
+      toast(`${done} imagens otimizadas`+(errors?` · ${errors} com erro`:""), errors?"info":"success");
+    } catch (e) {
+      setStatus("idle");
+      toast("Erro ao otimizar: "+(e.message||"falha"),"error");
+    }
+  };
+
+  const pct = progress.total ? Math.round(progress.done/progress.total*100) : 0;
+
+  return (
+    <div style={{background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,padding:"20px 24px",marginBottom:20}}>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,flexWrap:"wrap"}}>
+        <div>
+          <div style={{fontSize:14.5,fontWeight:700,color:C.black,marginBottom:2}}>Otimizar imagens existentes</div>
+          <div style={{fontSize:12.5,color:C.gray400}}>Recomprime e converte para WebP as imagens já cadastradas. Roda uma vez.</div>
+        </div>
+        <Btn onClick={run} variant="secondary" size="sm" disabled={status==="running"} icon={<IcImage size={13}/>}>
+          {status==="running"?"Otimizando…":"Otimizar agora"}
+        </Btn>
+      </div>
+      {status==="running"&&progress.total>0&&(
+        <div style={{marginTop:14}}>
+          <div style={{height:6,background:C.gray100,borderRadius:50,overflow:"hidden"}}>
+            <div style={{height:"100%",width:pct+"%",background:C.orange,transition:"width .3s",borderRadius:50}}/>
+          </div>
+          <div style={{fontSize:11.5,color:C.gray400,marginTop:6}}>{progress.done} de {progress.total} imagens · {pct}%</div>
+        </div>
+      )}
+      {status==="done"&&(
+        <div style={{marginTop:12,fontSize:12.5,color:C.green,fontWeight:600}}>✓ Otimização concluída.</div>
+      )}
+    </div>
+  );
+};
+
 /* ─── Log de Auditoria ─── */
 const AuditSection = () => {
   const [logs, setLogs] = useState([]);
@@ -1314,6 +1384,8 @@ const AuditSection = () => {
     <div style={{animation:"fadeIn .35s ease both"}}>
       <SectionHeader title="Log de Auditoria" sub={`${total} registros · histórico de alterações`}
         action={<Btn onClick={load} variant="ghost" size="sm" icon={<IcRefresh size={13}/>}>Atualizar</Btn>}/>
+
+      <OptimizeTool/>
 
       <div style={{position:"relative",marginBottom:20}}>
         <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
