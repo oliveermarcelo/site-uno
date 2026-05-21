@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v8-mysql";
+const BUILD_VERSION = "2026-05-21-v9-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -59,8 +59,8 @@ app.get("/api/seed-now", async (_, res) => {
     // Parse DATABASE_URL: mysql://user:pass@host:port/dbname
     const url = new URL(process.env.DATABASE_URL);
     const conn = await mysql2.createConnection({
-      host: url.hostname,
-      port: url.port || 3306,
+      host: "127.0.0.1",
+      port: parseInt(url.port) || 3306,
       user: url.username,
       password: decodeURIComponent(url.password),
       database: url.pathname.slice(1),
