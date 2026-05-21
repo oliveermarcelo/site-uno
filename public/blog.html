@@ -50,8 +50,7 @@
   function IconArrowL(){ return Icon([h('path',{key:1,d:"M19 12H5"}),h('path',{key:2,d:"m12 19-7-7 7-7"})]); }
 
   function Nav(){
-    var sc = useState(false);
-    var setSc = sc[1]; sc = sc[0];
+    var sc = useState(false); var setSc = sc[1]; sc = sc[0];
     useEffect(function(){
       function fn(){ setSc(window.scrollY > 30); }
       window.addEventListener("scroll", fn);
@@ -96,36 +95,33 @@
   }
 
   function App(){
-    var postsState = useState([]); var posts = postsState[0]; var setPosts = postsState[1];
-    var loadingState = useState(true); var loading = loadingState[0]; var setLoading = loadingState[1];
-    var searchState = useState(""); var search = searchState[0]; var setSearch = searchState[1];
-    var tagState = useState("Todos"); var activeTag = tagState[0]; var setActiveTag = tagState[1];
-    var pageState = useState(1); var page = pageState[0]; var setPage = pageState[1];
+    var postsS = useState([]); var posts = postsS[0]; var setPosts = postsS[1];
+    var loadS = useState(true); var loading = loadS[0]; var setLoading = loadS[1];
+    var searchS = useState(""); var search = searchS[0]; var setSearch = searchS[1];
+    var tagS = useState("Todos"); var activeTag = tagS[0]; var setActiveTag = tagS[1];
+    var pageS = useState(1); var page = pageS[0]; var setPage = pageS[1];
     var PER_PAGE = 12;
 
     useEffect(function(){
       fetch("/api/blog")
         .then(function(r){ return r.json(); })
-        .then(function(data){ setPosts(data); setLoading(false); })
+        .then(function(data){ setPosts(Array.isArray(data) ? data : []); setLoading(false); })
         .catch(function(){ setLoading(false); });
     }, []);
 
     var tags = ["Todos"].concat(Array.from(new Set(posts.map(function(p){ return p.tag; }).filter(Boolean))).sort());
-
     var filtered = posts.filter(function(p){
       var matchTag = activeTag === "Todos" || p.tag === activeTag;
       var q = search.toLowerCase();
       var matchSearch = !q || p.title.toLowerCase().includes(q) || (p.excerpt||"").toLowerCase().includes(q);
       return matchTag && matchSearch;
     });
-
     var totalPages = Math.ceil(filtered.length / PER_PAGE);
     var paged = filtered.slice((page-1)*PER_PAGE, page*PER_PAGE);
 
     return h(React.Fragment, null,
       h(Nav, null),
 
-      // Hero
       h('section',{className:"hero-pad",style:{padding:"120px 40px 56px",textAlign:"center",background:"linear-gradient(180deg,rgba(255,95,0,.04) 0%,transparent 100%)"}},
         h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:11,fontWeight:700,letterSpacing:2.5,textTransform:"uppercase",color:C.orange,display:"block",marginBottom:16}}, "Blog & Insights"),
         h('h1',{style:{fontFamily:"'Inter',sans-serif",fontWeight:900,fontSize:"clamp(32px,4vw,52px)",color:"#fff",margin:"0 0 16px",letterSpacing:-2,lineHeight:1.08}},
@@ -136,37 +132,28 @@
         ),
         h('div',{style:{maxWidth:480,margin:"0 auto",position:"relative"}},
           h('span',{style:{position:"absolute",left:16,top:"50%",transform:"translateY(-50%)",pointerEvents:"none"}}, h(IconSearch,null)),
-          h('input',{
-            value:search,
-            onChange:function(e){ setSearch(e.target.value); setPage(1); },
-            placeholder:"Buscar artigos...",
-            style:{width:"100%",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:12,padding:"13px 16px 13px 44px",fontFamily:"'Inter',sans-serif",fontSize:14,color:"#fff",outline:"none"}
-          })
+          h('input',{value:search,onChange:function(e){ setSearch(e.target.value); setPage(1); },placeholder:"Buscar artigos...",
+            style:{width:"100%",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:12,padding:"13px 16px 13px 44px",fontFamily:"'Inter',sans-serif",fontSize:14,color:"#fff",outline:"none"}})
         )
       ),
 
-      // Content
       h('div',{className:"content-pad",style:{padding:"0 40px 80px",maxWidth:1240,margin:"0 auto"}},
-        // Tag filters
         h('div',{className:"filter-row",style:{display:"flex",gap:10,marginBottom:40,overflowX:"auto",paddingBottom:4}},
           tags.map(function(t){
-            return h('button',{
-              key:t,
-              onClick:function(){ setActiveTag(t); setPage(1); },
+            return h('button',{key:t,onClick:function(){ setActiveTag(t); setPage(1); },
               className:"tag-btn"+(activeTag===t?" active":""),
-              style:{fontFamily:"'Inter',sans-serif",fontSize:12.5,fontWeight:600,padding:"7px 16px",borderRadius:50,border:"1px solid "+(activeTag===t?"rgba(255,95,0,.4)":"rgba(255,255,255,.12)"),background:activeTag===t?"rgba(255,95,0,.12)":"transparent",color:activeTag===t?C.orange:"rgba(255,255,255,.55)",whiteSpace:"nowrap"}
-            }, t);
+              style:{fontFamily:"'Inter',sans-serif",fontSize:12.5,fontWeight:600,padding:"7px 16px",borderRadius:50,
+                border:"1px solid "+(activeTag===t?"rgba(255,95,0,.4)":"rgba(255,255,255,.12)"),
+                background:activeTag===t?"rgba(255,95,0,.12)":"transparent",
+                color:activeTag===t?C.orange:"rgba(255,255,255,.55)",whiteSpace:"nowrap"}}, t);
           })
         ),
 
-        // Count
         !loading && h('p',{style:{fontFamily:"'Inter',sans-serif",fontSize:13,color:"rgba(255,255,255,.35)",marginBottom:28}},
           filtered.length+" "+(filtered.length===1?"artigo encontrado":"artigos encontrados")
-          +(activeTag!=="Todos"?" em \""+activeTag+"\"":"")
-          +(search?" para \""+search+"\"":"")
+          +(activeTag!=="Todos"?" em \""+activeTag+"\"":"")+(search?" para \""+search+"\"":"")
         ),
 
-        // Grid
         loading
           ? h('div',{style:{textAlign:"center",padding:"80px 0"}}, h('p',{style:{fontFamily:"'Inter',sans-serif",color:"rgba(255,255,255,.3)",fontSize:14}}, "Carregando artigos..."))
           : paged.length===0
@@ -175,39 +162,26 @@
                 paged.map(function(p,i){ return h(BlogCard,{key:p.id,post:p,index:i}); })
               ),
 
-        // Pagination
         totalPages > 1 && h('div',{style:{display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginTop:56}},
-          h('button',{
-            onClick:function(){ setPage(function(p){ return Math.max(1,p-1); }); },
-            disabled:page===1,
-            style:{display:"flex",alignItems:"center",gap:6,padding:"9px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.12)",background:"transparent",color:page===1?"rgba(255,255,255,.2)":"rgba(255,255,255,.7)",cursor:page===1?"default":"pointer",fontFamily:"'Inter',sans-serif",fontSize:13}
-          }, h(IconArrowL,null), " Anterior"),
-
+          h('button',{onClick:function(){ setPage(function(p){ return Math.max(1,p-1); }); },disabled:page===1,
+            style:{display:"flex",alignItems:"center",gap:6,padding:"9px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.12)",background:"transparent",color:page===1?"rgba(255,255,255,.2)":"rgba(255,255,255,.7)",cursor:page===1?"default":"pointer",fontFamily:"'Inter',sans-serif",fontSize:13}},
+            h(IconArrowL,null)," Anterior"),
           Array.from({length:totalPages},function(_,i){ return i+1; })
             .filter(function(n){ return Math.abs(n-page)<=2||n===1||n===totalPages; })
-            .reduce(function(acc,n,idx,arr){
-              if(idx>0&&arr[idx-1]!==n-1) acc.push("...");
-              acc.push(n);
-              return acc;
-            },[])
+            .reduce(function(acc,n,idx,arr){ if(idx>0&&arr[idx-1]!==n-1) acc.push("..."); acc.push(n); return acc; },[])
             .map(function(n,i){
               if(n==="...") return h('span',{key:"e"+i,style:{color:"rgba(255,255,255,.25)",fontSize:13,padding:"0 4px"}},"…");
-              return h('button',{
-                key:n,
-                onClick:function(){ setPage(n); },
-                style:{width:36,height:36,borderRadius:8,border:"1px solid "+(page===n?C.orange:"rgba(255,255,255,.12)"),background:page===n?"rgba(255,95,0,.15)":"transparent",color:page===n?C.orange:"rgba(255,255,255,.55)",cursor:"pointer",fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:page===n?700:400}
-              }, n);
+              return h('button',{key:n,onClick:function(){ setPage(n); },
+                style:{width:36,height:36,borderRadius:8,border:"1px solid "+(page===n?C.orange:"rgba(255,255,255,.12)"),
+                  background:page===n?"rgba(255,95,0,.15)":"transparent",color:page===n?C.orange:"rgba(255,255,255,.55)",
+                  cursor:"pointer",fontFamily:"'Inter',sans-serif",fontSize:13,fontWeight:page===n?700:400}}, n);
             }),
-
-          h('button',{
-            onClick:function(){ setPage(function(p){ return Math.min(totalPages,p+1); }); },
-            disabled:page===totalPages,
-            style:{display:"flex",alignItems:"center",gap:6,padding:"9px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.12)",background:"transparent",color:page===totalPages?"rgba(255,255,255,.2)":"rgba(255,255,255,.7)",cursor:page===totalPages?"default":"pointer",fontFamily:"'Inter',sans-serif",fontSize:13}
-          }, "Próxima ", h(IconArrowR,null))
+          h('button',{onClick:function(){ setPage(function(p){ return Math.min(totalPages,p+1); }); },disabled:page===totalPages,
+            style:{display:"flex",alignItems:"center",gap:6,padding:"9px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.12)",background:"transparent",color:page===totalPages?"rgba(255,255,255,.2)":"rgba(255,255,255,.7)",cursor:page===totalPages?"default":"pointer",fontFamily:"'Inter',sans-serif",fontSize:13}},
+            "Próxima ",h(IconArrowR,null))
         )
       ),
 
-      // Footer
       h('footer',{style:{borderTop:"1px solid rgba(255,255,255,.06)",padding:"24px 40px",textAlign:"center"}},
         h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.3)"}}, "© 2025 UNO ERP · Todos os direitos reservados.")
       )

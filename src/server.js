@@ -42,7 +42,6 @@ const blogRoutes        = require("./routes/blog");
 const integrationRoutes = require("./routes/integrations");
 const pluginRoutes      = require("./routes/plugins");
 const leadRoutes        = require("./routes/leads");
-const { blogListMeta, blogPostMeta, injectMeta } = require("./seo");
 
 const prisma = new PrismaClient();
 const app    = express();
@@ -69,27 +68,10 @@ app.use("/api/integrations", integrationRoutes);
 app.use("/api/plugins",      pluginRoutes);
 app.use("/api/leads",        leadRoutes);
 
-// ── Blog SSR (antes do static, para não ser interceptado por blog.html) ──────
-const baseUrl = process.env.SITE_URL || "https://unoerp.com.br";
-
-app.get("/blog",     (_, res) => {
-  try   { res.send(injectMeta(blogTpl, blogListMeta({ baseUrl }))); }
-  catch (err) { console.error("[blog] SSR:", err.message); res.sendFile(blogTpl); }
-});
+// ── Blog — servido como estático, sem SSR ────────────────────────────────────
+app.get("/blog",      (_, res) => res.sendFile(blogTpl));
 app.get("/blog.html", (_, res) => res.redirect(301, "/blog"));
-
-app.get("/blog/:slug", async (req, res) => {
-  try {
-    const post = await prisma.blogPost.findUnique({ where: { slug: req.params.slug } });
-    if (!post || !post.published) {
-      return res.status(404).send(injectMeta(blogPostTpl, blogPostMeta({ title: "Post não encontrado", slug: req.params.slug, tag: "" }, { baseUrl })));
-    }
-    res.send(injectMeta(blogPostTpl, blogPostMeta(post, { baseUrl })));
-  } catch (err) {
-    console.error("[blog/:slug] SSR:", err.message);
-    res.sendFile(blogPostTpl);
-  }
-});
+app.get("/blog/:slug",(_, res) => res.sendFile(blogPostTpl));
 
 // ── Static files (depois das rotas dinâmicas) ─────────────────────────────────
 app.use(express.static(publicDir, { index: "index.html", maxAge: "1d" }));
