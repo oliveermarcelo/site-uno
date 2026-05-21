@@ -545,7 +545,7 @@ const BlogSection = () => {
 
       {/* Side Panel */}
       {panel!==null&&(
-        <div style={{width:440,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
+        <div style={{width:560,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
           {/* Header */}
           <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,background:C.white,zIndex:1}}>
             <div style={{fontSize:15,fontWeight:800,color:C.black}}>{panel==="new"?"Novo Post":"Editar Post"}</div>
@@ -719,7 +719,7 @@ const IntegrationsSection = () => {
       </div>
 
       {panel!==null&&(
-        <div style={{width:420,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
+        <div style={{width:560,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
           <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,background:C.white,zIndex:1}}>
             <div style={{fontSize:15,fontWeight:800,color:C.black}}>{panel==="new"?"Nova Integração":"Editar Integração"}</div>
             <button onClick={close} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,display:"flex",padding:4}}><IcClose size={16}/></button>
@@ -890,7 +890,7 @@ const PluginsSection = () => {
       </div>
 
       {panel!==null&&(
-        <div style={{width:420,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
+        <div style={{width:560,flexShrink:0,background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",maxHeight:"calc(100vh - 80px)",overflowY:"auto",animation:"slideIn .25s ease both"}}>
           <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,background:C.white,zIndex:1}}>
             <div style={{fontSize:15,fontWeight:800,color:C.black}}>{panel==="new"?"Novo Plugin":"Editar Plugin"}</div>
             <button onClick={close} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,display:"flex",padding:4}}><IcClose size={16}/></button>
