@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <style>
+    /* Fonte fallback ajustada às métricas da Inter — elimina reflow (CLS) na troca de fonte */
+    @font-face{font-family:"Inter-fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+    body{font-family:"Inter","Inter-fallback",Arial,sans-serif}
+  </style>
   <meta name="description" content="Portal de pedidos online integrado ao ERP para atacadistas. Seus clientes compram 24/7 com preços e estoque em tempo real.">
   <meta name="keywords" content="site B2B, portal de pedidos, e-commerce atacado, loja virtual B2B">
   <meta name="robots" content="index, follow">

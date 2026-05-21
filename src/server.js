@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v21-mysql";
+const BUILD_VERSION = "2026-05-21-v22-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -246,9 +246,9 @@ app.get("/blog.html", (_, res) => res.redirect(301, "/blog"));
 app.get("/blog/:slug",(_, res) => res.sendFile(blogPostTpl));
 
 // ── Static files (depois das rotas dinâmicas) ─────────────────────────────────
-app.use(express.static(publicDir, { index: "index.html", maxAge: "1d" }));
-if (publicDir !== srcDir) app.use(express.static(srcDir, { index: false }));
-app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+app.use(express.static(publicDir, { index: "index.html", maxAge: "7d" }));
+if (publicDir !== srcDir) app.use(express.static(srcDir, { index: false, maxAge: "7d" }));
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads"), { maxAge: "30d" }));
 
 // ── Admin ─────────────────────────────────────────────────────────────────────
 app.get("/admin*", (_, res) => res.sendFile(path.join(__dirname, "..", "admin", "index.html")));
