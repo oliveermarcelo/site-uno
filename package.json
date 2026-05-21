@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node src/server.js",
     "build": "node scripts/build.js",
+    "build:full": "node scripts/build.js && node scripts/prerender.js",
+    "prerender": "node scripts/prerender.js",
     "postinstall": "node scripts/postinstall.js",
     "start": "NODE_ENV=production node src/server.js",
     "db:generate": "npx prisma generate",
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "exceljs": "^4.4.0",
+    "puppeteer": "^25.0.4",
     "sharp": "^0.34.5"
   }
 }
