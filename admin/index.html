@@ -104,17 +104,43 @@ const api = async (path, opts = {}) => {
   }
 };
 
-// Converte a imagem para base64 — armazenada no banco (campos LONGTEXT),
-// garantindo persistência mesmo após redeploy na Hostinger.
-const uploadImage = async (file) => {
-  if (file.size > 2 * 1024 * 1024) throw new Error("Imagem muito grande (máx. 2MB)");
-  return new Promise((resolve, reject) => {
+// Otimiza a imagem no navegador: redimensiona, comprime e converte para WebP.
+// O resultado (base64) é salvo no banco (LONGTEXT) — leve e sem perda visível.
+// maxSize: largura/altura máxima em px (512 p/ ícones, 1600 p/ capas).
+const optimizeImage = (file, maxSize = 1600, quality = 0.85) =>
+  new Promise((resolve, reject) => {
+    if (file.size > 10 * 1024 * 1024) return reject(new Error("Imagem muito grande (máx. 10MB)"));
     const reader = new FileReader();
-    reader.onload = (e) => resolve(e.target.result); // base64 data URL
     reader.onerror = () => reject(new Error("Falha ao ler o arquivo"));
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Arquivo de imagem inválido"));
+      img.onload = () => {
+        let { width, height } = img;
+        // Redimensiona mantendo proporção, só se exceder o limite
+        if (width > maxSize || height > maxSize) {
+          if (width >= height) { height = Math.round(height * maxSize / width); width = maxSize; }
+          else                 { width = Math.round(width * maxSize / height); height = maxSize; }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, 0, 0, width, height);
+        // Converte para WebP; se o navegador não suportar, cai para PNG
+        let out = canvas.toDataURL("image/webp", quality);
+        if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/png");
+        resolve(out);
+      };
+      img.src = e.target.result;
+    };
     reader.readAsDataURL(file);
   });
-};
+
+// Mantém o nome usado pelo componente — agora sempre otimiza.
+const uploadImage = (file, maxSize) => optimizeImage(file, maxSize);
 
 /* ─── Toast ─── */
 const ToastCtx = React.createContext(null);
@@ -159,17 +185,24 @@ const Toggle = ({ checked, onChange, label }) => (
 );
 
 /* ─── Image Upload ─── */
-const ImageUpload = ({ value, onChange, label="Imagem", hint="PNG, JPG, WebP · máx. 2MB", aspect="landscape" }) => {
+const ImageUpload = ({ value, onChange, label="Imagem", hint="PNG, JPG, WebP — otimizada automaticamente", aspect="landscape" }) => {
   const [drag, setDrag] = useState(false);
+  const [busy, setBusy] = useState(false);
   const ref = useRef();
+
+  // Ícones/logos não precisam ser grandes; capas sim.
+  const maxSize = aspect === "square" ? 512 : 1600;
 
   const handle = async (file) => {
     if (!file || !file.type.startsWith("image/")) return;
+    setBusy(true);
     try {
-      const url = await uploadImage(file);
+      const url = await uploadImage(file, maxSize);
       onChange(url);
     } catch (err) {
-      alert(err.message || "Erro ao enviar imagem");
+      alert(err.message || "Erro ao processar a imagem");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -190,22 +223,32 @@ const ImageUpload = ({ value, onChange, label="Imagem", hint="PNG, JPG, WebP · 
         </div>
       ) : (
         <div
-          onDragOver={e=>{e.preventDefault();setDrag(true)}}
+          onDragOver={e=>{e.preventDefault();if(!busy)setDrag(true)}}
           onDragLeave={()=>setDrag(false)}
-          onDrop={e=>{e.preventDefault();setDrag(false);handle(e.dataTransfer.files[0])}}
-          onClick={()=>ref.current.click()}
+          onDrop={e=>{e.preventDefault();setDrag(false);if(!busy)handle(e.dataTransfer.files[0])}}
+          onClick={()=>{if(!busy)ref.current.click()}}
           style={{
             border:`2px dashed ${drag?C.orange:C.gray200}`,borderRadius:12,
             background:drag?C.orangeLight:C.gray50,
-            padding:"28px 16px",textAlign:"center",cursor:"pointer",
-            transition:"all .2s",...(aspect==="square"?{width:96,height:96,padding:8}:{})
+            padding:"28px 16px",textAlign:"center",cursor:busy?"default":"pointer",
+            transition:"all .2s",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",
+            ...(aspect==="square"?{width:96,height:96,padding:8}:{})
           }}
         >
-          <IcImage size={aspect==="square"?22:28} color={drag?C.orange:C.gray300} style={{margin:"0 auto 6px"}}/>
+          {busy ? (
+            <>
+              <span style={{width:20,height:20,border:`2px solid ${C.gray200}`,borderTopColor:C.orange,borderRadius:"50%",animation:"spin .7s linear infinite",display:"inline-block",marginBottom:aspect==="square"?0:6}}/>
+              {aspect!=="square"&&<div style={{fontSize:12,fontWeight:600,color:C.gray500}}>Otimizando imagem…</div>}
+            </>
+          ) : (
+          <>
+          <IcImage size={aspect==="square"?22:28} color={drag?C.orange:C.gray300} style={{marginBottom:6}}/>
           {aspect!=="square"&&<>
             <div style={{fontSize:13,fontWeight:600,color:C.gray500,marginBottom:3}}>Arraste ou <span style={{color:C.orange}}>clique para selecionar</span></div>
             <div style={{fontSize:11.5,color:C.gray400}}>{hint}</div>
           </>}
+          </>
+          )}
         </div>
       )}
       <input ref={ref} type="file" accept="image/*" style={{display:"none"}} onChange={e=>handle(e.target.files[0])}/>
