@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v11-mysql";
+const BUILD_VERSION = "2026-05-21-v12-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -33,18 +33,12 @@ app.get("/version", (_, res) => res.json({ version: BUILD_VERSION, distExists: f
 
 app.get("/api/debug", async (_, res) => {
   try {
-    const dbFile = process.env.DATABASE_URL.replace(/^file:/, "");
-    const dbExists = fs.existsSync(dbFile);
-    const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
+    const sockets = ["/var/run/mysqld/mysqld.sock","/tmp/mysql.sock","/var/lib/mysql/mysql.sock","/run/mysqld/mysqld.sock"].map(s => ({ path: s, exists: fs.existsSync(s) }));
+    const blogJsonPath = path.join(__dirname, "..", "prisma", "blog-posts.json");
     const blogJsonExists = fs.existsSync(blogJsonPath);
     let blogJsonCount = 0;
-    if (blogJsonExists) {
-      try { blogJsonCount = JSON.parse(fs.readFileSync(blogJsonPath, "utf8")).length; } catch {}
-    }
-    const postCount = await prisma.blogPost.count();
-    const userCount = await prisma.user.count();
-    const sockets = ["/var/run/mysqld/mysqld.sock","/tmp/mysql.sock","/var/lib/mysql/mysql.sock","/run/mysqld/mysqld.sock"].map(s => ({ path: s, exists: fs.existsSync(s) }));
-    res.json({ version: BUILD_VERSION, dbFile, dbExists, blogJsonExists, blogJsonCount, postCount, userCount, DATABASE_URL: process.env.DATABASE_URL, sockets });
+    if (blogJsonExists) { try { blogJsonCount = JSON.parse(fs.readFileSync(blogJsonPath, "utf8")).length; } catch {} }
+    res.json({ version: BUILD_VERSION, DATABASE_URL: (process.env.DATABASE_URL||"").replace(/:([^:@]+)@/,":***@"), blogJsonExists, blogJsonCount, sockets });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
