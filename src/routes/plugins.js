@@ -12,6 +12,8 @@ function parseJson(str) {
 function enrichItem(item) {
   return {
     ...item,
+    active: !!item.active,
+    featured: !!item.featured,
     benefits: parseJson(item.benefits),
     features: parseJson(item.features),
     useCases: parseJson(item.useCases),
@@ -53,7 +55,7 @@ router.get("/modules", async (req, res) => {
 router.get("/admin/all", auth, async (req, res) => {
   try {
     const items = await query("SELECT * FROM Plugin ORDER BY sortOrder ASC");
-    res.json(items);
+    res.json(items.map(enrichItem));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -73,7 +75,7 @@ router.post("/admin", auth, async (req, res) => {
        b.ctaUrl||null, b.notes||null, ts, ts]
     );
     const item = await queryOne("SELECT * FROM Plugin WHERE id = ?", [result.insertId]);
-    res.status(201).json(item);
+    res.status(201).json(enrichItem(item));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -96,7 +98,7 @@ router.put("/admin/:id", auth, async (req, res) => {
     params.push(id);
     await query(`UPDATE Plugin SET ${fields.join(", ")} WHERE id = ?`, params);
     const item = await queryOne("SELECT * FROM Plugin WHERE id = ?", [id]);
-    res.json(item);
+    res.json(enrichItem(item));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
