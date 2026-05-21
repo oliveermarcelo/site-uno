@@ -133,12 +133,23 @@ function processHtml(content, filename) {
     "$1 defer$2"
   );
 
+  // 3b. Add defer to local widget scripts (não bloqueiam a renderização)
+  content = content.replace(
+    /<script src="(\/(?:whatsapp-widget|lgpd|rdstation-tracker)\.js)"(?!\s*defer)([^>]*)>/g,
+    '<script src="$1" defer$2>'
+  );
+
   // 4. Compile JSX inline
+  // React/ReactDOM/GSAP usam `defer`, então o código da página precisa
+  // esperar o DOM + esses scripts. Scripts `defer` rodam, em ordem, antes
+  // do evento DOMContentLoaded — então envolver o código nele garante que
+  // React já está disponível quando a página tenta renderizar.
   content = content.replace(
     /<script type="text\/babel">([\s\S]*?)<\/script>/g,
     (_, code) => {
       try {
-        return `<script>${compileJSX(code)}</script>`;
+        const compiled = compileJSX(code);
+        return `<script>(function(){function __run(){${compiled}}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",__run)}else{__run()}})();</script>`;
       } catch (e) {
         console.error(`  ✗ Babel error in ${filename}:`, e.message);
         return `<script type="text/babel">${code}</script>`;
@@ -200,10 +211,10 @@ function processHtml(content, filename) {
 ${seoBlock}
   <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
   <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   ${styleAndRest}`;
     }
   );
