@@ -10,7 +10,7 @@ const seedScript   = path.resolve(rootDir, "prisma", "seed.js");
 const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-const BUILD_VERSION = "2026-05-20-v16";
+const BUILD_VERSION = "2026-05-20-v17";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
@@ -28,6 +28,15 @@ try {
   db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "Plugin_slug_key" ON "Plugin"("slug")`);
   db.exec(`CREATE TABLE IF NOT EXISTS "Lead" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"name" TEXT NOT NULL,"email" TEXT NOT NULL,"phone" TEXT,"company" TEXT,"segment" TEXT,"message" TEXT,"page" TEXT,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
   console.log("✓ Tabelas verificadas (node:sqlite)");
+
+  // Seed admin user (hash pré-computado de Mm22051100!)
+  const adminHash = "$2a$10$eee69gE7j88lwTa3/JUYu.r9ANE0APasR5tSP9sL33a3fs/2Xdyem";
+  db.prepare(`INSERT OR IGNORE INTO "User" (name, email, password, role) VALUES (?, ?, ?, ?)`)
+    .run("Administrador", "marcelo.oliveira@unosolucoes.com.br", adminHash, "admin");
+  // Garante que a senha está atualizada mesmo se o user já existe
+  db.prepare(`UPDATE "User" SET password = ? WHERE email = ?`)
+    .run(adminHash, "marcelo.oliveira@unosolucoes.com.br");
+  console.log("✓ Admin user verificado");
 
   // Seed blog posts
   const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
