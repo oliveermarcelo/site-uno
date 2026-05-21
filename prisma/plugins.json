@@ -1,0 +1,461 @@
+[
+  {
+    "name": "Comissão de Vendas",
+    "module": "Comercial",
+    "description": "Cálculo automático de comissões por vendedor, produto, categoria, margem ou faturamento. Suporta regras escalonadas.",
+    "featured": true,
+    "active": true,
+    "sortOrder": 1,
+    "slug": "comissao-de-vendas"
+  },
+  {
+    "name": "Força de Vendas",
+    "module": "Comercial",
+    "description": "App mobile para representantes e vendedores externos. Catálogo, pedidos, clientes e metas na palma da mão.",
+    "featured": true,
+    "active": true,
+    "sortOrder": 2,
+    "slug": "forca-de-vendas"
+  },
+  {
+    "name": "Metas e Ranking",
+    "module": "Comercial",
+    "description": "Defina metas por vendedor, equipe ou filial. Acompanhe em tempo real e motive sua equipe com ranking visual.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 3,
+    "slug": "metas-e-ranking"
+  },
+  {
+    "name": "Centralização de CP",
+    "module": "Financeiro",
+    "description": "Centralize contas a pagar de múltiplas filiais ou CNPJs em uma única visão gerencial no UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 4,
+    "slug": "centralizacao-de-cp"
+  },
+  {
+    "name": "Centralização de CR",
+    "module": "Financeiro",
+    "description": "Consolide contas a receber de várias empresas ou filiais em um painel financeiro unificado.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 5,
+    "slug": "centralizacao-de-cr"
+  },
+  {
+    "name": "Conciliação OFX",
+    "module": "Financeiro",
+    "description": "Importe arquivos OFX do internet banking para conciliar automaticamente extratos com lançamentos do ERP.",
+    "featured": true,
+    "active": true,
+    "sortOrder": 6,
+    "slug": "conciliacao-ofx"
+  },
+  {
+    "name": "Conciliação DDA",
+    "module": "Financeiro",
+    "description": "Conciliação automática de boletos via DDA (Débito Direto Autorizado) integrado ao Itaú e outros bancos.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 7,
+    "slug": "conciliacao-dda"
+  },
+  {
+    "name": "Automação XML DI",
+    "module": "Fiscal",
+    "description": "Importação automatizada de dados via XML de Declaração de Importação (DI) para lançamentos fiscais.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 8,
+    "slug": "automacao-xml-di"
+  },
+  {
+    "name": "NFC-e Emissor",
+    "module": "Fiscal",
+    "description": "Emissão de Nota Fiscal do Consumidor Eletrônica para operações de varejo e PDV integrado ao ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 9,
+    "slug": "nfc-e-emissor"
+  },
+  {
+    "name": "Estrutura de Produto",
+    "module": "Produção",
+    "description": "Gerenciamento completo de ficha técnica, listas de materiais (BOM) e estrutura multinível de produtos.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 10,
+    "slug": "estrutura-de-produto"
+  },
+  {
+    "name": "Planejamento de Produção",
+    "module": "Produção",
+    "description": "MRP simplificado para PMEs: planeje ordens de produção, gerencie insumos e acompanhe o chão de fábrica.",
+    "featured": true,
+    "active": true,
+    "sortOrder": 11,
+    "slug": "planejamento-de-producao"
+  },
+  {
+    "name": "WMS Avançado",
+    "module": "Logística",
+    "description": "Módulo avançado de gerenciamento de armazém com endereçamento, separação por onda e conferência.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 12,
+    "slug": "wms-avancado"
+  },
+  {
+    "name": "EDI Exportação",
+    "module": "Logística",
+    "description": "Plugin Genexis para exportação automática de arquivos no formato EDI para montadoras e grandes varejos.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 13,
+    "slug": "edi-exportacao"
+  },
+  {
+    "name": "Ordem de Serviço",
+    "module": "Serviços",
+    "description": "Gestão completa de OS: abertura, atribuição, execução, aprovação e faturamento integrado ao financeiro.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 14,
+    "slug": "ordem-de-servico"
+  },
+  {
+    "name": "Dashboard Executivo",
+    "module": "BI",
+    "description": "Painel executivo com KPIs de vendas, financeiro, produção e logística integrado ao BigQuery e Looker.",
+    "featured": true,
+    "active": true,
+    "sortOrder": 15,
+    "slug": "dashboard-executivo"
+  },
+  {
+    "name": "Pagamento Escritural",
+    "module": "Financeiro",
+    "description": "Agendamento automático de pagamentos a fornecedores via arquivos de remessa bancária CNAB, com aprovação por alçada e conciliação integrada.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 16,
+    "slug": "pagamento-escritural"
+  },
+  {
+    "name": "Boleto CNAB",
+    "module": "Financeiro",
+    "description": "Emissão e homologação de boletos bancários no padrão CNAB 240/400 com múltiplos bancos, remessa automática e baixa por retorno.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 17,
+    "slug": "boleto-cnab"
+  },
+  {
+    "name": "GNRE",
+    "module": "Fiscal",
+    "description": "Geração automática da Guia Nacional de Recolhimento de Tributos Estaduais para operações interestaduais, integrada ao fluxo de emissão de NF-e.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 18,
+    "slug": "gnre"
+  },
+  {
+    "name": "Migração Plano de Contas",
+    "module": "Administrativo",
+    "description": "Ferramenta para transição e migração para novo plano de contas contábil, com remapeamento automático de lançamentos e histórico preservado.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 19,
+    "slug": "migracao-plano-de-contas"
+  },
+  {
+    "name": "Propostas e Contratos Word",
+    "module": "Administrativo",
+    "description": "Criação automatizada de propostas comerciais e contratos em formato Word a partir dos dados do ERP, com modelos personalizáveis por segmento.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 20,
+    "slug": "propostas-e-contratos-word"
+  },
+  {
+    "name": "Importação EDI",
+    "module": "Administrativo",
+    "description": "Importação de dados via layouts padrão EDI para clientes, produtos, estruturas de produto e contas a pagar, com validação automática de registros.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 21,
+    "slug": "importacao-edi"
+  },
+  {
+    "name": "Extranet",
+    "module": "Serviços",
+    "description": "Portal web para abertura, acompanhamento e consulta de chamados de suporte por clientes, integrado ao módulo de atendimento do UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 22,
+    "slug": "extranet"
+  },
+  {
+    "name": "Comex",
+    "module": "Fiscal",
+    "description": "Facilite suas exportações com o plugin Comex do UNO ERP. Gere automaticamente as exportações exigidas pela Secretaria da Fazenda.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 23,
+    "slug": "comex"
+  },
+  {
+    "name": "E-mail NFSe e Boletos Unificados",
+    "module": "Fiscal",
+    "description": "Envio unificado de notas fiscais e boletos em um único e-mail ao cliente.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 24,
+    "slug": "e-mail-nfse-e-boletos-unificados"
+  },
+  {
+    "name": "Radar de Monitoramento NFE",
+    "module": "Fiscal",
+    "description": "Gestão fiscal eficiente com monitoramento em tempo real de NF-e de entrada.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 25,
+    "slug": "radar-de-monitoramento-nfe"
+  },
+  {
+    "name": "Unidade de Medida Alternativa",
+    "module": "Estoque",
+    "description": "Conversão automática de unidades de medida no UNO ERP. Gerencie produtos com múltiplas unidades de venda e compra.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 26,
+    "slug": "unidade-de-medida-alternativa"
+  },
+  {
+    "name": "Gráfico de Gantt e Painel de Projetos",
+    "module": "Projetos",
+    "description": "Plugin de produtividade com gráfico de Gantt visual para planejamento de projetos, tarefas e categorias integrado ao UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 27,
+    "slug": "grafico-de-gantt-e-painel-de-projetos"
+  },
+  {
+    "name": "Unificação de Estoque",
+    "module": "Estoque",
+    "description": "Gestão integrada de estoques de múltiplas filiais ou unidades em uma visão consolidada.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 28,
+    "slug": "unificacao-de-estoque"
+  },
+  {
+    "name": "Unidade de Armazenagem",
+    "module": "Logística",
+    "description": "Plugin para simplificar e agilizar o processo de armazenagem no UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 29,
+    "slug": "unidade-de-armazenagem"
+  },
+  {
+    "name": "Controle de Fretes",
+    "module": "Logística",
+    "description": "Mecânica de Frete e Vendas integrada ao UNO ERP para cálculo preciso de fretes.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 30,
+    "slug": "controle-de-fretes"
+  },
+  {
+    "name": "Gestão de Frotas e Viagens",
+    "module": "Logística",
+    "description": "Conjunto completo de ferramentas para gestão de frotas e viagens integrado ao UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 31,
+    "slug": "gestao-de-frotas-e-viagens"
+  },
+  {
+    "name": "Manutenção Preventiva",
+    "module": "Manutenção",
+    "description": "Gestão eficaz de planos de manutenção preventiva no UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 32,
+    "slug": "manutencao-preventiva"
+  },
+  {
+    "name": "Normas e Certificados de Qualidade",
+    "module": "Qualidade",
+    "description": "Gestão automática de normas e certificados de qualidade integrada ao UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 33,
+    "slug": "normas-e-certificados-de-qualidade"
+  },
+  {
+    "name": "MPS Plano Mestre de Produção",
+    "module": "Produção",
+    "description": "Mapa de Produção do UNO ERP para planejamento mestre de produção (MPS).",
+    "featured": false,
+    "active": true,
+    "sortOrder": 34,
+    "slug": "mps-plano-mestre-de-producao"
+  },
+  {
+    "name": "App Separação de Estoque Mobile",
+    "module": "Logística",
+    "description": "Plugin mobile de separação (picking) para estoquistas.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 35,
+    "slug": "app-separacao-de-estoque-mobile"
+  },
+  {
+    "name": "Transferência de Estoque",
+    "module": "Estoque",
+    "description": "App mobile para transferência de estoque e inventário entre filiais.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 36,
+    "slug": "transferencia-de-estoque"
+  },
+  {
+    "name": "APP Ocorrência",
+    "module": "Serviços",
+    "description": "Plugin de ocorrências do UNO ERP para abertura e acompanhamento de chamados via app.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 37,
+    "slug": "app-ocorrencia"
+  },
+  {
+    "name": "Força de Vendas Offline",
+    "module": "Comercial",
+    "description": "Trabalhe em qualquer lugar, mesmo sem internet. Sincroniza pedidos quando a conexão é restabelecida.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 38,
+    "slug": "forca-de-vendas-offline"
+  },
+  {
+    "name": "NF 21 22",
+    "module": "Fiscal",
+    "description": "Emissão automatizada de NF-e Modelo 21 e 22 integrada ao fluxo de faturamento do UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 39,
+    "slug": "nf-21-22"
+  },
+  {
+    "name": "NFS-e",
+    "module": "Fiscal",
+    "description": "Otimize a emissão de Notas Fiscais de Serviço Eletrônica (NFS-e) com integração direta ao UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 40,
+    "slug": "nfs-e"
+  },
+  {
+    "name": "Revenda",
+    "module": "Comercial",
+    "description": "UNO ERP para Loja Virtual de Revendas com canal de comunicação direta entre revendedores e a empresa.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 41,
+    "slug": "revenda"
+  },
+  {
+    "name": "EIS",
+    "module": "BI",
+    "description": "Ferramenta de Business Intelligence com acesso a relatórios gerenciais em tempo real.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 42,
+    "slug": "eis"
+  },
+  {
+    "name": "App UNO",
+    "module": "Aplicativos",
+    "description": "Aplicativos nativos e operacionais que levam o UNO ERP para o campo ou para o celular.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 43,
+    "slug": "app-uno"
+  },
+  {
+    "name": "FCI Ficha de Conteúdo de Importação",
+    "module": "Fiscal",
+    "description": "Automatize o cálculo e a geração do arquivo FCI exigido pelo SEFAZ para produtos com componentes importados.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 44,
+    "slug": "fci-ficha-de-conteudo-de-importacao"
+  },
+  {
+    "name": "Pedidos de Compras Franqueados",
+    "module": "Comercial",
+    "description": "Gestão simplificada de pedidos de compras franqueados.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 45,
+    "slug": "pedidos-de-compras-franqueados"
+  },
+  {
+    "name": "Fechamento HH",
+    "module": "Serviços",
+    "description": "Fechamento de horas trabalhadas integrado ao UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 46,
+    "slug": "fechamento-hh"
+  },
+  {
+    "name": "Configurador de Produtos",
+    "module": "Comercial",
+    "description": "Personalize pedidos finais de venda com facilidade. O Configurador de Produtos permite montar produtos com componentes separados.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 47,
+    "slug": "configurador-de-produtos"
+  },
+  {
+    "name": "Centralização de Operações Financeiras",
+    "module": "Financeiro",
+    "description": "Visão centralizada e consolidada de todas as operações financeiras de múltiplas empresas ou filiais no UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 48,
+    "slug": "centralizacao-de-operacoes-financeiras"
+  },
+  {
+    "name": "Contratos Automatizados",
+    "module": "Administrativo",
+    "description": "Geração e gestão automatizada de contratos recorrentes integrada ao UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 49,
+    "slug": "contratos-automatizados"
+  },
+  {
+    "name": "Importação de Banco de Dados",
+    "module": "Administrativo",
+    "description": "Ferramenta para importação em massa de dados históricos para o UNO ERP.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 50,
+    "slug": "importacao-de-banco-de-dados"
+  },
+  {
+    "name": "Gestão de Ocorrências",
+    "module": "Serviços",
+    "description": "Módulo de gestão de ocorrências do UNO ERP para registro, acompanhamento e resolução de incidentes operacionais.",
+    "featured": false,
+    "active": true,
+    "sortOrder": 51,
+    "slug": "gestao-de-ocorrencias"
+  }
+]

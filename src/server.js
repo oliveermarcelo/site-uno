@@ -10,7 +10,7 @@ const seedScript   = path.resolve(rootDir, "prisma", "seed.js");
 const initDbScript = path.resolve(rootDir, "scripts", "init-db.js");
 const opts = { stdio: "inherit", cwd: rootDir, env: process.env };
 
-const BUILD_VERSION = "2026-05-20-v17";
+const BUILD_VERSION = "2026-05-20-v18";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${process.env.DATABASE_URL}`);
 
@@ -38,16 +38,38 @@ try {
     .run(adminHash, "marcelo.oliveira@unosolucoes.com.br");
   console.log("✓ Admin user verificado");
 
+  const now = new Date().toISOString();
+
   // Seed blog posts
   const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
-  if (require("fs").existsSync(blogJsonPath)) {
-    const posts = JSON.parse(require("fs").readFileSync(blogJsonPath, "utf8"));
+  if (fs.existsSync(blogJsonPath)) {
+    const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
     const stmt = db.prepare(`INSERT OR IGNORE INTO "BlogPost" (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-    const now = new Date().toISOString();
     let inserted = 0;
     for (const p of posts) { const r = stmt.run(p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now); if (r.changes) inserted++; }
     if (inserted > 0) console.log(`✓ Blog seed: ${inserted} posts inseridos`);
   }
+
+  // Seed integrations
+  const intJsonPath = path.resolve(rootDir, "prisma", "integrations.json");
+  if (fs.existsSync(intJsonPath)) {
+    const items = JSON.parse(fs.readFileSync(intJsonPath, "utf8"));
+    const stmt = db.prepare(`INSERT OR IGNORE INTO "Integration" (name, slug, description, category, website, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    let inserted = 0;
+    for (const i of items) { const r = stmt.run(i.name, i.slug, i.description||"", i.category||"", i.website||"", i.featured?1:0, i.active?1:0, i.sortOrder||0, now, now); if (r.changes) inserted++; }
+    if (inserted > 0) console.log(`✓ Integrations seed: ${inserted} inseridas`);
+  }
+
+  // Seed plugins
+  const plugJsonPath = path.resolve(rootDir, "prisma", "plugins.json");
+  if (fs.existsSync(plugJsonPath)) {
+    const items = JSON.parse(fs.readFileSync(plugJsonPath, "utf8"));
+    const stmt = db.prepare(`INSERT OR IGNORE INTO "Plugin" (name, slug, description, module, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+    let inserted = 0;
+    for (const i of items) { const r = stmt.run(i.name, i.slug, i.description||"", i.module||"", i.featured?1:0, i.active?1:0, i.sortOrder||0, now, now); if (r.changes) inserted++; }
+    if (inserted > 0) console.log(`✓ Plugins seed: ${inserted} inseridos`);
+  }
+
   db.close();
 } catch (e) {
   console.warn("⚠️  node:sqlite init:", e.message);
