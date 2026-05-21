@@ -1,9 +1,19 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v13-mysql";
+const BUILD_VERSION = "2026-05-21-v14-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
+
+// ── Captura global de erros — grava em arquivo para diagnóstico ───────────────
+const crashLogPath = path.join(__dirname, "..", "crash.log");
+function logCrash(label, err) {
+  const msg = `[${new Date().toISOString()}] ${label}: ${err && err.stack ? err.stack : err}\n`;
+  try { fs.appendFileSync(crashLogPath, msg); } catch {}
+  console.error(msg);
+}
+process.on("uncaughtException", (e) => logCrash("uncaughtException", e));
+process.on("unhandledRejection", (e) => logCrash("unhandledRejection", e));
 
 const express = require("express");
 const cors    = require("cors");
@@ -30,6 +40,22 @@ app.use(express.urlencoded({ extended: true }));
 
 // ── Diagnóstico ───────────────────────────────────────────────────────────────
 app.get("/version", (_, res) => res.json({ version: BUILD_VERSION, distExists: fs.existsSync(distDir), publicDir, node: process.version }));
+
+app.get("/api/crashlog", (_, res) => {
+  try {
+    if (!fs.existsSync(crashLogPath)) return res.json({ crashes: "nenhum crash registrado" });
+    res.type("text/plain").send(fs.readFileSync(crashLogPath, "utf8"));
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get("/api/dbtest", async (_, res) => {
+  try {
+    const rows = await query("SELECT 1 as ok");
+    res.json({ ok: true, result: rows });
+  } catch (e) {
+    res.status(500).json({ error: e.message, code: e.code });
+  }
+});
 
 app.get("/api/debug", async (_, res) => {
   try {
