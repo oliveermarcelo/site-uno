@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v7-mysql";
+const BUILD_VERSION = "2026-05-21-v8-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -52,27 +52,40 @@ app.get("/api/debug", async (_, res) => {
 // ── Seed manual endpoint ──────────────────────────────────────────────────────
 app.get("/api/seed-now", async (_, res) => {
   try {
-    const rootDir = path.resolve(__dirname, "..");
+    const mysql2 = require("mysql2/promise");
     const bcrypt = require("bcryptjs");
+    const rootDir = path.resolve(__dirname, "..");
+
+    // Parse DATABASE_URL: mysql://user:pass@host:port/dbname
+    const url = new URL(process.env.DATABASE_URL);
+    const conn = await mysql2.createConnection({
+      host: url.hostname,
+      port: url.port || 3306,
+      user: url.username,
+      password: decodeURIComponent(url.password),
+      database: url.pathname.slice(1),
+    });
 
     // Admin user
     const hash = await bcrypt.hash("Mm22051100!", 10);
-    await prisma.user.upsert({
-      where: { email: "marcelo.oliveira@unosolucoes.com.br" },
-      update: { password: hash },
-      create: { name: "Administrador", email: "marcelo.oliveira@unosolucoes.com.br", password: hash, role: "admin" },
-    });
+    await conn.execute(
+      "INSERT INTO User (name, email, password, role) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE password = VALUES(password)",
+      ["Administrador", "marcelo.oliveira@unosolucoes.com.br", hash, "admin"]
+    );
 
     // Blog posts
     const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
     let postsInserted = 0;
     if (fs.existsSync(blogJsonPath)) {
       const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
-      const result = await prisma.blogPost.createMany({
-        data: posts.map(p => ({ title: p.title, slug: p.slug, excerpt: p.excerpt||"", content: p.content||"", tag: p.tag||"Blog", coverImage: p.coverImage||null, published: p.published||false })),
-        skipDuplicates: true,
-      });
-      postsInserted = result.count;
+      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+      for (const p of posts) {
+        const [r] = await conn.execute(
+          "INSERT IGNORE INTO BlogPost (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now]
+        );
+        if (r.affectedRows) postsInserted++;
+      }
     }
 
     // Integrations
@@ -80,11 +93,14 @@ app.get("/api/seed-now", async (_, res) => {
     let intInserted = 0;
     if (fs.existsSync(intJsonPath)) {
       const items = JSON.parse(fs.readFileSync(intJsonPath, "utf8"));
-      const result = await prisma.integration.createMany({
-        data: items.map(i => ({ name: i.name, slug: i.slug, description: i.description||"", category: i.category||"", website: i.website||null, featured: i.featured||false, active: i.active!==false, sortOrder: i.sortOrder||0 })),
-        skipDuplicates: true,
-      });
-      intInserted = result.count;
+      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+      for (const i of items) {
+        const [r] = await conn.execute(
+          "INSERT IGNORE INTO Integration (name, slug, description, category, website, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [i.name, i.slug, i.description||"", i.category||"", i.website||null, i.featured?1:0, i.active!==false?1:0, i.sortOrder||0, now, now]
+        );
+        if (r.affectedRows) intInserted++;
+      }
     }
 
     // Plugins
@@ -92,16 +108,20 @@ app.get("/api/seed-now", async (_, res) => {
     let plugInserted = 0;
     if (fs.existsSync(plugJsonPath)) {
       const items = JSON.parse(fs.readFileSync(plugJsonPath, "utf8"));
-      const result = await prisma.plugin.createMany({
-        data: items.map(i => ({ name: i.name, slug: i.slug, description: i.description||"", module: i.module||"", featured: i.featured||false, active: i.active!==false, sortOrder: i.sortOrder||0 })),
-        skipDuplicates: true,
-      });
-      plugInserted = result.count;
+      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+      for (const i of items) {
+        const [r] = await conn.execute(
+          "INSERT IGNORE INTO Plugin (name, slug, description, module, featured, active, sortOrder, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [i.name, i.slug, i.description||"", i.module||"", i.featured?1:0, i.active!==false?1:0, i.sortOrder||0, now, now]
+        );
+        if (r.affectedRows) plugInserted++;
+      }
     }
 
-    const totalPosts = await prisma.blogPost.count();
-    const totalInt   = await prisma.integration.count();
-    const totalPlug  = await prisma.plugin.count();
+    const [[{ totalPosts }]] = await conn.execute("SELECT COUNT(*) as totalPosts FROM BlogPost");
+    const [[{ totalInt }]]   = await conn.execute("SELECT COUNT(*) as totalInt FROM Integration");
+    const [[{ totalPlug }]]  = await conn.execute("SELECT COUNT(*) as totalPlug FROM Plugin");
+    await conn.end();
 
     res.json({ ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug });
   } catch (e) {
