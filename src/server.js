@@ -1,21 +1,19 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v6-mysql";
+const BUILD_VERSION = "2026-05-21-v7-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
 const express = require("express");
 const cors    = require("cors");
-const { PrismaClient } = require("@prisma/client");
+const prisma  = require("./prisma");
 
 const authRoutes        = require("./routes/auth");
 const blogRoutes        = require("./routes/blog");
 const integrationRoutes = require("./routes/integrations");
 const pluginRoutes      = require("./routes/plugins");
 const leadRoutes        = require("./routes/leads");
-
-const prisma = new PrismaClient();
 const app    = express();
 const PORT   = process.env.PORT || 3000;
 

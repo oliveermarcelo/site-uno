@@ -1,9 +1,7 @@
 const router = require("express").Router();
-const { PrismaClient } = require("@prisma/client");
 const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
-
-const prisma = new PrismaClient();
+const prisma = require("../prisma");
 
 function parseJson(str) {
   try { return JSON.parse(str || "[]"); } catch { return []; }

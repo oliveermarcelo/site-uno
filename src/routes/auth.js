@@ -1,10 +1,8 @@
 const router = require("express").Router();
-const { PrismaClient } = require("@prisma/client");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { auth, SECRET } = require("../middleware/auth");
-
-const prisma = new PrismaClient();
+const prisma = require("../prisma");
 
 // POST /api/auth/login
 router.post("/login", async (req, res) => {

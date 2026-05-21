@@ -1,9 +1,7 @@
 const router = require("express").Router();
-const { PrismaClient } = require("@prisma/client");
 const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
-
-const prisma = new PrismaClient();
+const prisma = require("../prisma");
 
 // GET /api/blog — public, published only
 router.get("/", async (req, res) => {

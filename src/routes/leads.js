@@ -1,8 +1,6 @@
 const router = require("express").Router();
-const { PrismaClient } = require("@prisma/client");
 const { auth } = require("../middleware/auth");
-
-const prisma = new PrismaClient();
+const prisma = require("../prisma");
 
 async function sendToRDStation({ name, email, phone, company, segment, faturamento, message, page }) {
   const token = process.env.RDSTATION_TOKEN;
