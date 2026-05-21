@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v4-mysql";
+const BUILD_VERSION = "2026-05-21-v5-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -53,59 +53,61 @@ app.get("/api/debug", async (_, res) => {
 
 // ── Seed manual endpoint ──────────────────────────────────────────────────────
 app.get("/api/seed-now", async (_, res) => {
-  const log = [];
   try {
-    const dbFile = process.env.DATABASE_URL.replace(/^file:/, "");
-    log.push(`dbFile: ${dbFile}`);
-    log.push(`dbExists: ${fs.existsSync(dbFile)}`);
+    const rootDir = path.resolve(__dirname, "..");
+    const bcrypt = require("bcryptjs");
 
-    // 1. Criar tabelas via node:sqlite
-    try {
-      const { DatabaseSync } = require("node:sqlite");
-      const db = new DatabaseSync(dbFile);
-      db.exec(`CREATE TABLE IF NOT EXISTS "User" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"name" TEXT NOT NULL,"email" TEXT NOT NULL,"password" TEXT NOT NULL,"role" TEXT NOT NULL DEFAULT 'admin',"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-      db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email")`);
-      db.exec(`CREATE TABLE IF NOT EXISTS "BlogPost" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,"title" TEXT NOT NULL,"slug" TEXT NOT NULL,"excerpt" TEXT NOT NULL DEFAULT '',"content" TEXT NOT NULL DEFAULT '',"tag" TEXT NOT NULL DEFAULT 'Blog',"coverImage" TEXT,"published" BOOLEAN NOT NULL DEFAULT 0,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"updatedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
-      db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS "BlogPost_slug_key" ON "BlogPost"("slug")`);
+    // Admin user
+    const hash = await bcrypt.hash("Mm22051100!", 10);
+    await prisma.user.upsert({
+      where: { email: "marcelo.oliveira@unosolucoes.com.br" },
+      update: { password: hash },
+      create: { name: "Administrador", email: "marcelo.oliveira@unosolucoes.com.br", password: hash, role: "admin" },
+    });
 
-      // 2. Inserir posts via SQL batch
-      const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
-      log.push(`blogJson: ${fs.existsSync(blogJsonPath)}`);
-      if (!fs.existsSync(blogJsonPath)) { db.close(); return res.status(404).json({ error: "blog-posts.json not found", log }); }
-      const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
-      log.push(`posts in json: ${posts.length}`);
-      const stmt = db.prepare(`INSERT OR IGNORE INTO "BlogPost" (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-      const now = new Date().toISOString();
-      let inserted = 0;
-      for (const p of posts) {
-        const r = stmt.run(p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now);
-        if (r.changes) inserted++;
-      }
-      const countRow = db.prepare(`SELECT COUNT(*) as c FROM "BlogPost"`).get();
-      db.close();
-      log.push(`inserted: ${inserted}`);
-      return res.json({ ok: true, method: "node:sqlite", inserted, totalInDb: countRow.c, log });
-    } catch (sqliteErr) {
-      log.push(`node:sqlite error: ${sqliteErr.message}`);
-    }
-
-    // 3. Fallback: Prisma upsert
+    // Blog posts
     const blogJsonPath = path.resolve(rootDir, "prisma", "blog-posts.json");
-    if (!fs.existsSync(blogJsonPath)) return res.status(404).json({ error: "blog-posts.json not found", log });
-    const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
-    let inserted = 0, skipped = 0, errors = [];
-    for (const p of posts) {
-      try {
-        const existing = await prisma.blogPost.findUnique({ where: { slug: p.slug } });
-        if (existing) { skipped++; continue; }
-        await prisma.blogPost.create({ data: { title: p.title, slug: p.slug, excerpt: p.excerpt||"", content: p.content||"", tag: p.tag||"Blog", coverImage: p.coverImage||null, published: p.published||false } });
-        inserted++;
-      } catch (e) { errors.push(p.slug + ": " + e.message); }
+    let postsInserted = 0;
+    if (fs.existsSync(blogJsonPath)) {
+      const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
+      const result = await prisma.blogPost.createMany({
+        data: posts.map(p => ({ title: p.title, slug: p.slug, excerpt: p.excerpt||"", content: p.content||"", tag: p.tag||"Blog", coverImage: p.coverImage||null, published: p.published||false })),
+        skipDuplicates: true,
+      });
+      postsInserted = result.count;
     }
-    const total = await prisma.blogPost.count();
-    res.json({ ok: true, method: "prisma", inserted, skipped, errors: errors.slice(0,5), totalInDb: total, log });
+
+    // Integrations
+    const intJsonPath = path.resolve(rootDir, "prisma", "integrations.json");
+    let intInserted = 0;
+    if (fs.existsSync(intJsonPath)) {
+      const items = JSON.parse(fs.readFileSync(intJsonPath, "utf8"));
+      const result = await prisma.integration.createMany({
+        data: items.map(i => ({ name: i.name, slug: i.slug, description: i.description||"", category: i.category||"", website: i.website||null, featured: i.featured||false, active: i.active!==false, sortOrder: i.sortOrder||0 })),
+        skipDuplicates: true,
+      });
+      intInserted = result.count;
+    }
+
+    // Plugins
+    const plugJsonPath = path.resolve(rootDir, "prisma", "plugins.json");
+    let plugInserted = 0;
+    if (fs.existsSync(plugJsonPath)) {
+      const items = JSON.parse(fs.readFileSync(plugJsonPath, "utf8"));
+      const result = await prisma.plugin.createMany({
+        data: items.map(i => ({ name: i.name, slug: i.slug, description: i.description||"", module: i.module||"", featured: i.featured||false, active: i.active!==false, sortOrder: i.sortOrder||0 })),
+        skipDuplicates: true,
+      });
+      plugInserted = result.count;
+    }
+
+    const totalPosts = await prisma.blogPost.count();
+    const totalInt   = await prisma.integration.count();
+    const totalPlug  = await prisma.plugin.count();
+
+    res.json({ ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug });
   } catch (e) {
-    res.status(500).json({ error: e.message, log });
+    res.status(500).json({ error: e.message });
   }
 });
 
