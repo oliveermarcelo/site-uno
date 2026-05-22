@@ -41,6 +41,11 @@ select{appearance:none}
 @keyframes uniaOrbit2{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(14px) translateX(-10px)}}
 @keyframes uniaIconIn{0%{opacity:0;transform:scale(.4) translateY(30px)}60%{opacity:1}100%{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes uniaDash{to{stroke-dashoffset:-40}}
+@keyframes uniaBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes uniaTyping{from{width:0}to{width:100%}}
+@keyframes uniaRotate{to{transform:rotate(360deg)}}
+@keyframes uniaShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes uniaBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
 @media(max-width:900px){
   .nav-links{display:none!important}
@@ -501,32 +506,181 @@ const PageHero = () => {
   );
 };
 
+/* ══ DEMO VIVA — UNIA respondendo ══ */
+const DemoUnia = () => {
+  const [step, setStep] = useState(0);
+  const ref = useRef(null);
+  const conversa = [
+    {q:"UNIA, como estão as vendas deste mês?", a:"As vendas somam R$ 487.200 — 12% acima do mês anterior. O destaque é a linha de Distribuição (+28%)."},
+    {q:"Tem algum produto com risco de ruptura?", a:"Sim. 3 itens devem zerar em até 8 dias no ritmo atual. Já preparei as sugestões de compra — quer que eu emita?"},
+    {q:"Emite os pedidos de compra.", a:"Feito. 3 pedidos gerados e enviados aos fornecedores. Você recebe a confirmação no painel."},
+  ];
+  useEffect(() => {
+    if (typeof gsap === "undefined" || !ref.current) return;
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: ref.current, start: "top 70%", once: true,
+        onEnter: () => {
+          let i = 0;
+          const tick = () => { setStep(i); i++; if (i < conversa.length*2+1) setTimeout(tick, 1400); };
+          tick();
+        },
+      });
+    }, ref);
+    return () => ctx.revert();
+  }, []);
+  return (
+    <section ref={ref} id="demo" style={{background:"#06060d",padding:"110px 40px",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 55% 50% at 80% 30%,rgba(255,95,0,.1),transparent 62%)",pointerEvents:"none"}}/>
+      <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)",backgroundSize:"54px 54px",WebkitMaskImage:"radial-gradient(ellipse 70% 70% at 70% 50%,black,transparent)",maskImage:"radial-gradient(ellipse 70% 70% at 70% 50%,black,transparent)",pointerEvents:"none"}}/>
+      <div className="two-col" style={{maxWidth:1180,margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 1.05fr",gap:60,alignItems:"center",position:"relative",zIndex:2}}>
+        <Reveal>
+          <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:C.orange,marginBottom:16}}>UNIA em ação</div>
+          <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.4vw,46px)",fontWeight:900,color:C.white,letterSpacing:-1.6,lineHeight:1.08,margin:"0 0 20px"}}>
+            Pergunte. Ela <span style={{color:C.orange}}>entende e age.</span>
+          </h2>
+          <p style={{fontFamily:F.b,fontSize:16.5,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:440,margin:"0 0 28px"}}>
+            A UNIA não devolve só números — ela interpreta o contexto do seu negócio, antecipa o que vem a seguir e executa a ação. Tudo dentro do UNO ERP, em conversa natural.
+          </p>
+          <div style={{display:"flex",flexDirection:"column",gap:12}}>
+            {["Lê os dados reais da sua operação","Antecipa riscos antes que aconteçam","Executa a tarefa — não só informa"].map((t,i)=>(
+              <div key={i} style={{display:"flex",gap:11,alignItems:"center"}}>
+                <span style={{width:24,height:24,borderRadius:8,background:"rgba(255,95,0,.14)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}><Check size={13}/></span>
+                <span style={{fontFamily:F.b,fontSize:14.5,color:"rgba(255,255,255,.78)"}}>{t}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+        <div style={{background:"rgba(12,12,20,.85)",border:"1px solid rgba(255,95,0,.22)",borderRadius:20,overflow:"hidden",boxShadow:"0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,95,0,.08)",backdropFilter:"blur(10px)"}}>
+          <div style={{display:"flex",alignItems:"center",gap:10,padding:"14px 18px",borderBottom:"1px solid rgba(255,255,255,.07)",background:"rgba(255,255,255,.02)"}}>
+            <span style={{width:30,height:30,borderRadius:9,background:"linear-gradient(135deg,#FF5F00,#FF8A00)",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff"}}><Brain size={16}/></span>
+            <div>
+              <div style={{fontFamily:F.h,fontSize:13.5,fontWeight:800,color:C.white}}>UNIA</div>
+              <div style={{fontFamily:F.b,fontSize:10.5,color:"rgba(120,220,140,.9)",display:"flex",alignItems:"center",gap:5}}>
+                <span style={{width:6,height:6,borderRadius:"50%",background:"#3dd66b",display:"inline-block"}}/>online
+              </div>
+            </div>
+          </div>
+          <div style={{padding:"22px 20px",display:"flex",flexDirection:"column",gap:14,minHeight:340}}>
+            {conversa.map((c,i)=>{
+              const showQ = step >= i*2+1;
+              const showA = step >= i*2+2;
+              const typingA = step === i*2+1;
+              return (
+                <React.Fragment key={i}>
+                  {showQ && (
+                    <div style={{alignSelf:"flex-end",maxWidth:"82%",background:"rgba(255,95,0,.16)",border:"1px solid rgba(255,95,0,.3)",borderRadius:"14px 14px 4px 14px",padding:"10px 14px",animation:"heroFadeUp .4s ease both"}}>
+                      <span style={{fontFamily:F.b,fontSize:13.5,color:"#fff",lineHeight:1.5}}>{c.q}</span>
+                    </div>
+                  )}
+                  {typingA && (
+                    <div style={{alignSelf:"flex-start",background:"rgba(255,255,255,.06)",borderRadius:"14px 14px 14px 4px",padding:"12px 16px",display:"flex",gap:4}}>
+                      {[0,1,2].map(d=><span key={d} style={{width:6,height:6,borderRadius:"50%",background:C.orange,animation:"uniaBlink 1s ease "+(d*0.2)+"s infinite"}}/>)}
+                    </div>
+                  )}
+                  {showA && (
+                    <div style={{alignSelf:"flex-start",maxWidth:"86%",background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.08)",borderRadius:"14px 14px 14px 4px",padding:"11px 15px",animation:"heroFadeUp .4s ease both"}}>
+                      <span style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.82)",lineHeight:1.6}}>{c.a}</span>
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 /* ══ CAPACIDADES ══ */
 const Capacidades = () => {
   const itens = [
-    {ic:<Brain size={22}/>,t:"Conversa em linguagem natural",d:"Pergunte em português — \"qual o faturamento do trimestre?\" — e a UNIA responde com dados reais do seu ERP, na hora."},
-    {ic:<BarChart3 size={22}/>,t:"Análise preditiva",d:"A UNIA cruza o histórico da operação para prever demanda, ruptura de estoque e fluxo de caixa antes que virem problema."},
-    {ic:<Settings size={22}/>,t:"Automação inteligente",d:"Tarefas repetitivas — classificar, conciliar, aprovar — passam a rodar sozinhas, com a IA decidindo pelo contexto."},
-    {ic:<Plug size={22}/>,t:"Conectada aos seus dados",d:"A UNIA enxerga vendas, financeiro, estoque e CRM como um todo. Sem silos, sem planilha — uma base única e viva."},
-    {ic:<Code size={22}/>,t:"Integrável via API",d:"Conecte a inteligência da UNIA a outras ferramentas e fluxos. APIs abertas para estender a IA onde você precisar."},
-    {ic:<Check size={22}/>,t:"Segura e auditável",d:"Cada ação da IA é registrada e rastreável. Você mantém o controle — a UNIA sugere e executa, você decide o alcance."},
+    {ic:<Brain size={24}/>,t:"Linguagem natural",d:"Pergunte em português e receba respostas com dados reais do ERP, na hora."},
+    {ic:<BarChart3 size={24}/>,t:"Análise preditiva",d:"Prevê demanda, ruptura de estoque e fluxo de caixa antes que virem problema."},
+    {ic:<Settings size={24}/>,t:"Automação inteligente",d:"Classifica, concilia e aprova — tarefas repetitivas rodam sozinhas pelo contexto."},
+    {ic:<Plug size={24}/>,t:"Conectada aos dados",d:"Vê vendas, financeiro, estoque e CRM como um todo. Uma base única e viva."},
+    {ic:<Code size={24}/>,t:"Integrável via API",d:"Estenda a inteligência da UNIA a outras ferramentas e fluxos da empresa."},
+    {ic:<Check size={24}/>,t:"Segura e auditável",d:"Cada ação fica registrada. Você define o que a IA faz sozinha e o que aprova."},
   ];
   return (
-    <section id="capacidades" style={{background:"#0c0c14",padding:"90px 40px",position:"relative",overflow:"hidden"}}>
-      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 15% 10%,rgba(255,95,0,.08),transparent 60%)",pointerEvents:"none"}}/>
+    <section id="capacidades" style={{background:"#0a0a12",padding:"110px 40px",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 20% 0%,rgba(255,95,0,.08),transparent 60%)",pointerEvents:"none"}}/>
       <div style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:2}}>
-        <div style={{textAlign:"center",maxWidth:660,margin:"0 auto 56px"}}>
-          <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:12}}>Capacidades</div>
-          <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3vw,40px)",fontWeight:900,color:C.white,letterSpacing:-1.2,lineHeight:1.14,margin:0}}>
-            O que a UNIA faz pela sua operação
-          </h2>
-        </div>
+        <Reveal>
+          <div style={{textAlign:"center",maxWidth:680,margin:"0 auto 60px"}}>
+            <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Capacidades</div>
+            <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.4vw,46px)",fontWeight:900,color:C.white,letterSpacing:-1.6,lineHeight:1.1,margin:0}}>
+              Uma inteligência, <span style={{color:C.orange}}>muitos talentos.</span>
+            </h2>
+          </div>
+        </Reveal>
         <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:18}}>
           {itens.map((it,i)=>(
-            <div key={i} style={{background:"rgba(255,255,255,.035)",border:"1px solid rgba(255,255,255,.08)",borderRadius:16,padding:"28px 24px"}}>
-              <div style={{width:46,height:46,borderRadius:12,background:"rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16}}>{it.ic}</div>
-              <h3 style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.white,margin:"0 0 8px"}}>{it.t}</h3>
-              <p style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)",lineHeight:1.65,margin:0}}>{it.d}</p>
+            <Reveal key={i} delay={i*0.08}>
+              <div style={{background:"rgba(255,255,255,.035)",border:"1px solid rgba(255,255,255,.08)",borderRadius:18,padding:"30px 26px",height:"100%",boxSizing:"border-box",transition:"border-color .3s,transform .3s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.4)";e.currentTarget.style.transform="translateY(-4px)";}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.08)";e.currentTarget.style.transform="none";}}>
+                <div style={{width:50,height:50,borderRadius:14,background:"linear-gradient(135deg,rgba(255,95,0,.2),rgba(255,95,0,.06))",border:"1px solid rgba(255,95,0,.25)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18}}>{it.ic}</div>
+                <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.white,margin:"0 0 9px"}}>{it.t}</h3>
+                <p style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)",lineHeight:1.65,margin:0}}>{it.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ COMO FUNCIONA — scroll cinematográfico ══ */
+const ComoFunciona = () => {
+  const wrapRef = useRef(null);
+  const passos = [
+    {n:"01",ic:<Plug size={28}/>,t:"Conecta",d:"A UNIA se liga à base de dados do UNO ERP e a todas as integrações ativas — vendas, marketplaces, financeiro, estoque. Sem importar planilha, sem configuração complexa."},
+    {n:"02",ic:<Brain size={28}/>,t:"Entende",d:"Ela aprende o contexto do seu negócio: produtos, clientes, sazonalidade, processos. A IA passa a falar a língua da sua empresa — não respostas genéricas."},
+    {n:"03",ic:<Settings size={28}/>,t:"Age",d:"Responde perguntas, dispara automações, gera relatórios e alerta sobre o que precisa de atenção. Da pergunta à execução, em tempo real."},
+  ];
+  useEffect(() => {
+    if (typeof gsap === "undefined" || !wrapRef.current) return;
+    const ctx = gsap.context(() => {
+      const cards = wrapRef.current.querySelectorAll(".unia-step");
+      cards.forEach((card) => {
+        gsap.fromTo(card,
+          {opacity:0,y:60,scale:.94},
+          {opacity:1,y:0,scale:1,duration:.7,ease:"power3.out",
+            scrollTrigger:{trigger:card,start:"top 82%"}});
+      });
+      const line = wrapRef.current.querySelector(".unia-progress-fill");
+      if (line) gsap.fromTo(line,{scaleY:0},{scaleY:1,ease:"none",
+        scrollTrigger:{trigger:wrapRef.current,start:"top 60%",end:"bottom 70%",scrub:.6}});
+    }, wrapRef);
+    return () => ctx.revert();
+  }, []);
+  return (
+    <section ref={wrapRef} style={{background:"#04040a",padding:"110px 40px",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 60% at 50% 50%,rgba(255,95,0,.07),transparent 65%)",pointerEvents:"none"}}/>
+      <div style={{maxWidth:920,margin:"0 auto",position:"relative",zIndex:2}}>
+        <Reveal>
+          <div style={{textAlign:"center",maxWidth:620,margin:"0 auto 64px"}}>
+            <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Como funciona</div>
+            <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.4vw,46px)",fontWeight:900,color:C.white,letterSpacing:-1.6,lineHeight:1.1,margin:0}}>
+              Da conexão à ação<br/>em <span style={{color:C.orange}}>três movimentos.</span>
+            </h2>
+          </div>
+        </Reveal>
+        <div style={{position:"relative",paddingLeft:64}}>
+          <div style={{position:"absolute",left:27,top:10,bottom:10,width:2,background:"rgba(255,255,255,.08)"}}>
+            <div className="unia-progress-fill" style={{position:"absolute",inset:0,background:"linear-gradient(180deg,#FF5F00,#FF8A00)",transformOrigin:"top",boxShadow:"0 0 12px rgba(255,95,0,.6)"}}/>
+          </div>
+          {passos.map((p,i)=>(
+            <div key={i} className="unia-step" style={{position:"relative",marginBottom:i<passos.length-1?40:0,background:"rgba(255,255,255,.035)",border:"1px solid rgba(255,255,255,.08)",borderRadius:18,padding:"30px 32px"}}>
+              <div style={{position:"absolute",left:-64,top:26,width:56,height:56,borderRadius:16,background:"linear-gradient(135deg,#FF5F00,#FF8A00)",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",boxShadow:"0 8px 28px rgba(255,95,0,.45)"}}>{p.ic}</div>
+              <div style={{display:"flex",alignItems:"baseline",gap:12,marginBottom:8}}>
+                <span style={{fontFamily:F.h,fontSize:14,fontWeight:900,color:C.orange,letterSpacing:1}}>PASSO {p.n}</span>
+                <h3 style={{fontFamily:F.h,fontSize:22,fontWeight:800,color:C.white,margin:0}}>{p.t}</h3>
+              </div>
+              <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.58)",lineHeight:1.72,margin:0}}>{p.d}</p>
             </div>
           ))}
         </div>
@@ -535,28 +689,52 @@ const Capacidades = () => {
   );
 };
 
-/* ══ COMO FUNCIONA ══ */
-const ComoFunciona = () => {
-  const passos = [
-    {n:"01",t:"Conecta",d:"A UNIA se liga à base de dados do seu UNO ERP e às integrações já ativas — vendas, marketplaces, financeiro."},
-    {n:"02",t:"Entende",d:"Ela aprende o contexto do seu negócio: produtos, clientes, sazonalidade, processos. A IA fala a língua da sua empresa."},
-    {n:"03",t:"Age",d:"Responde perguntas, dispara automações, gera relatórios e alerta sobre o que precisa de atenção — em tempo real."},
+/* ══ NÚMEROS — contadores animados ══ */
+const Numeros = () => {
+  const ref = useRef(null);
+  const stats = [
+    {alvo:73,suf:"%",l:"menos tempo em tarefas manuais"},
+    {alvo:24,suf:"/7",l:"operação assistida por IA"},
+    {alvo:50,pre:"+",l:"tarefas automatizáveis"},
+    {alvo:3,suf:"x",l:"mais rápido para decidir"},
   ];
+  const [vals, setVals] = useState(stats.map(()=>0));
+  useEffect(() => {
+    if (typeof gsap === "undefined" || !ref.current) return;
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: ref.current, start: "top 75%", once: true,
+        onEnter: () => {
+          stats.forEach((s,i) => {
+            const o = {v:0};
+            gsap.to(o,{v:s.alvo,duration:1.6,ease:"power2.out",
+              onUpdate:()=>setVals(prev=>{const n=[...prev];n[i]=Math.round(o.v);return n;})});
+          });
+        },
+      });
+    }, ref);
+    return () => ctx.revert();
+  }, []);
   return (
-    <section style={{background:C.cream,padding:"88px 40px"}}>
-      <div style={{maxWidth:1240,margin:"0 auto"}}>
-        <div style={{textAlign:"center",maxWidth:620,margin:"0 auto 56px"}}>
-          <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:12}}>Como funciona</div>
-          <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3vw,38px)",fontWeight:900,color:C.dark,letterSpacing:-1,lineHeight:1.15,margin:0}}>
-            Inteligência que se integra em 3 passos
-          </h2>
-        </div>
-        <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:20}}>
-          {passos.map((p,i)=>(
-            <div key={i} style={{background:C.white,border:"1px solid #ececec",borderRadius:16,padding:"32px 28px"}}>
-              <div style={{fontFamily:F.h,fontSize:34,fontWeight:900,color:"rgba(255,95,0,.25)",marginBottom:10}}>{p.n}</div>
-              <h3 style={{fontFamily:F.h,fontSize:19,fontWeight:800,color:C.dark,margin:"0 0 8px"}}>{p.t}</h3>
-              <p style={{fontFamily:F.b,fontSize:14.5,color:"#666",lineHeight:1.7,margin:0}}>{p.d}</p>
+    <section ref={ref} style={{background:"#0a0a12",padding:"96px 40px",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 50% at 50% 100%,rgba(255,95,0,.1),transparent 65%)",pointerEvents:"none"}}/>
+      <div style={{maxWidth:1100,margin:"0 auto",position:"relative",zIndex:2}}>
+        <Reveal>
+          <div style={{textAlign:"center",maxWidth:600,margin:"0 auto 52px"}}>
+            <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Impacto real</div>
+            <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3vw,40px)",fontWeight:900,color:C.white,letterSpacing:-1.4,lineHeight:1.12,margin:0}}>
+              O que muda quando a IA<br/>trabalha com você
+            </h2>
+          </div>
+        </Reveal>
+        <div className="stats-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:18}}>
+          {stats.map((s,i)=>(
+            <div key={i} style={{background:"rgba(255,255,255,.035)",border:"1px solid rgba(255,255,255,.08)",borderRadius:18,padding:"32px 22px",textAlign:"center"}}>
+              <div style={{fontFamily:F.h,fontSize:"clamp(38px,4vw,54px)",fontWeight:900,letterSpacing:-2,lineHeight:1,
+                background:"linear-gradient(135deg,#FF5F00,#FFB36B)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>
+                {(s.pre||"")+vals[i]+(s.suf||"")}
+              </div>
+              <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.5)",marginTop:12,lineHeight:1.5}}>{s.l}</div>
             </div>
           ))}
         </div>
@@ -567,25 +745,30 @@ const ComoFunciona = () => {
 
 /* ══ CTA ══ */
 const CTA = () => (
-  <section id="contato" style={{background:C.cream,padding:"40px 40px 88px"}}>
-    <div style={{maxWidth:900,margin:"0 auto",background:"#070710",borderRadius:24,padding:"56px 48px",textAlign:"center",position:"relative",overflow:"hidden"}}>
-      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,95,0,.2),transparent 65%)",pointerEvents:"none"}}/>
-      <div style={{position:"relative",zIndex:2}}>
-        <h2 style={{fontFamily:F.h,fontSize:"clamp(24px,3vw,38px)",fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.14,margin:"0 0 14px"}}>
-          Coloque a UNIA para trabalhar com você
+  <section id="contato" style={{background:"#04040a",padding:"100px 40px",position:"relative",overflow:"hidden"}}>
+    <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 55% 60% at 50% 40%,rgba(255,95,0,.16),transparent 62%)",pointerEvents:"none"}}/>
+    <Reveal>
+      <div style={{maxWidth:760,margin:"0 auto",textAlign:"center",position:"relative",zIndex:2}}>
+        <div style={{display:"inline-flex",alignItems:"center",gap:9,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.3)",borderRadius:100,padding:"6px 16px",marginBottom:24}}>
+          <Brain size={14} color={C.orange}/>
+          <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange}}>Comece com a UNIA</span>
+        </div>
+        <h2 style={{fontFamily:F.h,fontSize:"clamp(30px,4vw,56px)",fontWeight:900,color:C.white,letterSpacing:-2,lineHeight:1.06,margin:"0 0 18px"}}>
+          O futuro da gestão<br/><span style={{color:C.orange}}>já está disponível.</span>
         </h2>
-        <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.6)",lineHeight:1.7,maxWidth:540,margin:"0 auto 32px"}}>
+        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.6)",lineHeight:1.72,maxWidth:520,margin:"0 auto 36px"}}>
           Agende uma demonstração e veja a inteligência artificial do UNO ERP aplicada aos dados reais da sua empresa.
         </p>
-        <a href="/#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"15px 36px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 28px rgba(255,95,0,.4)"}}
-          onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}}
-          onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
-          Agendar demonstração <ArrowRight size={16}/>
+        <a href="/#contato" style={{fontFamily:F.b,fontSize:16,fontWeight:700,color:C.white,background:C.orange,padding:"17px 40px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,transition:"all .25s",boxShadow:"0 12px 44px rgba(255,95,0,.5)"}}
+          onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 18px 56px rgba(255,95,0,.62)";}}
+          onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 12px 44px rgba(255,95,0,.5)";}}>
+          Agendar demonstração <ArrowRight size={17}/>
         </a>
       </div>
-    </div>
+    </Reveal>
   </section>
 );
+
 
 /* ══ FOOTER ══ */
 const Footer = () => (
@@ -643,8 +826,10 @@ function UniaPage() {
     <>
       <Nav/>
       <PageHero/>
+      <DemoUnia/>
       <Capacidades/>
       <ComoFunciona/>
+      <Numeros/>
       <CTA/>
       <Footer/>
     </>
