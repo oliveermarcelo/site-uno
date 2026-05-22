@@ -37,6 +37,10 @@ select{appearance:none}
 @keyframes uniaScan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
 @keyframes uniaPulseRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
 @keyframes uniaTitleIn{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes uniaOrbit{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-18px) translateX(8px)}}
+@keyframes uniaOrbit2{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(14px) translateX(-10px)}}
+@keyframes uniaIconIn{0%{opacity:0;transform:scale(.4) translateY(30px)}60%{opacity:1}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes uniaDash{to{stroke-dashoffset:-40}}
 
 @media(max-width:900px){
   .nav-links{display:none!important}
@@ -52,8 +56,8 @@ select{appearance:none}
   .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
   .stats-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
   section:not(.hero-section):not(.unia-hero){padding:56px 16px!important}
-  .unia-hero > div:last-of-type{padding:120px 20px 80px!important}
   .unia-hero h1{letter-spacing:-2px!important}
+  .unia-orbit{display:none!important}
 }
 @media(max-width:560px){
   .hero-section{padding:96px 16px 48px!important}
@@ -330,6 +334,43 @@ const PageHero = () => {
       <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)",backgroundSize:"54px 54px",WebkitMaskImage:"radial-gradient(ellipse 90% 80% at 30% 40%,black,transparent)",maskImage:"radial-gradient(ellipse 90% 80% at 30% 40%,black,transparent)",pointerEvents:"none"}}/>
       {/* Linha de scan */}
       <div style={{position:"absolute",left:0,right:0,height:140,background:"linear-gradient(180deg,transparent,rgba(255,95,0,.07),transparent)",animation:"uniaScan 7s linear infinite",pointerEvents:"none"}}/>
+
+      {/* Ícones de IA/ERP flutuando — neon laranja, "saindo da mão" */}
+      <div className="unia-orbit" style={{position:"absolute",right:"4%",top:0,bottom:0,width:"42%",zIndex:2,pointerEvents:"none"}}>
+        {[
+          {ic:<BarChart3 size={26}/>,  top:"30%", left:"8%",  d:0.2, dur:7,   orbit:"uniaOrbit",  label:"Análise preditiva"},
+          {ic:<Settings size={26}/>,   top:"16%", left:"52%", d:0.5, dur:8.5, orbit:"uniaOrbit2", label:"Automação"},
+          {ic:<FileText size={26}/>,   top:"52%", left:"68%", d:0.8, dur:7.8, orbit:"uniaOrbit",  label:"NF-e automática"},
+          {ic:<Package size={26}/>,    top:"66%", left:"14%", d:1.1, dur:9,   orbit:"uniaOrbit2", label:"Estoque"},
+          {ic:<Cpu size={26}/>,        top:"44%", left:"38%", d:1.4, dur:8,   orbit:"uniaOrbit",  label:"IA"},
+          {ic:<Truck size={24}/>,      top:"78%", left:"56%", d:1.7, dur:8.8, orbit:"uniaOrbit2", label:"Logística"},
+        ].map((it,i)=>(
+          <div key={i} style={{position:"absolute",top:it.top,left:it.left,animation:`uniaIconIn .7s cubic-bezier(.2,.8,.2,1) both ${0.9+it.d}s`}}>
+            <div style={{animation:`${it.orbit} ${it.dur}s ease-in-out infinite ${it.d}s`}}>
+              <div title={it.label} style={{width:58,height:58,borderRadius:16,display:"flex",alignItems:"center",justifyContent:"center",
+                background:"rgba(255,95,0,.06)",border:"1.5px solid rgba(255,95,0,.55)",color:"#FF8A2A",
+                boxShadow:"0 0 24px rgba(255,95,0,.55),inset 0 0 16px rgba(255,95,0,.12)",backdropFilter:"blur(6px)"}}>
+                {it.ic}
+              </div>
+            </div>
+          </div>
+        ))}
+        {/* Linhas neon conectando os ícones (rede) */}
+        <svg style={{position:"absolute",inset:0,width:"100%",height:"100%",overflow:"visible"}} aria-hidden="true">
+          <defs>
+            <linearGradient id="uniaLine" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="rgba(255,95,0,0)"/>
+              <stop offset="50%" stopColor="rgba(255,138,42,.7)"/>
+              <stop offset="100%" stopColor="rgba(255,95,0,0)"/>
+            </linearGradient>
+          </defs>
+          {[["12%","34%","56%","20%"],["56%","20%","42%","48%"],["42%","48%","72%","56%"],["12%","34%","18%","70%"],["42%","48%","60%","82%"]].map((p,i)=>(
+            <line key={i} x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="url(#uniaLine)" strokeWidth="1.5"
+              strokeDasharray="6 6" style={{animation:`uniaDash ${3+i*0.6}s linear infinite`}}/>
+          ))}
+        </svg>
+      </div>
+
       {/* Partículas flutuantes */}
       <div style={{position:"absolute",inset:0,pointerEvents:"none",overflow:"hidden"}}>
         {particles.map((p,i)=>(
