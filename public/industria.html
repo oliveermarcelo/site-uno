@@ -38,6 +38,7 @@ select{appearance:none}
   .nav-mobile-btn{display:flex!important}
   .top-bar > div{padding-left:16px!important;padding-right:16px!important;justify-content:center!important;gap:0!important}
   .top-bar .tb-secondary{display:none!important}
+  .top-bar .tb-search{display:none!important}
   .hero-section{padding:100px 16px 56px!important}
   .hero-grid{grid-template-columns:1fr!important;gap:32px!important}
   .feat-grid{grid-template-columns:1fr 1fr!important}
@@ -186,6 +187,99 @@ const navLinks = {
   ],
 };
 
+/* ═══ BUSCA (top bar) ═══ */
+const SITE_PAGES = [
+  {t:"Sistema de Gestão",u:"/sistema-de-gestao",d:"Plataforma ERP completa"},
+  {t:"CRM",u:"/crm",d:"Gestão de clientes e vendas"},
+  {t:"IAU",u:"/iau",d:"IA preditiva integrada ao ERP"},
+  {t:"UNIA",u:"/unia",d:"A inteligência artificial do UNO ERP"},
+  {t:"Agente de IA",u:"/agente-ia",d:"Automação inteligente da operação"},
+  {t:"BI (Google)",u:"/bi-google",d:"BigQuery e Looker"},
+  {t:"App UNO ERP",u:"/app-uno-erp",d:"Força de vendas mobile"},
+  {t:"M-Commerce",u:"/m-commerce",d:"App B2B para revendas"},
+  {t:"WMS para PME",u:"/wms-para-pme",d:"Gestão de armazém"},
+  {t:"Site B2B",u:"/site-b2b",d:"Portal de pedidos online"},
+  {t:"Integrações B2C",u:"/integracoes-b2c",d:"Marketplaces e e-commerce"},
+  {t:"Integrações e Plugins",u:"/integracoes-e-plugins",d:"Conectores e extensões"},
+  {t:"Indústria",u:"/industria",d:"ERP para produção e manufatura"},
+  {t:"Distribuição e Revenda",u:"/distribuicao-revenda",d:"ERP para atacado"},
+  {t:"Serviços",u:"/servicos",d:"ERP para empresas de serviços"},
+  {t:"Desenvolvimento",u:"/desenvolvimento",d:"Customizações sob medida"},
+  {t:"Dashboards",u:"/dashboards",d:"Painéis personalizados"},
+  {t:"Planos",u:"/planos",d:"Encontre o plano ideal"},
+  {t:"Suporte Técnico",u:"/suporte-tecnico",d:"Chamados e atendimento"},
+  {t:"Parcerias",u:"/parcerias",d:"Seja um parceiro UNO"},
+  {t:"Reforma Tributária",u:"/reforma-tributaria",d:"CBS, IBS e a transição fiscal"},
+  {t:"Blog",u:"/blog",d:"Artigos e novidades"},
+];
+const SearchIc = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></>);
+const TopSearch = () => {
+  const [aberto,setAberto] = useState(false);
+  const [q,setQ] = useState("");
+  const [posts,setPosts] = useState([]);
+  const boxRef = useRef(null);
+  const inputRef = useRef(null);
+  useEffect(()=>{ if(aberto&&inputRef.current) inputRef.current.focus(); },[aberto]);
+  useEffect(()=>{
+    const fn=(e)=>{ if(boxRef.current&&!boxRef.current.contains(e.target)){setAberto(false);setQ("");} };
+    document.addEventListener("mousedown",fn);
+    return ()=>document.removeEventListener("mousedown",fn);
+  },[]);
+  useEffect(()=>{
+    if(aberto&&posts.length===0){ fetch("/api/blog").then(r=>r.json()).then(d=>setPosts(Array.isArray(d)?d:[])).catch(()=>{}); }
+  },[aberto]);
+  const termo = q.trim().toLowerCase();
+  const norm = (s)=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const resPaginas = termo ? SITE_PAGES.filter(p=>norm(p.t+" "+p.d).includes(norm(termo))).slice(0,5) : [];
+  const resPosts = termo ? posts.filter(p=>norm(p.title+" "+(p.excerpt||"")).includes(norm(termo))).slice(0,5) : [];
+  const temResultado = resPaginas.length>0||resPosts.length>0;
+  return (
+    <div ref={boxRef} className="tb-search" style={{position:"relative",display:"flex",alignItems:"center"}}>
+      {!aberto ? (
+        <button onClick={()=>setAberto(true)} aria-label="Abrir busca"
+          style={{display:"flex",alignItems:"center",gap:6,background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.55)",fontFamily:F.b,fontSize:12,fontWeight:500,padding:0,transition:"color .15s"}}
+          onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.55)"}>
+          <SearchIc size={14} aria-hidden="true" /> Pesquisar
+        </button>
+      ) : (
+        <div style={{display:"flex",alignItems:"center",gap:7,background:"rgba(255,255,255,.07)",border:"1px solid rgba(255,255,255,.14)",borderRadius:8,padding:"5px 10px",width:280}}>
+          <SearchIc size={14} color="rgba(255,255,255,.5)" aria-hidden="true" />
+          <input ref={inputRef} value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar páginas e artigos…"
+            onKeyDown={e=>{ if(e.key==="Escape"){setAberto(false);setQ("");} }}
+            style={{flex:1,background:"none",border:"none",outline:"none",color:"#fff",fontFamily:F.b,fontSize:12.5}} />
+          <button onClick={()=>{setAberto(false);setQ("");}} aria-label="Fechar busca"
+            style={{background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.4)",padding:0,display:"flex"}}>✕</button>
+        </div>
+      )}
+      {aberto&&termo&&(
+        <div style={{position:"absolute",top:"calc(100% + 8px)",left:0,width:340,maxWidth:"calc(100vw - 32px)",background:"#fff",borderRadius:12,boxShadow:"0 20px 50px rgba(0,0,0,.3)",padding:8,zIndex:1003,maxHeight:420,overflowY:"auto",animation:"ddIn .2s ease both"}}>
+          {!temResultado ? (
+            <div style={{padding:"16px 14px",fontFamily:F.b,fontSize:13,color:"#888"}}>Nenhum resultado para "{q}".</div>
+          ) : (
+            <>
+              {resPaginas.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"#aaa",textTransform:"uppercase",letterSpacing:1,padding:"8px 12px 4px"}}>Páginas</div>}
+              {resPaginas.map((p,i)=>(
+                <a key={"pg"+i} href={p.u} style={{display:"block",padding:"9px 12px",borderRadius:8,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.08)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:"#0D0D0D"}}>{p.t}</div>
+                  <div style={{fontFamily:F.b,fontSize:11.5,color:"#888",marginTop:1}}>{p.d}</div>
+                </a>
+              ))}
+              {resPosts.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"#aaa",textTransform:"uppercase",letterSpacing:1,padding:"10px 12px 4px"}}>Blog</div>}
+              {resPosts.map((p,i)=>(
+                <a key={"bp"+i} href={"/blog/"+p.slug} style={{display:"block",padding:"9px 12px",borderRadius:8,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.08)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:"#0D0D0D",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{p.title}</div>
+                </a>
+              ))}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const Nav = () => {
   const [sc,setSc] = useState(false);
   const [open,setOpen] = useState(null);
@@ -194,7 +288,9 @@ const Nav = () => {
   return (
     <>
     <div className="top-bar" style={{position:"fixed",top:0,left:0,right:0,zIndex:1001,background:"rgba(13,13,13,0.97)",backdropFilter:"blur(12px)",borderBottom:"1px solid rgba(255,255,255,0.07)",height:36}}>
-      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:36,display:"flex",alignItems:"center",justifyContent:"flex-end",gap:22}}>
+      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:36,display:"flex",alignItems:"center",justifyContent:"space-between",gap:22}}>
+        <TopSearch />
+        <div className="tb-right" style={{display:"flex",alignItems:"center",gap:22}}>
         <div style={{position:"relative",height:36,display:"flex",alignItems:"center"}}
           onMouseEnter={()=>setOpen("reforma")} onMouseLeave={()=>setOpen(null)}>
           <a href="/reforma-tributaria" style={{display:"flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:700,color:open==="reforma"?C.orange:"rgba(255,255,255,.85)",textDecoration:"none",transition:"color .15s",whiteSpace:"nowrap"}}>
@@ -222,6 +318,7 @@ const Nav = () => {
           onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.55)"}>
           Blog
         </a>
+        </div>
       </div>
     </div>
     <nav style={{position:"fixed",top:36,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.95)":"transparent",backdropFilter:sc?"blur(16px)":"none",borderBottom:sc?"1px solid rgba(255,255,255,0.06)":"1px solid transparent",transition:"all .3s"}}>
