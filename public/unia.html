@@ -335,41 +335,56 @@ const PageHero = () => {
       {/* Linha de scan */}
       <div style={{position:"absolute",left:0,right:0,height:140,background:"linear-gradient(180deg,transparent,rgba(255,95,0,.07),transparent)",animation:"uniaScan 7s linear infinite",pointerEvents:"none"}}/>
 
-      {/* Ícones de IA/ERP flutuando — neon laranja, "saindo da mão" */}
-      <div className="unia-orbit" style={{position:"absolute",right:"4%",top:0,bottom:0,width:"42%",zIndex:2,pointerEvents:"none"}}>
-        {[
-          {ic:<BarChart3 size={26}/>,  top:"30%", left:"8%",  d:0.2, dur:7,   orbit:"uniaOrbit",  label:"Análise preditiva"},
-          {ic:<Settings size={26}/>,   top:"16%", left:"52%", d:0.5, dur:8.5, orbit:"uniaOrbit2", label:"Automação"},
-          {ic:<FileText size={26}/>,   top:"52%", left:"68%", d:0.8, dur:7.8, orbit:"uniaOrbit",  label:"NF-e automática"},
-          {ic:<Package size={26}/>,    top:"66%", left:"14%", d:1.1, dur:9,   orbit:"uniaOrbit2", label:"Estoque"},
-          {ic:<Cpu size={26}/>,        top:"44%", left:"38%", d:1.4, dur:8,   orbit:"uniaOrbit",  label:"IA"},
-          {ic:<Truck size={24}/>,      top:"78%", left:"56%", d:1.7, dur:8.8, orbit:"uniaOrbit2", label:"Logística"},
-        ].map((it,i)=>(
-          <div key={i} style={{position:"absolute",top:it.top,left:it.left,animation:`uniaIconIn .7s cubic-bezier(.2,.8,.2,1) both ${0.9+it.d}s`}}>
-            <div style={{animation:`${it.orbit} ${it.dur}s ease-in-out infinite ${it.d}s`}}>
-              <div title={it.label} style={{width:58,height:58,borderRadius:16,display:"flex",alignItems:"center",justifyContent:"center",
-                background:"rgba(255,95,0,.06)",border:"1.5px solid rgba(255,95,0,.55)",color:"#FF8A2A",
-                boxShadow:"0 0 24px rgba(255,95,0,.55),inset 0 0 16px rgba(255,95,0,.12)",backdropFilter:"blur(6px)"}}>
-                {it.ic}
-              </div>
+      {/* Ícones de IA/ERP emanando da mão da UNIA — leque ascendente, neon laranja */}
+      {(() => {
+        // Origem = a mão dela (% relativo ao hero inteiro)
+        const HAND = { x: 64, y: 86 };
+        // Ícones dispostos num arco/leque ACIMA da mão, mais largos no topo
+        const orbs = [
+          {ic:<Cpu size={24}/>,        x:60, y:60, d:0.9,  dur:7.5, orbit:"uniaOrbit",  label:"IA"},
+          {ic:<Settings size={24}/>,   x:50, y:44, d:1.15, dur:8.5, orbit:"uniaOrbit2", label:"Automação"},
+          {ic:<BarChart3 size={24}/>,  x:73, y:40, d:1.4,  dur:8,   orbit:"uniaOrbit",  label:"Análise preditiva"},
+          {ic:<FileText size={24}/>,   x:84, y:58, d:1.65, dur:9,   orbit:"uniaOrbit2", label:"NF-e automática"},
+          {ic:<Package size={22}/>,    x:42, y:64, d:1.9,  dur:8.2, orbit:"uniaOrbit",  label:"Estoque"},
+          {ic:<Truck size={22}/>,      x:90, y:42, d:2.15, dur:9.2, orbit:"uniaOrbit2", label:"Logística"},
+        ];
+        return (
+          <div className="unia-orbit" style={{position:"absolute",inset:0,zIndex:2,pointerEvents:"none"}}>
+            {/* Linhas saindo TODAS da mão */}
+            <svg style={{position:"absolute",inset:0,width:"100%",height:"100%",overflow:"visible"}} aria-hidden="true" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="uniaLine" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor="rgba(255,138,42,.85)"/>
+                  <stop offset="100%" stopColor="rgba(255,95,0,0)"/>
+                </linearGradient>
+              </defs>
+              {orbs.map((o,i)=>(
+                <line key={i} x1={HAND.x+"%"} y1={HAND.y+"%"} x2={o.x+"%"} y2={o.y+"%"}
+                  stroke="url(#uniaLine)" strokeWidth="1.5" strokeDasharray="5 7"
+                  style={{animation:`uniaDash ${3.5+i*0.5}s linear infinite`}}/>
+              ))}
+            </svg>
+            {/* Ponto de luz na mão — a "fonte" */}
+            <div style={{position:"absolute",left:HAND.x+"%",top:HAND.y+"%",transform:"translate(-50%,-50%)"}}>
+              <div style={{width:18,height:18,borderRadius:"50%",background:"radial-gradient(circle,#FFB36B,#FF5F00)",boxShadow:"0 0 30px 8px rgba(255,95,0,.7)"}}/>
+              <div style={{position:"absolute",inset:0,borderRadius:"50%",border:"1.5px solid rgba(255,95,0,.6)",animation:"uniaPulseRing 2.4s ease-out infinite"}}/>
             </div>
+            {/* Ícones */}
+            {orbs.map((o,i)=>(
+              <div key={i} style={{position:"absolute",left:o.x+"%",top:o.y+"%",transform:"translate(-50%,-50%)",
+                animation:`uniaIconIn .7s cubic-bezier(.2,.8,.2,1) both ${0.9+o.d}s`}}>
+                <div style={{animation:`${o.orbit} ${o.dur}s ease-in-out infinite ${o.d}s`}}>
+                  <div title={o.label} style={{width:54,height:54,borderRadius:15,display:"flex",alignItems:"center",justifyContent:"center",
+                    background:"rgba(20,8,2,.55)",border:"1.5px solid rgba(255,95,0,.6)",color:"#FF9440",
+                    boxShadow:"0 0 22px rgba(255,95,0,.55),inset 0 0 14px rgba(255,95,0,.14)",backdropFilter:"blur(6px)"}}>
+                    {o.ic}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
-        {/* Linhas neon conectando os ícones (rede) */}
-        <svg style={{position:"absolute",inset:0,width:"100%",height:"100%",overflow:"visible"}} aria-hidden="true">
-          <defs>
-            <linearGradient id="uniaLine" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="rgba(255,95,0,0)"/>
-              <stop offset="50%" stopColor="rgba(255,138,42,.7)"/>
-              <stop offset="100%" stopColor="rgba(255,95,0,0)"/>
-            </linearGradient>
-          </defs>
-          {[["12%","34%","56%","20%"],["56%","20%","42%","48%"],["42%","48%","72%","56%"],["12%","34%","18%","70%"],["42%","48%","60%","82%"]].map((p,i)=>(
-            <line key={i} x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} stroke="url(#uniaLine)" strokeWidth="1.5"
-              strokeDasharray="6 6" style={{animation:`uniaDash ${3+i*0.6}s linear infinite`}}/>
-          ))}
-        </svg>
-      </div>
+        );
+      })()}
 
       {/* Partículas flutuantes */}
       <div style={{position:"absolute",inset:0,pointerEvents:"none",overflow:"hidden"}}>
