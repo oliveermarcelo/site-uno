@@ -32,6 +32,11 @@ select{appearance:none}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes uniaGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes uniaFloat{0%{transform:translateY(0) translateX(0);opacity:0}10%,90%{opacity:.7}100%{transform:translateY(-120px) translateX(20px);opacity:0}}
+@keyframes uniaScan{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+@keyframes uniaPulseRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+@keyframes uniaTitleIn{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 
 @media(max-width:900px){
   .nav-links{display:none!important}
@@ -46,7 +51,9 @@ select{appearance:none}
   .cta-grid{grid-template-columns:1fr!important;gap:32px!important}
   .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
   .stats-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
-  section:not(.hero-section){padding:56px 16px!important}
+  section:not(.hero-section):not(.unia-hero){padding:56px 16px!important}
+  .unia-hero > div:last-of-type{padding:120px 20px 80px!important}
+  .unia-hero h1{letter-spacing:-2px!important}
 }
 @media(max-width:560px){
   .hero-section{padding:96px 16px 48px!important}
@@ -300,51 +307,97 @@ const Nav = () => {
   );
 };
 
-/* ══ HERO ══ */
-const PageHero = () => (
-  <section className="hero-section" style={{background:"#070710",padding:"150px 40px 90px",position:"relative",overflow:"hidden"}}>
-    <div style={{position:"absolute",inset:0,backgroundImage:"url(/uploads/unia-bg.webp)",backgroundSize:"cover",backgroundPosition:"center",opacity:.35,pointerEvents:"none"}}/>
-    <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 70% 60% at 70% 30%,rgba(255,95,0,.18),transparent 65%)",pointerEvents:"none"}}/>
-    <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)",backgroundSize:"48px 48px",WebkitMaskImage:"radial-gradient(ellipse 80% 70% at 50% 0%,black,transparent)",maskImage:"radial-gradient(ellipse 80% 70% at 50% 0%,black,transparent)",pointerEvents:"none"}}/>
-    <div className="hero-grid" style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:2,display:"grid",gridTemplateColumns:"1.05fr .95fr",gap:56,alignItems:"center"}}>
-      <div>
-        <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:24,animation:"heroFadeUp .6s ease both"}}>
-          <a href="/" style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.35)",textDecoration:"none"}}>Home</a>
-          <ChevronRight size={12} color="rgba(255,255,255,.2)"/>
-          <span style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.35)"}}>IA</span>
-          <ChevronRight size={12} color="rgba(255,255,255,.2)"/>
-          <span style={{fontFamily:F.b,fontSize:12.5,color:C.orange,fontWeight:600}}>UNIA</span>
-        </div>
-        <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.25)",color:C.orange,fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 14px",borderRadius:100,marginBottom:22,animation:"heroFadeUp .7s ease both .1s"}}>
-          <div style={{width:5,height:5,borderRadius:"50%",background:C.orange,animation:"pulse2 1.5s ease-in-out infinite"}}/>
-          Inteligência Artificial UNO
-        </div>
-        <h1 style={{fontFamily:F.h,fontSize:"clamp(32px,4.6vw,60px)",fontWeight:900,color:C.white,letterSpacing:-2.5,lineHeight:1.04,margin:"0 0 22px",animation:"heroFadeUp .8s ease both .2s"}}>
-          UNIA: a inteligência<br/>que pensa <span style={{color:C.orange}}>junto com o seu ERP.</span>
-        </h1>
-        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.62)",lineHeight:1.75,maxWidth:540,margin:"0 0 36px",animation:"heroFadeUp .8s ease both .35s"}}>
-          A UNIA conecta os dados da sua operação, entende o contexto do seu negócio e age — automatizando tarefas, antecipando decisões e conversando em linguagem natural. IA de verdade, integrada de ponta a ponta no UNO ERP.
-        </p>
-        <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}}>
-          <a href="#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 28px rgba(255,95,0,.4)"}}
-            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}}
-            onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
-            Ver a UNIA em ação <ArrowRight size={16}/>
-          </a>
-          <a href="#capacidades" style={{fontFamily:F.b,fontSize:15,fontWeight:600,color:C.white,background:"rgba(255,255,255,.06)",padding:"14px 28px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,border:"1.5px solid rgba(255,255,255,.14)",transition:"all .25s"}}
-            onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.32)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.14)"}>
-            <Brain size={15}/> O que ela faz
-          </a>
+/* ══ HERO cinematográfico — imersão total ══ */
+const PageHero = () => {
+  // Partículas flutuantes (geradas uma vez)
+  const particles = React.useMemo(() => Array.from({length:28}, (_,i)=>({
+    left: (i*37%100),
+    delay: (i*0.55%9).toFixed(2),
+    dur: (7 + i*0.4%6).toFixed(1),
+    size: i%3===0?3:i%3===1?2:1.5,
+  })), []);
+  return (
+    <section className="unia-hero" style={{minHeight:"100vh",background:"#04040a",position:"relative",overflow:"hidden",display:"flex",alignItems:"center"}}>
+      {/* Imagem de fundo imersiva */}
+      <div style={{position:"absolute",inset:0,backgroundImage:"url(/uploads/unia.img.webp)",backgroundSize:"cover",backgroundPosition:"center",opacity:.9}}/>
+      {/* Camadas de escurecimento para legibilidade */}
+      <div style={{position:"absolute",inset:0,background:"linear-gradient(90deg,rgba(4,4,10,.96) 0%,rgba(4,4,10,.82) 38%,rgba(4,4,10,.45) 70%,rgba(4,4,10,.7) 100%)"}}/>
+      <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(4,4,10,.85) 0%,transparent 25%,transparent 60%,rgba(4,4,10,.95) 100%)"}}/>
+      {/* Glow laranja pulsante */}
+      <div style={{position:"absolute",top:"18%",right:"8%",width:520,height:520,borderRadius:"50%",background:"radial-gradient(circle,rgba(255,95,0,.4),transparent 68%)",filter:"blur(40px)",animation:"uniaGlow 6s ease-in-out infinite",pointerEvents:"none"}}/>
+      <div style={{position:"absolute",bottom:"-10%",left:"-6%",width:420,height:420,borderRadius:"50%",background:"radial-gradient(circle,rgba(120,40,255,.22),transparent 70%)",filter:"blur(50px)",animation:"uniaGlow 8s ease-in-out infinite reverse",pointerEvents:"none"}}/>
+      {/* Grid técnico */}
+      <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)",backgroundSize:"54px 54px",WebkitMaskImage:"radial-gradient(ellipse 90% 80% at 30% 40%,black,transparent)",maskImage:"radial-gradient(ellipse 90% 80% at 30% 40%,black,transparent)",pointerEvents:"none"}}/>
+      {/* Linha de scan */}
+      <div style={{position:"absolute",left:0,right:0,height:140,background:"linear-gradient(180deg,transparent,rgba(255,95,0,.07),transparent)",animation:"uniaScan 7s linear infinite",pointerEvents:"none"}}/>
+      {/* Partículas flutuantes */}
+      <div style={{position:"absolute",inset:0,pointerEvents:"none",overflow:"hidden"}}>
+        {particles.map((p,i)=>(
+          <div key={i} style={{position:"absolute",bottom:0,left:p.left+"%",width:p.size,height:p.size,borderRadius:"50%",background:i%4===0?"rgba(255,95,0,.9)":"rgba(255,255,255,.6)",boxShadow:i%4===0?"0 0 6px rgba(255,95,0,.8)":"none",animation:`uniaFloat ${p.dur}s linear ${p.delay}s infinite`}}/>
+        ))}
+      </div>
+
+      {/* Conteúdo */}
+      <div style={{maxWidth:1240,margin:"0 auto",padding:"140px 40px 90px",position:"relative",zIndex:3,width:"100%"}}>
+        <div style={{maxWidth:720}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:26,animation:"heroFadeUp .6s ease both"}}>
+            <a href="/" style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.4)",textDecoration:"none"}}>Home</a>
+            <ChevronRight size={12} color="rgba(255,255,255,.25)"/>
+            <span style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.4)"}}>IA</span>
+            <ChevronRight size={12} color="rgba(255,255,255,.25)"/>
+            <span style={{fontFamily:F.b,fontSize:12.5,color:C.orange,fontWeight:600}}>UNIA</span>
+          </div>
+          {/* Badge com anel de pulso */}
+          <div style={{display:"inline-flex",alignItems:"center",gap:9,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.3)",color:C.orange,fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",padding:"6px 16px",borderRadius:100,marginBottom:28,animation:"heroFadeUp .7s ease both .1s",backdropFilter:"blur(8px)"}}>
+            <span style={{position:"relative",width:7,height:7}}>
+              <span style={{position:"absolute",inset:0,borderRadius:"50%",background:C.orange}}/>
+              <span style={{position:"absolute",inset:0,borderRadius:"50%",border:"1.5px solid "+C.orange,animation:"uniaPulseRing 2s ease-out infinite"}}/>
+            </span>
+            Inteligência Artificial UNO
+          </div>
+          <h1 style={{fontFamily:F.h,fontSize:"clamp(40px,6.5vw,86px)",fontWeight:900,color:C.white,letterSpacing:-3.5,lineHeight:.98,margin:"0 0 26px"}}>
+            <span style={{display:"block",animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .15s"}}>Conheça a</span>
+            <span style={{display:"block",animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .3s",background:"linear-gradient(120deg,#FF5F00 0%,#FF8A00 50%,#FFB36B 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text",paddingBottom:8}}>UNIA.</span>
+            <span style={{display:"block",fontSize:"clamp(20px,2.6vw,36px)",fontWeight:700,letterSpacing:-1,color:"rgba(255,255,255,.9)",marginTop:6,animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .45s"}}>
+              A inteligência que pensa<br/>junto com o seu ERP.
+            </span>
+          </h1>
+          <p style={{fontFamily:F.b,fontSize:"clamp(15px,1.4vw,18px)",color:"rgba(255,255,255,.65)",lineHeight:1.75,maxWidth:560,margin:"0 0 38px",animation:"heroFadeUp .8s ease both .6s"}}>
+            Mais que uma IA que responde — a UNIA conecta os dados da sua operação, entende o contexto do seu negócio e <strong style={{color:"#fff",fontWeight:600}}>age</strong>. Automação, previsão e linguagem natural, integradas de ponta a ponta no UNO ERP.
+          </p>
+          <div style={{display:"flex",gap:14,flexWrap:"wrap",animation:"heroFadeUp .8s ease both .75s"}}>
+            <a href="#contato" style={{fontFamily:F.b,fontSize:15.5,fontWeight:700,color:C.white,background:C.orange,padding:"16px 36px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,transition:"all .25s",boxShadow:"0 10px 40px rgba(255,95,0,.5)"}}
+              onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 16px 50px rgba(255,95,0,.6)";}}
+              onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 10px 40px rgba(255,95,0,.5)";}}>
+              Ver a UNIA em ação <ArrowRight size={17}/>
+            </a>
+            <a href="#capacidades" style={{fontFamily:F.b,fontSize:15.5,fontWeight:600,color:C.white,background:"rgba(255,255,255,.07)",padding:"16px 30px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,border:"1.5px solid rgba(255,255,255,.16)",transition:"all .25s",backdropFilter:"blur(8px)"}}
+              onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.4)";e.currentTarget.style.background="rgba(255,255,255,.12)";}}
+              onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.16)";e.currentTarget.style.background="rgba(255,255,255,.07)";}}>
+              <Brain size={16}/> O que ela faz
+            </a>
+          </div>
+          {/* Métricas */}
+          <div style={{display:"flex",gap:40,marginTop:48,flexWrap:"wrap",animation:"heroFadeUp .8s ease both .9s"}}>
+            {[{v:"24/7",l:"Operação ininterrupta"},{v:"100%",l:"Integrada aos seus dados"},{v:"+50",l:"Tarefas automatizáveis"}].map((s,i)=>(
+              <div key={i}>
+                <div style={{fontFamily:F.h,fontSize:30,fontWeight:900,color:C.orange,letterSpacing:-1,lineHeight:1}}>{s.v}</div>
+                <div style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.45)",marginTop:6}}>{s.l}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-      <div style={{animation:"heroFadeUp .9s ease both .3s",position:"relative"}}>
-        <div style={{position:"absolute",inset:"-12%",background:"radial-gradient(circle,rgba(255,95,0,.22),transparent 68%)",filter:"blur(10px)",pointerEvents:"none"}}/>
-        <img src="/uploads/unia.img.webp" alt="UNIA — Inteligência Artificial do UNO ERP" width={960} height={540}
-          style={{position:"relative",width:"100%",height:"auto",borderRadius:18,border:"1px solid rgba(255,255,255,.1)",boxShadow:"0 30px 80px rgba(0,0,0,.6)"}}/>
+      {/* Indicador de scroll */}
+      <div style={{position:"absolute",bottom:28,left:"50%",transform:"translateX(-50%)",display:"flex",flexDirection:"column",alignItems:"center",gap:8,zIndex:3,animation:"heroFadeUp 1s ease both 1.1s"}}>
+        <span style={{fontFamily:F.b,fontSize:10.5,letterSpacing:2,textTransform:"uppercase",color:"rgba(255,255,255,.35)"}}>Role para ver</span>
+        <div style={{width:24,height:38,borderRadius:13,border:"1.5px solid rgba(255,255,255,.2)",display:"flex",justifyContent:"center",paddingTop:7}}>
+          <div style={{width:3,height:8,borderRadius:2,background:C.orange,animation:"floatUp 1.4s ease-in-out infinite"}}/>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /* ══ CAPACIDADES ══ */
 const Capacidades = () => {
