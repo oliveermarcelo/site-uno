@@ -185,6 +185,24 @@ const Nav = () => {
     <>
     <div className="top-bar" style={{position:"fixed",top:0,left:0,right:0,zIndex:1001,background:"rgba(13,13,13,0.97)",backdropFilter:"blur(12px)",borderBottom:"1px solid rgba(255,255,255,0.07)",height:36}}>
       <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:36,display:"flex",alignItems:"center",justifyContent:"flex-end",gap:22}}>
+        <div style={{position:"relative",height:36,display:"flex",alignItems:"center"}}
+          onMouseEnter={()=>setOpen("reforma")} onMouseLeave={()=>setOpen(null)}>
+          <a href="/reforma-tributaria" style={{display:"flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:700,color:open==="reforma"?C.orange:"rgba(255,255,255,.85)",textDecoration:"none",transition:"color .15s"}}>
+            <span aria-hidden="true" style={{display:"inline-flex",width:14,height:14,borderRadius:"50%",background:C.orange,color:"#fff",alignItems:"center",justifyContent:"center",fontSize:9,fontWeight:900}}>%</span>
+            Reforma Tributária
+            <ChevronDown size={11} style={{transition:".2s",transform:open==="reforma"?"rotate(180deg)":"none"}}/>
+          </a>
+          {open==="reforma"&&(
+            <div style={{position:"absolute",top:"100%",right:0,minWidth:240,background:"#fff",borderRadius:12,boxShadow:"0 20px 50px rgba(0,0,0,.25)",padding:8,animation:"ddIn .2s ease both",zIndex:1002}}>
+              <a href="/reforma-tributaria" style={{display:"block",padding:"11px 14px",borderRadius:8,fontFamily:F.b,fontSize:13,fontWeight:600,color:"#0D0D0D",textDecoration:"none",transition:"background .15s"}}
+                onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.08)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                Reforma Tributária
+                <span style={{display:"block",fontSize:11.5,fontWeight:400,color:"#888",marginTop:2}}>Como o UNO ERP prepara sua empresa</span>
+              </a>
+            </div>
+          )}
+        </div>
+        <span aria-hidden="true" style={{width:1,height:14,background:"rgba(255,255,255,.12)"}} />
         <a href="mailto:contato@unoerp.com.br" style={{display:"flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:500,color:"rgba(255,255,255,.55)",textDecoration:"none",transition:"color .15s"}}
           onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.55)"}>
           <Mail size={13} aria-hidden="true" />contato@unoerp.com.br
