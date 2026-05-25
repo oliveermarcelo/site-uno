@@ -187,9 +187,10 @@ const Nav = () => {
             </div>
           ))}
           <div style={{width:1,height:24,background:"rgba(255,255,255,.15)",margin:"0 10px"}}/>
-          <a href="/#contato" style={{fontFamily:F.b,fontSize:13,fontWeight:700,color:C.white,background:C.orange,padding:"9px 22px",borderRadius:8,textDecoration:"none",transition:"all .2s",display:"flex",alignItems:"center",gap:6}}
+          <a href="/reforma-tributaria" style={{display:"flex",alignItems:"center",gap:7,fontFamily:F.b,fontSize:13,fontWeight:700,color:C.white,background:C.orange,padding:"9px 18px",borderRadius:8,textDecoration:"none",transition:"all .2s",whiteSpace:"nowrap"}}
             onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
-            Fale Conosco<ArrowUpRight size={14}/>
+            <span aria-hidden="true" style={{display:"inline-flex",width:16,height:16,minWidth:16,flexShrink:0,borderRadius:"50%",background:"rgba(255,255,255,.22)",color:"#fff",alignItems:"center",justifyContent:"center",fontSize:9,fontWeight:900,lineHeight:1}}>%</span>
+            Reforma Tributária<ArrowUpRight size={14}/>
           </a>
         </div>
       </div>
@@ -207,8 +208,9 @@ const Nav = () => {
               ))}
             </div>
           ))}
-          <a href="/#contato" onClick={()=>setOpen(null)} style={{display:"flex",justifyContent:"center",alignItems:"center",gap:8,fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 0",borderRadius:10,textDecoration:"none",marginTop:8}}>
-            Fale Conosco<ArrowUpRight size={14}/>
+          <a href="/reforma-tributaria" onClick={()=>setOpen(null)} style={{display:"flex",justifyContent:"center",alignItems:"center",gap:8,fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 0",borderRadius:10,textDecoration:"none",marginTop:8}}>
+            <span aria-hidden="true" style={{display:"inline-flex",width:18,height:18,minWidth:18,flexShrink:0,borderRadius:"50%",background:"rgba(255,255,255,.22)",color:"#fff",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:900,lineHeight:1}}>%</span>
+            Reforma Tributária <ArrowUpRight size={14}/>
           </a>
         </div>
       )}
