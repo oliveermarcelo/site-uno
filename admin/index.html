@@ -510,10 +510,12 @@ const BlogSection = () => {
   const [search, setSearch] = useState("");
   const [panel, setPanel] = useState(null); // null | "new" | row
   const [saving, setSaving] = useState(false);
+  const [selected, setSelected] = useState(() => new Set());
+  const [bulkDeleting, setBulkDeleting] = useState(false);
   const blank = { title:"", slug:"", excerpt:"", content:"", tag:"", coverImage:"", published:false };
   const [form, setForm] = useState(blank);
 
-  const load = async () => { const d = await api("/blog/admin/all"); setPosts(d||[]); };
+  const load = async () => { const d = await api("/blog/admin/all"); setPosts(d||[]); setSelected(new Set()); };
   useEffect(()=>{ load(); },[]);
 
   const openNew = () => { setForm(blank); setPanel("new"); };
@@ -538,7 +540,35 @@ const BlogSection = () => {
     toast("Post excluído","error"); load();
   };
 
+  const toggleOne = (id) => setSelected(s => {
+    const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n;
+  });
+  const toggleAllVisible = () => setSelected(s => {
+    const allIds = filtered.map(p => p.id);
+    const allSel = allIds.every(id => s.has(id));
+    const n = new Set(s);
+    if (allSel) allIds.forEach(id => n.delete(id));
+    else allIds.forEach(id => n.add(id));
+    return n;
+  });
+  const clearSelection = () => setSelected(new Set());
+
+  const delMany = async () => {
+    const ids = [...selected];
+    if (!ids.length) return;
+    if (!confirm(`Excluir ${ids.length} post${ids.length>1?"s":""} permanentemente? Esta ação não pode ser desfeita.`)) return;
+    setBulkDeleting(true);
+    const results = await Promise.allSettled(ids.map(id => api(`/blog/admin/${id}`, { method:"DELETE" })));
+    const ok = results.filter(r => r.status === "fulfilled").length;
+    const fail = results.length - ok;
+    setBulkDeleting(false);
+    toast(fail ? `${ok} excluídos · ${fail} com erro` : `${ok} posts excluídos`, fail ? "error" : "success");
+    load();
+  };
+
   const filtered = posts.filter(p => !search || p.title?.toLowerCase().includes(search.toLowerCase()) || p.tag?.toLowerCase().includes(search.toLowerCase()));
+  const allVisibleSelected = filtered.length > 0 && filtered.every(p => selected.has(p.id));
+  const someVisibleSelected = filtered.some(p => selected.has(p.id));
 
   return (
     <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
@@ -552,38 +582,65 @@ const BlogSection = () => {
           <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar posts…"
             style={{...inp,paddingLeft:36,background:C.white}}/>
         </div>
+        {/* Barra de seleção em massa */}
+        {selected.size>0&&(
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,padding:"12px 16px",marginBottom:12,background:C.orangeLight,border:`1px solid ${C.orangeBorder}`,borderRadius:12,animation:"fadeIn .2s ease both"}}>
+            <div style={{display:"flex",alignItems:"center",gap:10}}>
+              <span style={{fontSize:13.5,fontWeight:600,color:C.orange}}>{selected.size} selecionado{selected.size>1?"s":""}</span>
+              <button onClick={clearSelection} style={{background:"none",border:"none",cursor:"pointer",fontSize:12.5,fontWeight:500,color:C.gray500,textDecoration:"underline",padding:0}}>Limpar</button>
+            </div>
+            <Btn onClick={delMany} variant="danger" size="sm" disabled={bulkDeleting} icon={<IcTrash size={13}/>}>
+              {bulkDeleting ? "Excluindo…" : `Excluir ${selected.size} ${selected.size>1?"posts":"post"}`}
+            </Btn>
+          </div>
+        )}
         <div style={{background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,overflow:"hidden"}}>
           {filtered.length===0
             ? <Empty icon={<IcBlog size={24}/>} title="Nenhum post encontrado" sub="Crie seu primeiro artigo clicando em + Novo Post"/>
-            : filtered.map((p,i)=>(
-              <div key={p.id} style={{display:"flex",alignItems:"center",gap:14,padding:"14px 20px",borderBottom:i<filtered.length-1?`1px solid ${C.gray50}`:"none",transition:"background .15s",cursor:"pointer"}}
-                onMouseEnter={e=>e.currentTarget.style.background=C.gray50} onMouseLeave={e=>e.currentTarget.style.background="transparent"}
-                onClick={()=>openEdit(p)}>
-                {/* Thumb */}
-                {p.coverImage
-                  ? <img src={p.coverImage} alt="" style={{width:56,height:40,objectFit:"cover",borderRadius:8,flexShrink:0}}/>
-                  : <div style={{width:56,height:40,borderRadius:8,background:C.gray100,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><IcImage size={16} color={C.gray300}/></div>
-                }
-                <div style={{flex:1,minWidth:0}}>
-                  <div style={{fontSize:14,fontWeight:600,color:C.black,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.title}</div>
-                  <div style={{fontSize:12,color:C.gray400,marginTop:2,display:"flex",alignItems:"center",gap:6}}>
-                    {p.tag&&<span style={{background:C.gray100,borderRadius:4,padding:"1px 6px",fontSize:11,fontWeight:600,color:C.gray500}}>{p.tag}</span>}
-                    <span>{p.createdAt?new Date(p.createdAt).toLocaleDateString("pt-BR"):""}</span>
+            : <>
+              {/* Header com selecionar todos */}
+              <div style={{display:"flex",alignItems:"center",gap:14,padding:"10px 20px",background:C.gray50,borderBottom:`1px solid ${C.gray100}`,fontSize:12,fontWeight:600,color:C.gray500}}>
+                <label style={{display:"flex",alignItems:"center",gap:9,cursor:"pointer",userSelect:"none"}}>
+                  <input type="checkbox" checked={allVisibleSelected} ref={el=>{if(el)el.indeterminate=someVisibleSelected&&!allVisibleSelected;}} onChange={toggleAllVisible}
+                    style={{width:16,height:16,accentColor:C.orange,cursor:"pointer",margin:0}}/>
+                  <span>{allVisibleSelected?"Tudo selecionado":someVisibleSelected?"Selecionar todos os visíveis":"Selecionar tudo"}</span>
+                </label>
+              </div>
+              {filtered.map((p,i)=>{
+                const isSel = selected.has(p.id);
+                return (
+                <div key={p.id} style={{display:"flex",alignItems:"center",gap:14,padding:"14px 20px",borderBottom:i<filtered.length-1?`1px solid ${C.gray50}`:"none",transition:"background .15s",cursor:"pointer",background:isSel?"rgba(255,95,0,.04)":"transparent"}}
+                  onMouseEnter={e=>{if(!isSel)e.currentTarget.style.background=C.gray50}} onMouseLeave={e=>{if(!isSel)e.currentTarget.style.background="transparent"}}
+                  onClick={()=>openEdit(p)}>
+                  {/* Checkbox seleção */}
+                  <input type="checkbox" checked={isSel} onChange={e=>{e.stopPropagation();toggleOne(p.id);}} onClick={e=>e.stopPropagation()}
+                    style={{width:16,height:16,accentColor:C.orange,cursor:"pointer",margin:0,flexShrink:0}}/>
+                  {/* Thumb */}
+                  {p.coverImage
+                    ? <img src={p.coverImage} alt="" style={{width:56,height:40,objectFit:"cover",borderRadius:8,flexShrink:0}}/>
+                    : <div style={{width:56,height:40,borderRadius:8,background:C.gray100,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center"}}><IcImage size={16} color={C.gray300}/></div>
+                  }
+                  <div style={{flex:1,minWidth:0}}>
+                    <div style={{fontSize:14,fontWeight:600,color:C.black,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.title}</div>
+                    <div style={{fontSize:12,color:C.gray400,marginTop:2,display:"flex",alignItems:"center",gap:6}}>
+                      {p.tag&&<span style={{background:C.gray100,borderRadius:4,padding:"1px 6px",fontSize:11,fontWeight:600,color:C.gray500}}>{p.tag}</span>}
+                      <span>{p.createdAt?new Date(p.createdAt).toLocaleDateString("pt-BR"):""}</span>
+                    </div>
+                  </div>
+                  <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
+                    <Pill color={p.published?"green":"yellow"}>{p.published?"Publicado":"Rascunho"}</Pill>
+                    <button onClick={e=>{e.stopPropagation();openEdit(p)}} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,borderRadius:6,display:"flex",transition:"all .15s"}}
+                      onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}>
+                      <IcEdit size={14}/>
+                    </button>
+                    <button onClick={e=>{e.stopPropagation();del(p.id)}} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,borderRadius:6,display:"flex",transition:"all .15s"}}
+                      onMouseEnter={e=>e.currentTarget.style.color=C.red} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}>
+                      <IcTrash size={14}/>
+                    </button>
                   </div>
                 </div>
-                <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
-                  <Pill color={p.published?"green":"yellow"}>{p.published?"Publicado":"Rascunho"}</Pill>
-                  <button onClick={e=>{e.stopPropagation();openEdit(p)}} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,borderRadius:6,display:"flex",transition:"all .15s"}}
-                    onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}>
-                    <IcEdit size={14}/>
-                  </button>
-                  <button onClick={e=>{e.stopPropagation();del(p.id)}} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,borderRadius:6,display:"flex",transition:"all .15s"}}
-                    onMouseEnter={e=>e.currentTarget.style.color=C.red} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}>
-                    <IcTrash size={14}/>
-                  </button>
-                </div>
-              </div>
-            ))
+              );})}
+            </>
           }
         </div>
       </div>
