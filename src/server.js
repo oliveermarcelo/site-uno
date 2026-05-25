@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-21-v22-mysql";
+const BUILD_VERSION = "2026-05-22-v23-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -176,10 +176,18 @@ app.get("/api/seed-now", async (_req, res) => {
       skipped.push(`BlogPost (já tem ${blogCount} registros)`);
     } else if (fs.existsSync(blogJsonPath)) {
       const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
+      const toMysqlDate = (v) => {
+        if (!v) return now;
+        const d = new Date(typeof v === "number" ? v : v);
+        if (isNaN(d.getTime())) return now;
+        return d.toISOString().slice(0, 19).replace("T", " ");
+      };
       for (const p of posts) {
+        const created = toMysqlDate(p.createdAt);
+        const updated = toMysqlDate(p.updatedAt || p.createdAt);
         const [r] = await conn.execute(
           "INSERT IGNORE INTO BlogPost (title, slug, excerpt, content, tag, coverImage, published, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-          [p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, now, now]
+          [p.title, p.slug, p.excerpt||"", p.content||"", p.tag||"Blog", p.coverImage||null, p.published?1:0, created, updated]
         );
         if (r.affectedRows) postsInserted++;
       }
@@ -226,6 +234,34 @@ app.get("/api/seed-now", async (_req, res) => {
 
     res.json({ ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug, skipped,
       nota: skipped.length ? "Tabelas com conteúdo foram puladas (proteção). Use ?force=sim só se quiser repopular." : undefined });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// ── Corrige datas dos posts em produção a partir do blog-posts.json ──────────
+app.get("/api/fix-blog-dates", async (_req, res) => {
+  try {
+    const blogJsonPath = path.resolve(__dirname, "..", "prisma", "blog-posts.json");
+    if (!fs.existsSync(blogJsonPath)) return res.status(404).json({ error: "blog-posts.json não encontrado" });
+    const posts = JSON.parse(fs.readFileSync(blogJsonPath, "utf8"));
+    const toMysqlDate = (v) => {
+      if (!v) return null;
+      const d = new Date(typeof v === "number" ? v : v);
+      return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 19).replace("T", " ");
+    };
+    let updated = 0, skipped = 0;
+    for (const p of posts) {
+      const created = toMysqlDate(p.createdAt);
+      const updatedAt = toMysqlDate(p.updatedAt || p.createdAt);
+      if (!created) { skipped++; continue; }
+      const r = await query(
+        "UPDATE BlogPost SET createdAt = ?, updatedAt = ? WHERE slug = ?",
+        [created, updatedAt, p.slug]
+      );
+      if (r.affectedRows) updated++; else skipped++;
+    }
+    res.json({ ok: true, updated, skipped, total: posts.length });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }

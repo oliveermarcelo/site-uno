@@ -508,6 +508,9 @@ const BlogSection = () => {
   const toast = useToast();
   const [posts, setPosts] = useState([]);
   const [search, setSearch] = useState("");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [yearFilter, setYearFilter] = useState(""); // "" | "2024" | etc
   const [panel, setPanel] = useState(null); // null | "new" | row
   const [saving, setSaving] = useState(false);
   const [selected, setSelected] = useState(() => new Set());
@@ -566,7 +569,36 @@ const BlogSection = () => {
     load();
   };
 
-  const filtered = posts.filter(p => !search || p.title?.toLowerCase().includes(search.toLowerCase()) || p.tag?.toLowerCase().includes(search.toLowerCase()));
+  // Lista de anos presentes nos posts (para o select)
+  const yearsAvailable = [...new Set(posts.map(p => p.createdAt ? new Date(p.createdAt).getFullYear() : null).filter(Boolean))].sort((a,b) => b - a);
+
+  const filtered = posts.filter(p => {
+    if (search) {
+      const q = search.toLowerCase();
+      if (!(p.title?.toLowerCase().includes(q) || p.tag?.toLowerCase().includes(q))) return false;
+    }
+    if (yearFilter || dateFrom || dateTo) {
+      if (!p.createdAt) return false;
+      const t = new Date(p.createdAt).getTime();
+      if (yearFilter) {
+        const y = new Date(p.createdAt).getFullYear();
+        if (y !== parseInt(yearFilter)) return false;
+      }
+      if (dateFrom) {
+        const from = new Date(dateFrom + "T00:00:00").getTime();
+        if (t < from) return false;
+      }
+      if (dateTo) {
+        const to = new Date(dateTo + "T23:59:59").getTime();
+        if (t > to) return false;
+      }
+    }
+    return true;
+  });
+
+  const hasDateFilter = yearFilter || dateFrom || dateTo;
+  const clearDateFilter = () => { setYearFilter(""); setDateFrom(""); setDateTo(""); };
+
   const allVisibleSelected = filtered.length > 0 && filtered.every(p => selected.has(p.id));
   const someVisibleSelected = filtered.some(p => selected.has(p.id));
 
@@ -576,12 +608,29 @@ const BlogSection = () => {
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Blog" sub={`${posts.length} posts no total`}
           action={<Btn onClick={openNew} icon={<IcPlus size={14}/>}>Novo Post</Btn>}/>
-        {/* Search */}
-        <div style={{position:"relative",marginBottom:20}}>
-          <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar posts…"
-            style={{...inp,paddingLeft:36,background:C.white}}/>
+        {/* Search + filtro por data */}
+        <div style={{display:"grid",gridTemplateColumns:"1fr auto auto auto",gap:10,marginBottom:14,alignItems:"center"}}>
+          <div style={{position:"relative"}}>
+            <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar posts…"
+              style={{...inp,paddingLeft:36,background:C.white}}/>
+          </div>
+          <select value={yearFilter} onChange={e=>setYearFilter(e.target.value)}
+            style={{...inp,background:C.white,minWidth:110,cursor:"pointer"}}>
+            <option value="">Todos os anos</option>
+            {yearsAvailable.map(y=><option key={y} value={y}>{y}</option>)}
+          </select>
+          <input type="date" value={dateFrom} onChange={e=>setDateFrom(e.target.value)} title="Data inicial"
+            style={{...inp,background:C.white,minWidth:140}}/>
+          <input type="date" value={dateTo} onChange={e=>setDateTo(e.target.value)} title="Data final"
+            style={{...inp,background:C.white,minWidth:140}}/>
         </div>
+        {hasDateFilter&&(
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:14,fontSize:12.5,color:C.gray500}}>
+            <span><strong style={{color:C.black}}>{filtered.length}</strong> {filtered.length===1?"post":"posts"} no filtro</span>
+            <button onClick={clearDateFilter} style={{background:"none",border:"none",cursor:"pointer",fontSize:12.5,fontWeight:600,color:C.orange,textDecoration:"underline",padding:0}}>Limpar filtro de data</button>
+          </div>
+        )}
         {/* Barra de seleção em massa */}
         {selected.size>0&&(
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,padding:"12px 16px",marginBottom:12,background:C.orangeLight,border:`1px solid ${C.orangeBorder}`,borderRadius:12,animation:"fadeIn .2s ease both"}}>
