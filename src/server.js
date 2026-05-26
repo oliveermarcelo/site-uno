@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-22-v23-mysql";
+const BUILD_VERSION = "2026-05-22-v24-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -277,17 +277,33 @@ app.use("/api/audit",        auditRoutes);
 app.use("/api/optimize",     optimizeRoutes);
 
 // ── Blog — servido como estático, sem SSR ────────────────────────────────────
-app.get("/blog",      (_, res) => res.sendFile(blogTpl));
+// HTML nunca deve ficar em cache (assets sim) — evita páginas desatualizadas
+// na raiz "/" servidas pelo proxy/cache da Hostinger.
+const NO_CACHE_HTML = {
+  "Cache-Control": "no-cache, no-store, must-revalidate",
+  "Pragma": "no-cache",
+  "Expires": "0",
+};
+const sendHtml = (res, file) => res.set(NO_CACHE_HTML).sendFile(file);
+const staticHtmlHeaders = (res, filePath) => {
+  if (filePath.endsWith(".html")) {
+    res.set("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.set("Pragma", "no-cache");
+    res.set("Expires", "0");
+  }
+};
+
+app.get("/blog",      (_, res) => sendHtml(res, blogTpl));
 app.get("/blog.html", (_, res) => res.redirect(301, "/blog"));
-app.get("/blog/:slug",(_, res) => res.sendFile(blogPostTpl));
+app.get("/blog/:slug",(_, res) => sendHtml(res, blogPostTpl));
 
 // ── Static files (depois das rotas dinâmicas) ─────────────────────────────────
-app.use(express.static(publicDir, { index: "index.html", maxAge: "7d" }));
-if (publicDir !== srcDir) app.use(express.static(srcDir, { index: false, maxAge: "7d" }));
+app.use(express.static(publicDir, { index: "index.html", maxAge: "7d", setHeaders: staticHtmlHeaders }));
+if (publicDir !== srcDir) app.use(express.static(srcDir, { index: false, maxAge: "7d", setHeaders: staticHtmlHeaders }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads"), { maxAge: "30d" }));
 
 // ── Admin ─────────────────────────────────────────────────────────────────────
-app.get("/admin*", (_, res) => res.sendFile(path.join(__dirname, "..", "admin", "index.html")));
+app.get("/admin*", (_, res) => sendHtml(res, path.join(__dirname, "..", "admin", "index.html")));
 
 // ── Páginas HTML explícitas ───────────────────────────────────────────────────
 const htmlPages = [
@@ -303,8 +319,8 @@ htmlPages.forEach(page => {
     const s = path.join(srcDir,  `${page}.html`);
     return fs.existsSync(d) ? d : s;
   };
-  app.get(`/${page}`,      (_, res) => res.sendFile(file()));
-  app.get(`/${page}.html`, (_, res) => res.sendFile(file()));
+  app.get(`/${page}`,      (_, res) => sendHtml(res, file()));
+  app.get(`/${page}.html`, (_, res) => sendHtml(res, file()));
 });
 
 // ── Detail pages ──────────────────────────────────────────────────────────────
@@ -313,8 +329,8 @@ const detailTpl = (name) => {
   const s = path.join(srcDir,  `${name}.html`);
   return fs.existsSync(d) ? d : s;
 };
-app.get("/integracoes/:slug", (_, res) => res.sendFile(detailTpl("integracao-detalhe")));
-app.get("/plugins/:slug",     (_, res) => res.sendFile(detailTpl("plugin-detalhe")));
+app.get("/integracoes/:slug", (_, res) => sendHtml(res, detailTpl("integracao-detalhe")));
+app.get("/plugins/:slug",     (_, res) => sendHtml(res, detailTpl("plugin-detalhe")));
 
 // ── Sitemap dinâmico ──────────────────────────────────────────────────────────
 const baseUrl = "https://unoerp.com.br";
@@ -335,7 +351,7 @@ app.get("/sitemap.xml", async (_, res) => {
 });
 
 // ── Fallback ──────────────────────────────────────────────────────────────────
-app.get("*", (_, res) => res.sendFile(path.join(publicDir, "index.html")));
+app.get("*", (_, res) => sendHtml(res, path.join(publicDir, "index.html")));
 
 app.listen(PORT, () => {
   console.log(`\n🚀 UNO ERP rodando em http://localhost:${PORT}`);
