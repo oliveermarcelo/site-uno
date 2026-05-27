@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-22-v26-mysql";
+const BUILD_VERSION = "2026-05-22-v27-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -95,7 +95,7 @@ app.get("/api/leadtest", async (_, res) => {
 
     // 2. Estrutura
     try {
-      const cols = await query("SHOW COLUMNS FROM Lead");
+      const cols = await query("SHOW COLUMNS FROM `Lead`");
       out.steps.push({ colunas: cols.map(c => c.Field) });
     } catch (e) { out.steps.push({ erro_colunas: e.message }); }
 
@@ -103,7 +103,7 @@ app.get("/api/leadtest", async (_, res) => {
     try {
       const now = new Date().toISOString().slice(0, 19).replace("T", " ");
       const r = await query(
-        "INSERT INTO Lead (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO `Lead` (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
         ["Lead Teste API", "teste@unoerp.com.br", "00000000000", null, "diagnóstico", "teste de inserção", "/api/leadtest", now]
       );
       out.steps.push({ insert: "ok", id: r.insertId });
@@ -111,7 +111,7 @@ app.get("/api/leadtest", async (_, res) => {
 
     // 4. Conta total
     try {
-      const [{ total }] = await query("SELECT COUNT(*) as total FROM Lead");
+      const [{ total }] = await query("SELECT COUNT(*) as total FROM `Lead`");
       out.steps.push({ total_no_banco: total });
     } catch (e) { out.steps.push({ erro_count: e.message }); }
 

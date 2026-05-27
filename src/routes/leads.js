@@ -45,10 +45,10 @@ router.post("/", async (req, res) => {
     const page       = b.page;
     if (!name || !email) return res.status(400).json({ error: "nome e email são obrigatórios" });
     const result = await query(
-      "INSERT INTO Lead (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO `Lead` (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       [name, email, phone||null, company||null, segment||faturamento||null, message||null, page||null, now()]
     );
-    const lead = await queryOne("SELECT * FROM Lead WHERE id = ?", [result.insertId]);
+    const lead = await queryOne("SELECT * FROM `Lead` WHERE id = ?", [result.insertId]);
     sendToRDStation({ name, email, phone, company, segment, faturamento, message, page });
     res.status(201).json(lead);
   } catch (err) {
@@ -60,7 +60,7 @@ router.post("/", async (req, res) => {
 // GET /api/leads/admin/all — protected
 router.get("/admin/all", auth, async (req, res) => {
   try {
-    const leads = await query("SELECT * FROM Lead ORDER BY createdAt DESC");
+    const leads = await query("SELECT * FROM `Lead` ORDER BY createdAt DESC");
     res.json(leads);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -70,7 +70,7 @@ router.get("/admin/all", auth, async (req, res) => {
 // DELETE /api/leads/admin/:id — protected
 router.delete("/admin/:id", auth, async (req, res) => {
   try {
-    await query("DELETE FROM Lead WHERE id = ?", [parseInt(req.params.id)]);
+    await query("DELETE FROM `Lead` WHERE id = ?", [parseInt(req.params.id)]);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
