@@ -52,6 +52,7 @@ router.post("/", async (req, res) => {
     sendToRDStation({ name, email, phone, company, segment, faturamento, message, page });
     res.status(201).json(lead);
   } catch (err) {
+    console.error("[Lead] erro ao registrar:", err.message, "body:", JSON.stringify(req.body).slice(0, 300));
     res.status(500).json({ error: err.message });
   }
 });

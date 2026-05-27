@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-22-v24-mysql";
+const BUILD_VERSION = "2026-05-22-v25-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -388,5 +388,23 @@ app.listen(PORT, () => {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
       console.log("✓ Tabela AuditLog verificada");
     } catch (e) { console.warn("⚠️  AuditLog:", e.message.split("\n")[0]); }
+
+    // Tabela de leads (formulários do site)
+    try {
+      await query(`CREATE TABLE IF NOT EXISTS Lead (
+        id INTEGER NOT NULL AUTO_INCREMENT,
+        name VARCHAR(191) NOT NULL,
+        email VARCHAR(191) NOT NULL,
+        phone VARCHAR(191) NULL,
+        company VARCHAR(191) NULL,
+        segment VARCHAR(191) NULL,
+        message TEXT NULL,
+        page VARCHAR(191) NULL,
+        createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        PRIMARY KEY (id),
+        INDEX Lead_createdAt_idx (createdAt)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+      console.log("✓ Tabela Lead verificada");
+    } catch (e) { console.warn("⚠️  Lead:", e.message.split("\n")[0]); }
   }, 3000);
 });
