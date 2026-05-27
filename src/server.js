@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-22-v25-mysql";
+const BUILD_VERSION = "2026-05-22-v26-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -63,6 +63,62 @@ app.get("/api/crashlog", (_, res) => {
     if (!fs.existsSync(crashLogPath)) return res.json({ crashes: "nenhum crash registrado" });
     res.type("text/plain").send(fs.readFileSync(crashLogPath, "utf8"));
   } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// Diagnóstico específico da tabela Lead — confirma se ela existe, tenta inserir
+// um lead de teste, e retorna o erro real se algo falhar.
+app.get("/api/leadtest", async (_, res) => {
+  const out = { steps: [] };
+  try {
+    // 1. Tabela existe?
+    try {
+      const tables = await query("SHOW TABLES LIKE 'Lead'");
+      out.steps.push({ check: "tabela Lead", existe: tables.length > 0 });
+      if (tables.length === 0) {
+        // Tenta criar agora
+        await query(`CREATE TABLE IF NOT EXISTS Lead (
+          id INTEGER NOT NULL AUTO_INCREMENT,
+          name VARCHAR(191) NOT NULL,
+          email VARCHAR(191) NOT NULL,
+          phone VARCHAR(191) NULL,
+          company VARCHAR(191) NULL,
+          segment VARCHAR(191) NULL,
+          message TEXT NULL,
+          page VARCHAR(191) NULL,
+          createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+          PRIMARY KEY (id),
+          INDEX Lead_createdAt_idx (createdAt)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+        out.steps.push({ acao: "criada agora" });
+      }
+    } catch (e) { out.steps.push({ check: "tabela Lead", erro: e.message }); }
+
+    // 2. Estrutura
+    try {
+      const cols = await query("SHOW COLUMNS FROM Lead");
+      out.steps.push({ colunas: cols.map(c => c.Field) });
+    } catch (e) { out.steps.push({ erro_colunas: e.message }); }
+
+    // 3. Tenta inserir
+    try {
+      const now = new Date().toISOString().slice(0, 19).replace("T", " ");
+      const r = await query(
+        "INSERT INTO Lead (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        ["Lead Teste API", "teste@unoerp.com.br", "00000000000", null, "diagnóstico", "teste de inserção", "/api/leadtest", now]
+      );
+      out.steps.push({ insert: "ok", id: r.insertId });
+    } catch (e) { out.steps.push({ insert: "erro", erro: e.message, code: e.code, sqlState: e.sqlState }); }
+
+    // 4. Conta total
+    try {
+      const [{ total }] = await query("SELECT COUNT(*) as total FROM Lead");
+      out.steps.push({ total_no_banco: total });
+    } catch (e) { out.steps.push({ erro_count: e.message }); }
+
+    res.json(out);
+  } catch (e) {
+    res.status(500).json({ error: e.message, ...out });
+  }
 });
 
 app.get("/api/dbtest", async (_, res) => {
