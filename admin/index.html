@@ -1552,10 +1552,23 @@ function AdminApp() {
       api("/blog/admin/all").then(d=>(d||[]).length),
       api("/integrations/admin/all").then(d=>(d||[]).length),
       api("/plugins/admin/all").then(d=>(d||[]).length),
-      api("/leads/admin/all").then(d=>(d||[]).length),
+      api("/leads/admin/all").then(d=>{
+        const arr = d||[];
+        const seenAt = parseInt(localStorage.getItem("leadsSeenAt")||"0",10);
+        const unread = arr.filter(l => l.createdAt && new Date(l.createdAt).getTime() > seenAt).length;
+        return { total: arr.length, unread };
+      }),
       api("/blog/admin/all").then(d=>(d||[]).filter(p=>p.published).length),
-    ]).then(([blog,integrations,plugins,leads,published])=>setCounts({blog,integrations,plugins,leads,published}));
+    ]).then(([blog,integrations,plugins,leadsInfo,published])=>setCounts({blog,integrations,plugins,leads:leadsInfo.total,leadsUnread:leadsInfo.unread,published}));
   },[user, tab]);
+
+  // Marca leads como lidos quando o usuário entra na aba
+  useEffect(()=>{
+    if (tab === "leads") {
+      localStorage.setItem("leadsSeenAt", String(Date.now()));
+      setCounts(c => ({...c, leadsUnread: 0}));
+    }
+  }, [tab]);
 
   if (loading) return (
     <div style={{height:"100vh",display:"flex",alignItems:"center",justifyContent:"center",background:C.black}}>
@@ -1573,7 +1586,7 @@ function AdminApp() {
     { key:"blog",      label:"Blog",          icon:<IcBlog size={16}/> },
     { key:"integrations",label:"Integrações", icon:<IcInteg size={16}/> },
     { key:"plugins",   label:"Plugins",       icon:<IcPlugin size={16}/> },
-    { key:"leads",     label:"Leads",         icon:<IcLeads size={16}/>, badge: counts.leads>0?counts.leads:null },
+    { key:"leads",     label:"Leads",         icon:<IcLeads size={16}/>, badge: counts.leadsUnread>0?counts.leadsUnread:null },
     { key:"users",     label:"Usuários",       icon:<IcUsers size={16}/> },
     ...(user.role==="admin" ? [{ key:"audit", label:"Log de Auditoria", icon:<IcLog size={16}/> }] : []),
   ];
