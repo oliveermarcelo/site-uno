@@ -217,8 +217,8 @@
                 <path d="M20 6 9 17l-5-5"/>
               </svg>
             </div>
-            <h4>Iniciando atendimento…</h4>
-            <p>Em instantes você será conectado.</p>
+            <h4>Abrindo chat em nova aba…</h4>
+            <p>Você será conectado em instantes.</p>
           </div>
         </div>
       </div>
@@ -271,20 +271,19 @@
   function closeForm() { overlay.classList.remove("wa-open"); }
 
   function openChat(lead) {
-    // Passa os dados como query params — ajuste o prompt do agente no
-    // painel Chatvolt para usar {{name}}/{{email}}/{{phone}}/{{company}}.
+    // O Chatvolt não permite ser carregado em iframe (X-Frame-Options).
+    // Solução temporária: abre em nova aba com os dados na URL.
+    // Quando tivermos o snippet de embed oficial, será inline.
     const qs = new URLSearchParams({
       name:    lead.nome    || "",
       email:   lead.email   || "",
       phone:   lead.telefone || "",
       company: lead.empresa || "",
     }).toString();
-    cvFrame.src = CHATVOLT_URL + "?" + qs;
-    cvFrameWrap.classList.add("cv-open");
+    window.open(CHATVOLT_URL + "?" + qs, "_blank", "noopener,noreferrer");
   }
   function closeChat() {
     cvFrameWrap.classList.remove("cv-open");
-    // Não recarrega — só esconde, para preservar a conversa
   }
 
   /* ── Clique no balão: se já temos lead, abre chat direto; senão, form ── */
