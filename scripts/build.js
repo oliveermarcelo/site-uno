@@ -208,6 +208,11 @@ function processHtml(content, filename) {
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <style>
+    /* Fonte fallback ajustada às métricas da Inter — elimina reflow (CLS) na troca de fonte */
+    @font-face{font-family:"Inter-fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+    body{font-family:"Inter","Inter-fallback",Arial,sans-serif}
+  </style>
 ${seoBlock}
   <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
   <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
