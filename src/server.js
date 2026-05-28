@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-28-v28-mysql";
+const BUILD_VERSION = "2026-05-28-v29-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -351,12 +351,17 @@ const staticHtmlHeaders = (res, filePath) => {
   }
 };
 
+// Raiz "/" servida explicitamente ANTES do static, com headers no-cache
+// (inclui X-LiteSpeed-Cache-Control) — evita o LiteSpeed cachear a home.
+app.get("/", (_, res) => sendHtml(res, path.join(publicDir, "index.html")));
+app.get("/index.html", (_, res) => sendHtml(res, path.join(publicDir, "index.html")));
+
 app.get("/blog",      (_, res) => sendHtml(res, blogTpl));
 app.get("/blog.html", (_, res) => res.redirect(301, "/blog"));
 app.get("/blog/:slug",(_, res) => sendHtml(res, blogPostTpl));
 
 // ── Static files (depois das rotas dinâmicas) ─────────────────────────────────
-app.use(express.static(publicDir, { index: "index.html", maxAge: "7d", setHeaders: staticHtmlHeaders }));
+app.use(express.static(publicDir, { index: false, maxAge: "7d", setHeaders: staticHtmlHeaders }));
 if (publicDir !== srcDir) app.use(express.static(srcDir, { index: false, maxAge: "7d", setHeaders: staticHtmlHeaders }));
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads"), { maxAge: "30d" }));
 
