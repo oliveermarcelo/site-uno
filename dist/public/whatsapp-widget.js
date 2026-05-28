@@ -1,6 +1,5 @@
 (function () {
-  const WA_NUMBER  = "5511991007396";
-  const PAGE_LABEL = "WhatsApp Widget";
+  const PAGE_LABEL = "Chat Widget";
 
   /* ── Estilos ── */
   const css = `
