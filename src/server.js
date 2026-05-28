@@ -1,7 +1,7 @@
 const path = require("path");
 const fs   = require("fs");
 
-const BUILD_VERSION = "2026-05-22-v27-mysql";
+const BUILD_VERSION = "2026-05-28-v28-mysql";
 console.log(`\n⚙️  BUILD ${BUILD_VERSION}`);
 console.log(`⚙️  DATABASE_URL → ${(process.env.DATABASE_URL||"").replace(/:([^:@]+)@/, ":***@")}`);
 
@@ -339,13 +339,15 @@ const NO_CACHE_HTML = {
   "Cache-Control": "no-cache, no-store, must-revalidate",
   "Pragma": "no-cache",
   "Expires": "0",
+  "X-LiteSpeed-Cache-Control": "no-cache",
 };
 const sendHtml = (res, file) => res.set(NO_CACHE_HTML).sendFile(file);
 const staticHtmlHeaders = (res, filePath) => {
-  if (filePath.endsWith(".html")) {
+  if (filePath.endsWith(".html") || /(?:whatsapp-widget|chatvolt-widget|lgpd|rdstation-tracker)\.js$/.test(filePath)) {
     res.set("Cache-Control", "no-cache, no-store, must-revalidate");
     res.set("Pragma", "no-cache");
     res.set("Expires", "0");
+    res.set("X-LiteSpeed-Cache-Control", "no-cache");
   }
 };
 
