@@ -66,10 +66,8 @@
     @keyframes uno-spin { to { transform: rotate(360deg); } }
 
     /* Esconde o botão de emoji do Chatvolt (o picker dispara erro interno) */
-    #uno-chat-body [aria-label*="emoji" i],
-    #uno-chat-body [aria-label*="Emoji" i],
-    #uno-chat-body button[title*="emoji" i],
-    #uno-chat-body [class*="emoji" i] { display: none !important; }
+    #uno-chat-body button[aria-label*="emoji" i],
+    #uno-chat-body button[title*="emoji" i] { display: none !important; }
   `;
   const styleEl = document.createElement("style");
   styleEl.textContent = css;
