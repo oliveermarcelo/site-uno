@@ -4,6 +4,10 @@
 
 <IfModule LiteSpeed>
   CacheDisable text/html
+  # Não cacheia os scripts dos widgets (mudam com frequência)
+  <FilesMatch "(whatsapp-widget|chatvolt-widget|lgpd|rdstation-tracker)\.js$">
+    CacheDisable public
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -19,8 +23,15 @@
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </If>
 
-  # Assets podem ficar cacheados
-  <FilesMatch "\.(css|js|webp|png|jpg|jpeg|svg|woff2|ico)$">
+  # Scripts dos widgets: sempre frescos (mudam com frequência)
+  <FilesMatch "(whatsapp-widget|chatvolt-widget|lgpd|rdstation-tracker)\.js$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+
+  # Demais assets (imagens, fontes, CSS) podem ficar cacheados
+  <FilesMatch "\.(css|webp|png|jpg|jpeg|svg|woff2|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
