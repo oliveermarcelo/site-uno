@@ -1,6 +1,15 @@
 (function () {
   const PAGE_LABEL = "Chat Widget";
 
+  // Garante que o chatvolt-widget.js (que define window.UnoChat) seja carregado,
+  // mesmo se a tag <script> separada falhar/for cacheada de forma estranha.
+  if (!window.UnoChat && !document.getElementById("uno-chatvolt-loader")) {
+    var cv = document.createElement("script");
+    cv.id = "uno-chatvolt-loader";
+    cv.src = "/chatvolt-widget.js?v=20260528b";
+    document.head.appendChild(cv);
+  }
+
   /* ── Estilos ── */
   const css = `
     #wa-fab {

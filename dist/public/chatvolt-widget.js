@@ -9,6 +9,7 @@
  * primeira vez que o chat é aberto (lazy — não pesa o carregamento).
  */
 (function () {
+  if (window.UnoChat) return; // já inicializado — evita duplicar o painel
   const AGENT_ID = "cmpoe2g5300i3jjhmb6kzo6va";
   console.log("[Chatvolt] widget script carregado v2");
 
