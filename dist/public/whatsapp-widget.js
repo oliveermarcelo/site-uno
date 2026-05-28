@@ -140,7 +140,7 @@
             <path d="M12.05.018C5.495.018.07 5.443.07 12s5.425 11.982 11.98 11.982c2.04 0 4.001-.519 5.74-1.509l6.19 1.99-2.044-6.093A11.923 11.923 0 0 0 24.03 12C24.03 5.443 18.605.018 12.05.018zm0 21.837a9.855 9.855 0 0 1-5.032-1.378l-.361-.214-3.735 1.201 1.188-3.652-.235-.374A9.855 9.855 0 0 1 2.196 12c0-5.44 4.427-9.867 9.854-9.867 5.428 0 9.855 4.427 9.855 9.867 0 5.44-4.427 9.855-9.855 9.855z"/>
           </svg>
           <h3>Falar com um especialista</h3>
-          <p>Preencha seus dados e continue no WhatsApp</p>
+          <p>Preencha seus dados para iniciar o atendimento</p>
         </div>
         <div id="wa-modal-body">
           <div id="wa-form-wrap">
@@ -161,11 +161,11 @@
               <input id="wa-empresa" type="text" placeholder="Nome da empresa (opcional)" autocomplete="organization"/>
             </div>
             <button id="wa-submit" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
-                <path d="M12.05.018C5.495.018.07 5.443.07 12s5.425 11.982 11.98 11.982c2.04 0 4.001-.519 5.74-1.509l6.19 1.99-2.044-6.093A11.923 11.923 0 0 0 24.03 12C24.03 5.443 18.605.018 12.05.018zm0 21.837a9.855 9.855 0 0 1-5.032-1.378l-.361-.214-3.735 1.201 1.188-3.652-.235-.374A9.855 9.855 0 0 1 2.196 12c0-5.44 4.427-9.867 9.854-9.867 5.428 0 9.855 4.427 9.855 9.867 0 5.44-4.427 9.855-9.855 9.855z"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+                <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
               </svg>
-              Continuar no WhatsApp
+              Iniciar atendimento
             </button>
             <p id="wa-privacy">🔒 Seus dados não serão compartilhados com terceiros.</p>
           </div>
@@ -175,8 +175,8 @@
                 <path d="M20 6 9 17l-5-5"/>
               </svg>
             </div>
-            <h4>Abrindo o WhatsApp…</h4>
-            <p>Você será redirecionado em instantes.</p>
+            <h4>Iniciando atendimento…</h4>
+            <p>A UNIA vai te atender em instantes.</p>
           </div>
         </div>
       </div>
@@ -195,11 +195,29 @@
   const formWrap = document.getElementById("wa-form-wrap");
   const success  = document.getElementById("wa-success");
 
-  /* ── Abrir / fechar ── */
-  function open()  { overlay.classList.add("wa-open"); document.getElementById("wa-nome").focus(); }
+  function botaoHtml() {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg> Iniciar atendimento';
+  }
+
+  /* ── lead já capturado nesta sessão? ── */
+  function getLead() {
+    try { return JSON.parse(sessionStorage.getItem("uno_lead") || "null"); } catch (_) { return null; }
+  }
+  function saveLead(l) {
+    try { sessionStorage.setItem("uno_lead", JSON.stringify(l)); } catch (_) {}
+  }
+
+  /* ── Abrir / fechar form ── */
+  function openForm()  { overlay.classList.add("wa-open"); document.getElementById("wa-nome").focus(); }
   function close() { overlay.classList.remove("wa-open"); }
 
-  fab.addEventListener("click", open);
+  // Clique no balão: se já temos lead nesta sessão, abre o chat direto;
+  // caso contrário, mostra o formulário de captura.
+  fab.addEventListener("click", function () {
+    const existing = getLead();
+    if (existing && window.UnoChat) { window.UnoChat.open(existing); }
+    else { openForm(); }
+  });
   btnClose.addEventListener("click", close);
   overlay.addEventListener("click", function(e) { if (e.target === overlay) close(); });
   document.addEventListener("keydown", function(e) { if (e.key === "Escape") close(); });
@@ -226,26 +244,26 @@
       });
     } catch (_) {}
 
+    const lead = { nome, email, telefone: fone, empresa };
+    saveLead(lead);
+
     formWrap.style.display = "none";
     success.style.display  = "block";
 
-    const msg = encodeURIComponent(
-      "Olá! Me chamo " + nome + " e tenho interesse no UNO ERP. Pode me ajudar?"
-    );
     setTimeout(function () {
-      window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank");
       close();
-      /* reset */
+      if (window.UnoChat) window.UnoChat.open(lead);
+      /* reset do formulário */
       setTimeout(function () {
         formWrap.style.display = "block";
         success.style.display  = "none";
         btnSend.disabled = false;
-        btnSend.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/><path d="M12.05.018C5.495.018.07 5.443.07 12s5.425 11.982 11.98 11.982c2.04 0 4.001-.519 5.74-1.509l6.19 1.99-2.044-6.093A11.923 11.923 0 0 0 24.03 12C24.03 5.443 18.605.018 12.05.018zm0 21.837a9.855 9.855 0 0 1-5.032-1.378l-.361-.214-3.735 1.201 1.188-3.652-.235-.374A9.855 9.855 0 0 1 2.196 12c0-5.44 4.427-9.867 9.854-9.867 5.428 0 9.855 4.427 9.855 9.867 0 5.44-4.427 9.855-9.855 9.855z"/></svg> Continuar no WhatsApp';
+        btnSend.innerHTML = botaoHtml();
         document.getElementById("wa-nome").value = "";
         document.getElementById("wa-email").value = "";
         document.getElementById("wa-fone").value = "";
         document.getElementById("wa-empresa").value = "";
       }, 1500);
-    }, 800);
+    }, 700);
   });
 })();
