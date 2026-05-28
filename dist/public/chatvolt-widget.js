@@ -10,6 +10,7 @@
  */
 (function () {
   const AGENT_ID = "cmpoe2g5300i3jjhmb6kzo6va";
+  console.log("[Chatvolt] widget carregado ✓");
 
   /* ── Estilos do painel ── */
   const css = `
@@ -146,6 +147,7 @@
   }
 
   function open(lead) {
+    console.log("[Chatvolt] open() chamado", lead);
     panel.classList.add("uno-open");
     ensureChatbox(lead);
   }

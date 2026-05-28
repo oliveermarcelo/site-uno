@@ -252,7 +252,9 @@
 
     setTimeout(function () {
       close();
+      console.log("[Widget] submit ok, UnoChat disponível?", !!window.UnoChat);
       if (window.UnoChat) window.UnoChat.open(lead);
+      else alert("Chat indisponível no momento. Recarregue a página.");
       /* reset do formulário */
       setTimeout(function () {
         formWrap.style.display = "block";
