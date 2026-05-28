@@ -64,10 +64,6 @@
       animation: uno-spin .8s linear infinite;
     }
     @keyframes uno-spin { to { transform: rotate(360deg); } }
-
-    /* Esconde o botão de emoji do Chatvolt (o picker dispara erro interno) */
-    #uno-chat-body button[aria-label*="emoji" i],
-    #uno-chat-body button[title*="emoji" i] { display: none !important; }
   `;
   const styleEl = document.createElement("style");
   styleEl.textContent = css;
@@ -102,50 +98,56 @@
 
   let initialized = false;
 
-  function ensureChatbox(lead) {
+  async function ensureChatbox(lead) {
     if (initialized) return;
-    initialized = true;
     console.log("[Chatvolt] ensureChatbox: iniciando");
+    try {
+      // 1. Cria/anexa o elemento ANTES de inicializar (o initStandard procura por ele)
+      let el = body.querySelector("chatvolt-chatbox-standard");
+      if (!el) {
+        el = document.createElement("chatvolt-chatbox-standard");
+        el.style.width = "100%";
+        el.style.height = "100%";
+        body.appendChild(el);
+      }
 
-    // 1. Cria/anexa o elemento ANTES de inicializar
-    if (!body.querySelector("chatvolt-chatbox-standard")) {
-      var el = document.createElement("chatvolt-chatbox-standard");
-      el.style.width = "100%";
-      el.style.height = "100%";
-      body.appendChild(el);
+      // 2. Importa o módulo do Chatvolt
+      console.log("[Chatvolt] importando módulo…");
+      const mod = await import("https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js");
+      const Chatbox = mod.default || mod.Chatbox || mod;
+      console.log("[Chatvolt] módulo importado, initStandard?", typeof (Chatbox && Chatbox.initStandard));
+      if (!Chatbox || typeof Chatbox.initStandard !== "function") {
+        throw new Error("Chatbox.initStandard indisponível no módulo");
+      }
+
+      // 3. Monta o contato e contexto a partir do lead
+      const contact = {};
+      if (lead) {
+        const partes = (lead.nome || "").trim().split(/\s+/);
+        if (partes[0]) contact.firstName = partes[0];
+        if (partes.length > 1) contact.lastName = partes.slice(1).join(" ");
+        if (lead.email) contact.email = lead.email;
+        if (lead.telefone) contact.phoneNumber = lead.telefone;
+      }
+      const ctxParts = [];
+      if (lead && lead.nome)    ctxParts.push("Nome do cliente: " + lead.nome);
+      if (lead && lead.empresa) ctxParts.push("Empresa: " + lead.empresa);
+      ctxParts.push("O cliente preencheu o formulário do site e já se identificou — não peça nome ou e-mail novamente; cumprimente-o pelo nome e siga o atendimento.");
+
+      // 4. Inicializa
+      Chatbox.initStandard({
+        agentId: AGENT_ID,
+        ...(Object.keys(contact).length ? { contact } : {}),
+        context: ctxParts.join(". "),
+      });
+
+      initialized = true;
+      console.log("[Chatvolt] initStandard chamado ✓");
+      setTimeout(() => { if (loading) loading.style.display = "none"; }, 800);
+    } catch (e) {
+      console.error("[Chatvolt] falha ao iniciar:", e);
+      if (loading) loading.innerHTML = '<p style="font-family:Inter,sans-serif;font-size:13px;color:#888;padding:20px;text-align:center">Não foi possível carregar o chat agora.<br>Recarregue a página e tente de novo.</p>';
     }
-
-    // 2. Monta contato + contexto a partir do lead
-    var contact = {};
-    if (lead) {
-      var partes = (lead.nome || "").trim().split(/\s+/);
-      if (partes[0]) contact.firstName = partes[0];
-      if (partes.length > 1) contact.lastName = partes.slice(1).join(" ");
-      if (lead.email) contact.email = lead.email;
-      if (lead.telefone) contact.phoneNumber = lead.telefone;
-    }
-    var ctxParts = [];
-    if (lead && lead.nome)    ctxParts.push("Nome do cliente: " + lead.nome);
-    if (lead && lead.empresa) ctxParts.push("Empresa: " + lead.empresa);
-    ctxParts.push("O cliente preencheu o formulario do site e ja se identificou — nao peca nome ou e-mail novamente; cumprimente-o pelo nome e siga o atendimento.");
-
-    // 3. Disponibiliza a config para o módulo ler e injeta um <script type=module>
-    //    (import() dinâmico em script clássico falha em alguns navegadores; o
-    //    <script type=module> é o método oficial do Chatvolt e é confiável)
-    window.__UNO_CHATVOLT_CFG = {
-      agentId: AGENT_ID,
-      contact: Object.keys(contact).length ? contact : undefined,
-      context: ctxParts.join(". "),
-    };
-    var s = document.createElement("script");
-    s.type = "module";
-    s.textContent =
-      'import Chatbox from "https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js";' +
-      'try{ Chatbox.initStandard(window.__UNO_CHATVOLT_CFG); console.log("[Chatvolt] initStandard chamado \\u2713"); }' +
-      'catch(e){ console.error("[Chatvolt] falha initStandard:", e); }';
-    document.head.appendChild(s);
-
-    setTimeout(function () { if (loading) loading.style.display = "none"; }, 1200);
   }
 
   function open(lead) {

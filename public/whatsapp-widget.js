@@ -6,7 +6,7 @@
   if (!window.UnoChat && !document.getElementById("uno-chatvolt-loader")) {
     var cv = document.createElement("script");
     cv.id = "uno-chatvolt-loader";
-    cv.src = "/chatvolt-widget.js?v=20260528e";
+    cv.src = "/chatvolt-widget.js?v=20260528f";
     document.head.appendChild(cv);
   }
 
