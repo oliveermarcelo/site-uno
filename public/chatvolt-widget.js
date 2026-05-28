@@ -99,40 +99,49 @@
 
   async function ensureChatbox(lead) {
     if (initialized) return;
-    initialized = true;
     try {
-      const Chatbox = (await import("https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js")).default;
+      // 1. Cria/anexa o elemento ANTES de inicializar (o initStandard procura por ele)
+      let el = body.querySelector("chatvolt-chatbox-standard");
+      if (!el) {
+        el = document.createElement("chatvolt-chatbox-standard");
+        el.style.width = "100%";
+        el.style.height = "100%";
+        body.appendChild(el);
+      }
 
-      // Cria o elemento do chatbox
-      const el = document.createElement("chatvolt-chatbox-standard");
-      el.style.width = "100%";
-      el.style.height = "100%";
-      body.appendChild(el);
+      // 2. Importa o módulo do Chatvolt
+      const mod = await import("https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js");
+      const Chatbox = mod.default || mod.Chatbox || mod;
+      if (!Chatbox || typeof Chatbox.initStandard !== "function") {
+        throw new Error("Chatbox.initStandard indisponível no módulo");
+      }
 
+      // 3. Monta o contato e contexto a partir do lead
       const contact = {};
       if (lead) {
         const partes = (lead.nome || "").trim().split(/\s+/);
-        contact.firstName   = partes[0] || undefined;
-        contact.lastName    = partes.slice(1).join(" ") || undefined;
-        contact.email       = lead.email || undefined;
-        contact.phoneNumber = lead.telefone || undefined;
+        if (partes[0]) contact.firstName = partes[0];
+        if (partes.length > 1) contact.lastName = partes.slice(1).join(" ");
+        if (lead.email) contact.email = lead.email;
+        if (lead.telefone) contact.phoneNumber = lead.telefone;
       }
       const ctxParts = [];
       if (lead && lead.nome)    ctxParts.push("Nome do cliente: " + lead.nome);
       if (lead && lead.empresa) ctxParts.push("Empresa: " + lead.empresa);
       ctxParts.push("O cliente preencheu o formulário do site e já se identificou — não peça nome ou e-mail novamente; cumprimente-o pelo nome e siga o atendimento.");
 
+      // 4. Inicializa
       Chatbox.initStandard({
         agentId: AGENT_ID,
         ...(Object.keys(contact).length ? { contact } : {}),
         context: ctxParts.join(". "),
       });
 
-      // Esconde o loading assim que o chatbox montar
-      setTimeout(() => { if (loading) loading.style.display = "none"; }, 600);
+      initialized = true;
+      setTimeout(() => { if (loading) loading.style.display = "none"; }, 800);
     } catch (e) {
-      if (loading) loading.innerHTML = '<p style="font-family:Inter,sans-serif;font-size:13px;color:#888;padding:20px;text-align:center">Não foi possível carregar o chat. Tente novamente.</p>';
-      console.error("[Chatvolt]", e);
+      console.error("[Chatvolt] falha ao iniciar:", e);
+      if (loading) loading.innerHTML = '<p style="font-family:Inter,sans-serif;font-size:13px;color:#888;padding:20px;text-align:center">Não foi possível carregar o chat agora.<br>Recarregue a página e tente de novo.</p>';
     }
   }
 
