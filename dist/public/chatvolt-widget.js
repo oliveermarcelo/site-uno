@@ -10,6 +10,7 @@
  */
 (function () {
   const AGENT_ID = "cmpoe2g5300i3jjhmb6kzo6va";
+  console.log("[Chatvolt] widget script carregado v2");
 
   /* ── Estilos do painel ── */
   const css = `
@@ -98,6 +99,7 @@
 
   async function ensureChatbox(lead) {
     if (initialized) return;
+    console.log("[Chatvolt] ensureChatbox: iniciando");
     try {
       // 1. Cria/anexa o elemento ANTES de inicializar (o initStandard procura por ele)
       let el = body.querySelector("chatvolt-chatbox-standard");
@@ -109,21 +111,12 @@
       }
 
       // 2. Importa o módulo do Chatvolt
+      console.log("[Chatvolt] importando módulo…");
       const mod = await import("https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js");
       const Chatbox = mod.default || mod.Chatbox || mod;
+      console.log("[Chatvolt] módulo importado, initStandard?", typeof (Chatbox && Chatbox.initStandard));
       if (!Chatbox || typeof Chatbox.initStandard !== "function") {
         throw new Error("Chatbox.initStandard indisponível no módulo");
-      }
-
-      // 2b. Garante que o custom element foi registrado pelo módulo antes de inicializar
-      //     (evita race condition quando o módulo vem do cache do navegador)
-      if (window.customElements && customElements.whenDefined) {
-        try {
-          await Promise.race([
-            customElements.whenDefined("chatvolt-chatbox-standard"),
-            new Promise(r => setTimeout(r, 1500)),
-          ]);
-        } catch (_) {}
       }
 
       // 3. Monta o contato e contexto a partir do lead
@@ -148,6 +141,7 @@
       });
 
       initialized = true;
+      console.log("[Chatvolt] initStandard chamado ✓");
       setTimeout(() => { if (loading) loading.style.display = "none"; }, 800);
     } catch (e) {
       console.error("[Chatvolt] falha ao iniciar:", e);
