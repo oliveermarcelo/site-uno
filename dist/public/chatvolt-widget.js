@@ -10,7 +10,6 @@
  */
 (function () {
   const AGENT_ID = "cmpoe2g5300i3jjhmb6kzo6va";
-  console.log("[Chatvolt] widget carregado ✓");
 
   /* ── Estilos do painel ── */
   const css = `
@@ -99,8 +98,7 @@
   let initialized = false;
 
   async function ensureChatbox(lead) {
-    if (initialized) { console.log("[Chatvolt] já inicializado, só reabrindo"); return; }
-    console.log("[Chatvolt] inicializando chatbox…");
+    if (initialized) return;
     try {
       // 1. Cria/anexa o elemento ANTES de inicializar (o initStandard procura por ele)
       let el = body.querySelector("chatvolt-chatbox-standard");
@@ -151,7 +149,6 @@
       });
 
       initialized = true;
-      console.log("[Chatvolt] initStandard chamado ✓");
       setTimeout(() => { if (loading) loading.style.display = "none"; }, 800);
     } catch (e) {
       console.error("[Chatvolt] falha ao iniciar:", e);
@@ -160,7 +157,6 @@
   }
 
   function open(lead) {
-    console.log("[Chatvolt] open() chamado", lead);
     panel.classList.add("uno-open");
     ensureChatbox(lead);
   }

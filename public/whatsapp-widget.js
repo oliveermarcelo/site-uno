@@ -252,9 +252,14 @@
 
     setTimeout(function () {
       close();
-      console.log("[Widget] submit ok, UnoChat disponível?", !!window.UnoChat);
-      if (window.UnoChat) window.UnoChat.open(lead);
-      else alert("Chat indisponível no momento. Recarregue a página.");
+      // Espera o chatvolt-widget terminar de carregar (window.UnoChat),
+      // mesmo que o usuário tenha enviado o form antes do script estar pronto.
+      let tentativas = 0;
+      (function abrirChat() {
+        if (window.UnoChat) { window.UnoChat.open(lead); return; }
+        if (tentativas++ < 40) { setTimeout(abrirChat, 150); return; } // ~6s
+        alert("Chat indisponível no momento. Recarregue a página.");
+      })();
       /* reset do formulário */
       setTimeout(function () {
         formWrap.style.display = "block";
