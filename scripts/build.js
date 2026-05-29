@@ -90,6 +90,11 @@ const SEO = {
     canonical: "/wms-para-pme",
     keywords: "WMS, gestão de armazém, picking, packing, controle de estoque",
   },
+  "sites.html": {
+    description: "Criação de sites profissionais: institucionais, landing pages e lojas. Design sob medida, performance, SEO e integração com o UNO ERP.",
+    canonical: "/sites",
+    keywords: "criação de sites, site institucional, landing page, desenvolvimento de sites, agência de sites",
+  },
 };
 
 // ── CDN replacements: dev → production ──────────────────────────────────────
