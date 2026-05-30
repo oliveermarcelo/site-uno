@@ -438,7 +438,7 @@ const navLinks = {
   "Soluções": [
     { n: "Sistema de Gestão", d: "Plataforma completa para PME", ic: <ClipboardList size={16} />, href: "/sistema-de-gestao.html" },
     { n: "CRM", d: "Clientes e oportunidades", ic: <Handshake size={16} />, href: "/crm.html" },
-    { n: "IAU — IA", d: "Inteligência artificial preditiva", ic: <Brain size={16} />, href: "/iau.html" },
+    { n: "IA", d: "IA preditiva, UNIA e Agentes", ic: <Brain size={16} />, href: "/ia.html" },
     { n: "BI (Google)", d: "BigQuery & Looker", ic: <BarChart3 size={16} />, href: "/bi-google.html" },
     { n: "App UNO ERP", d: "Força de vendas mobile", ic: <Smartphone size={16} />, href: "/app-uno-erp.html" },
     { n: "M-Commerce", d: "App B2B para revendas", ic: <ShoppingCart size={16} />, href: "/m-commerce.html" },
@@ -1293,7 +1293,7 @@ const MarqueeStrip = () => (
     <div style={{ display: "inline-flex", alignItems: "center", animation: "marquee 35s linear infinite", whiteSpace: "nowrap" }}>
       {[...Array(2)].map((_, r) => (
         <span key={r} style={{ display: "inline-flex", alignItems: "center" }}>
-          {["Sistema de Gestão","CRM","IAU — IA","BI Google","App Mobile","WMS","M-Commerce","Site B2B","50+ Integrações","Dashboards","Customizável"].map((t, i) => (
+          {["Sistema de Gestão","CRM","IA","BI Google","App Mobile","WMS","M-Commerce","Site B2B","50+ Integrações","Dashboards","Customizável"].map((t, i) => (
             <span key={i} style={{ fontFamily: F.b, fontSize: 13, fontWeight: 700, color: C.white, letterSpacing: 1, textTransform: "uppercase", padding: "0 28px", display: "inline-flex", alignItems: "center", gap: 14, lineHeight: 1 }}>
               <span style={{ width: 4, height: 4, borderRadius: "50%", background: "rgba(255,255,255,.5)", display: "inline-block", flexShrink: 0 }} />{t}
             </span>
@@ -1374,7 +1374,7 @@ const modulesData = {
   "Produção": { ic: <Factory size={20} />, color: "#7c3aed", desc: "Do PCP à rastreabilidade por lote. Controle completo de ordens, insumos, custos e roteiros produtivos.", items: ["Ordens de produção (OP)","Ficha técnica de produtos","Controle de insumos e perdas","Rastreabilidade por lote","PCP — Planejamento de produção","Custo de produção detalhado","MRP — Necessidade de materiais","Roteiros e processos produtivos"] },
   "Estoque": { ic: <Box size={20} />, color: "#0284c7", desc: "Múltiplos depósitos, WMS, picking, packing, lote e validade — tudo integrado ao financeiro e vendas.", items: ["Controle de múltiplos depósitos","Inventário cíclico e geral","Curva ABC de estoque","Movimentações e transferências","Controle de lote e validade","Estoque mínimo e máximo","Endereçamento (WMS)","Separação e conferência (Picking)"] },
   "Fiscal": { ic: <FileText size={20} />, color: "#b45309", desc: "NF-e, SPED, apuração automática de impostos e regime tributário configurável para qualquer operação.", items: ["NF-e, NFS-e, NFC-e, CT-e","SPED Fiscal e Contribuições","Livros de entrada e saída","Apuração de ICMS, IPI, PIS, COFINS","Guias de recolhimento automáticas","Regime tributário configurável","CST, CFOP e NCM inteligentes","Integração contábil completa"] },
-  "IAU — IA": { ic: <Brain size={20} />, color: "#FF5F00", desc: "KPIs preditivos, alertas inteligentes e análise automática. O diferencial AI-First do UNO ERP.", items: ["KPIs preditivos de vendas e estoque","Alertas automáticos de riscos","Análise de tendências por IA","Relatórios em linguagem natural","Detecção de anomalias financeiras","Previsão de fluxo de caixa","Recomendações acionáveis","Dashboards adaptativos (BigQuery + Looker)"] },
+  "IA": { ic: <Brain size={20} />, color: "#FF5F00", desc: "KPIs preditivos, alertas inteligentes e análise automática. O diferencial AI-First do UNO ERP.", items: ["KPIs preditivos de vendas e estoque","Alertas automáticos de riscos","Análise de tendências por IA","Relatórios em linguagem natural","Detecção de anomalias financeiras","Previsão de fluxo de caixa","Recomendações acionáveis","Dashboards adaptativos (BigQuery + Looker)"] },
   "Integrações": { ic: <Plug size={20} />, color: "#dc2626", desc: "Marketplaces, e-commerces, logística, contábil, marketing e muito mais. APIs abertas para customização.", items: ["Marketplaces (Mercado Livre, Shopee, Amazon)","E-commerce (Tray, VTEX, Nuvemshop)","Logística (Correios, Jadlog, Sequoia)","Marketing (RD Station, Google Ads)","Contábil (Domínio, Fortes, Questor)","PDV e frente de caixa","Bancos e financeiras","APIs abertas para customização"] },
   "App Mobile": { ic: <Smartphone size={20} />, color: "#0d9488", desc: "Força de vendas, OS, inventário e picking no celular. Funciona offline com sincronização em tempo real.", items: ["Força de vendas em campo","Ordens de serviço mobile","Contagem de inventário","Picking e packing","Funciona offline","Sincronização em tempo real","Catálogo digital para revendas","Assinatura digital no app"] },
 };
@@ -1977,14 +1977,14 @@ const Footer = () => (
           </div>
         </div>
         {[
-          { t: "Soluções", ls: ["Sistema de Gestão","CRM","IAU — IA","BI (Google)","App Mobile","WMS","M-Commerce"] },
+          { t: "Soluções", ls: ["Sistema de Gestão","CRM","IA","BI (Google)","App Mobile","WMS","M-Commerce"] },
           { t: "Segmentos", ls: ["Indústria","Distribuição","Serviços","Cosméticos","Alimentos","Química","Metalúrgica"] },
           { t: "Empresa", ls: ["Sobre","Blog","Planos","Integrações","Desenvolvimento","Suporte","Contato"] },
         ].map((col, i) => (
           <div key={i}>
             <div style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.5)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 16 }}>{col.t}</div>
             {col.ls.map((l, j) => (
-              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IAU — IA":"/iau","BI (Google)":"/bi-google","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/blog","Contato":"/#contato"}[l]||"#"} style={{ display: "block", fontFamily: F.b, fontSize: 13, color: "rgba(255,255,255,.4)", textDecoration: "none", marginBottom: 9, transition: "color .15s" }}
+              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI (Google)":"/bi-google","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/blog","Contato":"/#contato"}[l]||"#"} style={{ display: "block", fontFamily: F.b, fontSize: 13, color: "rgba(255,255,255,.4)", textDecoration: "none", marginBottom: 9, transition: "color .15s" }}
                 onMouseEnter={e => e.target.style.color = C.orange} onMouseLeave={e => e.target.style.color = "rgba(255,255,255,.4)"}>{l}</a>
             ))}
           </div>

@@ -95,6 +95,11 @@ const SEO = {
     canonical: "/sites",
     keywords: "criação de sites, site institucional, landing page, desenvolvimento de sites, agência de sites",
   },
+  "ia.html": {
+    description: "A família de IA do UNO ERP: IAU para análises preditivas, UNIA como cérebro conversacional e Agente de IA para automação autônoma. IE = IA + IH.",
+    canonical: "/ia",
+    keywords: "inteligência artificial, IA preditiva, IAU, UNIA, agente de IA, automação inteligente, ERP com IA",
+  },
 };
 
 // ── CDN replacements: dev → production ──────────────────────────────────────

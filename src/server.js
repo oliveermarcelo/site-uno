@@ -374,7 +374,7 @@ const htmlPages = [
   "site-b2b","integracoes-b2c","integracoes-e-plugins","industria",
   "distribuicao-revenda","servicos","desenvolvimento","dashboards",
   "sistema-de-gestao","suporte-tecnico","parcerias","reforma-tributaria",
-  "unia","agente-ia","sites",
+  "unia","agente-ia","sites","ia",
 ];
 htmlPages.forEach(page => {
   const file = () => {
