@@ -36,6 +36,13 @@ input::placeholder{color:rgba(255,255,255,.3)}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 /* Tooltip "Hiperpersonalizado" */
 .hyper-tip{position:relative;display:inline-block}
+.hyper-tip::after{
+  content:"\24d8";  /* círculo com i (ⓘ) */
+  display:inline-block;margin-left:4px;font-size:.62em;line-height:1;
+  color:rgba(255,95,0,.7);font-style:normal;font-weight:normal;
+  vertical-align:0.4em;transition:color .15s;
+}
+.hyper-tip:hover::after,.hyper-tip.open::after{color:#FF5F00}
 .hyper-tip .hyper-tip-bubble{
   position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%) translateY(-6px);
   width:max-content;max-width:min(360px,86vw);
@@ -52,10 +59,18 @@ input::placeholder{color:rgba(255,255,255,.3)}
 }
 .hyper-tip:hover,
 .hyper-tip:focus,
-.hyper-tip:focus-within{z-index:60}
+.hyper-tip:focus-within,
+.hyper-tip.open{z-index:60}
 .hyper-tip:hover .hyper-tip-bubble,
 .hyper-tip:focus .hyper-tip-bubble,
-.hyper-tip:focus-within .hyper-tip-bubble{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.hyper-tip:focus-within .hyper-tip-bubble,
+.hyper-tip.open .hyper-tip-bubble{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.hyper-tip-bubble .hyper-tip-cta{
+  display:inline-flex;align-items:center;gap:4px;margin-top:8px;
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:700;
+  color:#FF5F00;text-decoration:none;letter-spacing:.3px;
+}
+.hyper-tip-bubble .hyper-tip-cta:hover{color:#FF8A00}
 @keyframes dataFlow{0%{stroke-dashoffset:60}100%{stroke-dashoffset:0}}
 @keyframes nodeGlow{0%,100%{opacity:.25;r:3}50%{opacity:.7;r:5}}
 @keyframes cardGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,95,0,.4),0 0 20px rgba(255,95,0,.1)}50%{box-shadow:0 0 0 1px rgba(255,95,0,.65),0 0 36px rgba(255,95,0,.22)}}
@@ -1139,12 +1154,12 @@ const Hero = () => {
           <p className="hero-desc" style={{ fontFamily: F.b, fontSize: 15.5, color: "rgba(255,255,255,.5)", lineHeight: 1.75, margin: "18px 0 28px", maxWidth: 480 }}>
             A plataforma de gestão sob medida no conceito de Agencia.{" "}
             <strong style={{ color: "rgba(255,255,255,.8)" }}>
-              <a href="/sites" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>Site<span className="hyper-tip-bubble" role="tooltip">Saiba mais</span></a>,{" "}
-              <a href="/wms-para-pme" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>WMS<span className="hyper-tip-bubble" role="tooltip">Saiba mais</span></a>,{" "}
-              <a href="/crm" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>CRM<span className="hyper-tip-bubble" role="tooltip">Saiba mais</span></a>,{" "}
-              <a href="/integracoes-b2c" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>B2C<span className="hyper-tip-bubble" role="tooltip">Saiba mais</span></a>,{" "}
-              <a href="/site-b2b" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>B2B<span className="hyper-tip-bubble" role="tooltip">Saiba mais</span></a>,{" "}
-              <a href="/blog/erp-e-bi-juntos-como-integrar-gestao-empresarial-e-inteligencia-de-dados" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>BI e ERP JUNTOS<span className="hyper-tip-bubble" role="tooltip">Saiba mais</span></a>.
+              <a href="/sites" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>Site<span className="hyper-tip-bubble" role="tooltip">Criação de sites profissionais, landing pages e lojas — design sob medida e SEO.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a>,{" "}
+              <a href="/wms-para-pme" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>WMS<span className="hyper-tip-bubble" role="tooltip">Gestão de armazém nativa ao ERP — endereçamento, picking, packing e inventário.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a>,{" "}
+              <a href="/crm" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>CRM<span className="hyper-tip-bubble" role="tooltip">Gestão de clientes, funil de vendas e oportunidades, tudo integrado ao ERP.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a>,{" "}
+              <a href="/integracoes-b2c" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>B2C<span className="hyper-tip-bubble" role="tooltip">Integrações com marketplaces e e-commerce — venda direto pro consumidor final.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a>,{" "}
+              <a href="/site-b2b" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>B2B<span className="hyper-tip-bubble" role="tooltip">Portal de pedidos online para clientes e revendas com tabelas e estoque em tempo real.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a>,{" "}
+              <a href="/blog/erp-e-bi-juntos-como-integrar-gestao-empresarial-e-inteligencia-de-dados" className="hyper-tip" style={{ color: "inherit", borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>BI e ERP JUNTOS<span className="hyper-tip-bubble" role="tooltip">A combinação que conecta gestão empresarial e inteligência de dados em um só lugar.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a>.
             </strong>{" "}
             Conforto e experiencia com múltiplas interfaces (Web, APP, Whatsapp e até pela sua LLM).
           </p>
@@ -2016,6 +2031,31 @@ const Footer = () => (
 
 /* ═══════════ APP ═══════════ */
 function UnoERPSite() {
+  useEffect(() => {
+    // No mobile (sem hover real), tap em .hyper-tip alterna o tooltip.
+    // Primeiro tap abre; tap em "Saber mais" ou no <a> de novo navega.
+    const isCoarse = window.matchMedia("(hover: none)").matches;
+    if (!isCoarse) return;
+    const onDocClick = (e) => {
+      const tip = e.target.closest(".hyper-tip");
+      const cta = e.target.closest(".hyper-tip-cta");
+      // Tap fora: fecha todos
+      if (!tip) {
+        document.querySelectorAll(".hyper-tip.open").forEach(el => el.classList.remove("open"));
+        return;
+      }
+      // Tap no link "Saber mais" dentro do bubble: deixa navegar
+      if (cta) return;
+      // Tap na palavra: se fechado, abre e previne navegação; se já aberto, deixa o clique normal
+      if (!tip.classList.contains("open")) {
+        e.preventDefault();
+        document.querySelectorAll(".hyper-tip.open").forEach(el => { if (el !== tip) el.classList.remove("open"); });
+        tip.classList.add("open");
+      }
+    };
+    document.addEventListener("click", onDocClick);
+    return () => document.removeEventListener("click", onDocClick);
+  }, []);
   return (
     <>
       <Nav />
