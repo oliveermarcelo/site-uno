@@ -406,7 +406,7 @@ const Hero = () => (
         </div>
         {/* Trust bar */}
         <div style={{display:"flex",gap:24,marginTop:40,flexWrap:"wrap",animation:"heroFadeUp .6s .6s ease both"}}>
-          {[{ic:<Shield size={14}/>,t:"99% Precisão de Estoque"},{ic:<Users size={14}/>,t:"500+ Empresas"},{ic:<Zap size={14}/>,t:"Setup em 48h"}].map((x,i)=>(
+          {[{ic:<Shield size={14}/>,t:"99% Precisão de Estoque"},{ic:<Users size={14}/>,t:"500+ Empresas"},{ic:<Zap size={14}/>,t:"WMS nativo no ERP"}].map((x,i)=>(
             <div key={i} style={{display:"flex",alignItems:"center",gap:6}}>
               <span style={{color:C.orange}}>{x.ic}</span>
               <span style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.5)",fontWeight:500}}>{x.t}</span>
@@ -649,7 +649,7 @@ const Differentials = () => (
               "Uma licença, um suporte, um contrato",
               "Dados 100% sincronizados em tempo real",
               "APP próprio para qualquer coletor de dados",
-              "Setup em 48 horas",
+              "Implantação assistida pela nossa equipe",
               "Treinamento único, sistema unificado",
             ].map((it,i)=>(
               <div key={i} style={{display:"flex",gap:10,padding:"10px 0",borderBottom:i<5?`1px solid rgba(255,95,0,.08)`:"none"}}>
@@ -714,7 +714,7 @@ const Stats = () => (
         {[
           {v:"99%",l:"Precisão de estoque",sub:"Acuracidade após implantação"},
           {v:"+40%",l:"Produtividade",sub:"Redução no tempo de separação"},
-          {v:"48h",l:"Setup completo",sub:"Do contrato ao operacional"},
+          {v:"500+",l:"Empresas usando",sub:"Operando em PME no Brasil"},
           {v:"R$ 0",l:"Custo de integração",sub:"WMS nativo no ERP"},
         ].map((s,i)=>(
           <Reveal key={i} delay={i*.08}>
@@ -739,7 +739,7 @@ const FAQ = () => {
     {q:"Preciso de servidor ou infraestrutura especial?",a:"Não. O sistema funciona 100% em nuvem. Basta ter acesso à internet nos coletores e computadores do armazém. Sem servidores, sem custo de TI dedicado."},
     {q:"Como é feito o endereçamento do armazém?",a:"Você configura as ruas, estantes e posições do seu armazém diretamente no sistema. O WMS define automaticamente o melhor endereço para cada produto com base nas regras que você estabelece."},
     {q:"O WMS integra com meu ERP atual?",a:"O WMS do Uno ERP é nativo e não precisa integrar — ele é o próprio ERP. Se você já usa outro ERP, nossa equipe avalia a migração e o processo de onboarding durante a demonstração."},
-    {q:"Qual o prazo de implantação?",a:"O setup padrão é concluído em 48 horas. Para operações mais complexas com endereçamento customizado e configuração de hardware, o prazo médio é de 5 a 10 dias úteis."},
+    {q:"Qual o prazo de implantação?",a:"Depende do escopo: endereçamento do armazém, configuração de hardware, treinamento da equipe e migração de dados. Nossa equipe apresenta um cronograma sob medida na demonstração e conduz a implantação no ritmo combinado com você."},
   ];
   return (
     <section style={{padding:"80px 40px",background:C.white}}>
@@ -787,7 +787,7 @@ const CTA = () => (
           <div>
             <Badge>Comece agora</Badge>
             <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3.2vw,40px)",fontWeight:800,color:C.black,margin:"4px 0 16px",letterSpacing:-1.2,lineHeight:1.1}}>
-              Seu armazém sob controle<br/><span style={{color:C.orange}}>em 48 horas.</span>
+              Seu armazém sob controle<br/><span style={{color:C.orange}}>com a nossa equipe.</span>
             </h2>
             <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray500,lineHeight:1.75,margin:"0 0 28px"}}>
               Agende uma demonstração gratuita e veja o WMS do Uno ERP funcionando com os dados do seu negócio. Sem compromisso.

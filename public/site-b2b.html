@@ -517,7 +517,7 @@ const Hero = () => (
           {[
             {v:"+500",l:"empresas ativas"},
             {v:"R$0",l:"custo de integração"},
-            {v:"48h",l:"ativação do portal"},
+            {v:"24/7",l:"portal sempre disponível"},
           ].map((s,i)=>(
             <div key={i} style={{display:"flex",alignItems:"center",gap:8}}>
               <div style={{fontFamily:F.mono,fontSize:15,fontWeight:700,color:C.orange}}>{s.v}</div>
@@ -589,7 +589,7 @@ const HowItWorks = () => {
         <Reveal style={{textAlign:"center",marginBottom:52}}>
           <Badge>Como Funciona</Badge>
           <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
-            Do zero ao portal ativo em 48h
+            Do briefing ao portal ativo
           </h2>
           <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:520,margin:"0 auto",lineHeight:1.7}}>
             Implantação simples, sem TI, sem integrações. Siga os 4 passos abaixo.
@@ -757,7 +757,7 @@ const Stats = () => (
         {[
           {v:"+500",l:"empresas com portal B2B ativo"},
           {v:"+40%",l:"aumento médio em pedidos online"},
-          {v:"48h",l:"ativação do portal"},
+          {v:"24/7",l:"portal disponível para seus clientes"},
           {v:"R$0",l:"custo de integração com o ERP"},
         ].map((s,i)=>(
           <Reveal key={i} delay={i*0.08} style={{textAlign:"center"}}>
@@ -778,7 +778,7 @@ const FAQ = () => {
     {q:"Posso ter tabelas de preços diferentes para cada cliente?",a:"Sim. Você configura no ERP as tabelas de preços por cliente, segmento ou volume. Cada cliente, ao fazer login no portal, enxerga apenas sua tabela — com ST, IPI e descontos já calculados automaticamente."},
     {q:"Os clientes precisam de treinamento para usar o portal?",a:"O portal foi projetado para ser intuitivo. A maioria dos clientes começa a fazer pedidos no mesmo dia do convite. Há busca por produto, filtros, catálogo visual e histórico de compras tudo na mesma tela."},
     {q:"O portal funciona também no celular?",a:"Sim. O Site B2B é totalmente responsivo e funciona em qualquer dispositivo — desktop, tablet ou smartphone. Seus clientes podem fazer pedidos de onde estiver."},
-    {q:"Quanto tempo leva para ativar o portal?",a:"A ativação padrão é feita em até 48h. A equipe UNO configura o ambiente, importa o catálogo e cria os primeiros acessos. Você começa a receber pedidos ainda essa semana."},
+    {q:"Quanto tempo leva para ativar o portal?",a:"O prazo depende do escopo: catálogo, tabelas de preço, integrações e quantidade de clientes a cadastrar. A equipe UNO conduz a implantação junto com você — apresenta um cronograma claro na demonstração e mantém o ritmo combinado."},
     {q:"É possível integrar o Site B2B com outras plataformas?",a:"O Site B2B é uma solução nativa do UNO ERP. Para integrações com marketplaces, e-commerce B2C e outras plataformas, temos a solução Integrações B2C com conectores para as principais plataformas do mercado."},
   ];
   return (
@@ -838,14 +838,14 @@ const CTA = () => {
               Pronto para lançar<br/>seu portal B2B?
             </h2>
             <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.45)",lineHeight:1.7,marginBottom:32}}>
-              Fale com um especialista e descubra como ativar o Site B2B para seus clientes e revendas em até 48 horas.
+              Fale com um especialista e descubra como ativar o Site B2B para seus clientes e revendas, com implantação assistida pela nossa equipe.
             </p>
             <div style={{display:"flex",flexDirection:"column",gap:14}}>
               {[
                 {ic:<Globe size={18}/>,t:"Portal com domínio exclusivo da sua marca"},
                 {ic:<Tag size={18}/>,t:"Tabelas de preço por cliente, com ST e IPI"},
                 {ic:<Zap size={18}/>,t:"Integração nativa — sem custo adicional"},
-                {ic:<RefreshCw size={18}/>,t:"Ativo em até 48h após contratação"},
+                {ic:<RefreshCw size={18}/>,t:"Implantação assistida pela nossa equipe"},
               ].map((it,i)=>(
                 <div key={i} style={{display:"flex",alignItems:"center",gap:12}}>
                   <div style={{width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.2)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{it.ic}</div>
