@@ -375,6 +375,7 @@ const htmlPages = [
   "distribuicao-revenda","servicos","desenvolvimento","dashboards",
   "sistema-de-gestao","suporte-tecnico","parcerias","reforma-tributaria",
   "unia","agente-ia","sites","ia",
+  "politica-de-privacidade","termos-de-uso",
 ];
 htmlPages.forEach(page => {
   const file = () => {
