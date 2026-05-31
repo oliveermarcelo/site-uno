@@ -53,6 +53,10 @@ select{appearance:none}
   .faq-cols{grid-template-columns:1fr!important}
   .cta-grid{grid-template-columns:1fr!important;gap:32px!important}
   .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  .wms-stages-grid{grid-template-columns:1fr 1fr!important;gap:14px!important}
+  .wms-header-row{grid-template-columns:1fr!important;gap:14px!important;padding:18px 16px!important}
+  .wms-header-row > div{padding-right:0!important;border-right:none!important;border-bottom:1px solid rgba(0,0,0,.06);padding-bottom:14px}
+  .wms-header-row > div:last-child{border-bottom:none;padding-bottom:0}
   section:not(.hero-section){padding:56px 16px!important}
   h2{font-size:28px!important}
 }
@@ -61,6 +65,7 @@ select{appearance:none}
   .feat-grid{grid-template-columns:1fr!important}
   .stats-row{grid-template-columns:1fr!important}
   .footer-grid{grid-template-columns:1fr!important}
+  .wms-stages-grid{grid-template-columns:1fr!important}
 }
 </style>
   <script src="/rdstation-tracker.js"></script>
@@ -546,6 +551,128 @@ const FlowSection = () => {
   );
 };
 
+/* ══ DETALHAMENTO WMS UNO ERP — 4 etapas com sub-funcionalidades ══ */
+const DetailedWmsSection = () => {
+  const stages = [
+    {
+      title: "RECEBER",
+      cards: [
+        {t:"Radar NF-e/Importação XML", d:"Aviso de divergência (quantidade e valor)"},
+        {t:"Recebimento", d:"Operação: Entrada, devolução, etc."},
+        {t:"Gestão de Normas Técnicas", d:"Inspeções de qualidade — Física/Rastro, Contábil/Financeira, Rastreabilidade, Lote, Nº Série, Validade"},
+        {t:"Etiqueta de Produto"},
+        {t:"Conferência", d:"Operação: Entrada, devolução, etc.", dark:true, scan:true},
+      ],
+    },
+    {
+      title: "ARMAZENAR",
+      cards: [
+        {t:"Conversão de unidade de medidas alternativas"},
+        {t:"Armazenagem", d:"Múltiplos depósitos e localizações · Finalidades (MP, venda, OS, etc.) · Transferência de Estoque", dark:true, scan:true},
+        {t:"Tratamento de Embalagens e UA", d:"Unidade de armazenagem: caixa master e pallets"},
+        {t:"Inventário", dark:true, scan:true},
+      ],
+    },
+    {
+      title: "SEPARAR",
+      cards: [
+        {t:"Pré-Separação", d:"Onda · Lote/Nº Série", dark:true, scan:true},
+        {t:"Separação (Picking)", d:"Código de barras · EAN · DUN-14", dark:true, scan:true},
+        {t:"Separação Automática", d:"FIFO · Data de Validade"},
+        {t:"Conferência", dark:true, scan:true},
+      ],
+    },
+    {
+      title: "EXPEDIR",
+      cards: [
+        {t:"Etiqueta de Expedição", d:"End. Entrega · Transportadora · Volumes"},
+        {t:"Itens x Volume"},
+        {t:"Certificado de Garantia"},
+        {t:"Romaneio de Entrega", d:"Montagem de Carga · Roteirização (CEP) · Transportadora x Motorista"},
+        {t:"Conferência de Volumes", dark:true, scan:true},
+        {t:"APP de Entrega", d:"Pedidos · Canhoto Digital", dark:true, scan:true},
+        {t:"Retorno de Entrega"},
+      ],
+    },
+  ];
+  const headerBlocks = [
+    {t:"Emissão da NF-e pelo fornecedor", d:"", badge:"NF-e"},
+    {t:"Gerenciamento", d:"Relatórios, Pivot Tables, BI (KPIs) e IAU (Inteligência Artificial Uno)"},
+    {t:"EDI", d:"Armazéns de Terceiros, Hub Logístico, CONEMB e DOCCOB."},
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:C.cream,position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",top:0,left:0,right:0,height:6,background:C.orange}}/>
+      <div style={{position:"absolute",bottom:0,left:0,right:0,height:6,background:C.orange}}/>
+      <div style={{maxWidth:1320,margin:"0 auto"}}>
+        <Reveal>
+          <div style={{textAlign:"center",marginBottom:36}}>
+            <Badge>Visão Completa</Badge>
+            <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.4vw,44px)",fontWeight:900,color:C.orange,margin:"4px 0 12px",letterSpacing:-1.2,lineHeight:1.05,textTransform:"uppercase"}}>
+              WMS UNO ERP
+            </h2>
+            <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray500,lineHeight:1.7,maxWidth:620,margin:"0 auto"}}>
+              Cada etapa do fluxo logístico, da chegada da nota à entrega final, com todas as funcionalidades que o WMS oferece.
+            </p>
+          </div>
+        </Reveal>
+        {/* Cabeçalho com 3 blocos: NF-e, Gerenciamento, EDI */}
+        <Reveal>
+          <div className="wms-header-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:20,marginBottom:32,padding:"20px 24px",background:C.white,borderRadius:14,border:"1px solid rgba(0,0,0,.06)"}}>
+            {headerBlocks.map((b,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"flex-start",gap:12,paddingRight:i<2?20:0,borderRight:i<2?`1px solid rgba(0,0,0,.06)`:"none"}}>
+                <div style={{width:48,height:48,borderRadius:10,background:i===0?"#fff":C.black,border:i===0?"2px solid #FF5F00":"none",color:i===0?C.orange:C.white,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontFamily:F.h,fontWeight:900,fontSize:b.badge?13:14}}>
+                  {b.badge||<Package size={20}/>}
+                </div>
+                <div style={{minWidth:0}}>
+                  <div style={{fontFamily:F.h,fontSize:14,fontWeight:800,color:C.black,marginBottom:b.d?4:0,lineHeight:1.3}}>{b.t}</div>
+                  {b.d&&<div style={{fontFamily:F.b,fontSize:12,color:C.gray500,lineHeight:1.5}}>{b.d}</div>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+        {/* 4 colunas de etapas */}
+        <div className="wms-stages-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16,alignItems:"flex-start"}}>
+          {stages.map((stage,si)=>(
+            <Reveal key={si} delay={si*0.08}>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {/* Título da etapa */}
+                <div style={{padding:"10px 16px",background:C.white,border:`2px solid ${C.orange}`,borderRadius:10,textAlign:"center"}}>
+                  <span style={{fontFamily:F.h,fontSize:14,fontWeight:900,color:C.orange,letterSpacing:1.8,fontStyle:"italic"}}>{stage.title}</span>
+                </div>
+                {/* Cards */}
+                {stage.cards.map((c,ci)=>(
+                  <div key={ci} style={{position:"relative",padding:"12px 14px",borderRadius:10,border:`1px solid ${c.dark?"transparent":"rgba(0,0,0,.12)"}`,background:c.dark?C.black:C.white,minHeight:56,display:"flex",flexDirection:"column",justifyContent:"center",transition:"transform .2s"}}
+                    onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
+                    onMouseLeave={e=>e.currentTarget.style.transform="none"}>
+                    <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:8}}>
+                      <div style={{flex:1,minWidth:0}}>
+                        <div style={{fontFamily:F.h,fontSize:13,fontWeight:700,color:c.dark?C.white:C.black,fontStyle:"italic",lineHeight:1.3,marginBottom:c.d?5:0}}>{c.t}</div>
+                        {c.d&&<div style={{fontFamily:F.b,fontSize:11,color:c.dark?"rgba(255,255,255,.65)":C.gray500,lineHeight:1.5}}>{c.d}</div>}
+                      </div>
+                      {c.scan&&(
+                        <div title="Coletor de dados" style={{flexShrink:0,width:22,height:28,borderRadius:4,border:`1.5px solid ${c.dark?C.orange:C.orange}`,background:c.dark?"rgba(255,95,0,.15)":C.orangeSoft,display:"flex",alignItems:"center",justifyContent:"center",color:C.orange}}>
+                          <Smartphone size={12}/>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal>
+          <p style={{textAlign:"center",fontFamily:F.b,fontSize:12.5,color:C.gray400,marginTop:24,fontStyle:"italic"}}>
+            <Smartphone size={11} style={{verticalAlign:"middle",color:C.orange,marginRight:4}}/> indica funcionalidade operada via coletor de dados.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+};
+
 /* ══ FEATURES ══ */
 const Features = () => {
   const feats = [
@@ -888,6 +1015,7 @@ function WMSPage() {
       <Nav/>
       <Hero/>
       <FlowSection/>
+      <DetailedWmsSection/>
       <Features/>
       <Differentials/>
       <Hardware/>
