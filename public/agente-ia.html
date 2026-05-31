@@ -531,7 +531,7 @@ const Footer = () => (
         <span style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.18)"}}>© 2025 UNO ERP · Todos os direitos reservados.</span>
         <div style={{display:"flex",gap:20}}>
           {["Política de Privacidade","Termos e Condições"].map((t,i)=>(
-            <a key={i} href={{"Política de Privacidade":"/politica-de-privacidade","Termos e Condições":"/termos-de-uso","Termos de Uso":"/termos-de-uso"}[t]||"#"} style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.18)",textDecoration:"none"}}>{t}</a>
+            <a key={i} href={{"Política de Privacidade":"/politica-de-privacidade","Termos e Condições":"/termos-de-uso","Termos de Uso":"/termos-de-uso"}[t]||"#"} style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",textDecoration:"none",transition:"color .15s"}} onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.5)"}>{t}</a>
           ))}
         </div>
       </div>

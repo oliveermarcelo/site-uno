@@ -218,8 +218,12 @@
       ),
 
       // Footer
-      h('footer',{style:{borderTop:"1px solid rgba(255,255,255,.06)",padding:"24px 40px",textAlign:"center"}},
-        h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.3)"}}, "© 2025 UNO ERP · Todos os direitos reservados.")
+      h('footer',{style:{borderTop:"1px solid rgba(255,255,255,.06)",padding:"24px 40px",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12,maxWidth:1240,margin:"0 auto"}},
+        h('span',{style:{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.3)"}}, "© 2026 UNO ERP · Todos os direitos reservados."),
+        h('div',{style:{display:"flex",gap:20}},
+          h('a',{href:"/politica-de-privacidade",style:{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.5)",textDecoration:"none"}}, "Política de Privacidade"),
+          h('a',{href:"/termos-de-uso",style:{fontFamily:"'Inter',sans-serif",fontSize:12,color:"rgba(255,255,255,.5)",textDecoration:"none"}}, "Termos de Uso")
+        )
       )
     );
   }
