@@ -423,68 +423,16 @@ const Hero = () => (
 
       {/* Right — WMS Visual Dashboard */}
       <div style={{position:"relative",animation:"heroFadeUp .9s .2s ease both"}}>
-        <div style={{background:"rgba(15,8,2,.9)",border:"1px solid rgba(255,95,0,.25)",borderRadius:20,padding:"28px",boxShadow:"0 24px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,95,0,.08)"}}>
-          {/* Header */}
-          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:20}}>
-            <div style={{display:"flex",alignItems:"center",gap:10}}>
-              <div style={{width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center"}}>
-                <Warehouse size={18} color={C.orange}/>
-              </div>
-              <div>
-                <div style={{fontFamily:F.h,fontSize:13,fontWeight:700,color:C.white}}>WMS — Painel Operacional</div>
-                <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.35)"}}>Armazém Central · Atualizado agora</div>
-              </div>
-            </div>
-            <div style={{display:"flex",alignItems:"center",gap:6,background:"rgba(40,200,64,.1)",border:"1px solid rgba(40,200,64,.2)",borderRadius:6,padding:"4px 10px"}}>
-              <div style={{width:6,height:6,borderRadius:"50%",background:"#28c840",animation:"pulse2 2s infinite"}}/>
-              <span style={{fontFamily:F.b,fontSize:11,fontWeight:600,color:"#28c840"}}>Online</span>
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:10,marginBottom:18}}>
-            {[{v:"2.847",l:"SKUs Ativos",up:true},{v:"99.2%",l:"Precisão",up:true},{v:"R$ 0",l:"Custo Integração",up:false,special:true}].map((s,i)=>(
-              <div key={i} style={{background:"rgba(255,255,255,.03)",border:`1px solid ${s.special?"rgba(255,95,0,.3)":"rgba(255,255,255,.07)"}`,borderRadius:10,padding:"12px 14px",textAlign:"center"}}>
-                <div style={{fontFamily:F.h,fontSize:20,fontWeight:800,color:s.special?C.orange:C.white,marginBottom:2}}>{s.v}</div>
-                <div style={{fontFamily:F.b,fontSize:10.5,color:"rgba(255,255,255,.4)"}}>{s.l}</div>
-              </div>
-            ))}
-          </div>
-
-          {/* Flow mini-visual */}
-          <div style={{background:"rgba(255,255,255,.02)",borderRadius:12,padding:"14px 16px",marginBottom:16}}>
-            <div style={{fontFamily:F.b,fontSize:11,fontWeight:600,color:"rgba(255,255,255,.35)",marginBottom:10,letterSpacing:.5,textTransform:"uppercase"}}>Fluxo em tempo real</div>
-            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:4}}>
-              {["Receb.","Endereç.","Picking","Emblag.","Expediç."].map((step,i)=>(
-                <React.Fragment key={i}>
-                  <div style={{textAlign:"center",flex:1}}>
-                    <div style={{width:32,height:32,borderRadius:8,background:i<3?"rgba(255,95,0,.2)":"rgba(255,255,255,.05)",border:`1px solid ${i<3?"rgba(255,95,0,.5)":"rgba(255,255,255,.1)"}`,margin:"0 auto 5px",display:"flex",alignItems:"center",justifyContent:"center"}}>
-                      {i<3?<Check size={13} color={C.orange}/>:<div style={{width:6,height:6,borderRadius:"50%",background:"rgba(255,255,255,.3)"}}/>}
-                    </div>
-                    <span style={{fontFamily:F.b,fontSize:9,color:i<3?"rgba(255,255,255,.65)":"rgba(255,255,255,.3)"}}>{step}</span>
-                  </div>
-                  {i<4&&<div style={{width:12,color:"rgba(255,95,0,.4)",flexShrink:0}}><ChevronRight size={12} color="rgba(255,95,0,.4)"/></div>}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
-          {/* Recent ops */}
-          <div style={{display:"flex",flexDirection:"column",gap:7}}>
-            {[
-              {op:"Recebimento",sku:"SKU-4421 · 120 un",time:"há 2 min",status:"ok"},
-              {op:"Endereçamento",sku:"Rua B · Estante 04",time:"há 5 min",status:"ok"},
-              {op:"Picking",sku:"Pedido #8832 · 3 itens",time:"há 8 min",status:"alert"},
-            ].map((r,i)=>(
-              <div key={i} style={{display:"flex",alignItems:"center",gap:10,background:"rgba(255,255,255,.025)",borderRadius:8,padding:"9px 12px"}}>
-                <div style={{width:7,height:7,borderRadius:"50%",background:r.status==="ok"?"#28c840":"#FFB020",flexShrink:0,boxShadow:`0 0 6px ${r.status==="ok"?"#28c840":"#FFB020"}`}}/>
-                <div style={{flex:1}}>
-                  <span style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.white}}>{r.op} </span>
-                  <span style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.4)"}}>{r.sku}</span>
-                </div>
-                <span style={{fontFamily:F.mono,fontSize:10,color:"rgba(255,255,255,.3)"}}>{r.time}</span>
-              </div>
-            ))}
+        <div style={{background:"rgba(15,8,2,.9)",border:"1px solid rgba(255,95,0,.25)",borderRadius:20,padding:"16px",boxShadow:"0 24px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,95,0,.08)"}}>
+          <div style={{position:"relative",paddingTop:"56.25%",borderRadius:12,overflow:"hidden",background:"#000"}}>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Rs_mzXwS740?rel=0&modestbranding=1"
+              title="UNO ERP — WMS para PME"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:0,display:"block"}}
+            />
           </div>
         </div>
         {/* Floating badge */}
