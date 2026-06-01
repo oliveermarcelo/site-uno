@@ -417,13 +417,6 @@ const Channels = () => {
       desc:"Para dúvidas pontuais e alinhamentos rápidos. Nossos especialistas estão disponíveis via WhatsApp dentro do horário comercial para suporte ágil à sua equipe.",
       cta:"Abrir WhatsApp",href:"#contato",primary:false,
     },
-    {
-      icon:<Mail size={26}/>,color:"#1A73E8",
-      title:"E-mail",
-      sub:"Para registros e documentações",
-      desc:"Ideal para ocorrências que exigem troca de arquivos, prints e documentação complementar. Todo o histórico fica registrado para referência futura.",
-      cta:"Enviar e-mail",href:"mailto:suporte@unoerp.com.br",primary:false,
-    },
   ];
   return (
     <section id="canais" style={{padding:"96px 40px",background:C.cream}}>
@@ -435,7 +428,7 @@ const Channels = () => {
             O canal mais rápido é sempre a <strong style={{color:C.black}}>Extranet</strong> — ela centraliza o histórico e agiliza o diagnóstico do chamado.
           </p>
         </Reveal>
-        <div className="channels-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
+        <div className="channels-grid" style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:24,maxWidth:820,margin:"0 auto"}}>
           {channels.map((ch,i)=>(
             <Reveal key={i} delay={i*0.1}>
               <div style={{background:C.white,borderRadius:20,padding:"32px 28px",border:ch.primary?`2px solid ${C.orange}`:"1px solid rgba(0,0,0,.07)",boxShadow:ch.primary?"0 16px 48px rgba(255,95,0,.1)":"0 4px 20px rgba(0,0,0,.05)",position:"relative",height:"100%",display:"flex",flexDirection:"column",transition:"transform .2s,box-shadow .2s"}}
@@ -802,10 +795,10 @@ const RotinaSuporte = () => {
   const dicas = [
     "Abra uma ocorrência para qualquer dúvida — não deixe questões pendentes.",
     "Forneça detalhes específicos: número do pedido, nota fiscal, código do cliente.",
-    "Use sempre a Extranet: o atendimento é 70% mais rápido que por telefone.",
+    "Use sempre a Extranet: ela centraliza histórico e agiliza o diagnóstico.",
     "Cada ocorrência é direcionada ao analista com maior expertise no assunto.",
-    "Nunca responda os e-mails de notificação — responda diretamente na Extranet.",
-    "Reserve o telefone apenas para emergências críticas de produção.",
+    "Acompanhe o status do chamado pela própria Extranet, sem precisar abrir outro contato.",
+    "Para alinhamentos rápidos e dúvidas pontuais, use o WhatsApp dentro do horário comercial.",
   ];
 
   return (
