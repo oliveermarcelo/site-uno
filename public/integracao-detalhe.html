@@ -105,7 +105,7 @@ const navLinks = {
     {n:"Sistema de Gestão",d:"Plataforma completa para PME",ic:<ClipboardList size={16}/>,href:"/sistema-de-gestao"},
     {n:"CRM",d:"Clientes e oportunidades",ic:<Handshake size={16}/>,href:"/crm"},
     {n:"IA",d:"IA preditiva, UNIA e Agentes",ic:<Brain size={16}/>,href:"/ia"},
-    {n:"BI",d:"Dashboards hiperpersonalizados com IA",ic:<BarChart3 size={16}/>,href:"/bi-google"},
+    {n:"BI",d:"Dashboards hiperpersonalizados com IA",ic:<BarChart3 size={16}/>,href:"/bi"},
     {n:"App UNO ERP",d:"Força de vendas mobile",ic:<Smartphone size={16}/>,href:"/app-uno-erp"},
     {n:"M-Commerce",d:"App B2B para revendas",ic:<ShoppingCart size={16}/>,href:"/m-commerce"},
     {n:"WMS para PME",d:"Gestão de armazém",ic:<Warehouse size={16}/>,href:"/wms-para-pme"},
@@ -273,7 +273,7 @@ const Footer = () => (
           <div key={i}>
             <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>{col.t}</div>
             {col.ls.map((l,j)=>(
-              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI":"/bi-google","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
+              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI":"/bi","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
                 onMouseEnter={e=>e.target.style.color=C.orange} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,.4)"}>{l}</a>
             ))}
           </div>

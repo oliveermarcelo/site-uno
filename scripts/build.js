@@ -45,9 +45,9 @@ const SEO = {
     canonical: "/app-uno-erp",
     keywords: "app ERP, força de vendas mobile, app gestão, ERP mobile",
   },
-  "bi-google.html": {
+  "bi.html": {
     description: "Conecte seu ERP ao BigQuery e Looker Studio. Dashboards inteligentes com dados em tempo real para decisões estratégicas.",
-    canonical: "/bi-google",
+    canonical: "/bi",
     keywords: "BI, Business Intelligence, BigQuery, Looker Studio, dashboard ERP",
   },
   "desenvolvimento.html": {

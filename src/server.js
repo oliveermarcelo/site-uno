@@ -360,6 +360,10 @@ app.get("/blog",      (_, res) => sendHtml(res, blogTpl));
 app.get("/blog.html", (_, res) => res.redirect(301, "/blog"));
 app.get("/blog/:slug",(_, res) => sendHtml(res, blogPostTpl));
 
+// Redirect 301 de /bi-google → /bi (renomeada para tirar a marca "Google" do label)
+app.get("/bi-google",      (_, res) => res.redirect(301, "/bi"));
+app.get("/bi-google.html", (_, res) => res.redirect(301, "/bi"));
+
 // ── Static files (depois das rotas dinâmicas) ─────────────────────────────────
 app.use(express.static(publicDir, { index: false, maxAge: "7d", setHeaders: staticHtmlHeaders }));
 if (publicDir !== srcDir) app.use(express.static(srcDir, { index: false, maxAge: "7d", setHeaders: staticHtmlHeaders }));
@@ -370,7 +374,7 @@ app.get("/admin*", (_, res) => sendHtml(res, path.join(__dirname, "..", "admin",
 
 // ── Páginas HTML explícitas ───────────────────────────────────────────────────
 const htmlPages = [
-  "crm","planos","iau","bi-google","app-uno-erp","m-commerce","wms-para-pme",
+  "crm","planos","iau","bi","app-uno-erp","m-commerce","wms-para-pme",
   "site-b2b","integracoes-b2c","integracoes-e-plugins","industria",
   "distribuicao-revenda","servicos","desenvolvimento","dashboards",
   "sistema-de-gestao","suporte-tecnico","parcerias","reforma-tributaria",
