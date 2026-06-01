@@ -1906,22 +1906,22 @@ const Blog = () => {
             <p style={{ fontFamily: F.b, fontSize: 15.5, color: "rgba(255,255,255,.42)", maxWidth: 440, margin: "0 auto", lineHeight: 1.72 }}>Conteúdos e tendências para ajudar na gestão da sua empresa.</p>
           </div>
         </Reveal>
-        <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+        <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20, alignItems: "stretch" }}>
           {posts.map((p, i) => {
             const excerpt = stripHtml(p.excerpt || p.content || "").slice(0, 180);
             return (
-              <Reveal key={p.id || i} delay={i * .08}>
-                <a href={"/blog/" + p.slug} style={{ textDecoration: "none", display: "block", borderRadius: 20, border: "1px solid rgba(255,255,255,.07)", overflow: "hidden", cursor: "pointer", transition: "all .3s", background: "rgba(255,255,255,.03)" }}
+              <Reveal key={p.id || i} delay={i * .08} style={{ height: "100%" }}>
+                <a href={"/blog/" + p.slug} style={{ textDecoration: "none", display: "flex", flexDirection: "column", height: "100%", borderRadius: 20, border: "1px solid rgba(255,255,255,.07)", overflow: "hidden", cursor: "pointer", transition: "all .3s", background: "rgba(255,255,255,.03)" }}
                   onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-5px)"; e.currentTarget.style.borderColor = "rgba(255,95,0,.28)"; e.currentTarget.style.boxShadow = "0 24px 64px rgba(0,0,0,.45)"; }}
                   onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,.07)"; e.currentTarget.style.boxShadow = "none"; }}>
-                  <div style={{ height: 160, backgroundColor: p.coverImage ? "transparent" : "rgba(255,255,255,.02)", backgroundImage: p.coverImage ? "url(" + p.coverImage + ")" : "none", backgroundSize: "cover", backgroundPosition: "center", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
+                  <div style={{ height: 160, flexShrink: 0, backgroundColor: p.coverImage ? "transparent" : "rgba(255,255,255,.02)", backgroundImage: p.coverImage ? "url(" + p.coverImage + ")" : "none", backgroundSize: "cover", backgroundPosition: "center", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
                     {!p.coverImage && <span style={{ fontFamily: F.h, fontSize: 52, fontWeight: 900, color: "rgba(255,255,255,.04)", letterSpacing: -2 }}>UNO</span>}
                   </div>
-                  <div style={{ padding: "22px 24px 28px" }}>
-                    {p.tag && <span style={{ fontFamily: F.b, fontSize: 10, fontWeight: 700, color: C.orange, textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(255,95,0,.1)", border: "1px solid rgba(255,95,0,.18)", borderRadius: 50, padding: "3px 10px" }}>{p.tag}</span>}
+                  <div style={{ padding: "22px 24px 28px", flex: 1, display: "flex", flexDirection: "column" }}>
+                    {p.tag && <span style={{ alignSelf: "flex-start", fontFamily: F.b, fontSize: 10, fontWeight: 700, color: C.orange, textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(255,95,0,.1)", border: "1px solid rgba(255,95,0,.18)", borderRadius: 50, padding: "3px 10px" }}>{p.tag}</span>}
                     <h3 style={{ fontFamily: F.h, fontSize: 17, fontWeight: 700, color: C.white, margin: "12px 0 8px", lineHeight: 1.35, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.title}</h3>
                     {excerpt && <p style={{ fontFamily: F.b, fontSize: 13.5, color: "rgba(255,255,255,.38)", lineHeight: 1.65, margin: "0 0 16px", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{excerpt}</p>}
-                    <span style={{ fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.orange, display: "inline-flex", alignItems: "center", gap: 4 }}>Ler artigo <ArrowRight size={13} /></span>
+                    <span style={{ marginTop: "auto", fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.orange, display: "inline-flex", alignItems: "center", gap: 4 }}>Ler artigo <ArrowRight size={13} /></span>
                   </div>
                 </a>
               </Reveal>
