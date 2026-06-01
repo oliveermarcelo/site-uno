@@ -143,7 +143,7 @@ const navLinks = {
     {n:"Sistema de Gestão",d:"Plataforma completa para PME",ic:<ClipboardList size={16}/>,href:"sistema-de-gestao.html"},
     {n:"CRM",d:"Gestão intuitiva de clientes e oportunidades",ic:<Handshake size={16}/>,href:"crm.html"},
     {n:"IA",d:"IA preditiva, UNIA e Agentes",ic:<Brain size={16}/>,href:"ia.html"},
-    {n:"BI (Google)",d:"BigQuery & Looker Studio",ic:<BarChart3 size={16}/>,href:"bi-google.html"},
+    {n:"BI",d:"BigQuery & Looker Studio",ic:<BarChart3 size={16}/>,href:"bi-google.html"},
     {n:"App UNO ERP",d:"Força de vendas mobile",ic:<Smartphone size={16}/>,href:"app-uno-erp.html"},
     {n:"M-Commerce",d:"App B2B para revendas",ic:<ShoppingCart size={16}/>,href:"m-commerce.html"},
     {n:"WMS para PME",d:"Gestão de armazém",ic:<Warehouse size={16}/>,href:"wms-para-pme.html"},
@@ -184,7 +184,7 @@ const SITE_PAGES = [
   {t:"IAU",u:"/iau",d:"IA preditiva integrada ao ERP"},
   {t:"UNIA",u:"/unia",d:"A inteligência artificial do UNO ERP"},
   {t:"Agente de IA",u:"/agente-ia",d:"Automação inteligente da operação"},
-  {t:"BI (Google)",u:"/bi-google",d:"BigQuery e Looker"},
+  {t:"BI",u:"/bi-google",d:"BigQuery e Looker"},
   {t:"App UNO ERP",u:"/app-uno-erp",d:"Força de vendas mobile"},
   {t:"M-Commerce",u:"/m-commerce",d:"App B2B para revendas"},
   {t:"WMS para PME",u:"/wms-para-pme",d:"Gestão de armazém"},
@@ -511,14 +511,14 @@ const Footer = () => (
           </div>
         </div>
         {[
-          {t:"Soluções",ls:["Sistema de Gestão","CRM","IA","BI (Google)","App Mobile","WMS","M-Commerce"]},
+          {t:"Soluções",ls:["Sistema de Gestão","CRM","IA","BI","App Mobile","WMS","M-Commerce"]},
           {t:"Segmentos",ls:["Indústria","Distribuição","Serviços","Telecom","Tecnologia","Engenharia","Construção"]},
           {t:"Empresa",ls:["Sobre","Blog","Planos","Integrações","Desenvolvimento","Suporte","Contato"]},
         ].map((col,i)=>(
           <div key={i}>
             <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>{col.t}</div>
             {col.ls.map((l,j)=>(
-              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI (Google)":"/bi-google","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
+              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI":"/bi-google","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
                 onMouseEnter={e=>e.target.style.color=C.orange} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,.4)"}>{l}</a>
             ))}
           </div>
