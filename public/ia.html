@@ -164,6 +164,11 @@ const navLinks = {
     {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
     {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
   ],
+  "Conteúdo":[
+    {n:"Blog",d:"Artigos e novidades sobre gestão",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>,href:"/blog"},
+    {n:"Universidade Uno",d:"Cursos e capacitação UNO",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,href:"https://universidadeunosolucoes.herospark.co/p/home",target:"_blank"},
+    {n:"YouTube",d:"Vídeos do canal UNO ERP",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>,href:"https://www.youtube.com/channel/UCf_lRlXmTVS9SM1g7dQmNaA",target:"_blank"},
+  ],
   "Contato":[
     {n:"Suporte Técnico",d:"Chamados, SLA e atendimento especializado",ic:<Phone size={16}/>,href:"suporte-tecnico.html"},
     {n:"Parcerias",d:"Seja um revendedor ou parceiro UNO",ic:<Handshake size={16}/>,href:"parcerias.html"},
@@ -290,7 +295,7 @@ const Nav = () => {
                       <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 14px",borderBottom:"1px solid rgba(255,255,255,.06)",marginBottom:14}}>Todas as Soluções</div>
                       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:4}}>
                         {navLinks[k].map((item,i)=>(
-                          <a key={i} href={item.href||"#"} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"12px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
+                          <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"12px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
                             onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";}}
                             onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
                             <div style={{width:34,height:34,borderRadius:9,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
@@ -310,7 +315,7 @@ const Nav = () => {
                     <div>
                       <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 12px"}}>{k}</div>
                       {navLinks[k].map((item,i)=>(
-                        <a key={i} href={item.href||"#"} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
+                        <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
                           onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";}}
                           onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
                           <div style={{width:36,height:36,borderRadius:10,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
@@ -342,7 +347,7 @@ const Nav = () => {
             <div key={section} style={{marginBottom:20}}>
               <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,marginBottom:10}}>{section}</div>
               {navLinks[section].map((item,i)=>(
-                <a key={i} href={item.href||"#"} onClick={()=>setOpen(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}}>
+                <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} onClick={()=>setOpen(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}}>
                   <span style={{color:C.orange,display:"flex"}}>{item.ic}</span>
                   <span style={{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}}>{item.n}</span>
                 </a>
