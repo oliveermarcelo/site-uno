@@ -62,6 +62,16 @@
   var useEffect = React.useEffect;
   var C = { orange:"#FF5F00", orangeHot:"#E85500" };
 
+  // Decodifica entidades HTML (&lt;, &gt;, &amp;, &quot;, &#39;, &nbsp;).
+  // Necessário caso o content do post tenha sido salvo com HTML escapado.
+  // Se o texto já tiver tags reais como "<p>", a decodificação é no-op.
+  function decodeHtmlEntities(str){
+    if(!str) return "";
+    var t = document.createElement("textarea");
+    t.innerHTML = str;
+    return t.value;
+  }
+
   function Icon(d){ return h('svg',{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{display:"inline-block",verticalAlign:"middle",flexShrink:0}},d); }
   function IconArrowL(){ return Icon([h('path',{key:1,d:"M19 12H5"}),h('path',{key:2,d:"m12 19-7-7 7-7"})]); }
   function IconArrowR(){ return Icon([h('path',{key:1,d:"M5 12h14"}),h('path',{key:2,d:"m12 5 7 7-7 7"})]); }
@@ -178,7 +188,7 @@
             )
           ),
           h('h1',{style:{fontFamily:"'Inter',sans-serif",fontWeight:900,fontSize:"clamp(26px,3.5vw,42px)",color:"#fff",margin:"0 0 20px",letterSpacing:-1.5,lineHeight:1.12}}, post.title),
-          post.excerpt && h('p',{style:{fontFamily:"'Inter',sans-serif",fontSize:17,color:"rgba(255,255,255,.45)",lineHeight:1.7,margin:"0 0 32px",borderLeft:"3px solid rgba(255,95,0,.3)",paddingLeft:16}}, post.excerpt)
+          post.excerpt && h('p',{style:{fontFamily:"'Inter',sans-serif",fontSize:17,color:"rgba(255,255,255,.45)",lineHeight:1.7,margin:"0 0 32px",borderLeft:"3px solid rgba(255,95,0,.3)",paddingLeft:16}}, decodeHtmlEntities(post.excerpt))
         ),
 
         // Cover image
@@ -189,8 +199,8 @@
         // Divider
         h('div',{style:{maxWidth:720,margin:"0 auto 40px",height:1,background:"linear-gradient(90deg,transparent,rgba(255,95,0,.3),transparent)"}}),
 
-        // Content
-        h('div',{className:"post-body fade-up",dangerouslySetInnerHTML:{__html:post.content}}),
+        // Content (decode HTML entities caso o conteúdo tenha sido escapado em algum ponto)
+        h('div',{className:"post-body fade-up",dangerouslySetInnerHTML:{__html:decodeHtmlEntities(post.content||"")}}),
 
         // Back
         h('div',{style:{maxWidth:720,margin:"56px auto 0",paddingTop:32,borderTop:"1px solid rgba(255,255,255,.07)"}},
