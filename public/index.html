@@ -36,13 +36,13 @@ input::placeholder{color:rgba(255,255,255,.3)}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 /* Tooltip "Hiperpersonalizado" */
 .hyper-tip{position:relative;display:inline-block}
-.hyper-tip::after{
+.hyper-tip.with-i::after{
   content:"\24d8";  /* círculo com i (ⓘ) */
   display:inline-block;margin-left:4px;font-size:.62em;line-height:1;
   color:rgba(255,95,0,.7);font-style:normal;font-weight:normal;
   vertical-align:0.4em;transition:color .15s;
 }
-.hyper-tip:hover::after,.hyper-tip.open::after{color:#FF5F00}
+.hyper-tip.with-i:hover::after,.hyper-tip.with-i.open::after{color:#FF5F00}
 .hyper-tip .hyper-tip-bubble{
   position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%) translateY(-6px);
   width:max-content;max-width:min(360px,86vw);
@@ -1132,7 +1132,7 @@ const Hero = () => {
           <h1 style={{ fontFamily: F.h, fontWeight: 900, fontSize: "clamp(28px,3vw,44px)", lineHeight: 1.1, color: C.white, margin: 0, letterSpacing: -1.5 }}>
             <div className="hero-line-1">ERP <a href="/blog/erp-hiperpersonalizado-mais-flexibilidade-e-inteligencia-para-a-gestao-empresarial" className="hyper-tip" style={{ color: C.orange, borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "pointer", outline: "none", textDecoration: "none" }}>Hiperpersonalizado<span className="hyper-tip-bubble" role="tooltip">Seu ERP. Do seu jeito. Sob medida para o seu negócio com o melhor custo x benefício. GitHub próprio.<br/><span className="hyper-tip-cta">Saber mais →</span></span></a></div>
             <div style={{ overflow: "hidden" }}>Preditivo. Sua empresa</div>
-            <div>na era da <span className="hyper-tip" tabIndex={0} style={{ color: C.orange, borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "help", outline: "none" }}>IE<span className="hyper-tip-bubble" role="tooltip">Inteligência Exponencial é o conjunto da inteligência humana (IH) com a eficiência da IA. Ou seja, IA + IH = IE.</span></span></div>
+            <div>na era da <span className="hyper-tip with-i" tabIndex={0} style={{ color: C.orange, borderBottom: "2px dotted rgba(255,95,0,.45)", cursor: "help", outline: "none" }}>IE<span className="hyper-tip-bubble" role="tooltip">Inteligência Exponencial é o conjunto da inteligência humana (IH) com a eficiência da IA. Ou seja, IA + IH = IE.</span></span></div>
           </h1>
 
           {/* Typing subtitle */}
