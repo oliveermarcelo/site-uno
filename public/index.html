@@ -36,6 +36,12 @@ input::placeholder{color:rgba(255,255,255,.3)}
 @keyframes heroFadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 /* Tooltip "Hiperpersonalizado" */
 .hyper-tip{position:relative;display:inline-block}
+/* Quando uma linha do h1 contém um tooltip aberto, eleva ela acima das demais.
+   Usa :has() (suporte: Chrome 105+, Safari 15.4+, Firefox 121+) com fallback no
+   z-index do próprio .hyper-tip:hover abaixo. */
+h1 > div:has(.hyper-tip:hover),
+h1 > div:has(.hyper-tip:focus-within),
+h1 > div:has(.hyper-tip.open){position:relative;z-index:1000}
 .hyper-tip.with-i::after{
   content:"\24d8";  /* círculo com i (ⓘ) */
   display:inline-block;margin-left:5px;font-size:14px;line-height:1;
