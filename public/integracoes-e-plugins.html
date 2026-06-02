@@ -724,7 +724,7 @@ const IntegrationModal = ({item, onClose}) => {
           )}
           {/* CTA */}
           <div style={{display:"flex",gap:12,paddingTop:20,borderTop:`1px solid ${C.gray100}`}}>
-            <a href="#contato" onClick={onClose}
+            <a href="#contato" onClick={e=>{onClose&&onClose();if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}}
               style={{flex:1,padding:"13px",background:C.orange,borderRadius:10,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,cursor:"pointer",textDecoration:"none",display:"flex",alignItems:"center",justifyContent:"center",gap:7,transition:"background .2s"}}
               onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot}
               onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
@@ -1255,7 +1255,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App/>);
 </script>
 <script src="/lgpd.js"></script>
-<script src="/whatsapp-widget.js?v=20260528f"></script>
-<script src="/chatvolt-widget.js?v=20260528f" defer></script>
+<script src="/whatsapp-widget.js?v=20260602"></script>
+<script src="/chatvolt-widget.js?v=20260602" defer></script>
 </body>
 </html>

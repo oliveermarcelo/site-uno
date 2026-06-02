@@ -218,13 +218,18 @@
   function openForm()  { overlay.classList.add("wa-open"); document.getElementById("wa-nome").focus(); }
   function close() { overlay.classList.remove("wa-open"); }
 
-  // Clique no balão: se já temos lead nesta sessão, abre o chat direto;
-  // caso contrário, mostra o formulário de captura.
-  fab.addEventListener("click", function () {
+  // Mesma lógica do FAB: se já temos lead na sessão, abre o chat direto;
+  // senão mostra o formulário de captura. Reutilizado por botões "Solicitar Demo"
+  // em outras páginas (integracao-detalhe, plugin-detalhe, etc.).
+  function openLeadOrChat() {
     const existing = getLead();
     if (existing && window.UnoChat) { window.UnoChat.open(existing); }
     else { openForm(); }
-  });
+  }
+  // Expõe globalmente para uso por botões da página.
+  window.UnoLeadForm = { open: openLeadOrChat };
+
+  fab.addEventListener("click", openLeadOrChat);
   btnClose.addEventListener("click", close);
   overlay.addEventListener("click", function(e) { if (e.target === overlay) close(); });
   document.addEventListener("keydown", function(e) { if (e.key === "Escape") close(); });
