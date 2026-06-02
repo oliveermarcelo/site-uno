@@ -1067,23 +1067,25 @@ const Footer = () => (
 const SupportChatPanel = () => {
   const [open, setOpen] = useState(false);
   const slotRef = useRef(null);
-  const initedRef = useRef(false);
 
   useEffect(() => {
     window.__openSupportChat = () => setOpen(true);
     return () => { delete window.__openSupportChat; };
   }, []);
 
+  // Inicializa o Chatvolt UMA ÚNICA VEZ na vida da página.
+  // Guarda global (window) impede dupla inicialização mesmo se o componente
+  // re-renderizar (cada init criava uma conversation nova que falhava em 404).
   useEffect(() => {
-    if (!open || !slotRef.current || initedRef.current) return;
-    initedRef.current = true;
-    // 1. Insere o custom element <chatvolt-chatbox-standard> ANTES do init
-    //    (o embed busca por esse elemento no DOM ao iniciar).
+    if (!open || !slotRef.current) return;
+    if (window.__supportChatInited) return;
+    window.__supportChatInited = true;
+
+    // 1. Insere o custom element ANTES do init.
     slotRef.current.innerHTML = '<chatvolt-chatbox-standard style="width:100%;height:100%;display:block"></chatvolt-chatbox-standard>';
-    // 2. Injeta <script type="module"> no DOM com import + init.
-    //    Não usamos import() inline pois o Babel in-browser converte em
-    //    require() (que não existe no navegador). O script module é
-    //    processado nativamente pelo browser e suporta ES imports.
+
+    // 2. Injeta <script type="module"> com import nativo do browser
+    //    (Babel in-browser quebrava import() inline com "require is not defined").
     const s = document.createElement("script");
     s.type = "module";
     s.textContent = `
@@ -1098,10 +1100,11 @@ const SupportChatPanel = () => {
     document.body.appendChild(s);
   }, [open]);
 
-  if (!open) return null;
+  // Não retornamos null quando fechado — apenas escondemos visualmente.
+  // Assim o widget do Chatvolt (e sua conversation) persiste entre aberturas.
   return (
-    <div role="dialog" aria-modal="true" aria-label="Chat do Suporte Técnico"
-      style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(0,0,0,.5)",backdropFilter:"blur(4px)",display:"flex",alignItems:"flex-end",justifyContent:"flex-end",padding:"20px"}}
+    <div role="dialog" aria-modal="true" aria-label="Chat do Suporte Técnico" aria-hidden={!open}
+      style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(0,0,0,.5)",backdropFilter:"blur(4px)",display:open?"flex":"none",alignItems:"flex-end",justifyContent:"flex-end",padding:"20px"}}
       onClick={() => setOpen(false)}>
       <div onClick={e => e.stopPropagation()}
         style={{width:"min(420px, 100%)",height:"min(680px, 90vh)",background:"#0d0d12",borderRadius:16,overflow:"hidden",border:"1px solid rgba(255,255,255,.08)",boxShadow:"0 30px 80px rgba(0,0,0,.6)",display:"flex",flexDirection:"column"}}>
