@@ -1080,18 +1080,22 @@ const SupportChatPanel = () => {
     // 1. Insere o custom element <chatvolt-chatbox-standard> ANTES do init
     //    (o embed busca por esse elemento no DOM ao iniciar).
     slotRef.current.innerHTML = '<chatvolt-chatbox-standard style="width:100%;height:100%;display:block"></chatvolt-chatbox-standard>';
-    // 2. Import dinâmico do Chatvolt embed e chama initStandard
-    import("https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js")
-      .then(mod => {
-        try {
-          const Chatbox = mod.default || mod.Chatbox || mod;
-          Chatbox.initStandard({
-            agentId: "cmdncr5zo00kpueioybuqpret",
-            context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
-          });
-        } catch (e) { console.error("[Chatvolt suporte] init falhou", e); }
-      })
-      .catch(e => console.error("[Chatvolt suporte] import falhou", e));
+    // 2. Injeta <script type="module"> no DOM com import + init.
+    //    Não usamos import() inline pois o Babel in-browser converte em
+    //    require() (que não existe no navegador). O script module é
+    //    processado nativamente pelo browser e suporta ES imports.
+    const s = document.createElement("script");
+    s.type = "module";
+    s.textContent = `
+      import Chatbox from "https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js";
+      try {
+        Chatbox.initStandard({
+          agentId: "cmdncr5zo00kpueioybuqpret",
+          context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
+        });
+      } catch (e) { console.error("[Chatvolt suporte] init falhou", e); }
+    `;
+    document.body.appendChild(s);
   }, [open]);
 
   if (!open) return null;
