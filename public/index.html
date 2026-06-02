@@ -1114,7 +1114,7 @@ const Hero = () => {
             {[
               { t: "1° ERP 100% WEB", flag: false,
                 tip: { label: "1° ERP 100% Web do Brasil", body: "1° Sistema 100% Web Brasileiro idealizado para PME Brasileira — Desde 2005! 🇧🇷" } },
-              { t: "HEADLESS",
+              { t: "HEADLESS", href: "/blog/headless-erp-o-que-e-e-como-essa-tecnologia-esta-transformando-a-gestao-empresarial",
                 tip: { label: "Arquitetura Figital", body: "Múltiplas interfaces: sites, apps, WhatsApp com integração total e automação de IA Hiperpersonalizada. Você é a cabeça. Uno é o Corpo." } },
               { t: "COGNITIVO ✓",
                 tip: { label: "Nova geração de ERP", body: "Combina o tradicional planejamento de recursos (ERP) com inteligência artificial (IA) de forma nativa." } },
@@ -1122,11 +1122,14 @@ const Hero = () => {
                 tip: { label: "IA no núcleo do sistema", body: "IA não é apenas um complemento — é o núcleo. O UNO ERP PREDICT é Preditivo e Prescritivo = Proativo." } },
               { t: "MCP NATIVO", novo: true,
                 tip: { label: "Model Context Protocol", body: "Permite que IAs (LLMs) se conectem de forma padronizada, segura e eficiente — sem integrações complexas. Se a API conectou sistemas, o MCP conecta IAs." } },
-            ].map((p, i) => (
-              <span key={i}
+            ].map((p, i) => {
+              const Tag = p.href ? "a" : "span";
+              const tagProps = p.href ? { href: p.href } : {};
+              return (
+              <Tag key={i} {...tagProps}
                 onMouseEnter={e => showHeroTip(e, p.tip)}
                 onMouseLeave={() => setHeroTip(null)}
-                style={{ display: "inline-flex", alignItems: "center", gap: 5, fontFamily: F.b, fontSize: 11, fontWeight: 700, letterSpacing: .6, textTransform: "uppercase", whiteSpace: "nowrap", color: i === 0 ? C.white : C.orange, background: i === 0 ? "rgba(255,255,255,.07)" : "rgba(255,95,0,.1)", border: `1px solid ${i === 0 ? "rgba(255,255,255,.12)" : "rgba(255,95,0,.3)"}`, borderRadius: 50, padding: "5px 12px", cursor: "default" }}>
+                style={{ display: "inline-flex", alignItems: "center", gap: 5, fontFamily: F.b, fontSize: 11, fontWeight: 700, letterSpacing: .6, textTransform: "uppercase", whiteSpace: "nowrap", color: i === 0 ? C.white : C.orange, background: i === 0 ? "rgba(255,255,255,.07)" : "rgba(255,95,0,.1)", border: `1px solid ${i === 0 ? "rgba(255,255,255,.12)" : "rgba(255,95,0,.3)"}`, borderRadius: 50, padding: "5px 12px", cursor: p.href ? "pointer" : "default", textDecoration: "none" }}>
                 {p.t}
                 {p.flag && (
                   <svg width="16" height="12" viewBox="0 0 20 14" style={{ flexShrink: 0, borderRadius: 2, overflow: "hidden" }} xmlns="http://www.w3.org/2000/svg">
@@ -1137,8 +1140,9 @@ const Hero = () => {
                   </svg>
                 )}
                 {p.novo && <span style={{ background: C.orange, color: C.white, borderRadius: 50, padding: "1px 7px", fontSize: 9, fontWeight: 800 }}>NOVO</span>}
-              </span>
-            ))}
+              </Tag>
+              );
+            })}
           </div>
 
           {/* Headline */}
