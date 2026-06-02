@@ -325,7 +325,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -542,7 +542,7 @@ const PageHero = () => (
             Previsão de demanda, detecção de anomalias financeiras, análise de risco de crédito e automações inteligentes — tudo integrado ao seu ERP, sem configuração complexa.
           </p>
           <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}}>
-            <a href="#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:"linear-gradient(135deg,#FF5F00,#E85500)",padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.4)"}}
+            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:"linear-gradient(135deg,#FF5F00,#E85500)",padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.4)"}}
               onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 12px 36px rgba(255,95,0,.5)";}}
               onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 6px 24px rgba(255,95,0,.4)";}}>
               Solicite uma demonstração <ArrowRight size={16}/>
@@ -733,7 +733,7 @@ const UseCases = () => {
                   </div>
                 ))}
               </div>
-              <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14.5,fontWeight:700,color:C.white,background:c.color,padding:"13px 28px",borderRadius:10,textDecoration:"none",marginTop:28,transition:"all .2s",boxShadow:`0 6px 20px ${c.color}30`}}
+              <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14.5,fontWeight:700,color:C.white,background:c.color,padding:"13px 28px",borderRadius:10,textDecoration:"none",marginTop:28,transition:"all .2s",boxShadow:`0 6px 20px ${c.color}30`}}
                 onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}} onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
                 Ver demonstração <ArrowRight size={15}/>
               </a>
@@ -855,7 +855,7 @@ const ChatbotDemo = () => {
                   </div>
                 ))}
               </div>
-              <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14.5,fontWeight:700,color:C.white,background:"linear-gradient(135deg,#FF5F00,#E85500)",padding:"13px 28px",borderRadius:10,textDecoration:"none",boxShadow:"0 6px 20px rgba(255,95,0,.3)",transition:"all .2s"}}
+              <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14.5,fontWeight:700,color:C.white,background:"linear-gradient(135deg,#FF5F00,#E85500)",padding:"13px 28px",borderRadius:10,textDecoration:"none",boxShadow:"0 6px 20px rgba(255,95,0,.3)",transition:"all .2s"}}
                 onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}} onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
                 Experimentar o Assistente <ArrowRight size={15}/>
               </a>

@@ -308,7 +308,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -481,7 +481,7 @@ const PageHero = () => (
             Automatize tarefas, integre processos e ganhe visibilidade total do seu negócio — 100% online, sem instalação local.
           </p>
           <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}}>
-            <a href="#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
+            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
               onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 12px 36px rgba(255,95,0,.45)";}}
               onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 6px 24px rgba(255,95,0,.35)";}}>
               Solicitar proposta <ArrowRight size={16}/>
@@ -556,7 +556,7 @@ const Segmentos = () => {
                 <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,margin:"0 0 12px",letterSpacing:-.3}}>{s.t}</h3>
                 <p style={{fontFamily:F.b,fontSize:14,color:C.gray500,lineHeight:1.75,margin:0}}>{s.d}</p>
                 <div style={{marginTop:20}}>
-                  <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:s.color,textDecoration:"none",transition:"gap .2s"}}
+                  <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:s.color,textDecoration:"none",transition:"gap .2s"}}
                     onMouseEnter={e=>e.currentTarget.style.gap="10px"} onMouseLeave={e=>e.currentTarget.style.gap="6px"}>
                     Fazer orçamento <ArrowRight size={13}/>
                   </a>

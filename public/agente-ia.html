@@ -308,7 +308,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -388,7 +388,7 @@ const PageHero = () => (
         Mais do que responder perguntas — o Agente de IA do UNO ERP age. Ele assume tarefas repetitivas, dispara fluxos de trabalho e mantém a operação rodando, com autonomia controlada por você.
       </p>
       <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}}>
-        <a href="#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 28px rgba(255,95,0,.4)"}}
+        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 28px rgba(255,95,0,.4)"}}
           onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}}
           onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
           Falar com um especialista <ArrowRight size={16}/>

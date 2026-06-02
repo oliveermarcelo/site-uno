@@ -317,7 +317,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -525,7 +525,7 @@ const Hero = () => (
             Conecte Mercado Livre, Amazon, Shopee, Nuvemshop, Tray e muito mais ao UNO ERP. Estoque, pedidos e NF-e sincronizados em tempo real — sem planilhas, sem retrabalho.
           </p>
           <div style={{display:"flex",flexWrap:"wrap",gap:14,marginBottom:40}}>
-            <a href="#contato" style={{fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"14px 28px",borderRadius:10,textDecoration:"none",display:"flex",alignItems:"center",gap:8,transition:"all .2s",boxShadow:"0 8px 32px rgba(255,95,0,.3)"}}
+            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"14px 28px",borderRadius:10,textDecoration:"none",display:"flex",alignItems:"center",gap:8,transition:"all .2s",boxShadow:"0 8px 32px rgba(255,95,0,.3)"}}
               onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
               Ativar Integrações <ArrowUpRight size={16}/>
             </a>

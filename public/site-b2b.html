@@ -308,7 +308,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -507,7 +507,7 @@ const Hero = () => (
           Ofereça um canal de vendas exclusivo para clientes e revendas. Catálogo digital com estoque em tempo real, tabelas de preços personalizadas e pedidos automatizados — sem re-digitação.
         </p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .8s .35s ease both"}}>
-          <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",boxShadow:"0 8px 28px rgba(255,95,0,.4)",transition:"all .25s"}}
+          <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",boxShadow:"0 8px 28px rgba(255,95,0,.4)",transition:"all .25s"}}
             onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 14px 36px rgba(255,95,0,.5)"}}
             onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.4)"}}>
             <Globe size={16}/>Agendar Demonstração

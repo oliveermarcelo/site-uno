@@ -324,7 +324,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -440,7 +440,7 @@ const PageHero = () => {
             Mais que uma IA que responde — a UNIA conecta os dados da sua operação, entende o contexto do seu negócio e <strong style={{color:"#fff",fontWeight:600}}>age</strong>. Automação, previsão e linguagem natural, integradas de ponta a ponta no UNO ERP.
           </p>
           <div style={{display:"flex",gap:14,flexWrap:"wrap",animation:"heroFadeUp .8s ease both .75s"}}>
-            <a href="#contato" style={{fontFamily:F.b,fontSize:15.5,fontWeight:700,color:C.white,background:C.orange,padding:"16px 36px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,transition:"all .25s",boxShadow:"0 10px 40px rgba(255,95,0,.5)"}}
+            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15.5,fontWeight:700,color:C.white,background:C.orange,padding:"16px 36px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,transition:"all .25s",boxShadow:"0 10px 40px rgba(255,95,0,.5)"}}
               onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 16px 50px rgba(255,95,0,.6)";}}
               onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 10px 40px rgba(255,95,0,.5)";}}>
               Ver a UNIA em ação <ArrowRight size={17}/>

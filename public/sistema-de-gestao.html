@@ -333,7 +333,7 @@ const Nav = () => {
                       </div>
                       <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
-                        <a href="#contato" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
                       </div>
                     </div>
                   ):(
@@ -421,7 +421,7 @@ const PageHero = () => (
             Tenha controle total sobre o seu negócio em tempo real. Com o UNO sistema de gestão ERP, todos os processos são automatizados em uma plataforma única, acessível <strong style={{color:"rgba(255,255,255,.85)"}}>100% via web e mobile.</strong>
           </p>
           <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}}>
-            <a href="#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
+            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
               onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 12px 36px rgba(255,95,0,.45)";}}
               onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 6px 24px rgba(255,95,0,.35)";}}>
               Solicite uma proposta <ArrowRight size={16}/>
@@ -617,7 +617,7 @@ const ModulesSection = () => {
             </div>
             <div className="mod-footer" style={{padding:"20px 40px 28px",display:"flex",justifyContent:"space-between",alignItems:"center",borderTop:`1px solid ${C.gray100}`}}>
               <span style={{fontFamily:F.b,fontSize:13,color:C.gray400}}>Funcionalidades adicionais disponíveis conforme o plano.</span>
-              <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.white,background:C.orange,padding:"10px 22px",borderRadius:9,textDecoration:"none",transition:"background .2s",boxShadow:"0 4px 14px rgba(255,95,0,.25)"}}
+              <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.white,background:C.orange,padding:"10px 22px",borderRadius:9,textDecoration:"none",transition:"background .2s",boxShadow:"0 4px 14px rgba(255,95,0,.25)"}}
                 onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
                 Solicitar demonstração <ArrowRight size={14}/>
               </a>
@@ -773,7 +773,7 @@ const Clients = () => (
             <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.5)",lineHeight:1.75,margin:"0 0 36px",maxWidth:440}}>
               Na UNO sistema de gestão ERP, nossos clientes são nossos parceiros de sucesso. Atendemos diversos setores, de distribuidores a indústrias, varejo e serviços. Com nosso sistema personalizável, eles alcançam uma gestão eficiente e inteligente.
             </p>
-            <a href="#contato" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",transition:"all .2s",boxShadow:"0 4px 20px rgba(255,95,0,.3)"}}
+            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",transition:"all .2s",boxShadow:"0 4px 20px rgba(255,95,0,.3)"}}
               onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
               Fale com um consultor <ArrowRight size={15}/>
             </a>
