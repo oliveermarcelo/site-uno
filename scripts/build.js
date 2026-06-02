@@ -100,6 +100,11 @@ const SEO = {
     canonical: "/ia",
     keywords: "inteligência artificial, IA preditiva, IAU, UNIA, agente de IA, automação inteligente, ERP com IA",
   },
+  "trabalhe-conosco.html": {
+    description: "Trabalhe na UNO ERP. Conheça nossa cultura, benefícios e áreas de atuação. Envie seu currículo para tecnologia, atendimento, comercial e marketing.",
+    canonical: "/trabalhe-conosco",
+    keywords: "trabalhe conosco UNO ERP, vagas UNO ERP, carreira UNO ERP, recrutamento, banco de talentos",
+  },
 };
 
 // ── CDN replacements: dev → production ──────────────────────────────────────
