@@ -83,12 +83,16 @@ input::placeholder{color:#bbb}
       try {
         Chatbox.initStandard({
           agentId: "cmdncr5zo00kpueioybuqpret",
-          context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
+          context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional, falando em português brasileiro. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
+          interface: { language: "pt-BR" },
         });
       } catch (e) { console.error("[Chatvolt suporte] init falhou", e); }
     `;document.body.appendChild(s);},[open]);return React.createElement("div",{role:"dialog","aria-modal":"true","aria-label":"Chat do Suporte T\xE9cnico","aria-hidden":!open,style:{position:"fixed",inset:0,zIndex:9999,background:"rgba(0,0,0,.5)",backdropFilter:"blur(4px)",display:open?"flex":"none",alignItems:"flex-end",justifyContent:"flex-end",padding:"20px"},onClick:()=>setOpen(false)},React.createElement("div",{onClick:e=>e.stopPropagation(),style:{width:"min(420px, 100%)",height:"min(680px, 90vh)",background:"#0d0d12",borderRadius:16,overflow:"hidden",border:"1px solid rgba(255,255,255,.08)",boxShadow:"0 30px 80px rgba(0,0,0,.6)",display:"flex",flexDirection:"column"}},React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 16px",background:"#141414",borderBottom:"1px solid rgba(255,255,255,.06)"}},React.createElement("div",{style:{display:"flex",alignItems:"center",gap:10}},React.createElement("div",{style:{width:32,height:32,borderRadius:8,background:"rgba(37,211,102,.18)",border:"1px solid rgba(37,211,102,.35)",color:"#25D366",display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement(MessageCircle,{size:16})),React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:"#fff"}},"Suporte T\xE9cnico"),React.createElement("div",{style:{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.5)"}},"Atendimento em hor\xE1rio comercial"))),React.createElement("button",{onClick:()=>setOpen(false),"aria-label":"Fechar",style:{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:8,color:"rgba(255,255,255,.7)",width:30,height:30,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,lineHeight:1}},"\u2715")),React.createElement("div",{ref:slotRef,style:{flex:1,minHeight:0,position:"relative",background:"#0d0d12"}})));};function SupportPage(){return React.createElement(React.Fragment,null,React.createElement(Nav,null),React.createElement(Hero,null),React.createElement(Channels,null),React.createElement(HoursSLA,null),React.createElement(PoliticaSuporte,null),React.createElement(HowTo,null),React.createElement(RotinaSuporte,null),React.createElement(GuiaDownload,null),React.createElement(FAQ,null),React.createElement(CTA,null),React.createElement(Footer,null),React.createElement(SupportChatPanel,null));}ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(SupportPage));}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",__run)}else{__run()}})();</script>
 <script src="/lgpd.js" defer></script>
-<script src="/whatsapp-widget.js?v=20260528f"></script>
-<script src="/chatvolt-widget.js?v=20260528f" defer></script>
+<!-- Nesta página NÃO carregamos whatsapp-widget.js nem chatvolt-widget.js
+     (FAB comercial da Bárbara) — dois embeds do Chatvolt no mesmo navegador
+     brigam pelo mesmo storage/sessão, fazendo a conversa do suporte resetar
+     ("Your conversation has ended", mensagens em inglês). O suporte tem seu
+     próprio painel via SupportChatPanel com o agente cmdncr5zo. -->
 </body>
 </html>

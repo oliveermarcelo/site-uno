@@ -1093,7 +1093,8 @@ const SupportChatPanel = () => {
       try {
         Chatbox.initStandard({
           agentId: "cmdncr5zo00kpueioybuqpret",
-          context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
+          context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional, falando em português brasileiro. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
+          interface: { language: "pt-BR" },
         });
       } catch (e) { console.error("[Chatvolt suporte] init falhou", e); }
     `;
@@ -1150,7 +1151,10 @@ function SupportPage() {
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(SupportPage));
 </script>
 <script src="/lgpd.js"></script>
-<script src="/whatsapp-widget.js?v=20260528f"></script>
-<script src="/chatvolt-widget.js?v=20260528f" defer></script>
+<!-- Nesta página NÃO carregamos whatsapp-widget.js nem chatvolt-widget.js
+     (FAB comercial da Bárbara) — dois embeds do Chatvolt no mesmo navegador
+     brigam pelo mesmo storage/sessão, fazendo a conversa do suporte resetar
+     ("Your conversation has ended", mensagens em inglês). O suporte tem seu
+     próprio painel via SupportChatPanel com o agente cmdncr5zo. -->
 </body>
 </html>
