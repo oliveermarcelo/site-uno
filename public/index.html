@@ -1678,12 +1678,12 @@ const Services = () => (
       </Reveal>
       <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
         {[
-          { ic: <Rocket size={26} />, num: "01", t: "Implantação", d: "Análise completa do seu cenário, migração de dados, configuração personalizada e treinamento da equipe — sem interromper sua operação." },
-          { ic: <Code size={26} />, num: "02", t: "Desenvolvimento", d: "O UNO ERP é totalmente customizável. Desenvolvemos módulos, relatórios e integrações sob medida para o seu negócio." },
-          { ic: <Headphones size={26} />, num: "03", t: "Suporte", d: "Equipe dedicada que entende seu negócio. Analistas que conhecem sua empresa a fundo e atendem com agilidade real." },
+          { ic: <Rocket size={26} />, t: "Implantação", d: "Análise completa do seu cenário, migração de dados, configuração personalizada e treinamento da equipe — sem interromper sua operação.", href: "/sistema-de-gestao" },
+          { ic: <Code size={26} />, t: "Desenvolvimento", d: "O UNO ERP é totalmente customizável. Desenvolvemos módulos, relatórios e integrações sob medida para o seu negócio.", href: "/desenvolvimento" },
+          { ic: <Headphones size={26} />, t: "Suporte", d: "Equipe dedicada que entende seu negócio. Analistas que conhecem sua empresa a fundo e atendem com agilidade real.", href: "/suporte-tecnico" },
         ].map((s, i) => (
           <Reveal key={i} delay={i * .1}>
-            <div style={{ background: "rgba(255,255,255,.03)", borderRadius: 20, padding: "36px 32px", border: "1px solid rgba(255,255,255,.07)", height: "100%", transition: "all .3s", cursor: "pointer", position: "relative", overflow: "hidden" }}
+            <a href={s.href} style={{ textDecoration: "none", display: "block", background: "rgba(255,255,255,.03)", borderRadius: 20, padding: "36px 32px", border: "1px solid rgba(255,255,255,.07)", height: "100%", transition: "all .3s", cursor: "pointer", position: "relative", overflow: "hidden" }}
               onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,95,0,.05)"; e.currentTarget.style.borderColor = "rgba(255,95,0,.28)"; e.currentTarget.style.transform = "translateY(-5px)"; e.currentTarget.style.boxShadow = "0 24px 64px rgba(0,0,0,.45)"; }}
               onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,.03)"; e.currentTarget.style.borderColor = "rgba(255,255,255,.07)"; e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>
               <div style={{ position: "absolute", top: 0, left: "20%", right: "20%", height: 1, background: "linear-gradient(to right, transparent, rgba(255,95,0,.5), transparent)" }} />
@@ -1691,7 +1691,7 @@ const Services = () => (
               <h3 style={{ fontFamily: F.h, fontSize: 21, fontWeight: 700, color: C.white, margin: "0 0 12px", letterSpacing: -.3 }}>{s.t}</h3>
               <p style={{ fontFamily: F.b, fontSize: 14, color: "rgba(255,255,255,.42)", lineHeight: 1.72, margin: "0 0 24px" }}>{s.d}</p>
               <span style={{ fontFamily: F.b, fontSize: 13, fontWeight: 600, color: C.orange, display: "inline-flex", alignItems: "center", gap: 5 }}>Saiba mais <ArrowRight size={14} /></span>
-            </div>
+            </a>
           </Reveal>
         ))}
       </div>
