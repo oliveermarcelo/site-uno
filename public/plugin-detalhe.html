@@ -544,7 +544,8 @@ const App = () => {
             <div style={{background:`linear-gradient(135deg, #1a1a1a, #0D0D0D)`,borderRadius:18,padding:"22px 24px"}}>
               <h3 style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.white,marginBottom:6}}>Tem dúvidas?</h3>
               <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.5)",lineHeight:1.6,marginBottom:14}}>Nosso time ajuda a ativar e configurar esse plugin na sua operação.</p>
-              <a href="/#contato" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,textDecoration:"none"}}>
+              <a href="/#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}}
+                style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,textDecoration:"none",cursor:"pointer"}}>
                 Falar com especialista<ArrowRight size={13}/>
               </a>
             </div>
