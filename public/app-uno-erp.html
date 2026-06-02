@@ -514,15 +514,16 @@ const PageHero = () => (
           </div>
           {/* Store badges */}
           <div style={{display:"flex",gap:10,marginTop:24,animation:"heroFadeUp .7s ease both .75s"}}>
-            {[{ic:"🍎",l:"App Store",s:"iOS 14+"},{ ic:"🤖",l:"Google Play",s:"Android 8+"}].map((b,i)=>(
-              <div key={i} style={{display:"flex",alignItems:"center",gap:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.1)",borderRadius:10,padding:"8px 14px",cursor:"pointer",transition:"all .2s"}}
+            {[{ic:"🍎",l:"App Store",s:"iOS 14+",u:"https://apps.apple.com/us/app/uno-erp/id1106014863"},{ic:"🤖",l:"Google Play",s:"Android 8+",u:"https://play.google.com/store/apps/details?id=br.com.unoerp.unomobile&hl=pt_BR"}].map((b,i)=>(
+              <a key={i} href={b.u} target="_blank" rel="noopener noreferrer"
+                style={{display:"flex",alignItems:"center",gap:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.1)",borderRadius:10,padding:"8px 14px",cursor:"pointer",transition:"all .2s",textDecoration:"none"}}
                 onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(255,95,0,.3)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.1)"}>
                 <span style={{fontSize:16}}>{b.ic}</span>
                 <div>
                   <div style={{fontFamily:F.b,fontSize:10,color:"rgba(255,255,255,.35)"}}>Disponível na</div>
                   <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,color:C.white}}>{b.l}</div>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -844,15 +845,16 @@ const CTA = () => (
               ))}
             </div>
             <div style={{display:"flex",gap:10,marginTop:28}}>
-              {[{ic:"🍎",l:"App Store",s:"iOS"},{ic:"🤖",l:"Google Play",s:"Android"}].map((b,i)=>(
-                <div key={i} style={{display:"flex",alignItems:"center",gap:8,background:C.white,border:`1px solid ${C.gray200}`,borderRadius:10,padding:"8px 14px",cursor:"pointer",transition:"all .2s"}}
+              {[{ic:"🍎",l:"App Store",s:"iOS",u:"https://apps.apple.com/us/app/uno-erp/id1106014863"},{ic:"🤖",l:"Google Play",s:"Android",u:"https://play.google.com/store/apps/details?id=br.com.unoerp.unomobile&hl=pt_BR"}].map((b,i)=>(
+                <a key={i} href={b.u} target="_blank" rel="noopener noreferrer"
+                  style={{display:"flex",alignItems:"center",gap:8,background:C.white,border:`1px solid ${C.gray200}`,borderRadius:10,padding:"8px 14px",cursor:"pointer",transition:"all .2s",textDecoration:"none"}}
                   onMouseEnter={e=>{e.currentTarget.style.borderColor=C.orange;}} onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray200;}}>
                   <span style={{fontSize:16}}>{b.ic}</span>
                   <div>
                     <div style={{fontFamily:F.b,fontSize:10,color:C.gray400}}>Disponível na</div>
                     <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,color:C.black}}>{b.l}</div>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
