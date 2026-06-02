@@ -786,17 +786,23 @@ const CarouselCard = ({item, act, onClick, w=CARD_W}) => {
         <p style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.38)",lineHeight:1.65,margin:"0 0 16px",display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden"}}>
           {item.description}
         </p>
-        {/* CTA */}
-        {item._type==="integration"&&item.website&&item.website!=="—"&&item.website!=="#"?(
-          <a href={item.website} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}
-            style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:600,color:act?C.orange:"rgba(255,255,255,.25)",textDecoration:"none",transition:"color .3s"}}>
-            <Globe size={11}/>Visitar<ArrowUpRight size={10}/>
+        {/* CTAs: Saiba mais (sempre, leva à página de detalhe) + Visitar/Módulo nativo */}
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap"}}>
+          <a href={(item._type==="plugin"?"/plugins/":"/integracoes/")+(item.slug||toSlug(item.name))} onClick={e=>e.stopPropagation()}
+            style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:700,color:act?C.orange:"rgba(255,255,255,.45)",textDecoration:"none",transition:"color .3s"}}>
+            Saiba mais<ArrowRight size={11}/>
           </a>
-        ):(
-          <span style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:600,color:act?C.orange:"rgba(255,255,255,.2)"}}>
-            <Plug size={11}/>Módulo nativo
-          </span>
-        )}
+          {item._type==="integration"&&item.website&&item.website!=="—"&&item.website!=="#"?(
+            <a href={item.website} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}
+              style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:600,color:act?"rgba(255,255,255,.55)":"rgba(255,255,255,.25)",textDecoration:"none",transition:"color .3s"}}>
+              <Globe size={11}/>Visitar<ArrowUpRight size={10}/>
+            </a>
+          ):(
+            <span style={{display:"inline-flex",alignItems:"center",gap:5,fontFamily:F.b,fontSize:12,fontWeight:600,color:act?"rgba(255,255,255,.45)":"rgba(255,255,255,.2)"}}>
+              <Plug size={11}/>Módulo nativo
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
