@@ -1864,13 +1864,16 @@ const CognitiveArchSection = () => (
     </div>
     <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative", zIndex: 1 }}>
       <Reveal>
-        <img
-          src="/uploads/jornada-02.webp"
-          alt="Jornada IA UNO #Descomplica — como a IA está transformando o atendimento, processos e gestão dentro do ERP"
-          width={1280} height={726}
-          loading="lazy"
-          style={{ width: "100%", height: "auto", display: "block", borderRadius: 20, boxShadow: "0 24px 80px rgba(0,0,0,.5)" }}
-        />
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/uploads/jornada-02-mob.webp" width={864} height={1613}/>
+          <img
+            src="/uploads/jornada-02.webp"
+            alt="Jornada IA UNO #Descomplica — como a IA está transformando o atendimento, processos e gestão dentro do ERP"
+            width={1280} height={726}
+            loading="lazy"
+            style={{ width: "100%", height: "auto", display: "block", borderRadius: 20, boxShadow: "0 24px 80px rgba(0,0,0,.5)" }}
+          />
+        </picture>
       </Reveal>
     </div>
   </section>
