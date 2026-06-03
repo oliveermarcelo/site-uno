@@ -96,9 +96,9 @@ const SEO = {
     keywords: "criação de sites, site institucional, landing page, desenvolvimento de sites, agência de sites",
   },
   "ia.html": {
-    description: "A família de IA do UNO ERP: IAU para análises preditivas, UNIA como cérebro conversacional e Agente de IA para automação autônoma. IE = IA + IH.",
+    description: "Adote IA na sua PME de forma progressiva e mensurável. A UNO descomplica a inteligência artificial com implantação acompanhada e resultados desde a primeira fase.",
     canonical: "/ia",
-    keywords: "inteligência artificial, IA preditiva, IAU, UNIA, agente de IA, automação inteligente, ERP com IA",
+    keywords: "jornada de IA, IA para PME, descomplicando IA, inteligência artificial PME, IAU, MCP, automações, n8n, UNO ERP",
   },
   "trabalhe-conosco.html": {
     description: "Trabalhe na UNO ERP. Conheça nossa cultura, benefícios e áreas de atuação. Envie seu currículo para tecnologia, atendimento, comercial e marketing.",
