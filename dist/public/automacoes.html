@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automações com IA e n8n | Execução automática de tarefas — UNO ERP</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <style>
+    /* Fonte fallback ajustada às métricas da Inter — elimina reflow (CLS) na troca de fonte */
+    @font-face{font-family:"Inter-fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+    body{font-family:"Inter","Inter-fallback",Arial,sans-serif}
+  </style>
+  <meta name="description" content="Execução automática de tarefas repetitivas com IA e regras de negócio. Automatize processos do UNO ERP com gatilhos, fluxos e integrações orquestradas.">
+  <meta name="keywords" content="automações ERP, RPA, fluxos automáticos, gatilhos, integração, n8n, automação inteligente, UNO ERP">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://unoerp.com.br/automacoes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Automações com IA e n8n | Execução automática de tarefas — UNO ERP">
+  <meta property="og:url" content="https://unoerp.com.br/automacoes">
+  <meta property="og:description" content="Execução automática de tarefas repetitivas com IA e regras de negócio. Automatize processos do UNO ERP com gatilhos, fluxos e integrações orquestradas.">
+  <meta property="og:image" content="https://unoerp.com.br/og-image.png">
+  <meta property="og:site_name" content="UNO ERP">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automações com IA e n8n | Execução automática de tarefas — UNO ERP">
+  <meta name="twitter:description" content="Execução automática de tarefas repetitivas com IA e regras de negócio. Automatize processos do UNO ERP com gatilhos, fluxos e integrações orquestradas.">
+  <meta name="twitter:image" content="https://unoerp.com.br/og-image.png">
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:#FDFCFA;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f8f8f6}
+::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#FF5F00}
+input::placeholder{color:#bbb}
+select{appearance:none}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes typing{0%{width:0}60%,100%{width:100%}}
+@keyframes blink{50%{opacity:0}}
+
+@media(max-width:900px){
+  .nav-links{display:none!important}
+  .nav-reforma{display:none!important}
+  .nav-mobile-btn{display:flex!important}
+  .hero-section{padding:100px 16px 56px!important}
+  .hero-grid{grid-template-columns:1fr!important;gap:32px!important}
+  .hero-grid h1{font-size:32px!important;letter-spacing:-1px!important}
+  .feat-grid{grid-template-columns:1fr 1fr!important}
+  .diff-grid{grid-template-columns:1fr!important;gap:24px!important}
+  .steps-row{grid-template-columns:1fr 1fr!important;gap:20px!important}
+  .seg-grid{grid-template-columns:1fr!important}
+  .stats-row{grid-template-columns:1fr 1fr!important}
+  .faq-cols{grid-template-columns:1fr!important}
+  .cta-grid{grid-template-columns:1fr!important;gap:32px!important}
+  .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  section:not(.hero-section){padding:56px 16px!important}
+  h2{font-size:28px!important}
+}
+@media(max-width:560px){
+  .hero-section{padding:96px 16px 48px!important}
+  .feat-grid{grid-template-columns:1fr!important}
+  .steps-row{grid-template-columns:1fr!important}
+  .stats-row{grid-template-columns:1fr!important}
+  .footer-grid{grid-template-columns:1fr!important}
+}
+</style>
+  <script src="/rdstation-tracker.js" defer></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ══ ICONS ══ */
+const mkIc = (paths) => ({size=16,color="currentColor",style:s={}}={}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0,...s}}>{paths}</svg>
+);
+const ArrowRight   = mkIc(<><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>);
+const ArrowUpRight = mkIc(<><path d="M7 7h10v10"/><path d="M7 17 17 7"/></>);
+const ChevronDown  = mkIc(<path d="m6 9 6 6 6-6"/>);
+const Check        = mkIc(<path d="M20 6 9 17l-5-5"/>);
+const X            = mkIc(<><path d="M18 6 6 18"/><path d="m6 6 12 12"/></>);
+const Brain        = mkIc(<><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></>);
+const BarChart3    = mkIc(<><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></>);
+const ClipboardList= mkIc(<><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></>);
+const Handshake    = mkIc(<><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></>);
+const Smartphone   = mkIc(<><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></>);
+const Warehouse    = mkIc(<><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><path d="M6 10h12"/></>);
+const ShoppingCart = mkIc(<><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></>);
+const Factory      = mkIc(<><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></>);
+const Truck        = mkIc(<><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 13.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></>);
+const Settings     = mkIc(<><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></>);
+const Workflow     = mkIc(<><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></>);
+const MessageSquare= mkIc(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>);
+const Sparkles     = mkIc(<><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></>);
+const Plug         = mkIc(<><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-6 6v0a6 6 0 0 1-6-6V8Z"/></>);
+const Globe        = mkIc(<><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></>);
+const Monitor      = mkIc(<><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></>);
+const Package      = mkIc(<><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></>);
+const Code         = mkIc(<><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></>);
+const Mail         = mkIc(<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>);
+const Phone        = mkIc(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>);
+const MapPin       = mkIc(<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>);
+const TrendingUp   = mkIc(<><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></>);
+const Users        = mkIc(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>);
+const Zap          = mkIc(<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>);
+const Search       = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></>);
+const Lock         = mkIc(<><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></>);
+const RefreshCw    = mkIc(<><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></>);
+const Layout       = mkIc(<><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y2="9"/></>);
+const Palette      = mkIc(<><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.555C21.965 6.012 17.461 2 12 2z"/></>);
+const Rocket       = mkIc(<><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></>);
+const Gauge        = mkIc(<><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></>);
+const FileText     = mkIc(<><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></>);
+const ShieldCheck  = mkIc(<><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></>);
+const Megaphone    = mkIc(<><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></>);
+const Layers       = mkIc(<><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></>);
+const Database     = mkIc(<><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></>);
+const Unlock       = mkIc(<><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></>);
+const Key          = mkIc(<><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-2 2"/><path d="m18 5 3 3"/></>);
+const Bot          = mkIc(<><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></>);
+const ScrollText   = mkIc(<><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></>);
+const AlertTriangle = mkIc(<><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></>);
+const FileSearch   = mkIc(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="14 2 14 8 20 8"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m17 21-3-3"/></>);
+const Eye          = mkIc(<><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></>);
+const RefreshCw    = mkIc(<><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></>);
+const CornerDownRight = mkIc(<><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></>);
+const Mic            = mkIc(<><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></>);
+const Calendar       = mkIc(<><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></>);
+const Filter         = mkIc(<><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></>);
+const Inbox          = mkIc(<><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></>);
+const Send           = mkIc(<><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></>);
+const Clock          = mkIc(<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>);
+
+/* ══ TOKENS ══ */
+const C = {
+  orange:"#FF5F00",orangeHot:"#E85500",orangeWarm:"#FF8A00",
+  orangeSoft:"#FFF3EB",orangeBorder:"rgba(255,95,0,0.15)",
+  black:"#0D0D0D",dark:"#141414",gray800:"#2a2a2a",
+  gray600:"#555",gray500:"#717171",gray400:"#999",gray300:"#bbb",
+  gray200:"#ddd",gray100:"#efefef",gray50:"#f8f8f6",
+  cream:"#FDFCFA",white:"#fff",
+};
+const F = { h:"'Inter', sans-serif", b:"'Inter', sans-serif", mono:"'JetBrains Mono', monospace" };
+
+/* ══ LOGO ══ */
+const Logo = ({height=32,dark=false}) => (
+  <img src="/uploads/logo-uni-28.webp" height={height} width={Math.round(height*3.67)} style={{display:"block",objectFit:"contain"}} alt="UNO ERP" />
+);
+
+if(typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined"){gsap.registerPlugin(ScrollTrigger);}
+
+const Reveal = ({children,delay=0,style={},direction="up"}) => {
+  const ref = useRef(null);
+  useEffect(()=>{
+    if(typeof gsap==="undefined"||!ref.current)return;
+    const dirs={up:{y:40},down:{y:-40},left:{x:-50},right:{x:50}};
+    const from={opacity:0,...dirs[direction]};
+    gsap.fromTo(ref.current,from,{opacity:1,x:0,y:0,duration:0.85,delay,ease:"power3.out",scrollTrigger:{trigger:ref.current,start:"top 88%",toggleActions:"play none none none"}});
+  },[]);
+  return <div ref={ref} style={{...style}}>{children}</div>;
+};
+
+const Badge = ({children}) => (
+  <span style={{display:"inline-block",fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",marginBottom:10}}>{children}</span>
+);
+
+/* ══ NAV ══ */
+const navLinks = {
+  "Soluções":[
+    {n:"Sistema de Gestão",d:"Plataforma completa para PME",ic:<ClipboardList size={16}/>,href:"sistema-de-gestao.html"},
+    {n:"CRM",d:"Clientes e oportunidades",ic:<Handshake size={16}/>,href:"crm.html"},
+    {n:"IA",d:"IA preditiva, UNIA e Agentes",ic:<Brain size={16}/>,href:"ia.html"},
+    {n:"BI",d:"Dashboards hiperpersonalizados com IA",ic:<BarChart3 size={16}/>,href:"bi.html"},
+    {n:"App UNO ERP",d:"Força de vendas mobile",ic:<Smartphone size={16}/>,href:"app-uno-erp.html"},
+    {n:"M-Commerce",d:"App B2B para revendas",ic:<ShoppingCart size={16}/>,href:"m-commerce.html"},
+    {n:"WMS para PME",d:"Gestão de armazém",ic:<Warehouse size={16}/>,href:"wms-para-pme.html"},
+    {n:"Site B2B",d:"Portal com preços exclusivos",ic:<Globe size={16}/>,href:"site-b2b.html"},
+    {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
+  ],
+  "IA":[
+    {n:"Jornada de IA",d:"Descomplicando IA para PME",ic:<Sparkles size={16}/>,href:"ia.html"},
+    {n:"IAU - KPI",d:"Gestão de KPIs com alertas preditivos",ic:<Brain size={16}/>,href:"iau.html"},
+    {n:"IAU - Studio",d:"Plataforma BD + MCP = Converse com seu ERP!",ic:<MessageSquare size={16}/>,href:"#"},
+    {n:"Atendimento Multicanal",d:"Centralização Whatsapp, Instagram e ML",ic:<img src="/uploads/imagens/logo-unia.svg" alt="" width={22} height={22} style={{display:"block",objectFit:"contain"}}/>,href:"unia.html"},
+    {n:"Desenvolvimento NoCode",d:"Você Cria, Uno Mantem. Headless",ic:<Code size={16}/>,href:"desenvolvimento.html"},
+    {n:"MCP Nativo",d:"Segurança de Consulta e Ações por Agentes de IA",ic:<Workflow size={16}/>,href:"agente-ia.html"},
+    {n:"Automações",d:"Execução de tarefas automáticas",ic:<Settings size={16}/>,href:"agente-ia.html"},
+  ],
+  "Segmentos":[
+    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
+    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"distribuicao-revenda.html"},
+    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"servicos.html"},
+  ],
+  "Personalização":[
+    {n:"Desenvolvimento",d:"Customizações sob medida",ic:<Code size={16}/>,href:"desenvolvimento.html"},
+    {n:"Integrações & Plugins",d:"20+ integrações nativas",ic:<Plug size={16}/>,href:"integracoes-e-plugins.html"},
+    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
+    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
+  ],
+  "Conteúdo":[
+    {n:"Blog",d:"Artigos e novidades sobre gestão",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>,href:"/blog"},
+    {n:"Universidade Uno",d:"Cursos e capacitação UNO",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,href:"https://universidadeunosolucoes.herospark.co/p/home",target:"_blank"},
+    {n:"YouTube",d:"Vídeos do canal UNO ERP",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>,href:"https://www.youtube.com/@UnoerpBr",target:"_blank"},
+  ],
+  "Contato":[
+    {n:"Fale Conosco",d:"Contato Comercial Especializado",ic:<Phone size={16}/>,href:"#contato"},
+    {n:"Suporte Técnico",d:"Chamados, SLA e Atendimentos a Clientes",ic:<Phone size={16}/>,href:"suporte-tecnico.html"},
+    {n:"Parcerias",d:"Vendas, Soluções, Implantação ou Desenvolvimento desde que seja incrível e Fair Play",ic:<Handshake size={16}/>,href:"parcerias.html"},
+    {n:"Trabalhe Conosco",d:"UNA-SE e faça parte do nosso DreamTeam.",ic:<Users size={16}/>,href:"trabalhe-conosco.html"},
+  ],
+};
+
+/* ═══ BUSCA (top bar) ═══ */
+const SITE_PAGES = [
+  {t:"Sistema de Gestão",u:"/sistema-de-gestao",d:"Plataforma ERP completa"},
+  {t:"CRM",u:"/crm",d:"Gestão de clientes e vendas"},
+  {t:"IAU",u:"/iau",d:"IA preditiva integrada ao ERP"},
+  {t:"UNIA",u:"/unia",d:"A inteligência artificial do UNO ERP"},
+  {t:"Agente de IA",u:"/agente-ia",d:"Automação inteligente da operação"},
+  {t:"BI",u:"/bi",d:"Dashboards hiperpersonalizados com IA"},
+  {t:"App UNO ERP",u:"/app-uno-erp",d:"Força de vendas mobile"},
+  {t:"M-Commerce",u:"/m-commerce",d:"App B2B para revendas"},
+  {t:"WMS para PME",u:"/wms-para-pme",d:"Gestão de armazém"},
+  {t:"Site B2B",u:"/site-b2b",d:"Portal de pedidos online"},
+  {t:"Criação de Sites",u:"/sites",d:"Sites institucionais e landing pages"},
+  {t:"Integrações B2C",u:"/integracoes-b2c",d:"Marketplaces e e-commerce"},
+  {t:"Integrações e Plugins",u:"/integracoes-e-plugins",d:"Conectores e extensões"},
+  {t:"Indústria",u:"/industria",d:"ERP para produção e manufatura"},
+  {t:"Distribuição e Revenda",u:"/distribuicao-revenda",d:"ERP para atacado"},
+  {t:"Serviços",u:"/servicos",d:"ERP para empresas de serviços"},
+  {t:"Desenvolvimento",u:"/desenvolvimento",d:"Customizações sob medida"},
+  {t:"Dashboards",u:"/dashboards",d:"Painéis personalizados"},
+  {t:"Planos",u:"/planos",d:"Encontre o plano ideal"},
+  {t:"Suporte Técnico",u:"/suporte-tecnico",d:"Chamados e atendimento"},
+  {t:"Parcerias",u:"/parcerias",d:"Seja um parceiro UNO"},
+  {t:"Reforma Tributária",u:"/reforma-tributaria",d:"CBS, IBS e a transição fiscal"},
+  {t:"Trabalhe Conosco",u:"/trabalhe-conosco",d:"Vagas, cultura e candidatura"},
+  {t:"Blog",u:"/blog",d:"Artigos e novidades"},
+];
+const SearchIc = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></>);
+const SearchModal = ({aberto,onClose}) => {
+  const [q,setQ] = useState("");
+  const [posts,setPosts] = useState([]);
+  const inputRef = useRef(null);
+  useEffect(()=>{ if(aberto&&inputRef.current) setTimeout(()=>inputRef.current.focus(),50); if(!aberto) setQ(""); },[aberto]);
+  useEffect(()=>{
+    if(!aberto) return;
+    if(posts.length===0){ fetch("/api/blog").then(r=>r.json()).then(d=>setPosts(Array.isArray(d)?d:[])).catch(()=>{}); }
+    const fn=(e)=>{ if(e.key==="Escape") onClose(); };
+    document.addEventListener("keydown",fn);
+    document.body.style.overflow="hidden";
+    return ()=>{ document.removeEventListener("keydown",fn); document.body.style.overflow=""; };
+  },[aberto]);
+  if(!aberto) return null;
+  const termo = q.trim().toLowerCase();
+  const norm = (s)=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const resPaginas = termo ? SITE_PAGES.filter(p=>norm(p.t+" "+p.d).includes(norm(termo))).slice(0,8) : [];
+  const resPosts = termo ? posts.filter(p=>norm(p.title+" "+(p.excerpt||"")).includes(norm(termo))).slice(0,8) : [];
+  const temResultado = resPaginas.length>0||resPosts.length>0;
+  return (
+    <div onClick={onClose} role="dialog" aria-modal="true" aria-label="Busca"
+      style={{position:"fixed",inset:0,zIndex:1100,background:"rgba(10,10,16,.82)",backdropFilter:"blur(10px)",display:"flex",flexDirection:"column",alignItems:"center",paddingTop:"10vh",animation:"fadeIn .2s ease both"}}>
+      <div onClick={e=>e.stopPropagation()}
+        style={{width:"min(640px, 92vw)",background:"#0d0d12",border:"1px solid rgba(255,255,255,.08)",borderRadius:16,boxShadow:"0 40px 100px rgba(0,0,0,.5)",overflow:"hidden",animation:"ddIn .25s ease both"}}>
+        <div style={{display:"flex",alignItems:"center",gap:12,padding:"16px 20px",borderBottom:"1px solid rgba(255,255,255,.06)"}}>
+          <SearchIc size={18} color="rgba(255,255,255,.5)" aria-hidden="true"/>
+          <input ref={inputRef} value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar páginas e artigos…"
+            style={{flex:1,background:"none",border:"none",outline:"none",color:"#fff",fontFamily:F.b,fontSize:16}}/>
+          <button onClick={onClose} aria-label="Fechar busca"
+            style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:6,cursor:"pointer",color:"rgba(255,255,255,.55)",padding:"3px 8px",fontSize:11,fontFamily:F.b}}>ESC</button>
+        </div>
+        <div style={{maxHeight:"60vh",overflowY:"auto",padding:termo?10:0}}>
+          {!termo ? (
+            <div style={{padding:"28px 22px",fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.45)",textAlign:"center"}}>Comece a digitar para buscar…</div>
+          ) : !temResultado ? (
+            <div style={{padding:"20px 14px",fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)"}}>Nenhum resultado para "{q}".</div>
+          ) : (
+            <>
+              {resPaginas.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"8px 12px 6px"}}>Páginas</div>}
+              {resPaginas.map((p,i)=>(
+                <a key={"pg"+i} href={p.u} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{p.t}</div>
+                  <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{p.d}</div>
+                </a>
+              ))}
+              {resPosts.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Blog</div>}
+              {resPosts.map((p,i)=>(
+                <a key={"bp"+i} href={"/blog/"+p.slug} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{p.title}</div>
+                </a>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Nav = () => {
+  const [sc,setSc] = useState(false);
+  const [open,setOpen] = useState(null);
+  const [searchOpen,setSearchOpen] = useState(false);
+  useEffect(()=>{const fn=()=>setSc(window.scrollY>30);window.addEventListener("scroll",fn);return()=>window.removeEventListener("scroll",fn);},[]);
+  const isBig = open==="Soluções";
+  return (
+    <>
+    <SearchModal aberto={searchOpen} onClose={()=>setSearchOpen(false)}/>
+    <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.95)":"transparent",backdropFilter:sc?"blur(16px)":"none",borderBottom:sc?"1px solid rgba(255,255,255,0.06)":"1px solid transparent",transition:"all .3s"}}>
+      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <a href="index.html" style={{display:"flex",alignItems:"center",textDecoration:"none"}}><Logo height={56}/></a>
+        <a href="/reforma-tributaria" className="nav-reforma" style={{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.orange,textDecoration:"none",padding:"8px 13px",borderRadius:8,whiteSpace:"nowrap",transition:".2s",marginLeft:8,display:"inline-flex",alignItems:"center",gap:6}} onMouseEnter={e=>e.currentTarget.style.color=C.orangeWarm||C.orangeHot} onMouseLeave={e=>e.currentTarget.style.color=C.orange}><span aria-hidden="true" style={{display:"inline-flex",width:16,height:16,borderRadius:"50%",background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.4)",color:C.orange,alignItems:"center",justifyContent:"center",fontSize:9,fontWeight:900,lineHeight:1,flexShrink:0}}>%</span>Reforma Tributária</a>
+        <button className="nav-mobile-btn" onClick={()=>setOpen(open==="mobile"?null:"mobile")} style={{display:"none",background:"none",border:"none",color:C.white,cursor:"pointer",padding:8}}>
+          {open==="mobile"?<span style={{fontSize:24}}>✕</span>:<span style={{fontSize:24}}>☰</span>}
+        </button>
+        <div className="nav-links" style={{display:"flex",alignItems:"center",gap:2}}>
+          {Object.keys(navLinks).map(k=>(
+            <div key={k} style={{position:"relative"}} onMouseEnter={()=>setOpen(k)} onMouseLeave={()=>setOpen(null)}>
+              <button style={{background:"none",border:"none",cursor:"pointer",padding:"8px 13px",fontFamily:F.b,fontSize:13.5,fontWeight:500,color:open===k?C.orange:"rgba(255,255,255,.6)",borderRadius:8,display:"flex",alignItems:"center",gap:3,transition:".2s"}}>
+                {k} <ChevronDown size={13} style={{transition:".2s",transform:open===k?"rotate(180deg)":"none"}}/>
+              </button>
+              {open===k&&<div style={{position:"absolute",top:"100%",left:0,width:"100%",height:12,background:"transparent"}}/>}
+              {open===k&&(
+                <div style={{position:"absolute",top:"calc(100% + 8px)",left:k==="Soluções"?"-140px":"0",background:"rgba(18,18,18,0.96)",backdropFilter:"blur(24px) saturate(1.5)",borderRadius:18,padding:isBig?"20px":"10px",boxShadow:"0 32px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06)",minWidth:isBig?580:300,animation:"ddIn .25s cubic-bezier(.22,1,.36,1)"}}>
+                  <div style={{position:"absolute",top:-6,left:k==="Soluções"?170:30,width:12,height:12,background:"rgba(18,18,18,0.96)",transform:"rotate(45deg)",borderRadius:2,borderTop:"1px solid rgba(255,255,255,.06)",borderLeft:"1px solid rgba(255,255,255,.06)"}}/>
+                  {isBig?(
+                    <div>
+                      <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 14px",borderBottom:"1px solid rgba(255,255,255,.06)",marginBottom:14}}>Todas as Soluções</div>
+                      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:4}}>
+                        {navLinks[k].map((item,i)=>(
+                          <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"12px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
+                            onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";}}
+                            onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
+                            <div style={{width:34,height:34,borderRadius:9,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
+                            <div style={{minWidth:0}}>
+                              <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.white,marginBottom:2}}>{item.n}</div>
+                              <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.3)",lineHeight:1.35}}>{item.d}</div>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                      <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                        <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
+                        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                      </div>
+                    </div>
+                  ):(
+                    <div>
+                      <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 12px"}}>{k}</div>
+                      {navLinks[k].map((item,i)=>(
+                        <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
+                          onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";}}
+                          onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
+                          <div style={{width:36,height:36,borderRadius:10,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
+                          <div>
+                            <div style={{fontFamily:F.b,fontSize:13.5,fontWeight:600,color:C.white}}>{item.n}</div>
+                            <div style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)"}}>{item.d}</div>
+                          </div>
+                          <ArrowRight size={14} color="rgba(255,255,255,.15)" style={{marginLeft:"auto"}}/>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+          <div style={{width:1,height:24,background:"rgba(255,255,255,.15)",margin:"0 10px"}}/>
+          <button onClick={()=>setSearchOpen(true)} aria-label="Abrir busca"
+            style={{background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.65)",padding:"8px 10px",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",transition:"color .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.65)"}>
+            <SearchIc size={17} aria-hidden="true"/>
+          </button>
+        </div>
+      </div>
+      <style>{`@keyframes ddIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}`}</style>
+      {open==="mobile"&&(
+        <div style={{position:"absolute",top:"100%",left:0,right:0,background:"rgba(18,18,18,0.98)",backdropFilter:"blur(24px)",padding:"20px 24px 28px",borderTop:"1px solid rgba(255,255,255,.06)",maxHeight:"80vh",overflowY:"auto"}}>
+          {Object.keys(navLinks).map(section=>(
+            <div key={section} style={{marginBottom:20}}>
+              <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,marginBottom:10}}>{section}</div>
+              {navLinks[section].map((item,i)=>(
+                <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} onClick={()=>setOpen(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}}>
+                  <span style={{color:C.orange,display:"flex"}}>{item.ic}</span>
+                  <span style={{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}}>{item.n}</span>
+                </a>
+              ))}
+            </div>
+          ))}
+          <a href="/reforma-tributaria" onClick={()=>setOpen(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}}>
+            <span style={{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}}>Reforma Tributária</span>
+          </a>
+        </div>
+      )}
+    </nav>
+    </>
+  );
+};
+
+/* ══ MOCKUP — fluxo de automação n8n ══ */
+const SiteMockup = () => (
+  <div style={{background:"linear-gradient(160deg,#15110d 0%,#0f0d0b 100%)",border:"1px solid rgba(255,95,0,.18)",borderRadius:20,overflow:"hidden",boxShadow:"0 40px 100px rgba(0,0,0,.5)",fontFamily:F.b,padding:"28px 26px"}}>
+    {/* Header */}
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:22}}>
+      <div style={{display:"flex",alignItems:"center",gap:10}}>
+        <div style={{width:38,height:38,borderRadius:10,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}><Zap size={18}/></div>
+        <div>
+          <div style={{fontFamily:F.h,fontSize:14,fontWeight:800,color:C.white}}>Fluxo de Automação · n8n</div>
+          <div style={{fontSize:11,color:"rgba(255,255,255,.45)"}}>Gatilho → IA → ERP, sem mão humana</div>
+        </div>
+      </div>
+      <span style={{fontFamily:F.mono,fontSize:9.5,fontWeight:700,color:C.orange,letterSpacing:1,textTransform:"uppercase",background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.25)",borderRadius:50,padding:"3px 10px"}}>Piloto Auto</span>
+    </div>
+    {/* Etapas do fluxo */}
+    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+      {[
+        {label:"1. Gatilho",detail:"E-mail · NF-e · agenda · webhook",ic:<Zap size={13}/>,c:"#FF5F00",border:"rgba(255,95,0,.4)",bg:"rgba(255,95,0,.08)"},
+        {label:"2. Leitura e parsing",detail:"XML, PDF, e-mail, áudio de reunião",ic:<FileSearch size={13}/>,c:"#FF8A00",border:"rgba(255,138,0,.35)",bg:"rgba(255,138,0,.07)"},
+        {label:"3. IA classifica e decide",detail:"Categoria, prioridade, próxima ação",ic:<Bot size={13}/>,c:"#FFB36B",border:"rgba(255,179,107,.3)",bg:"rgba(255,179,107,.06)"},
+        {label:"4. Executa no ERP",detail:"Cadastra · roteia · gera · notifica",ic:<Workflow size={13}/>,c:"#22D3EE",border:"rgba(34,211,238,.3)",bg:"rgba(34,211,238,.06)"},
+        {label:"5. Notifica e registra",detail:"Alerta no canal certo + log do fluxo",ic:<Send size={13}/>,c:"#A78BFA",border:"rgba(167,139,250,.3)",bg:"rgba(167,139,250,.06)"},
+      ].map((step,i)=>(
+        <div key={i} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"11px 14px",background:step.bg,border:`1px solid ${step.border}`,borderRadius:10,animation:`rowIn .5s ${i*0.08}s both`}}>
+          <div style={{display:"flex",alignItems:"center",gap:9}}>
+            <div style={{width:22,height:22,borderRadius:6,background:"rgba(0,0,0,.25)",border:`1px solid ${step.border}`,color:step.c,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{step.ic}</div>
+            <span style={{fontFamily:F.b,fontSize:12,fontWeight:700,color:"rgba(255,255,255,.85)"}}>{step.label}</span>
+          </div>
+          <span style={{fontFamily:F.mono,fontSize:9.5,color:step.c,background:"rgba(0,0,0,.25)",border:`1px solid ${step.border}`,borderRadius:5,padding:"2px 7px"}}>{step.detail}</span>
+        </div>
+      ))}
+    </div>
+    {/* Rodapé */}
+    <div style={{marginTop:18,paddingTop:16,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",gap:10}}>
+      <div style={{width:6,height:6,borderRadius:"50%",background:"#28c840",boxShadow:"0 0 8px #28c840",animation:"pulse2 1.6s infinite"}}/>
+      <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.6)"}}>Horas de cadastro e conferência manual viram minutos de execução automática.</span>
+    </div>
+  </div>
+);
+
+/* ══ HERO ══ */
+const Hero = () => (
+  <section className="hero-section" style={{padding:"148px 40px 100px",background:"linear-gradient(160deg,#080502 0%,#0f0900 50%,#080502 100%)",position:"relative",overflow:"hidden"}}>
+    <div style={{position:"absolute",top:"-10%",right:"3%",width:560,height:560,borderRadius:"50%",background:"radial-gradient(circle,rgba(255,95,0,.12) 0%,transparent 60%)",filter:"blur(60px)",pointerEvents:"none"}}/>
+    <div style={{position:"absolute",bottom:"5%",left:"5%",width:400,height:400,borderRadius:"50%",background:"radial-gradient(circle,rgba(255,140,0,.07) 0%,transparent 65%)",filter:"blur(50px)",pointerEvents:"none"}}/>
+    <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,95,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,95,0,.025) 1px,transparent 1px)",backgroundSize:"52px 52px",pointerEvents:"none"}}/>
+
+    <div className="hero-grid" style={{maxWidth:1240,margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 1fr",gap:60,alignItems:"center",position:"relative",zIndex:1}}>
+      <div>
+        <div style={{display:"inline-flex",alignItems:"center",gap:8,border:"1.5px solid rgba(255,95,0,.35)",borderRadius:50,padding:"5px 6px 5px 14px",marginBottom:24,animation:"heroFadeUp .7s ease both"}}>
+          <div style={{width:6,height:6,borderRadius:"50%",background:C.orange,boxShadow:"0 0 10px rgba(255,95,0,.5)",animation:"pulse2 2s infinite"}}/>
+          <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:.8,textTransform:"uppercase"}}>Automações</span>
+          <span style={{background:C.orange,color:C.white,borderRadius:50,padding:"3px 10px",fontFamily:F.b,fontSize:11,fontWeight:700}}>n8n + IA</span>
+        </div>
+        <h1 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(34px,4.2vw,58px)",lineHeight:1.08,color:C.white,margin:"0 0 20px",letterSpacing:-2,animation:"heroFadeUp .8s .15s ease both"}}>
+          Execução automática de <span style={{background:"linear-gradient(90deg,#FF5F00,#FF8A00)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>tarefas repetitivas</span>
+        </h1>
+        <p style={{fontFamily:F.b,fontSize:14,color:C.orange,fontWeight:700,letterSpacing:.3,margin:"0 0 18px",animation:"heroFadeUp .8s .2s ease both"}}>
+          Processos que rodam sozinhos enquanto sua empresa cresce
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.55)",lineHeight:1.7,maxWidth:540,margin:"0 0 32px",animation:"heroFadeUp .8s .25s ease both"}}>
+          Elimine o trabalho repetitivo e libere sua equipe para o que gera valor. Com automações via <strong style={{color:"rgba(255,255,255,.85)"}}>n8n</strong>, processos rodam sozinhos — da leitura de XMLs de notas fiscais ao cadastro de clientes, produtos e classificação fiscal, passando por triagem de e-mails, geração de relatórios gerenciais, transcrição de atas de reunião e disparos de alertas. Mais agilidade, menos erros e uma operação no piloto automático.
+        </p>
+        <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .8s .35s ease both"}}>
+          <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",boxShadow:"0 8px 28px rgba(255,95,0,.4)",transition:"all .25s"}}
+            onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 14px 36px rgba(255,95,0,.5)"}}
+            onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.4)"}}>
+            <Zap size={16}/>Automatizar meus processos
+          </a>
+          <a href="#funcionalidades" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:600,color:"rgba(255,255,255,.7)",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.12)",padding:"13px 24px",borderRadius:10,textDecoration:"none",transition:"all .2s"}}
+            onMouseEnter={e=>e.currentTarget.style.background="rgba(255,255,255,.1)"} onMouseLeave={e=>e.currentTarget.style.background="rgba(255,255,255,.06)"}>
+            Como funciona <ArrowRight size={15}/>
+          </a>
+        </div>
+        <div style={{display:"flex",gap:20,marginTop:36,flexWrap:"wrap",animation:"heroFadeUp .8s .45s ease both"}}>
+          {[
+            {v:"n8n",l:"orquestração visual"},
+            {v:"IA",l:"classifica e decide"},
+            {v:"Auto",l:"operação em piloto"},
+          ].map((s,i)=>(
+            <div key={i} style={{display:"flex",alignItems:"center",gap:8}}>
+              <div style={{fontFamily:F.mono,fontSize:15,fontWeight:700,color:C.orange}}>{s.v}</div>
+              <div style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)",lineHeight:1.3}}>{s.l}</div>
+              {i<2&&<div style={{width:1,height:24,background:"rgba(255,255,255,.1)",marginLeft:8}}/>}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{animation:"heroFadeUp .9s .2s ease both"}}>
+        <SiteMockup/>
+      </div>
+    </div>
+  </section>
+);
+
+/* ══ FEATURES ══ */
+const Features = () => {
+  const feats = [
+    {ic:<FileText size={22}/>,title:"Leitura de XMLs de NF-e",desc:"Cadastro automático de clientes, produtos e classificação fiscal a partir do XML da nota. Sem digitação, sem erros de transcrição."},
+    {ic:<Inbox size={22}/>,title:"Triagem de e-mails",desc:"Roteamento inteligente por categoria e prioridade — financeiro, comercial, suporte. O e-mail certo cai na fila certa, sem espera."},
+    {ic:<BarChart3 size={22}/>,title:"Geração de relatórios gerenciais",desc:"Relatórios consolidados gerados e enviados automaticamente para os responsáveis, na frequência que você definir."},
+    {ic:<Mic size={22}/>,title:"Transcrição de reuniões",desc:"Áudio de reunião vira ata estruturada com responsáveis, prazos e próximos passos. Disparos de alertas para os envolvidos."},
+    {ic:<Plug size={22}/>,title:"Integração com ERP e canais",desc:"n8n conecta o UNO ERP a qualquer sistema externo (CRM, marketplaces, e-mail, WhatsApp). Fluxos disparam ações no ERP em tempo real."},
+    {ic:<Clock size={22}/>,title:"Alertas e rotinas agendadas",desc:"Conciliação noturna, lembretes de vencimento, follow-up automático. Rotinas que ninguém precisa lembrar de rodar — o sistema cuida."},
+  ];
+  return (
+    <section id="funcionalidades" style={{padding:"80px 40px",background:C.cream}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <Badge>Exemplos do que automatizamos</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
+            Tarefas que vão pro piloto automático
+          </h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:560,margin:"0 auto",lineHeight:1.7}}>
+            Fluxos orquestrados em n8n + IA executam o que hoje toma horas da sua equipe — com menos erros operacionais e operação no piloto automático.
+          </p>
+        </Reveal>
+        <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
+          {feats.map((f,i)=>(
+            <Reveal key={i} delay={i*0.07} style={{height:"100%"}}>
+              <div style={{background:C.white,border:"1px solid rgba(0,0,0,.07)",borderRadius:18,padding:"28px 26px",height:"100%",transition:"all .25s",cursor:"default"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.25)";e.currentTarget.style.boxShadow="0 12px 40px rgba(255,95,0,.08)";e.currentTarget.style.transform="translateY(-3px)"}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(0,0,0,.07)";e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none"}}>
+                <div style={{width:48,height:48,borderRadius:14,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18}}>{f.ic}</div>
+                <div style={{fontFamily:F.h,fontSize:15,fontWeight:700,color:C.black,marginBottom:9,lineHeight:1.35}}>{f.title}</div>
+                <div style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65}}>{f.desc}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ TIPOS DE SITE ══ */
+const Tipos = () => {
+  const tipos = [
+    {
+      ic:<FileText size={28}/>,
+      title:"NF-e: cadastro fiscal completo no automático",
+      desc:"Toda nota de entrada vira cadastro estruturado no ERP. XML lido, validado e parseado — clientes, produtos, NCM, CFOP e classificação fiscal já chegam preenchidos.",
+      items:["Leitura do XML da NF-e","Cadastro de cliente e produto","Classificação fiscal automática","Validação contra regras do ERP"],
+    },
+    {
+      ic:<Filter size={28}/>,
+      title:"E-mails: triagem inteligente e roteamento",
+      desc:"Cada e-mail é lido pela IA, classificado por assunto e prioridade, e direcionado pra fila certa — financeiro, comercial, suporte. Sem caixa cheia, sem cliente esperando.",
+      items:["Classificação por IA","Roteamento por categoria","Prioridade automática","Resposta sugerida ao time"],
+    },
+    {
+      ic:<BarChart3 size={28}/>,
+      title:"Relatórios: geração e envio agendados",
+      desc:"Relatórios gerenciais consolidados são gerados a partir do banco do ERP, formatados e enviados para os responsáveis no horário e formato que você definir.",
+      items:["Consolidação automática","Periodicidade configurável","Envio por e-mail ou WhatsApp","Alertas de variação anômala"],
+    },
+    {
+      ic:<Mic size={28}/>,
+      title:"Atas: transcrição estruturada de reuniões",
+      desc:"Áudio da reunião vira ata com decisões, responsáveis, prazos e próximos passos. Disparos automáticos de alertas para quem ficou com tarefa.",
+      items:["Transcrição da gravação","Resumo estruturado por IA","Identificação de responsáveis","Alertas de follow-up"],
+    },
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:C.white}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <Badge>Em detalhe</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
+            Quatro frentes que economizam horas por semana
+          </h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:560,margin:"0 auto",lineHeight:1.7}}>
+            São as automações com retorno mais imediato. Outras frentes (conciliação, NPS, follow-up de inadimplência, etc.) entram conforme a maturidade.
+          </p>
+        </Reveal>
+        <div className="seg-grid" style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:24}}>
+          {tipos.map((s,i)=>(
+            <Reveal key={i} delay={i*0.1} style={{height:"100%"}}>
+              <div style={{background:C.cream,border:"1px solid rgba(0,0,0,.07)",borderRadius:20,padding:"32px 28px",height:"100%",transition:"all .25s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.25)";e.currentTarget.style.boxShadow="0 12px 40px rgba(255,95,0,.08)";e.currentTarget.style.transform="translateY(-3px)"}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(0,0,0,.07)";e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none"}}>
+                <div style={{width:56,height:56,borderRadius:16,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:20}}>{s.ic}</div>
+                <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:10}}>{s.title}</div>
+                <div style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65,marginBottom:20}}>{s.desc}</div>
+                <div style={{display:"flex",flexDirection:"column",gap:8}}>
+                  {s.items.map((it,j)=>(
+                    <div key={j} style={{display:"flex",alignItems:"center",gap:8}}>
+                      <Check size={13} color={C.orange}/>
+                      <span style={{fontFamily:F.b,fontSize:13,color:C.gray600}}>{it}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ COMO FUNCIONA ══ */
+const HowItWorks = () => {
+  const steps = [
+    {n:"01",ic:<FileSearch size={24}/>,title:"Mapeamos o processo",desc:"Sentamos com seu time, identificamos o processo mais doloroso, repetitivo e mensurável. Definimos o ROI esperado antes de começar."},
+    {n:"02",ic:<Workflow size={24}/>,title:"Modelamos o fluxo no n8n",desc:"Construímos o fluxo visual com gatilhos, IA, integrações e ações no ERP. Você acompanha e valida cada etapa antes de subir."},
+    {n:"03",ic:<Zap size={24}/>,title:"Colocamos no ar",desc:"Ativamos o fluxo em produção com logs detalhados e monitoramento. As primeiras execuções rodam em modo observado para ajustes finos."},
+    {n:"04",ic:<RefreshCw size={24}/>,title:"Monitoramos e refinamos",desc:"Acompanhamento contínuo: taxa de sucesso, exceções, tempo economizado. Refinamentos quando o processo muda ou novos casos aparecem."},
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:C.cream}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <Badge>Como Funciona</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
+            Do processo doloroso ao piloto automático
+          </h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:540,margin:"0 auto",lineHeight:1.7}}>
+            Quatro passos pra transformar uma rotina manual em fluxo orquestrado — com ROI medido e ajuste contínuo.
+          </p>
+        </Reveal>
+        <div className="steps-row" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:24,position:"relative"}}>
+          <div style={{position:"absolute",top:36,left:"12.5%",right:"12.5%",height:1,background:"linear-gradient(90deg,transparent,rgba(255,95,0,.3) 20%,rgba(255,95,0,.3) 80%,transparent)",zIndex:0,pointerEvents:"none"}}/>
+          {steps.map((s,i)=>(
+            <Reveal key={i} delay={i*0.1} style={{position:"relative",zIndex:1}}>
+              <div style={{textAlign:"center",padding:"32px 20px",background:C.white,borderRadius:18,border:"1px solid rgba(0,0,0,.06)",height:"100%"}}>
+                <div style={{width:56,height:56,borderRadius:"50%",background:C.orange,color:C.white,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 16px",boxShadow:"0 8px 24px rgba(255,95,0,.3)",position:"relative"}}>
+                  {s.ic}
+                  <div style={{position:"absolute",top:-4,right:-4,width:20,height:20,borderRadius:"50%",background:C.black,display:"flex",alignItems:"center",justifyContent:"center"}}>
+                    <span style={{fontFamily:F.mono,fontSize:8,fontWeight:700,color:"rgba(255,255,255,.6)"}}>{s.n}</span>
+                  </div>
+                </div>
+                <div style={{fontFamily:F.h,fontSize:15,fontWeight:700,color:C.black,marginBottom:10}}>{s.title}</div>
+                <div style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.65}}>{s.desc}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ DIFERENCIAIS ══ */
+const Differentials = () => {
+  const sem = [
+    "Equipe gasta horas digitando NF-e e cadastrando produtos",
+    "E-mails ficam parados na caixa errada até alguém ver",
+    "Relatórios feitos à mão, com risco de erro e atraso",
+    "Reuniões sem ata; decisões e prazos se perdem",
+    "Conferência manual gera retrabalho e divergências",
+    "Quando o volume cresce, a operação trava ou trava o time",
+  ];
+  const com = [
+    "XML lê sozinho, cadastra produtos, clientes e classificação",
+    "E-mails classificados e roteados em segundos",
+    "Relatórios gerados e enviados na frequência definida",
+    "Áudio vira ata estruturada com responsáveis e prazos",
+    "Conferência automática com alertas de divergência",
+    "Volume cresce; equipe foca no que gera valor real",
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:"#0a0704"}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <Badge>Operação manual × Operação automatizada</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.white,letterSpacing:-1.5,marginBottom:14}}>
+            O que muda no dia a dia da operação
+          </h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.45)",maxWidth:560,margin:"0 auto",lineHeight:1.7}}>
+            A diferença entre uma equipe sobrecarregada de tarefas repetitivas e uma equipe livre para o que dá resultado.
+          </p>
+        </Reveal>
+        <div className="diff-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}>
+          <Reveal direction="left">
+            <div style={{background:"rgba(255,255,255,.03)",border:"1px solid rgba(255,255,255,.07)",borderRadius:20,padding:"32px"}}>
+              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}>
+                <div style={{width:36,height:36,borderRadius:10,background:"rgba(255,80,80,.1)",border:"1px solid rgba(255,80,80,.2)",display:"flex",alignItems:"center",justifyContent:"center"}}><X size={16} color="#f87171"/></div>
+                <div style={{fontFamily:F.h,fontSize:16,fontWeight:700,color:"rgba(255,255,255,.6)"}}>Operação manual</div>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {sem.map((t,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                    <div style={{width:18,height:18,borderRadius:"50%",background:"rgba(255,80,80,.1)",border:"1px solid rgba(255,80,80,.2)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}><X size={9} color="#f87171"/></div>
+                    <span style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.4)",lineHeight:1.5}}>{t}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+          <Reveal direction="right">
+            <div style={{background:"rgba(255,95,0,.04)",border:"1px solid rgba(255,95,0,.18)",borderRadius:20,padding:"32px",boxShadow:"0 0 60px rgba(255,95,0,.05)"}}>
+              <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}>
+                <div style={{width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center"}}><Check size={16} color={C.orange}/></div>
+                <div style={{fontFamily:F.h,fontSize:16,fontWeight:700,color:C.white}}>Automação UNO · n8n + IA</div>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {com.map((t,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                    <div style={{width:18,height:18,borderRadius:"50%",background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}><Check size={9} color={C.orange}/></div>
+                    <span style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.75)",lineHeight:1.5}}>{t}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ STATS ══ */
+const Stats = () => (
+  <section style={{padding:"72px 40px",background:C.orange}}>
+    <div style={{maxWidth:1240,margin:"0 auto"}}>
+      <div className="stats-row" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:24}}>
+        {[
+          {v:"n8n",l:"orquestração visual dos fluxos"},
+          {v:"IA",l:"classificação e parsing inteligente"},
+          {v:"24/7",l:"operação no piloto automático"},
+          {v:"Menos erros",l:"do que conferência manual"},
+        ].map((s,i)=>(
+          <Reveal key={i} delay={i*0.08} style={{textAlign:"center"}}>
+            <div style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(32px,3.5vw,48px)",color:C.white,letterSpacing:-1,lineHeight:1}}>{s.v}</div>
+            <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.75)",marginTop:8,lineHeight:1.4}}>{s.l}</div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ══ FAQ ══ */
+const FAQ = () => {
+  const [op,setOp] = useState(null);
+  const faqs = [
+    {q:"O que é n8n e por que vocês usam?",a:"n8n é uma plataforma open source de orquestração de fluxos (low-code). Ela permite encadear gatilhos, integrações, IA e ações no ERP de forma visual e auditável. Usamos n8n porque é poderosa, extensível e não aprisiona o cliente — diferente de plataformas fechadas como Zapier."},
+    {q:"Quais processos automatizar primeiro?",a:"Os mais repetitivos, mensuráveis e dolorosos. Os candidatos clássicos são: cadastro de NF-e (entrada), triagem de e-mails, geração de relatórios recorrentes e transcrição de reuniões. A primeira automação é escolhida pelo ROI mais imediato."},
+    {q:"Quanto tempo leva pra colocar uma automação no ar?",a:"Depende da complexidade do processo. Fluxos diretos (XML de NF-e, triagem por palavra-chave) costumam ir ao ar em poucos dias. Fluxos com IA generativa (transcrição de atas, classificação semântica) exigem ajuste fino e podem levar 2 a 4 semanas."},
+    {q:"E quando o fluxo der erro?",a:"O n8n registra cada execução. Erros viram notificação imediata para o time, com payload e stack pra diagnóstico rápido. Fluxos críticos podem ter fallback automático para um humano ou tentativa de retry com regra própria."},
+    {q:"Quem mantém os fluxos depois de prontos?",a:"A UNO mantém, ajusta e evolui os fluxos sob contrato de suporte. Se o seu processo muda (nova regra fiscal, novo canal, novo template de e-mail), atualizamos o fluxo. Você também pode ter acesso ao n8n e operar seus próprios fluxos — fica a seu critério."},
+    {q:"Quanto isso economiza?",a:"Varia por cliente, mas os ganhos típicos são significativos: horas diárias de digitação eliminadas, e-mails respondidos em segundos em vez de horas, relatórios prontos sem ninguém montar. O ROI da primeira automação costuma cobrir o investimento em poucos meses."},
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:C.white}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <Badge>FAQ</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
+            Perguntas frequentes
+          </h2>
+        </Reveal>
+        <div className="faq-cols" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,maxWidth:960,margin:"0 auto"}}>
+          {faqs.map((f,i)=>(
+            <Reveal key={i} delay={i*0.06}>
+              <div style={{border:`1px solid ${op===i?"rgba(255,95,0,.3)":C.gray200}`,borderRadius:14,overflow:"hidden",transition:"border-color .2s",background:op===i?"#fffaf7":C.white}}>
+                <button onClick={()=>setOp(op===i?null:i)} style={{width:"100%",padding:"18px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,background:"none",border:"none",cursor:"pointer",textAlign:"left"}}>
+                  <span style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:C.black,lineHeight:1.4}}>{f.q}</span>
+                  <div style={{width:24,height:24,borderRadius:"50%",background:op===i?C.orange:"rgba(0,0,0,.05)",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,transition:"all .2s"}}>
+                    <ChevronDown size={13} color={op===i?C.white:C.gray400} style={{transform:op===i?"rotate(180deg)":"none",transition:"transform .2s"}}/>
+                  </div>
+                </button>
+                {op===i&&(
+                  <div style={{padding:"0 20px 18px"}}>
+                    <div style={{height:1,background:"rgba(255,95,0,.12)",marginBottom:14}}/>
+                    <p style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.7,margin:0}}>{f.a}</p>
+                  </div>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ CTA ══ */
+const CTA = () => {
+  const [form,setForm] = useState({nome:"",email:"",telefone:"",empresa:"",tipo:""});
+  const [sent,setSent] = useState(false);
+  const handle = async e => {
+    e.preventDefault();
+    try {
+      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Automacoes"})});
+    } catch {}
+    setSent(true);
+  };
+  const inp = {width:"100%",padding:"12px 14px",borderRadius:9,border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",fontFamily:F.b,fontSize:14,color:"#fff",outline:"none",boxSizing:"border-box"};
+  return (
+    <section id="contato" style={{padding:"80px 40px",background:"linear-gradient(135deg,#0a0704 0%,#100b04 100%)",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:800,height:400,background:"radial-gradient(ellipse,rgba(255,95,0,.08) 0%,transparent 65%)",pointerEvents:"none"}}/>
+      <div style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:1}}>
+        <div className="cta-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:60,alignItems:"center"}}>
+          <Reveal direction="left">
+            <Badge>Fale com um especialista</Badge>
+            <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3vw,42px)",color:C.white,letterSpacing:-1.5,lineHeight:1.1,margin:"12px 0 20px"}}>
+              Automatizar meus<br/>processos
+            </h2>
+            <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.45)",lineHeight:1.7,marginBottom:32}}>
+              Conte qual processo é o mais doloroso no seu dia a dia e nossa equipe mostra como o n8n + IA + UNO ERP eliminam horas de trabalho repetitivo.
+            </p>
+            <div style={{display:"flex",flexDirection:"column",gap:14}}>
+              {[
+                {ic:<FileText size={18}/>,t:"NF-e: cadastro fiscal no automático"},
+                {ic:<Filter size={18}/>,t:"E-mails: triagem inteligente"},
+                {ic:<BarChart3 size={18}/>,t:"Relatórios: geração e envio agendados"},
+                {ic:<Mic size={18}/>,t:"Atas: transcrição de reuniões"},
+              ].map((it,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"center",gap:12}}>
+                  <div style={{width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.2)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{it.ic}</div>
+                  <span style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.65)"}}>{it.t}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal direction="right">
+            <div style={{background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.08)",borderRadius:20,padding:"36px 32px",backdropFilter:"blur(12px)"}}>
+              {sent?(
+                <div style={{textAlign:"center",padding:"32px 0"}}>
+                  <div style={{width:64,height:64,borderRadius:"50%",background:"rgba(255,95,0,.1)",border:"2px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 20px"}}><Check size={28} color={C.orange}/></div>
+                  <div style={{fontFamily:F.h,fontSize:20,fontWeight:800,color:C.white,marginBottom:8}}>Solicitação enviada!</div>
+                  <div style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.4)",lineHeight:1.6}}>Nossa equipe entrará em contato em até 1 dia útil para mapear o processo que você quer automatizar.</div>
+                </div>
+              ):(
+                <>
+                  <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.white,marginBottom:4}}>Automatizar meus processos</div>
+                  <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",marginBottom:24}}>Preencha e nossa equipe entra em contato em até 1 dia útil.</div>
+                  <form onSubmit={handle} style={{display:"flex",flexDirection:"column",gap:12}}>
+                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                      <input style={inp} placeholder="Nome completo" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})} required/>
+                      <input style={inp} placeholder="E-mail corporativo" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
+                    </div>
+                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                      <input style={inp} placeholder="Telefone / WhatsApp" value={form.telefone} onChange={e=>setForm({...form,telefone:e.target.value})}/>
+                      <input style={inp} placeholder="Empresa" value={form.empresa} onChange={e=>setForm({...form,empresa:e.target.value})} required/>
+                    </div>
+                    <div style={{position:"relative"}}>
+                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.tipo} onChange={e=>setForm({...form,tipo:e.target.value})}>
+                        <option value="" disabled>Qual processo é mais doloroso hoje?</option>
+                        <option>Cadastro de NF-e (XML)</option>
+                        <option>Triagem de e-mails</option>
+                        <option>Relatórios gerenciais</option>
+                        <option>Atas de reunião</option>
+                        <option>Outro / quero conversar</option>
+                      </select>
+                      <ChevronDown size={14} color="rgba(255,255,255,.4)" style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",pointerEvents:"none"}}/>
+                    </div>
+                    <button type="submit" style={{marginTop:4,padding:"14px",background:C.orange,border:"none",borderRadius:10,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,transition:"all .2s"}}
+                      onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
+                      <Zap size={16}/>Automatizar meus processos
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ FOOTER ══ */
+const Footer = () => (
+  <footer style={{background:C.black,padding:"56px 40px 28px"}}>
+    <div style={{maxWidth:1240,margin:"0 auto"}}>
+      <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
+        <div>
+          <div style={{marginBottom:14}}><Logo height={56}/></div>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 20 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
+          <div style={{display:"flex",gap:16,marginTop:16}}>
+            {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
+              <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor="rgba(255,95,0,.3)";}}
+                onMouseLeave={e=>{e.currentTarget.style.color="rgba(255,255,255,.35)";e.currentTarget.style.borderColor="rgba(255,255,255,.06)";}}>
+                {ic}
+              </div>
+            ))}
+          </div>
+        </div>
+        {[
+          {t:"Soluções",ls:["Sistema de Gestão","CRM","IA","BI","App Mobile","WMS","M-Commerce"]},
+          {t:"Segmentos",ls:["Indústria","Distribuição","Serviços","Cosméticos","Alimentos","Química","Metalúrgica"]},
+          {t:"Empresa",ls:["Sobre","Blog","Planos","Integrações","Desenvolvimento","Suporte","Contato"]},
+        ].map((col,i)=>(
+          <div key={i}>
+            <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>{col.t}</div>
+            {col.ls.map((l,j)=>(
+              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI":"/bi","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
+                onMouseEnter={e=>e.target.style.color=C.orange} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,.4)"}>{l}</a>
+            ))}
+          </div>
+        ))}
+        <div>
+          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Newsletter</div>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.6,marginBottom:12}}>Receba dicas de gestão e novidades do UNO ERP.</p>
+          <input type="email" placeholder="Seu e-mail" style={{width:"100%",padding:"10px 14px",borderRadius:8,border:"1px solid rgba(255,255,255,.1)",background:"rgba(255,255,255,.04)",fontFamily:F.b,fontSize:13,color:C.white,outline:"none",marginBottom:8,boxSizing:"border-box"}}/>
+          <button style={{width:"100%",padding:"10px 0",borderRadius:8,border:"none",background:C.orange,color:C.white,fontFamily:F.b,fontSize:13,fontWeight:700,cursor:"pointer"}}>Inscrever-se</button>
+        </div>
+      </div>
+      <div style={{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
+        <span style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.18)"}}>© 2025 UNO ERP · Todos os direitos reservados.</span>
+        <div style={{display:"flex",gap:20}}>
+          {["Política de Privacidade","Termos e Condições"].map((t,i)=>(
+            <a key={i} href={{"Política de Privacidade":"/politica-de-privacidade","Termos e Condições":"/termos-de-uso","Termos de Uso":"/termos-de-uso"}[t]||"#"} style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",textDecoration:"none",transition:"color .15s"}} onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.5)"}>{t}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+);
+
+/* ══ APP ══ */
+function AutomacoesPage() {
+  return (
+    <>
+      <Nav/>
+      <Hero/>
+      <Features/>
+      <Tipos/>
+      <HowItWorks/>
+      <Differentials/>
+      <Stats/>
+      <FAQ/>
+      <CTA/>
+      <Footer/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(AutomacoesPage));
+</script>
+<script src="/lgpd.js" defer></script>
+<script src="/whatsapp-widget.js?v=20260602"></script>
+<script src="/chatvolt-widget.js?v=20260602" defer></script>
+</body>
+</html>
