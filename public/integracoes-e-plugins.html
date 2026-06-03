@@ -80,6 +80,9 @@ const ShoppingCart  = mkIc(<><circle cx="8" cy="21" r="1"/><circle cx="19" cy="2
 const Factory       = mkIc(<><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></>);
 const Truck         = mkIc(<><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 13.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></>);
 const Settings      = mkIc(<><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></>);
+const Workflow     = mkIc(<><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></>);
+const MessageSquare= mkIc(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>);
+const Sparkles     = mkIc(<><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></>);
 const Plug          = mkIc(<><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-6 6v0a6 6 0 0 1-6-6V8Z"/></>);
 const Globe         = mkIc(<><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></>);
 const Monitor       = mkIc(<><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></>);
@@ -303,9 +306,13 @@ const navLinks = {
     {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
   ],
   "IA":[
-    {n:"IAU",d:"IA preditiva integrada ao ERP",ic:<Brain size={16}/>,href:"iau.html"},
-    {n:"UNIA",d:"A inteligência artificial do UNO ERP",ic:<img src="/uploads/imagens/logo-unia.svg" alt="" width={22} height={22} style={{display:"block",objectFit:"contain"}}/>,href:"unia.html"},
-    {n:"Agente de IA",d:"Automação inteligente da operação",ic:<Settings size={16}/>,href:"agente-ia.html"},
+    {n:"Jornada de IA",d:"Descomplicando IA para PME",ic:<Sparkles size={16}/>,href:"ia.html"},
+    {n:"IAU - KPI",d:"Gestão de KPIs com alertas preditivos",ic:<Brain size={16}/>,href:"iau.html"},
+    {n:"IAU - Studio",d:"Plataforma BD + MCP = Converse com seu ERP!",ic:<MessageSquare size={16}/>,href:"#"},
+    {n:"Atendimento Multicanal",d:"Centralização Whatsapp, Instagram e ML",ic:<img src="/uploads/imagens/logo-unia.svg" alt="" width={22} height={22} style={{display:"block",objectFit:"contain"}}/>,href:"unia.html"},
+    {n:"Desenvolvimento NoCode",d:"Você Cria, Uno Mantem. Headless",ic:<Code size={16}/>,href:"desenvolvimento.html"},
+    {n:"MCP Nativo",d:"Segurança de Consulta e Ações por Agentes de IA",ic:<Workflow size={16}/>,href:"agente-ia.html"},
+    {n:"Automações",d:"Execução de tarefas automáticas",ic:<Settings size={16}/>,href:"agente-ia.html"},
   ],
   "Segmentos":[
     {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
