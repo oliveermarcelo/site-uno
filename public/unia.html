@@ -4,8 +4,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNIA — Inteligência Artificial do UNO ERP</title>
-<meta name="description" content="UNIA é a inteligência artificial do UNO ERP: conversa em linguagem natural, faz análise preditiva e automatiza a operação, integrada de ponta a ponta aos seus dados.">
+<title>Atendimento Omnichannel integrado ao ERP | WhatsApp, Instagram e mais — UNO</title>
+<meta name="description" content="Centralize WhatsApp, Instagram, Telegram, Mercado Livre, Shopify e site em um só lugar, integrado ao ERP. Atendimento 24/7 humanizado com o Chatvolt + UNO.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -86,6 +86,13 @@ const ChevronDown  = mkIc(<path d="m6 9 6 6 6-6"/>);
 const ChevronRight = mkIc(<path d="m9 18 6-6-6-6"/>);
 const Check        = mkIc(<path d="M20 6 9 17l-5-5"/>);
 const Brain        = mkIc(<><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></>);
+const MessageCircle= mkIc(<><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></>);
+const Instagram    = mkIc(<><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>);
+const Send         = mkIc(<><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></>);
+const Globe2       = mkIc(<><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></>);
+const Users2       = mkIc(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>);
+const Clock        = mkIc(<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>);
+const ShoppingBag  = mkIc(<><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></>);
 const BarChart3    = mkIc(<><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></>);
 const ClipboardList= mkIc(<><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></>);
 const Handshake    = mkIc(<><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></>);
@@ -429,7 +436,7 @@ const PageHero = () => {
             <ChevronRight size={12} color="rgba(255,255,255,.25)"/>
             <span style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.4)"}}>IA</span>
             <ChevronRight size={12} color="rgba(255,255,255,.25)"/>
-            <span style={{fontFamily:F.b,fontSize:12.5,color:C.orange,fontWeight:600}}>UNIA</span>
+            <span style={{fontFamily:F.b,fontSize:12.5,color:C.orange,fontWeight:600}}>Atendimento Multicanal</span>
           </div>
           {/* Badge com anel de pulso */}
           <div style={{display:"inline-flex",alignItems:"center",gap:9,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.3)",color:C.orange,fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",padding:"6px 16px",borderRadius:100,marginBottom:28,animation:"heroFadeUp .7s ease both .1s",backdropFilter:"blur(8px)"}}>
@@ -437,33 +444,33 @@ const PageHero = () => {
               <span style={{position:"absolute",inset:0,borderRadius:"50%",background:C.orange}}/>
               <span style={{position:"absolute",inset:0,borderRadius:"50%",border:"1.5px solid "+C.orange,animation:"uniaPulseRing 2s ease-out infinite"}}/>
             </span>
-            Inteligência Artificial UNO
+            Atendimento Omnichannel
           </div>
           <h1 style={{fontFamily:F.h,fontSize:"clamp(40px,6.5vw,86px)",fontWeight:900,color:C.white,letterSpacing:-3.5,lineHeight:.98,margin:"0 0 26px"}}>
-            <span style={{display:"block",animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .15s"}}>Conheça a</span>
-            <span style={{display:"block",animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .3s",background:"linear-gradient(120deg,#FF5F00 0%,#FF8A00 50%,#FFB36B 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text",paddingBottom:8}}>UNIA.</span>
+            <span style={{display:"block",animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .15s"}}>Atendimento</span>
+            <span style={{display:"block",animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .3s",background:"linear-gradient(120deg,#FF5F00 0%,#FF8A00 50%,#FFB36B 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text",paddingBottom:8}}>centralizado.</span>
             <span style={{display:"block",fontSize:"clamp(20px,2.6vw,36px)",fontWeight:700,letterSpacing:-1,color:"rgba(255,255,255,.9)",marginTop:6,animation:"uniaTitleIn .9s cubic-bezier(.2,.7,.2,1) both .45s"}}>
-              A inteligência que pensa<br/>junto com o seu ERP.
+              WhatsApp, Instagram, Telegram, Mercado Livre, Shopify e site — em um só lugar.
             </span>
           </h1>
-          <p style={{fontFamily:F.b,fontSize:"clamp(15px,1.4vw,18px)",color:"rgba(255,255,255,.65)",lineHeight:1.75,maxWidth:560,margin:"0 0 38px",animation:"heroFadeUp .8s ease both .6s"}}>
-            Mais que uma IA que responde — a UNIA conecta os dados da sua operação, entende o contexto do seu negócio e <strong style={{color:"#fff",fontWeight:600}}>age</strong>. Automação, previsão e linguagem natural, integradas de ponta a ponta no UNO ERP.
+          <p style={{fontFamily:F.b,fontSize:"clamp(15px,1.4vw,18px)",color:"rgba(255,255,255,.65)",lineHeight:1.75,maxWidth:580,margin:"0 0 38px",animation:"heroFadeUp .8s ease both .6s"}}>
+            Transforme seu atendimento com o <strong style={{color:"#fff",fontWeight:600}}>Chatvolt integrado ao UNO ERP</strong>. Atendimento 24/7 com respostas precisas e humanizadas sobre pedidos, estoque, faturamento e suporte. Quando o caso é complexo, o direcionamento para um atendente humano acontece automaticamente — sem perder o contexto da conversa.
           </p>
           <div style={{display:"flex",gap:14,flexWrap:"wrap",animation:"heroFadeUp .8s ease both .75s"}}>
             <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15.5,fontWeight:700,color:C.white,background:C.orange,padding:"16px 36px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,transition:"all .25s",boxShadow:"0 10px 40px rgba(255,95,0,.5)"}}
               onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow="0 16px 50px rgba(255,95,0,.6)";}}
               onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 10px 40px rgba(255,95,0,.5)";}}>
-              Ver a UNIA em ação <ArrowRight size={17}/>
+              Centralizar meu atendimento <ArrowRight size={17}/>
             </a>
             <a href="#capacidades" style={{fontFamily:F.b,fontSize:15.5,fontWeight:600,color:C.white,background:"rgba(255,255,255,.07)",padding:"16px 30px",borderRadius:12,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:9,border:"1.5px solid rgba(255,255,255,.16)",transition:"all .25s",backdropFilter:"blur(8px)"}}
               onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.4)";e.currentTarget.style.background="rgba(255,255,255,.12)";}}
               onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.16)";e.currentTarget.style.background="rgba(255,255,255,.07)";}}>
-              <Brain size={16}/> O que ela faz
+              <MessageCircle size={16}/> Ver os canais
             </a>
           </div>
           {/* Métricas */}
           <div style={{display:"flex",gap:40,marginTop:48,flexWrap:"wrap",animation:"heroFadeUp .8s ease both .9s"}}>
-            {[{v:"24/7",l:"Operação ininterrupta"},{v:"100%",l:"Integrada aos seus dados"},{v:"+50",l:"Tarefas automatizáveis"}].map((s,i)=>(
+            {[{v:"24/7",l:"Atendimento sem parar"},{v:"+6",l:"Canais integrados"},{v:"100%",l:"Conectado ao ERP"}].map((s,i)=>(
               <div key={i}>
                 <div style={{fontFamily:F.h,fontSize:30,fontWeight:900,color:C.orange,letterSpacing:-1,lineHeight:1}}>{s.v}</div>
                 <div style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.45)",marginTop:6}}>{s.l}</div>
@@ -573,23 +580,29 @@ const DemoUnia = () => {
 /* ══ CAPACIDADES ══ */
 const Capacidades = () => {
   const itens = [
-    {ic:<Brain size={24}/>,t:"Linguagem natural",d:"Pergunte em português e receba respostas com dados reais do ERP, na hora."},
-    {ic:<BarChart3 size={24}/>,t:"Análise preditiva",d:"Prevê demanda, ruptura de estoque e fluxo de caixa antes que virem problema."},
-    {ic:<Settings size={24}/>,t:"Automação inteligente",d:"Classifica, concilia e aprova — tarefas repetitivas rodam sozinhas pelo contexto."},
-    {ic:<Plug size={24}/>,t:"Conectada aos dados",d:"Vê vendas, financeiro, estoque e CRM como um todo. Uma base única e viva."},
-    {ic:<Code size={24}/>,t:"Integrável via API",d:"Estenda a inteligência da UNIA a outras ferramentas e fluxos da empresa."},
-    {ic:<Check size={24}/>,t:"Segura e auditável",d:"Cada ação fica registrada. Você define o que a IA faz sozinha e o que aprova."},
+    {ic:<MessageCircle size={24}/>,t:"WhatsApp oficial e não-oficial",d:"Conecte WhatsApp Business API ou WhatsApp comum. Atendimento centralizado no mesmo painel."},
+    {ic:<Instagram size={24}/>,t:"Instagram Direct",d:"Mensagens privadas do Instagram caem direto no inbox do atendimento, integradas ao ERP."},
+    {ic:<Send size={24}/>,t:"Telegram",d:"Bots e atendimento humano pelo Telegram, com o mesmo contexto dos demais canais."},
+    {ic:<ShoppingBag size={24}/>,t:"Mercado Livre",d:"Perguntas e mensagens pós-venda do Mercado Livre tratadas junto com os outros canais."},
+    {ic:<ShoppingCart size={24}/>,t:"Shopify",d:"Atendimento ao consumidor da loja Shopify integrado ao ERP — pedido, estoque e cliente num só lugar."},
+    {ic:<Globe2 size={24}/>,t:"Site / Web Chat",d:"Widget de chat no seu site institucional ou e-commerce, conversando com os mesmos atendentes."},
+    {ic:<Clock size={24}/>,t:"Atendimento 24/7",d:"Respostas imediatas em qualquer horário, sem sobrecarregar a equipe nos horários de pico."},
+    {ic:<Users2 size={24}/>,t:"Handoff humano com contexto",d:"Quando o caso é complexo, vai pro atendente humano com toda a conversa preservada — nada se perde."},
+    {ic:<Workflow size={24}/>,t:"Vira ocorrência no ERP",d:"Cada interação vira oportunidade, ocorrência ou pedido dentro do UNO ERP — conversas viram dados acionáveis."},
   ];
   return (
     <section id="capacidades" style={{background:"#0a0a12",padding:"110px 40px",position:"relative",overflow:"hidden"}}>
       <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 20% 0%,rgba(255,95,0,.08),transparent 60%)",pointerEvents:"none"}}/>
       <div style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:2}}>
         <Reveal>
-          <div style={{textAlign:"center",maxWidth:680,margin:"0 auto 60px"}}>
-            <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Capacidades</div>
+          <div style={{textAlign:"center",maxWidth:760,margin:"0 auto 60px"}}>
+            <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.8,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Canais e capacidades</div>
             <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.4vw,46px)",fontWeight:900,color:C.white,letterSpacing:-1.6,lineHeight:1.1,margin:0}}>
-              Uma inteligência, <span style={{color:C.orange}}>muitos talentos.</span>
+              Todos os canais. <span style={{color:C.orange}}>Um só atendimento.</span>
             </h2>
+            <p style={{fontFamily:F.b,fontSize:15.5,color:"rgba(255,255,255,.5)",lineHeight:1.7,marginTop:18}}>
+              Atendimento 24/7 com respostas precisas e humanizadas sobre pedidos, estoque, faturamento e suporte. Casos complexos vão para o humano com contexto preservado.
+            </p>
           </div>
         </Reveal>
         <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:18}}>
@@ -614,9 +627,9 @@ const Capacidades = () => {
 const ComoFunciona = () => {
   const wrapRef = useRef(null);
   const passos = [
-    {n:"01",ic:<Plug size={28}/>,t:"Conecta",d:"A UNIA se liga à base de dados do UNO ERP e a todas as integrações ativas — vendas, marketplaces, financeiro, estoque. Sem importar planilha, sem configuração complexa."},
-    {n:"02",ic:<Brain size={28}/>,t:"Entende",d:"Ela aprende o contexto do seu negócio: produtos, clientes, sazonalidade, processos. A IA passa a falar a língua da sua empresa — não respostas genéricas."},
-    {n:"03",ic:<Settings size={28}/>,t:"Age",d:"Responde perguntas, dispara automações, gera relatórios e alerta sobre o que precisa de atenção. Da pergunta à execução, em tempo real."},
+    {n:"01",ic:<Plug size={28}/>,t:"Conecta os canais",d:"WhatsApp, Instagram, Telegram, Mercado Livre, Shopify e seu site — tudo integrado em um inbox único, conectado ao UNO ERP via API."},
+    {n:"02",ic:<Brain size={28}/>,t:"Atende com IA",d:"O Chatvolt responde com IA treinada nos dados do seu ERP: pedidos, estoque, faturamento e suporte. 24/7, em linguagem natural e com tom humanizado."},
+    {n:"03",ic:<Users2 size={28}/>,t:"Escala para humano",d:"Casos complexos ou pedidos especiais vão automaticamente para um atendente humano com todo o contexto da conversa — sem reinício, sem fricção."},
   ];
   useEffect(() => {
     if (typeof gsap === "undefined" || !wrapRef.current) return;

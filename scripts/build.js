@@ -110,6 +110,11 @@ const SEO = {
     canonical: "/iau-studio",
     keywords: "IAU Studio, MCP nativo, linguagem natural, ERP conversacional, NoCode, Lovable, banco de dados exclusivo, Supabase, UNO ERP",
   },
+  "unia.html": {
+    description: "Centralize WhatsApp, Instagram, Telegram, Mercado Livre, Shopify e site em um só lugar, integrado ao ERP. Atendimento 24/7 humanizado com o Chatvolt + UNO.",
+    canonical: "/unia",
+    keywords: "atendimento omnichannel, atendimento multicanal, WhatsApp ERP, Instagram, Telegram, Mercado Livre, Shopify, Chatvolt, UNO ERP",
+  },
 };
 
 // ── CDN replacements: dev → production ──────────────────────────────────────
