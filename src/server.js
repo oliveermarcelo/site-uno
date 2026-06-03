@@ -380,7 +380,7 @@ const htmlPages = [
   "sistema-de-gestao","suporte-tecnico","parcerias","reforma-tributaria",
   "unia","agente-ia","sites","ia",
   "politica-de-privacidade","termos-de-uso","trabalhe-conosco",
-  "iau-studio",
+  "iau-studio","desenvolvimento-nocode","mcp-nativo","automacoes",
 ];
 htmlPages.forEach(page => {
   const file = () => {

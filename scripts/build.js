@@ -115,6 +115,21 @@ const SEO = {
     canonical: "/unia",
     keywords: "atendimento omnichannel, atendimento multicanal, WhatsApp ERP, Instagram, Telegram, Mercado Livre, Shopify, Chatvolt, UNO ERP",
   },
+  "desenvolvimento-nocode.html": {
+    description: "Você cria, a UNO mantém. Arquitetura headless e open source para você inovar sem código — Lovable, Bubble, Webflow ou n8n conectados ao UNO ERP via API + MCP nativo.",
+    canonical: "/desenvolvimento-nocode",
+    keywords: "desenvolvimento NoCode, headless ERP, open source, Lovable, Bubble, Webflow, n8n, API REST, MCP nativo, sem aprisionamento, UNO ERP",
+  },
+  "mcp-nativo.html": {
+    description: "Segurança de consulta e ações por agentes de IA. MCP nativo no UNO ERP: agentes acessam dados e executam tarefas com permissionamento, auditoria e contexto do negócio.",
+    canonical: "/mcp-nativo",
+    keywords: "MCP, Model Context Protocol, MCP nativo, agentes de IA, segurança IA, permissionamento, auditoria, contexto, UNO ERP",
+  },
+  "automacoes.html": {
+    description: "Execução automática de tarefas repetitivas com IA e regras de negócio. Automatize processos do UNO ERP com gatilhos, fluxos e integrações orquestradas.",
+    canonical: "/automacoes",
+    keywords: "automações ERP, RPA, fluxos automáticos, gatilhos, integração, n8n, automação inteligente, UNO ERP",
+  },
 };
 
 // ── CDN replacements: dev → production ──────────────────────────────────────
