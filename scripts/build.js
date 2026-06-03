@@ -105,6 +105,11 @@ const SEO = {
     canonical: "/trabalhe-conosco",
     keywords: "trabalhe conosco UNO ERP, vagas UNO ERP, carreira UNO ERP, recrutamento, banco de talentos",
   },
+  "iau-studio.html": {
+    description: "Converse com seu ERP em linguagem natural. Consulte dados, crie telas e dashboards com IAU - Studio, banco de dados exclusivo e MCP nativo.",
+    canonical: "/iau-studio",
+    keywords: "IAU Studio, MCP nativo, linguagem natural, ERP conversacional, NoCode, Lovable, banco de dados exclusivo, Supabase, UNO ERP",
+  },
 };
 
 // ── CDN replacements: dev → production ──────────────────────────────────────
