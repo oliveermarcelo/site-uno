@@ -56,9 +56,9 @@ const SEO = {
     keywords: "customização ERP, desenvolvimento sob medida, API ERP, integração personalizada",
   },
   "iau.html": {
-    description: "IAU — Inteligência Artificial UNO: IA preditiva para PMEs que automatiza atendimento, prevê demanda e qualifica leads automaticamente.",
+    description: "Monitore +50 KPIs com alertas preditivos e IA nativa integrada ao seu ERP. Antecipe problemas e tome decisões baseadas em dados reais com o IAU.",
     canonical: "/iau",
-    keywords: "IA para PME, inteligência artificial ERP, atendimento automático, IA preditiva",
+    keywords: "IAU KPI, gestão de KPIs, alertas preditivos, Health Score, ruptura de estoque, IA preditiva, ERP com IA",
   },
   "integracoes-b2c.html": {
     description: "Integre seu ERP aos principais marketplaces: Mercado Livre, Shopee, Amazon e e-commerce. Pedidos sincronizados automaticamente.",
