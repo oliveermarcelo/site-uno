@@ -29,18 +29,37 @@ const WHITE = '#FFFFFF';
       <rect width="${W}" height="${H}" fill="url(#glow)"/>
     </svg>`;
 
-  // 2. UNIA centralizada — altura 600px (dentro do canvas 630)
+  // 2. Logo UNO (marca d'agua atras) - simbolo do favicon em branco
+  // Renderizamos o anel duplo do favicon em SVG branco, grande e centralizado.
+  const logoSize = 520;
+  const logoSvg = `
+    <svg width="${logoSize}" height="${logoSize}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.16">
+        <path d="M63.02,16.48l2.7,8.2c31-16.3,67.7-13.7,90.8,9.5,29.5,29.5,26,80.7-7.8,114.4-33.8,33.8-84.9,37.2-114.4,7.8-23.8-23.8-26.1-61.9-8.2-93.4l-8.1-2.7c-26.1,42.3-24.2,94.5,8,126.8,38.6,38.6,105.9,33.8,150.4-10.6,44.5-44.4,49.2-111.8,10.6-150.4C155.62-5.52,104.82-8.02,63.02,16.48Z" fill="#FFFFFF" transform="translate(10,10) scale(0.9)"/>
+        <path d="M40.82,145.58c25,25,68.8,21.9,97.8-7.1,29-29,32.2-72.8,7.2-97.8-19.6-19.6-50.6-21.8-77.1-8l2.8,8.5c15.9-6.3,33.5-4,45,7.5,16.2,16.2,14.2,44.5-4.5,63.2s-47,20.7-63.2,4.5c-12.2-12.2-14.1-31.1-6.4-47.7l-8.3-2.7c-15.3,27-13.5,59.5,6.7,79.7h0v-.1h0Z" fill="#FFFFFF" transform="translate(10,10) scale(0.9)"/>
+      </g>
+    </svg>`;
+  const logoBuf = await sharp(Buffer.from(logoSvg))
+    .resize(logoSize, logoSize)
+    .png()
+    .toBuffer();
+
+  // 3. UNIA centralizada — altura 600px (dentro do canvas 630)
   const uniaBuf = await sharp(uniaPath)
     .resize({ height: 600, withoutEnlargement: false })
     .toBuffer();
   const uniaMeta = await sharp(uniaBuf).metadata();
 
-  // 3. Compor — só UNIA centralizada horizontalmente, alinhada no rodape
-  const left = Math.round((W - uniaMeta.width) / 2);
-  const top  = H - uniaMeta.height;
+  // 4. Compor — BG → LOGO (atras) → UNIA (frente, centralizada)
+  const uniaLeft = Math.round((W - uniaMeta.width) / 2);
+  const uniaTop  = H - uniaMeta.height;
+  const logoLeft = Math.round((W - logoSize) / 2);
+  const logoTop  = Math.round((H - logoSize) / 2) - 20;
+
   await sharp(Buffer.from(bgSvg))
     .composite([
-      { input: uniaBuf, top, left },
+      { input: logoBuf, top: logoTop, left: logoLeft },
+      { input: uniaBuf, top: uniaTop, left: uniaLeft },
     ])
     .jpeg({ quality: 88, mozjpeg: true })
     .toFile(outPath);
