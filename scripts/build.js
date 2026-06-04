@@ -10,9 +10,9 @@ const distDir = path.join(__dirname, "..", "dist", "public");
 // SEO metadata per page
 const SEO = {
   "index.html": {
-    description: "UNO ERP é o sistema ERP com IA para PMEs brasileiras. Automatize vendas, estoque, financeiro e atendimento em uma única plataforma integrada.",
+    description: "Plataforma sob medida. Site, WMS, CRM, B2C, B2B, BI e ERP JUNTOS, conforto e experiência com múltiplas interfaces.",
     canonical: "/",
-    keywords: "ERP, sistema de gestão, ERP com IA, ERP para PME, software ERP Brasil",
+    keywords: "ERP, sistema de gestão, ERP com IA, ERP para PME, WMS, CRM, B2C, B2B, BI, software ERP Brasil",
     jsonld: [
       {
         "@context": "https://schema.org",
