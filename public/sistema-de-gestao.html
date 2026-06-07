@@ -446,7 +446,7 @@ const PageHero = () => (
         {/* Stats */}
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,animation:"heroFadeUp .9s ease both .4s"}} className="stats-row">
           {[
-            {num:"+20",label:"Anos de mercado",ic:<Shield size={20}/>},
+            {num:"+28",label:"Anos de mercado",ic:<Shield size={20}/>},
             {num:"500+",label:"Empresas ativas",ic:<Users size={20}/>},
             {num:"100%",label:"Web & Mobile",ic:<Smartphone size={20}/>},
             {num:"+50",label:"Integrações nativas",ic:<Plug size={20}/>},
@@ -502,8 +502,8 @@ const Overview = () => {
     },
     {
       color:"#0d9488", ic:<Plug size={24}/>,
-      badge:"+20 Anos de Mercado",
-      t:"+20 anos de experiência.",
+      badge:"+28 Anos de Mercado",
+      t:"+28 anos de experiência.",
       d:"Integrações nativas com as principais plataformas do mercado, sem custo adicional de integração.",
       items:["E-Commerce e Marketplaces","Bancos, boletos e PIX","Fiscal, SPED e contábil","Logística, PDV e Marketing Digital"],
     },
@@ -709,7 +709,7 @@ const Vantagens = () => (
         {[
           {num:"01",ic:<Headphones size={24}/>,t:"Atendimento Preferencial",d:"Oferecemos um suporte excepcional. Com o UNO ERP, você é nossa prioridade. Nossa equipe está pronta para atender suas necessidades de forma rápida e eficiente, garantindo que você aproveite ao máximo o sistema.",color:"#0d9488"},
           {num:"02",ic:<Smartphone size={24}/>,t:"Apps Móveis Nativos",d:"Mantenha o controle de sua empresa onde quer que você esteja. Com nossos aplicativos móveis nativos, você pode acessar informações críticas e realizar tarefas importantes a partir de dispositivos móveis, proporcionando flexibilidade e agilidade aos processos de negócios.",color:C.orange},
-          {num:"03",ic:<Handshake size={24}/>,t:"CRM Poderoso",d:"Mais de 25 anos no mercado levando Soluções Integradas em Sistema ERP — Software de Gestão Empresarial 100% Online, Consultoria Empresarial, Aplicativos Móveis e CRM nativos.",color:"#7c3aed"},
+          {num:"03",ic:<Handshake size={24}/>,t:"CRM Poderoso",d:"Mais de 28 anos no mercado levando Soluções Integradas em Sistema ERP — Software de Gestão Empresarial 100% Online, Consultoria Empresarial, Aplicativos Móveis e CRM nativos.",color:"#7c3aed"},
         ].map((v,i)=>(
           <Reveal key={i} delay={i*.1} style={{height:"100%"}}>
             <div style={{background:C.white,border:`1px solid ${C.gray100}`,borderRadius:20,padding:"36px 32px",height:"100%",transition:"all .25s",position:"relative",overflow:"hidden"}}
@@ -736,7 +736,7 @@ const Integrations = () => (
           <div>
             <Badge>Integrações</Badge>
             <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:800,color:C.black,margin:"4px 0 14px",letterSpacing:-1.2,lineHeight:1.1}}>+50 integrações<br/>nativas.</h2>
-            <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,lineHeight:1.7,margin:"0 0 28px",maxWidth:420}}>Com mais de 20 anos de experiência, oferecemos funcionalidades específicas e integrações com empresas terceiras. Elimine planilhas e monitore sua empresa com as características únicas que ela tem.</p>
+            <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,lineHeight:1.7,margin:"0 0 28px",maxWidth:420}}>Com mais de 28 anos de experiência, oferecemos funcionalidades específicas e integrações com empresas terceiras. Elimine planilhas e monitore sua empresa com as características únicas que ela tem.</p>
             <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
               {["E-Commerce","Marketplaces","Logística","Contábil","Fiscal","Marketing Digital","PDV","Bancos","WhatsApp","WMS"].map((t,i)=>(
                 <span key={i} style={{display:"flex",alignItems:"center",gap:6,background:C.gray50,border:`1px solid ${C.gray200}`,borderRadius:100,padding:"7px 14px",fontFamily:F.b,fontSize:13,fontWeight:600,color:C.gray600,cursor:"default",transition:"all .2s"}}
@@ -900,7 +900,7 @@ const Footer = () => (
       <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
         <div>
           <div style={{marginBottom:14}}><Logo height={56}/></div>
-          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 20 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
           <div style={{display:"flex",gap:16,marginTop:16}}>
             {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
               <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}

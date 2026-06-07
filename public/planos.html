@@ -402,7 +402,7 @@ const MarqueeStrip = () => (
     <div style={{display:"inline-flex",alignItems:"center",animation:"marquee 36s linear infinite",whiteSpace:"nowrap"}}>
       {[...Array(2)].map((_,r)=>(
         <span key={r} style={{display:"inline-flex",alignItems:"center"}}>
-          {["Todos os Módulos Incluídos","SaaS","Licença Tradicional","Hospedagem em Nuvem","On-Premise","Usuários Ilimitados","Multiempresas","Personalização Completa","Suporte Dedicado","25+ Anos de Mercado","ERP Multissetorial","Projeto Sob Medida"].map((t,i)=>(
+          {["Todos os Módulos Incluídos","SaaS","Licença Tradicional","Hospedagem em Nuvem","On-Premise","Usuários Ilimitados","Multiempresas","Personalização Completa","Suporte Dedicado","28+ Anos de Mercado","ERP Multissetorial","Projeto Sob Medida"].map((t,i)=>(
             <span key={i} style={{fontFamily:F.b,fontSize:12,fontWeight:800,color:C.white,letterSpacing:1.2,textTransform:"uppercase",padding:"0 22px",display:"inline-flex",alignItems:"center",gap:12,lineHeight:1}}>
               <span style={{width:3,height:3,borderRadius:"50%",background:"rgba(255,255,255,.5)",display:"inline-block",flexShrink:0}}/>{t}
             </span>
@@ -449,7 +449,7 @@ const PageHero = () => (
             </a>
           </div>
           <div className="hero-stats" style={{display:"flex",gap:32,marginTop:36,animation:"heroFadeUp .7s ease both .65s",flexWrap:"wrap"}}>
-            {[{v:"100%",l:"Módulos incluídos em todos os planos"},{v:"25+",l:"Anos no mercado"},{v:"Multi-CNPJ",l:"Gestão de múltiplas empresas"}].map((s,i)=>(
+            {[{v:"100%",l:"Módulos incluídos em todos os planos"},{v:"28+",l:"Anos no mercado"},{v:"Multi-CNPJ",l:"Gestão de múltiplas empresas"}].map((s,i)=>(
               <div key={i}>
                 <div style={{fontFamily:F.mono,fontSize:20,fontWeight:700,color:C.orange}}>{s.v}</div>
                 <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.3)",marginTop:2}}>{s.l}</div>
@@ -838,7 +838,7 @@ const Footer = () => (
       <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
         <div>
           <div style={{marginBottom:14}}><Logo height={56}/></div>
-          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 20 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
           <div style={{display:"flex",gap:16,marginTop:16}}>
             {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
               <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}

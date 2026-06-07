@@ -507,7 +507,7 @@ const PageHero = () => (
             </a>
           </div>
           <div style={{display:"flex",gap:28,marginTop:32,animation:"heroFadeUp .7s ease both .65s",flexWrap:"wrap"}}>
-            {[{v:"25+",l:"Anos no mercado"},{v:"10+",l:"Módulos para distribuição"},{v:"7",l:"Verticais atendidas"}].map((s,i)=>(
+            {[{v:"28+",l:"Anos no mercado"},{v:"10+",l:"Módulos para distribuição"},{v:"7",l:"Verticais atendidas"}].map((s,i)=>(
               <div key={i}>
                 <div style={{fontFamily:F.mono,fontSize:18,fontWeight:700,color:C.orange}}>{s.v}</div>
                 <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.3)",marginTop:2}}>{s.l}</div>
@@ -656,7 +656,7 @@ const Segmentos = () => {
         {/* Stats */}
         <Reveal>
           <div className="stats-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20,marginTop:52}}>
-            {[{v:"25+",l:"Anos no mercado"},{v:"7",l:"Verticais especializadas"},{v:"100%",l:"Web — acesso de qualquer lugar"},{v:"Multi-CNPJ",l:"Gestão de grupos e filiais"}].map((s,i)=>(
+            {[{v:"28+",l:"Anos no mercado"},{v:"7",l:"Verticais especializadas"},{v:"100%",l:"Web — acesso de qualquer lugar"},{v:"Multi-CNPJ",l:"Gestão de grupos e filiais"}].map((s,i)=>(
               <div key={i} style={{textAlign:"center",padding:"24px 16px",background:"rgba(255,255,255,.03)",borderRadius:16,border:"1px solid rgba(255,255,255,.06)"}}>
                 <div style={{fontFamily:F.mono,fontSize:26,fontWeight:700,color:C.orange,marginBottom:6}}>{s.v}</div>
                 <div style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.35)",lineHeight:1.5}}>{s.l}</div>
@@ -749,7 +749,7 @@ const Footer = () => (
       <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
         <div>
           <div style={{marginBottom:14}}><Logo height={56}/></div>
-          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 20 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
           <div style={{display:"flex",gap:16,marginTop:16}}>
             {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
               <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}
