@@ -71,75 +71,90 @@ input::placeholder{color:rgba(255,255,255,.3)}
   background-size:200% 100%;animation:ecoLine 3.5s linear infinite;
 }
 @media (max-width:880px){.eco-line{display:none}}
-/* --- Verticais: 3 cards verticais altos (formato pin) --- */
-@keyframes vTallIn{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
-.v-tall{
+/* --- Verticais: cards slim com mockup de processo --- */
+@keyframes vMockIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vMockChipPulse{0%,100%{opacity:.7}50%{opacity:1}}
+.v-mock{
   position:relative;display:flex;flex-direction:column;
-  background:#0c0a08;border:1px solid rgba(255,255,255,.08);
-  border-radius:16px;overflow:hidden;
-  text-decoration:none;color:inherit;
-  transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
-  animation:vTallIn .9s cubic-bezier(.2,.7,.2,1) both;
-  min-height:520px;
+  background:linear-gradient(165deg,#100c08 0%,#0a0806 100%);
+  border:1px solid rgba(255,255,255,.07);border-radius:14px;
+  text-decoration:none;color:inherit;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+  animation:vMockIn .8s cubic-bezier(.2,.7,.2,1) both;
 }
-.v-tall:nth-child(2){animation-delay:.12s}
-.v-tall:nth-child(3){animation-delay:.24s}
-.v-tall:hover{transform:translateY(-6px);border-color:rgba(255,95,0,.4);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-/* Topo: faixa visual com gradiente + icone grande */
-.v-tall-top{
-  position:relative;height:200px;flex-shrink:0;overflow:hidden;
-  background:linear-gradient(160deg,#1a120a 0%,#0c0a08 100%);
+.v-mock:nth-child(2){animation-delay:.12s}
+.v-mock:nth-child(3){animation-delay:.24s}
+.v-mock:hover{transform:translateY(-5px);border-color:rgba(255,95,0,.45);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,95,0,.2)}
+.v-mock::before{
+  content:"";position:absolute;top:0;left:24px;right:24px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,95,0,.65),transparent);
+}
+.v-mock-dash{
+  padding:22px 22px 18px;border-bottom:1px solid rgba(255,255,255,.06);
+  background:radial-gradient(ellipse at top right,rgba(255,95,0,.05),transparent 60%);
+}
+.v-mock-dashhead{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.v-mock-dashtitle{
+  display:flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;
+  color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase;
+}
+.v-mock-dot{
+  width:7px;height:7px;border-radius:50%;background:#28c840;
+  box-shadow:0 0 8px rgba(40,200,64,.7);animation:pulse2 2s infinite;
+}
+.v-mock-iconbox{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,95,0,.22),rgba(255,138,0,.08));
+  border:1px solid rgba(255,95,0,.35);color:#FF5F00;
   display:flex;align-items:center;justify-content:center;
-  border-bottom:1px solid rgba(255,95,0,.18);
 }
-.v-tall-top::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 60%,rgba(255,95,0,.22),transparent 65%);
+.v-mock-chips{display:flex;gap:6px;flex-wrap:wrap}
+.v-mock-chip{
+  font-family:Inter,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.3px;
+  padding:5px 10px;border-radius:6px;
+  background:rgba(255,95,0,.07);border:1px solid rgba(255,95,0,.22);
+  color:#FFB36B;animation:vMockChipPulse 3s ease-in-out infinite;
 }
-.v-tall-top::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  background:linear-gradient(90deg,transparent,#FF5F00,transparent);
-  opacity:.6;
+.v-mock-chip:nth-child(2){animation-delay:.6s}
+.v-mock-chip:nth-child(3){animation-delay:1.2s}
+.v-mock-chip:nth-child(4){animation-delay:1.8s}
+.v-mock-chip-plus{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
+  padding:5px 9px;border-radius:6px;
+  background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);
+  color:rgba(255,255,255,.45);
 }
-.v-tall-ic{
-  position:relative;color:#FF5F00;
-  filter:drop-shadow(0 12px 24px rgba(255,95,0,.4));
-}
-/* Corpo: alinhado a esquerda, padding generoso */
-.v-tall-body{
-  flex:1;display:flex;flex-direction:column;
-  padding:28px 28px 28px;
-}
-.v-tall-eyebrow{
+.v-mock-body{padding:22px 22px 22px;flex:1;display:flex;flex-direction:column}
+.v-mock-eyebrow{
   font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;
-  letter-spacing:2.5px;text-transform:uppercase;
-  color:#FF5F00;margin-bottom:10px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:#FF5F00;margin-bottom:8px;
 }
-.v-tall-title{
-  font-family:Inter,sans-serif;font-weight:800;font-size:22px;color:#fff;
-  letter-spacing:-.5px;margin:0 0 14px;line-height:1.2;
+.v-mock-title{
+  font-family:Inter,sans-serif;font-weight:800;font-size:19px;color:#fff;
+  letter-spacing:-.4px;margin:0 0 10px;line-height:1.25;
 }
-.v-tall-desc{
-  font-family:Inter,sans-serif;font-size:14px;color:rgba(255,255,255,.55);
-  line-height:1.72;margin:0 0 22px;flex:1;
+.v-mock-desc{
+  font-family:Inter,sans-serif;font-size:13.5px;color:rgba(255,255,255,.55);
+  line-height:1.65;margin:0 0 18px;flex:1;
 }
-.v-tall-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
-.v-tall-tag{
-  font-family:Inter,sans-serif;font-size:11px;font-weight:600;
-  color:#FFB36B;border:1px solid rgba(255,95,0,.3);
-  background:rgba(255,95,0,.05);border-radius:6px;padding:4px 10px;
+.v-mock-cta{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:Inter,sans-serif;font-size:12.5px;font-weight:700;
+  color:#FF5F00;
 }
-.v-tall-cta{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:Inter,sans-serif;font-size:13px;font-weight:700;
-  color:#FF5F00;padding-top:18px;
-  border-top:1px solid rgba(255,255,255,.07);
-}
-.v-tall-cta svg{transition:transform .35s}
-.v-tall:hover .v-tall-cta svg{transform:translateX(5px)}
-@media (max-width:880px){
-  .v-tall{min-height:auto}
-  .v-tall-top{height:140px}
+.v-mock-cta svg{transition:transform .3s}
+.v-mock:hover .v-mock-cta svg{transform:translateX(4px)}
+@media (max-width:900px){
+  .v-mock-dash{padding:18px 18px 16px}
+  .v-mock-body{padding:18px}
+  .v-mock-chips{gap:5px}
+  .v-mock-chip,.v-mock-chip-plus{font-size:10px;padding:4px 8px}
+  .v-mock-iconbox{width:34px;height:34px}
+  .v-mock-title{font-size:18px}
 }
 /* Tooltip "Hiperpersonalizado" */
 .hyper-tip{position:relative;display:inline-block}
@@ -1536,31 +1551,34 @@ const SegmentsOverview = () => {
   );
 };
 
-/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) — 3 cards verticais altos ═══════════ */
+/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) — Slim com mini-dashboard ═══════════ */
 const Verticais = () => {
   const verts = [
     {
-      ic: <Factory size={64} />,
+      ic: <Factory size={18} />,
+      label: "PRODUCAO_V1",
+      chips: ["PCP", "MRP", "Lote", "Custo"],
       eyebrow: "Indústria",
       t: "Do chão de fábrica à expedição",
-      d: "PCP, MRP, rastreabilidade por lote e custo produtivo em tempo real — com IA preditiva no controle de qualidade e desvio de cronograma.",
-      tags: ["PCP", "MRP", "Rastreabilidade"],
+      d: "PCP, MRP, rastreabilidade por lote e custo produtivo em tempo real — com IA preditiva no controle de qualidade.",
       href: "/industria",
     },
     {
-      ic: <Truck size={64} />,
+      ic: <Truck size={18} />,
+      label: "LOGISTICA_V1",
+      chips: ["WMS", "Rotas", "Marketplaces", "ABC"],
       eyebrow: "Distribuição & Revenda",
       t: "Estoque, rotas e multicanal",
-      d: "Multifilial, WMS, força de vendas mobile e marketplaces conectados ao ERP — alertas preditivos de ruptura e curva ABC automática.",
-      tags: ["Multifilial", "WMS", "Marketplaces"],
+      d: "Multifilial, WMS, força de vendas mobile e marketplaces conectados ao ERP — com alertas preditivos de ruptura.",
       href: "/distribuicao-revenda",
     },
     {
-      ic: <Settings size={64} />,
+      ic: <Settings size={18} />,
+      label: "SERVICOS_V1",
+      chips: ["OS", "SLA", "Contratos", "Health Score"],
       eyebrow: "Serviços",
       t: "OS, contratos e SLA",
-      d: "Ordens de serviço mobile, contratos recorrentes, controle de SLA e Health Score de clientes — para automação, TI, manutenção e prestadores.",
-      tags: ["OS Mobile", "SLA", "Contratos"],
+      d: "Ordens de serviço mobile, contratos recorrentes e Health Score de clientes — para automação, TI e prestadores.",
       href: "/servicos",
     },
   ];
@@ -1579,23 +1597,30 @@ const Verticais = () => {
           </div>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
+        <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 22 }}>
           {verts.map((s, i) => (
-            <a key={i} href={s.href} className="v-tall">
-              <div className="v-tall-top">
-                <div className="v-tall-ic">{s.ic}</div>
-              </div>
-              <div className="v-tall-body">
-                <div className="v-tall-eyebrow">{s.eyebrow}</div>
-                <h3 className="v-tall-title">{s.t}</h3>
-                <p className="v-tall-desc">{s.d}</p>
-                <div className="v-tall-tags">
-                  {s.tags.map((tag, j) => (
-                    <span key={j} className="v-tall-tag">{tag}</span>
-                  ))}
+            <a key={i} href={s.href} className="v-mock">
+              <div className="v-mock-dash">
+                <div className="v-mock-dashhead">
+                  <div className="v-mock-dashtitle">
+                    <span className="v-mock-dot" />
+                    {s.label}
+                  </div>
+                  <div className="v-mock-iconbox">{s.ic}</div>
                 </div>
-                <span className="v-tall-cta">
-                  Ver o segmento <ArrowRight size={14} />
+                <div className="v-mock-chips">
+                  {s.chips.map((c, j) => (
+                    <span key={j} className="v-mock-chip">{c}</span>
+                  ))}
+                  <span className="v-mock-chip-plus">+</span>
+                </div>
+              </div>
+              <div className="v-mock-body">
+                <div className="v-mock-eyebrow">{s.eyebrow}</div>
+                <h3 className="v-mock-title">{s.t}</h3>
+                <p className="v-mock-desc">{s.d}</p>
+                <span className="v-mock-cta">
+                  Ver o segmento <ArrowRight size={13} />
                 </span>
               </div>
             </a>
