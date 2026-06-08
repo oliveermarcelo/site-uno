@@ -1466,6 +1466,86 @@ const SegmentsOverview = () => {
   );
 };
 
+/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) ═══════════ */
+const Verticais = () => {
+  const verts = [
+    {
+      ic: <Factory size={28} />,
+      eyebrow: "Indústria",
+      t: "Do chão de fábrica à expedição",
+      d: "PCP, MRP, rastreabilidade por lote e custo produtivo em tempo real — com IA preditiva no controle de qualidade e desvio de cronograma.",
+      tags: ["PCP", "MRP", "Rastreabilidade"],
+      href: "/industria",
+    },
+    {
+      ic: <Truck size={28} />,
+      eyebrow: "Distribuição & Revenda",
+      t: "Estoque, rotas e multicanal",
+      d: "Multifilial, WMS, força de vendas mobile e marketplaces conectados ao ERP — alertas preditivos de ruptura e curva ABC automática.",
+      tags: ["Multifilial", "WMS", "Marketplaces"],
+      href: "/distribuicao-revenda",
+    },
+    {
+      ic: <Settings size={28} />,
+      eyebrow: "Serviços",
+      t: "OS, contratos e SLA",
+      d: "Ordens de serviço mobile, contratos recorrentes, controle de SLA e Health Score de clientes — para automação, TI, manutenção e prestadores.",
+      tags: ["OS Mobile", "SLA", "Contratos"],
+      href: "/servicos",
+    },
+  ];
+  return (
+    <section style={{ padding: "100px 40px 88px", background: "#0a0a0a", position: "relative", overflow: "hidden" }}>
+      {/* Linhas diagonais de fundo */}
+      <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(135deg,rgba(255,95,0,.025) 0,rgba(255,95,0,.025) 1px,transparent 1px,transparent 48px)", pointerEvents: "none" }} />
+      <div className="eco-orb" style={{ top: "15%", right: "10%", width: 360, height: 360, background: "radial-gradient(circle,rgba(255,95,0,.18),transparent 70%)", animation: "ecoOrb 14s ease-in-out infinite" }} />
+      <div className="eco-orb" style={{ bottom: "10%", left: "8%", width: 300, height: 300, background: "radial-gradient(circle,rgba(255,138,0,.16),transparent 70%)", animation: "ecoOrb2 16s ease-in-out infinite" }} />
+      <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative", zIndex: 2 }}>
+        <Reveal>
+          <div style={{ textAlign: "center", marginBottom: 64 }}>
+            <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, letterSpacing: 2.5, textTransform: "uppercase", color: C.orange, display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 14, padding: "6px 16px", borderRadius: 50, border: "1px solid rgba(255,95,0,.35)", background: "rgba(255,95,0,.06)" }}>
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: C.orange, boxShadow: "0 0 10px rgba(255,95,0,.7)", animation: "pulse2 2s infinite" }} />
+              Setores que atendemos
+            </span>
+            <h2 style={{ fontFamily: F.h, fontWeight: 900, fontSize: "clamp(28px,3vw,44px)", color: C.white, margin: "0 0 16px", letterSpacing: -1.5, lineHeight: 1.1 }}>
+              Configurado para o <span style={{ background: "linear-gradient(90deg,#FF5F00,#FF8A00,#FFB36B)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>seu segmento</span>
+            </h2>
+            <p style={{ fontFamily: F.b, fontSize: 15.5, color: "rgba(255,255,255,.55)", maxWidth: 540, margin: "0 auto", lineHeight: 1.72 }}>
+              Cada vertical tem seus próprios desafios. O UNO entrega <span style={{ color: C.orange, fontWeight: 700 }}>+28 anos</span> de processo, regra de negócio e IA aplicada — sem genéricos.
+            </p>
+          </div>
+        </Reveal>
+        <div className="grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24, position: "relative" }}>
+          <div className="eco-line" />
+          {verts.map((s, i) => (
+            <a key={i} href={s.href} className="eco-card"
+              style={{ textDecoration: "none", display: "block", borderRadius: 20, animation: `ecoCardIn .9s ${i * 0.15}s cubic-bezier(.2,.7,.2,1) both`, transition: "transform .35s cubic-bezier(.2,.7,.2,1)" }}
+              onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}
+              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-8px)"; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = "none"; }}>
+              <div className="eco-card-inner" style={{ padding: "38px 32px", overflow: "hidden" }}>
+                <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: "linear-gradient(90deg,transparent 0%,rgba(255,95,0,.8) 50%,transparent 100%)", opacity: .7 }} />
+                <div className="eco-ic" style={{ width: 60, height: 60, borderRadius: 16, marginTop: 4, marginBottom: 22, background: "linear-gradient(135deg,rgba(255,95,0,.18),rgba(255,138,0,.08))", border: "1px solid rgba(255,95,0,.32)", display: "flex", alignItems: "center", justifyContent: "center", color: C.orange, boxShadow: "0 0 24px rgba(255,95,0,.18)", transition: "all .35s" }}>{s.ic}</div>
+                <span style={{ fontFamily: F.b, fontSize: 10.5, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,95,0,.85)", display: "block", marginBottom: 6 }}>{s.eyebrow}</span>
+                <h3 style={{ fontFamily: F.h, fontSize: 22, fontWeight: 800, color: C.white, margin: "0 0 12px", letterSpacing: -.5 }}>{s.t}</h3>
+                <p style={{ fontFamily: F.b, fontSize: 14, color: "rgba(255,255,255,.55)", lineHeight: 1.72, margin: "0 0 22px" }}>{s.d}</p>
+                <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginBottom: 26 }}>
+                  {s.tags.map((tag, j) => (
+                    <span key={j} className="eco-tag" style={{ fontFamily: F.b, fontSize: 11, fontWeight: 600, color: "#FFB36B", border: "1px solid rgba(255,95,0,.25)", borderRadius: 50, padding: "4px 12px", animationDelay: `${j * .8}s` }}>{tag}</span>
+                  ))}
+                </div>
+                <span style={{ fontFamily: F.b, fontSize: 13, fontWeight: 700, color: C.orange, display: "inline-flex", alignItems: "center", gap: 6 }}>
+                  Ver o segmento <span className="eco-arrow" style={{ display: "inline-flex" }}><ArrowRight size={14} /></span>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 /* ═══════════ MODULES (TABS) ═══════════ */
 const modulesData = {
   "Comercial": { ic: <ShoppingCart size={20} />, color: "#FF5F00", desc: "Controle total do ciclo de vendas: do orçamento à entrega, com metas, cashback e múltiplas tabelas de preço.", items: ["Emissão de vendas e orçamentos","Controle de metas por equipe","Cashback com regras de negócio","Controle de vendas por canal","Gestão de retenção de clientes","Tabela de preços e descontos por grupo","Relatórios de curva ABC e giro","Integração com e-commerce B2C e B2B","Suporte a múltiplas tabelas de preço"] },
@@ -2188,6 +2268,7 @@ function UnoERPSite() {
       <Nav />
       <Hero />
       <SegmentsOverview />
+      <Verticais />
       <ModulesSection />
       <Differentials />
       <MobileApp />
