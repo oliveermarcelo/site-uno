@@ -71,122 +71,75 @@ input::placeholder{color:rgba(255,255,255,.3)}
   background-size:200% 100%;animation:ecoLine 3.5s linear infinite;
 }
 @media (max-width:880px){.eco-line{display:none}}
-/* --- Verticais: acordeao vertical editorial --- */
-.v-acc{
-  border-top:1px solid rgba(255,255,255,.08);
-  background:linear-gradient(180deg,transparent 0%,transparent 100%);
+/* --- Verticais: 3 cards verticais altos (formato pin) --- */
+@keyframes vTallIn{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
+.v-tall{
+  position:relative;display:flex;flex-direction:column;
+  background:#0c0a08;border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;overflow:hidden;
+  text-decoration:none;color:inherit;
+  transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+  animation:vTallIn .9s cubic-bezier(.2,.7,.2,1) both;
+  min-height:520px;
 }
-.v-row{
-  position:relative;display:block;text-decoration:none;color:inherit;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  padding:0;overflow:hidden;
-  transition:background .4s cubic-bezier(.2,.7,.2,1);
+.v-tall:nth-child(2){animation-delay:.12s}
+.v-tall:nth-child(3){animation-delay:.24s}
+.v-tall:hover{transform:translateY(-6px);border-color:rgba(255,95,0,.4);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+/* Topo: faixa visual com gradiente + icone grande */
+.v-tall-top{
+  position:relative;height:200px;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(160deg,#1a120a 0%,#0c0a08 100%);
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid rgba(255,95,0,.18);
 }
-.v-row:hover{background:rgba(255,95,0,.03)}
-.v-row.open{background:rgba(255,95,0,.04)}
-.v-row::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:linear-gradient(180deg,#FF5F00,#FF8A00);
-  transform:scaleY(0);transform-origin:top;
-  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+.v-tall-top::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 60%,rgba(255,95,0,.22),transparent 65%);
 }
-.v-row:hover::before,.v-row.open::before{transform:scaleY(1)}
-.v-head{
-  display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:28px;
-  padding:32px 36px 32px 32px;cursor:pointer;
+.v-tall-top::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,#FF5F00,transparent);
+  opacity:.6;
 }
-.v-mono{
-  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
-  color:rgba(255,255,255,.35);letter-spacing:2px;
-  min-width:48px;transition:color .35s;
+.v-tall-ic{
+  position:relative;color:#FF5F00;
+  filter:drop-shadow(0 12px 24px rgba(255,95,0,.4));
 }
-.v-row:hover .v-mono,.v-row.open .v-mono{color:#FF5F00}
-.v-headline{
-  font-family:Inter,sans-serif;font-weight:800;color:#fff;
-  font-size:clamp(20px,2.2vw,32px);letter-spacing:-.8px;line-height:1.15;
-  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+/* Corpo: alinhado a esquerda, padding generoso */
+.v-tall-body{
+  flex:1;display:flex;flex-direction:column;
+  padding:28px 28px 28px;
 }
-.v-headline .v-vert{color:#FF5F00;font-style:italic;font-weight:700}
-.v-preview{
-  font-family:Inter,sans-serif;font-size:13.5px;color:rgba(255,255,255,.45);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;
-  transition:opacity .35s;
+.v-tall-eyebrow{
+  font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:#FF5F00;margin-bottom:10px;
 }
-.v-row.open .v-preview{opacity:0}
-.v-toggle{
-  width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.12);color:#fff;flex-shrink:0;
-  transition:all .4s cubic-bezier(.2,.7,.2,1);
+.v-tall-title{
+  font-family:Inter,sans-serif;font-weight:800;font-size:22px;color:#fff;
+  letter-spacing:-.5px;margin:0 0 14px;line-height:1.2;
 }
-.v-row:hover .v-toggle{border-color:rgba(255,95,0,.6);background:rgba(255,95,0,.08);color:#FF5F00}
-.v-row.open .v-toggle{background:#FF5F00;border-color:#FF5F00;color:#fff;transform:rotate(45deg)}
-.v-body{
-  display:grid;grid-template-rows:0fr;
-  transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1);
+.v-tall-desc{
+  font-family:Inter,sans-serif;font-size:14px;color:rgba(255,255,255,.55);
+  line-height:1.72;margin:0 0 22px;flex:1;
 }
-.v-row.open .v-body{grid-template-rows:1fr}
-.v-body-inner{
-  overflow:hidden;
-  display:grid;grid-template-columns:120px 1fr 280px;gap:32px;align-items:start;
-  padding:0 36px 0 32px;
+.v-tall-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.v-tall-tag{
+  font-family:Inter,sans-serif;font-size:11px;font-weight:600;
+  color:#FFB36B;border:1px solid rgba(255,95,0,.3);
+  background:rgba(255,95,0,.05);border-radius:6px;padding:4px 10px;
 }
-.v-body-content{padding:8px 0 36px}
-.v-row.open .v-body-inner{padding-top:0}
-.v-ic-big{
-  width:120px;height:120px;border-radius:24px;
-  background:linear-gradient(160deg,rgba(255,95,0,.18),rgba(255,138,0,.04));
-  border:1px solid rgba(255,95,0,.3);
-  display:flex;align-items:center;justify-content:center;color:#FF5F00;
-  position:relative;overflow:hidden;
-}
-.v-ic-big::after{
-  content:"";position:absolute;inset:0;border-radius:24px;
-  background:radial-gradient(circle at 30% 20%,rgba(255,95,0,.3),transparent 65%);
-  pointer-events:none;
-}
-.v-desc-full{
-  font-family:Inter,sans-serif;font-size:15.5px;color:rgba(255,255,255,.6);
-  line-height:1.75;margin:0 0 22px;
-}
-.v-tags-full{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.v-tag-pill{
-  font-family:Inter,sans-serif;font-size:11.5px;font-weight:600;
-  color:#FFB36B;border:1px solid rgba(255,95,0,.35);
-  background:rgba(255,95,0,.06);border-radius:50px;padding:5px 13px;
-}
-.v-cta-full{
-  display:inline-flex;align-items:center;gap:10px;
+.v-tall-cta{
+  display:inline-flex;align-items:center;gap:8px;
   font-family:Inter,sans-serif;font-size:13px;font-weight:700;
-  color:#FF5F00;text-decoration:none;
-  padding:12px 22px;border-radius:50px;
-  background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.3);
-  transition:all .25s;
+  color:#FF5F00;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.07);
 }
-.v-cta-full:hover{background:#FF5F00;color:#fff;border-color:#FF5F00}
-.v-side{
-  border-left:1px solid rgba(255,255,255,.08);padding-left:32px;
-  display:flex;flex-direction:column;gap:18px;
-}
-.v-side-item{display:flex;gap:14px;align-items:flex-start}
-.v-side-dot{
-  width:8px;height:8px;border-radius:50%;background:#FF5F00;flex-shrink:0;margin-top:7px;
-  box-shadow:0 0 12px rgba(255,95,0,.6);
-}
-.v-side-label{
-  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
-  color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;
-}
-.v-side-value{
-  font-family:Inter,sans-serif;font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.45;
-}
+.v-tall-cta svg{transition:transform .35s}
+.v-tall:hover .v-tall-cta svg{transform:translateX(5px)}
 @media (max-width:880px){
-  .v-head{grid-template-columns:auto 1fr auto;gap:16px;padding:24px 18px}
-  .v-mono{min-width:auto;font-size:11px}
-  .v-preview{display:none}
-  .v-body-inner{grid-template-columns:1fr;padding:0 18px;gap:20px}
-  .v-ic-big{width:80px;height:80px}
-  .v-side{border-left:none;border-top:1px solid rgba(255,255,255,.08);padding-left:0;padding-top:20px}
-  .v-headline{font-size:18px}
+  .v-tall{min-height:auto}
+  .v-tall-top{height:140px}
 }
 /* Tooltip "Hiperpersonalizado" */
 .hyper-tip{position:relative;display:inline-block}
@@ -1583,63 +1536,39 @@ const SegmentsOverview = () => {
   );
 };
 
-/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) — Acordeao Editorial ═══════════ */
+/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) — 3 cards verticais altos ═══════════ */
 const Verticais = () => {
-  const [open, setOpen] = useState(0);
   const verts = [
     {
-      ic: <Factory size={56} />,
+      ic: <Factory size={64} />,
       eyebrow: "Indústria",
-      headline: "Do chão de fábrica à expedição.",
-      preview: "PCP, MRP, rastreabilidade por lote, custo produtivo em tempo real.",
-      d: "Do orçamento ao chão de fábrica — passando por ficha técnica, ordem de produção e custos detalhados. A IA preditiva monitora qualidade, antecipa rupturas de matéria-prima e sinaliza desvios de cronograma antes que virem prejuízo.",
-      tags: ["PCP", "MRP", "Rastreabilidade", "Custo produtivo", "Ficha técnica"],
-      stats: [
-        { label: "Foco principal", value: "Eficiência produtiva e custo real" },
-        { label: "IA aplicada", value: "Predição de qualidade e desvio" },
-        { label: "Diferencial", value: "Rastreabilidade por lote nativa" },
-      ],
+      t: "Do chão de fábrica à expedição",
+      d: "PCP, MRP, rastreabilidade por lote e custo produtivo em tempo real — com IA preditiva no controle de qualidade e desvio de cronograma.",
+      tags: ["PCP", "MRP", "Rastreabilidade"],
       href: "/industria",
     },
     {
-      ic: <Truck size={56} />,
+      ic: <Truck size={64} />,
       eyebrow: "Distribuição & Revenda",
-      headline: "Estoque, rotas e multicanal.",
-      preview: "Multifilial, WMS, força de vendas mobile e marketplaces conectados.",
-      d: "Gestão multifilial com WMS, força de vendas mobile, marketplaces e e-commerce integrados ao ERP em tempo real. Alertas preditivos de ruptura, curva ABC automática e ações sugeridas para cada SKU — o cockpit completo do distribuidor moderno.",
-      tags: ["Multifilial", "WMS", "Força de Vendas", "Marketplaces", "Curva ABC"],
-      stats: [
-        { label: "Foco principal", value: "Giro, margem e multicanal" },
-        { label: "IA aplicada", value: "Alertas de ruptura e ABC dinâmico" },
-        { label: "Diferencial", value: "Integração nativa com marketplaces" },
-      ],
+      t: "Estoque, rotas e multicanal",
+      d: "Multifilial, WMS, força de vendas mobile e marketplaces conectados ao ERP — alertas preditivos de ruptura e curva ABC automática.",
+      tags: ["Multifilial", "WMS", "Marketplaces"],
       href: "/distribuicao-revenda",
     },
     {
-      ic: <Settings size={56} />,
+      ic: <Settings size={64} />,
       eyebrow: "Serviços",
-      headline: "OS, contratos e SLA.",
-      preview: "Ordens de serviço mobile, contratos recorrentes e Health Score.",
-      d: "Para automação, TI, manutenção e prestadores: ordens de serviço no campo via mobile (offline-first), contratos recorrentes com SLA configurável e Health Score de clientes calculado por IA para prever churn antes que aconteça.",
-      tags: ["OS Mobile", "SLA", "Contratos", "Health Score", "Recorrência"],
-      stats: [
-        { label: "Foco principal", value: "Recorrência e satisfação" },
-        { label: "IA aplicada", value: "Health Score preditivo de churn" },
-        { label: "Diferencial", value: "OS mobile com modo offline" },
-      ],
+      t: "OS, contratos e SLA",
+      d: "Ordens de serviço mobile, contratos recorrentes, controle de SLA e Health Score de clientes — para automação, TI, manutenção e prestadores.",
+      tags: ["OS Mobile", "SLA", "Contratos"],
       href: "/servicos",
     },
   ];
   return (
-    <section style={{ padding: "120px 40px 100px", background: "#050505", position: "relative", overflow: "hidden" }}>
-      {/* Background tech: linhas verticais sutis + vinheta */}
-      <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)", backgroundSize: "120px 100%", pointerEvents: "none" }} />
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,95,0,.06),transparent 60%),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(255,138,0,.05),transparent 60%)", pointerEvents: "none" }} />
-
-      <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative", zIndex: 2 }}>
-        {/* Header padronizado com as outras secoes */}
+    <section style={{ padding: "100px 40px 96px", background: "#080606", position: "relative" }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative" }}>
         <Reveal>
-          <div style={{ textAlign: "center", marginBottom: 64 }}>
+          <div style={{ textAlign: "center", marginBottom: 56 }}>
             <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, letterSpacing: 2.5, textTransform: "uppercase", color: C.orange, display: "block", marginBottom: 14 }}>Setores que atendemos</span>
             <h2 style={{ fontFamily: F.h, fontWeight: 900, fontSize: "clamp(28px,3vw,44px)", color: C.white, margin: "0 0 16px", letterSpacing: -1.5, lineHeight: 1.1 }}>
               Configurado para o <span style={{ color: C.orange }}>seu segmento</span>
@@ -1650,58 +1579,28 @@ const Verticais = () => {
           </div>
         </Reveal>
 
-        <Reveal>
-          <div className="v-acc">
-            {verts.map((s, i) => {
-              const isOpen = open === i;
-              return (
-                <div key={i} className={`v-row ${isOpen ? "open" : ""}`}>
-                  <div className="v-head" onClick={() => setOpen(isOpen ? -1 : i)} role="button" tabIndex={0}
-                    onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? -1 : i); }}}>
-                    <span className="v-mono">0{i + 1}</span>
-                    <div className="v-headline">
-                      <span className="v-vert">{s.eyebrow}</span>
-                      <span>{s.headline}</span>
-                    </div>
-                    <span className="v-preview">{s.preview}</span>
-                    <button className="v-toggle" aria-label={isOpen ? "Recolher" : "Expandir"}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                        <path d="M12 5v14M5 12h14"/>
-                      </svg>
-                    </button>
-                  </div>
-                  <div className="v-body">
-                    <div className="v-body-inner">
-                      <div className="v-ic-big">{s.ic}</div>
-                      <div className="v-body-content">
-                        <p className="v-desc-full">{s.d}</p>
-                        <div className="v-tags-full">
-                          {s.tags.map((tag, j) => (
-                            <span key={j} className="v-tag-pill">{tag}</span>
-                          ))}
-                        </div>
-                        <a href={s.href} className="v-cta-full">
-                          Ver detalhes do segmento <ArrowRight size={14} />
-                        </a>
-                      </div>
-                      <div className="v-side">
-                        {s.stats.map((st, j) => (
-                          <div key={j} className="v-side-item">
-                            <span className="v-side-dot" />
-                            <div>
-                              <div className="v-side-label">{st.label}</div>
-                              <div className="v-side-value">{st.value}</div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24 }}>
+          {verts.map((s, i) => (
+            <a key={i} href={s.href} className="v-tall">
+              <div className="v-tall-top">
+                <div className="v-tall-ic">{s.ic}</div>
+              </div>
+              <div className="v-tall-body">
+                <div className="v-tall-eyebrow">{s.eyebrow}</div>
+                <h3 className="v-tall-title">{s.t}</h3>
+                <p className="v-tall-desc">{s.d}</p>
+                <div className="v-tall-tags">
+                  {s.tags.map((tag, j) => (
+                    <span key={j} className="v-tall-tag">{tag}</span>
+                  ))}
                 </div>
-              );
-            })}
-          </div>
-        </Reveal>
+                <span className="v-tall-cta">
+                  Ver o segmento <ArrowRight size={14} />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
