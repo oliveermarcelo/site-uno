@@ -71,39 +71,39 @@ input::placeholder{color:rgba(255,255,255,.3)}
   background-size:200% 100%;animation:ecoLine 3.5s linear infinite;
 }
 @media (max-width:880px){.eco-line{display:none}}
-/* --- Verticais 3D isometric --- */
-@keyframes vIn{from{opacity:0;transform:rotateX(20deg) rotateY(-15deg) translateY(60px)}to{opacity:1;transform:rotateX(8deg) rotateY(-6deg) translateY(0)}}
+/* --- Verticais: cards com stacking layers em laranja UNO --- */
+@keyframes vIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 @keyframes vGridShift{0%{background-position:0 0}100%{background-position:60px 60px}}
 @keyframes vNumber{0%,100%{opacity:.08;transform:translateY(0)}50%{opacity:.14;transform:translateY(-4px)}}
 @keyframes vScan{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
-.v-stage{perspective:1800px;perspective-origin:50% 30%}
 .v-card{
-  position:relative;transform-style:preserve-3d;
-  transform:rotateX(8deg) rotateY(-6deg);
-  transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;
-  animation:vIn 1s cubic-bezier(.2,.7,.2,1) both;
+  position:relative;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  animation:vIn .9s cubic-bezier(.2,.7,.2,1) both;
   cursor:pointer;
 }
-.v-card:nth-child(2){transform:rotateX(8deg) rotateY(0deg);animation-delay:.18s}
-.v-card:nth-child(3){transform:rotateX(8deg) rotateY(6deg);animation-delay:.36s}
-.v-card:hover{transform:rotateX(0deg) rotateY(0deg) translateY(-12px) scale(1.02)}
+.v-card:nth-child(2){animation-delay:.18s}
+.v-card:nth-child(3){animation-delay:.36s}
+.v-card:hover{transform:translateY(-10px)}
 .v-card-layer{
-  position:absolute;inset:0;border-radius:24px;pointer-events:none;
-  border:1px solid var(--vc,#FF5F00);background:rgba(0,0,0,.4);
+  position:absolute;inset:0;border-radius:22px;pointer-events:none;
+  border:1px solid rgba(255,95,0,.35);background:rgba(0,0,0,.4);
 }
-.v-card-layer.l1{transform:translateZ(-30px) translateY(20px) translateX(12px);opacity:.20}
-.v-card-layer.l2{transform:translateZ(-60px) translateY(40px) translateX(24px);opacity:.10}
+.v-card-layer.l1{transform:translate(10px,14px);opacity:.30}
+.v-card-layer.l2{transform:translate(20px,28px);opacity:.15}
 .v-card-front{
-  position:relative;border-radius:24px;overflow:hidden;
-  background:linear-gradient(155deg,rgba(15,12,10,.98) 0%,rgba(8,6,4,.98) 100%);
-  border:1.5px solid var(--vc,#FF5F00);
-  box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);
-  padding:42px 36px 36px;height:100%;
+  position:relative;border-radius:20px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(20,16,12,.98) 0%,rgba(10,8,6,.98) 100%);
+  border:1px solid rgba(255,95,0,.25);
+  box-shadow:0 22px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
+  padding:38px 32px;height:100%;
   display:flex;flex-direction:column;
+  transition:border-color .35s,box-shadow .35s;
 }
+.v-card:hover .v-card-front{border-color:rgba(255,95,0,.55);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,95,0,.2),inset 0 1px 0 rgba(255,255,255,.04)}
 .v-card-front::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(var(--vc,#FF5F00,.05) 1px,transparent 1px),linear-gradient(90deg,var(--vc,#FF5F00,.05) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(255,95,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,95,0,.05) 1px,transparent 1px);
   background-size:30px 30px;
   mask-image:linear-gradient(180deg,rgba(0,0,0,.6) 0%,transparent 60%);
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.6) 0%,transparent 60%);
@@ -111,42 +111,41 @@ input::placeholder{color:rgba(255,255,255,.3)}
 }
 .v-card-front::after{
   content:"";position:absolute;left:0;right:0;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--vc,#FF5F00),transparent);
+  background:linear-gradient(90deg,transparent,#FF5F00,transparent);
   filter:blur(2px);opacity:0;transition:opacity .35s;
 }
 .v-card:hover .v-card-front::after{opacity:1;animation:vScan 2.4s linear infinite}
 .v-num{
-  position:absolute;top:24px;right:28px;font-family:'JetBrains Mono',monospace;
-  font-size:84px;font-weight:800;line-height:1;letter-spacing:-4px;
-  color:var(--vc,#FF5F00);opacity:.12;
-  text-shadow:0 0 30px var(--vc,#FF5F00);
+  position:absolute;top:22px;right:26px;font-family:'JetBrains Mono',monospace;
+  font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;
+  color:#FF5F00;opacity:.10;
+  text-shadow:0 0 30px rgba(255,95,0,.5);
   animation:vNumber 3.2s ease-in-out infinite;pointer-events:none;
 }
 .v-ic-3d{
-  position:relative;width:64px;height:64px;border-radius:18px;
-  background:linear-gradient(135deg,var(--vc,#FF5F00) 0%,rgba(0,0,0,.4) 130%);
+  position:relative;width:60px;height:60px;border-radius:16px;
+  background:linear-gradient(135deg,#FF5F00 0%,rgba(0,0,0,.4) 130%);
   display:flex;align-items:center;justify-content:center;color:#fff;
-  box-shadow:0 12px 28px var(--vc,#FF5F00),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -8px 14px rgba(0,0,0,.35);
-  margin-bottom:24px;transform:translateZ(20px);
+  box-shadow:0 10px 24px rgba(255,95,0,.4),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.35);
+  margin-bottom:22px;
 }
 .v-eyebrow{
   font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
-  color:var(--vc,#FF5F00);display:flex;align-items:center;gap:8px;margin-bottom:8px;
+  color:#FF5F00;display:block;margin-bottom:8px;
 }
-.v-eyebrow::before{content:"";width:24px;height:1px;background:var(--vc,#FF5F00)}
 .v-title{
   font-family:Inter,sans-serif;font-weight:800;font-size:22px;color:#fff;
-  letter-spacing:-.5px;margin:0 0 14px;line-height:1.2;
+  letter-spacing:-.5px;margin:0 0 12px;line-height:1.2;
 }
 .v-desc{
-  font-family:Inter,sans-serif;font-size:14px;color:rgba(255,255,255,.6);
+  font-family:Inter,sans-serif;font-size:14px;color:rgba(255,255,255,.55);
   line-height:1.72;margin:0 0 22px;flex:1;
 }
-.v-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:24px}
+.v-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
 .v-tag{
   font-family:Inter,sans-serif;font-size:11px;font-weight:600;
-  color:var(--vc,#FF5F00);border:1px solid var(--vc,#FF5F00);
-  background:rgba(0,0,0,.35);border-radius:6px;padding:4px 10px;
+  color:rgba(255,179,107,1);border:1px solid rgba(255,95,0,.35);
+  background:rgba(255,95,0,.06);border-radius:50px;padding:4px 12px;
   position:relative;overflow:hidden;
 }
 .v-tag::before{
@@ -158,14 +157,11 @@ input::placeholder{color:rgba(255,255,255,.3)}
 .v-cta{
   display:inline-flex;align-items:center;gap:8px;
   font-family:Inter,sans-serif;font-size:13px;font-weight:700;
-  color:var(--vc,#FF5F00);text-transform:uppercase;letter-spacing:1px;
-  padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
+  color:#FF5F00;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
 }
 .v-cta-arrow{transition:transform .35s}
 .v-card:hover .v-cta-arrow{transform:translateX(6px)}
 @media (max-width:880px){
-  .v-stage{perspective:none}
-  .v-card,.v-card:nth-child(2),.v-card:nth-child(3){transform:none;animation:none}
   .v-card-layer{display:none}
 }
 /* Tooltip "Hiperpersonalizado" */
@@ -1569,7 +1565,6 @@ const Verticais = () => {
     {
       num: "01",
       ic: <Factory size={28} />,
-      color: "#2E86FF",
       eyebrow: "Indústria",
       t: "Do chão de fábrica à expedição",
       d: "PCP, MRP, rastreabilidade por lote e custo produtivo em tempo real — com IA preditiva no controle de qualidade e desvio de cronograma.",
@@ -1579,7 +1574,6 @@ const Verticais = () => {
     {
       num: "02",
       ic: <Truck size={28} />,
-      color: "#10B981",
       eyebrow: "Distribuição & Revenda",
       t: "Estoque, rotas e multicanal",
       d: "Multifilial, WMS, força de vendas mobile e marketplaces conectados ao ERP — alertas preditivos de ruptura e curva ABC automática.",
@@ -1589,7 +1583,6 @@ const Verticais = () => {
     {
       num: "03",
       ic: <Settings size={28} />,
-      color: "#A855F7",
       eyebrow: "Serviços",
       t: "OS, contratos e SLA",
       d: "Ordens de serviço mobile, contratos recorrentes, controle de SLA e Health Score de clientes — para automação, TI, manutenção e prestadores.",
@@ -1597,16 +1590,11 @@ const Verticais = () => {
       href: "/servicos",
     },
   ];
-  // Helper para converter hex em rgba com alpha (para usar nas CSS vars compostas)
-  const hexA = (hex, a) => {
-    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
-    return `rgba(${r},${g},${b},${a})`;
-  };
   return (
     <section style={{ padding: "120px 40px 100px", background: "#050505", position: "relative", overflow: "hidden" }}>
       {/* Background tech: linhas verticais sutis + vinheta */}
       <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)", backgroundSize: "120px 100%", pointerEvents: "none" }} />
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 60% at 50% 0%,rgba(46,134,255,.06),transparent 60%),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(168,85,247,.05),transparent 60%)", pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,95,0,.06),transparent 60%),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(255,138,0,.05),transparent 60%)", pointerEvents: "none" }} />
 
       <div style={{ maxWidth: 1240, margin: "0 auto", position: "relative", zIndex: 2 }}>
         {/* Header padronizado com as outras secoes */}
@@ -1622,29 +1610,25 @@ const Verticais = () => {
           </div>
         </Reveal>
 
-        {/* Stage 3D */}
-        <div className="v-stage" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 32 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 32 }}>
           {verts.map((s, i) => (
-            <a key={i} href={s.href} className="v-card"
-              style={{ "--vc": s.color, textDecoration: "none", display: "block" }}>
+            <a key={i} href={s.href} className="v-card" style={{ textDecoration: "none", display: "block" }}>
               {/* Layers atras (stacking effect) */}
-              <div className="v-card-layer l2" style={{ borderColor: hexA(s.color, .25) }} />
-              <div className="v-card-layer l1" style={{ borderColor: hexA(s.color, .4) }} />
+              <div className="v-card-layer l2" />
+              <div className="v-card-layer l1" />
               {/* Card frontal */}
-              <div className="v-card-front" style={{ borderColor: hexA(s.color, .6) }}>
-                <span className="v-num" style={{ color: s.color, textShadow: `0 0 30px ${hexA(s.color, .6)}` }}>{s.num}</span>
-                <div className="v-ic-3d" style={{ background: `linear-gradient(135deg,${s.color} 0%,rgba(0,0,0,.45) 130%)`, boxShadow: `0 12px 28px ${hexA(s.color, .45)},inset 0 1px 0 rgba(255,255,255,.2),inset 0 -8px 14px rgba(0,0,0,.35)` }}>
-                  {s.ic}
-                </div>
-                <div className="v-eyebrow" style={{ color: s.color }}>{s.eyebrow}</div>
+              <div className="v-card-front">
+                <span className="v-num">{s.num}</span>
+                <div className="v-ic-3d">{s.ic}</div>
+                <div className="v-eyebrow">{s.eyebrow}</div>
                 <h3 className="v-title">{s.t}</h3>
                 <p className="v-desc">{s.d}</p>
                 <div className="v-tags">
                   {s.tags.map((tag, j) => (
-                    <span key={j} className="v-tag" style={{ color: s.color, borderColor: hexA(s.color, .55) }}>{tag}</span>
+                    <span key={j} className="v-tag">{tag}</span>
                   ))}
                 </div>
-                <span className="v-cta" style={{ color: s.color }}>
+                <span className="v-cta">
                   Ver o segmento <span className="v-cta-arrow"><ArrowRight size={14} /></span>
                 </span>
               </div>
