@@ -74,7 +74,6 @@ input::placeholder{color:rgba(255,255,255,.3)}
 /* --- Verticais: cards com stacking layers em laranja UNO --- */
 @keyframes vIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 @keyframes vGridShift{0%{background-position:0 0}100%{background-position:60px 60px}}
-@keyframes vNumber{0%,100%{opacity:.08;transform:translateY(0)}50%{opacity:.14;transform:translateY(-4px)}}
 @keyframes vScan{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
 .v-card{
   position:relative;
@@ -115,13 +114,6 @@ input::placeholder{color:rgba(255,255,255,.3)}
   filter:blur(2px);opacity:0;transition:opacity .35s;
 }
 .v-card:hover .v-card-front::after{opacity:1;animation:vScan 2.4s linear infinite}
-.v-num{
-  position:absolute;top:22px;right:26px;font-family:'JetBrains Mono',monospace;
-  font-size:72px;font-weight:800;line-height:1;letter-spacing:-3px;
-  color:#FF5F00;opacity:.10;
-  text-shadow:0 0 30px rgba(255,95,0,.5);
-  animation:vNumber 3.2s ease-in-out infinite;pointer-events:none;
-}
 .v-ic-3d{
   position:relative;width:60px;height:60px;border-radius:16px;
   background:linear-gradient(135deg,#FF5F00 0%,rgba(0,0,0,.4) 130%);
@@ -1563,7 +1555,6 @@ const SegmentsOverview = () => {
 const Verticais = () => {
   const verts = [
     {
-      num: "01",
       ic: <Factory size={28} />,
       eyebrow: "Indústria",
       t: "Do chão de fábrica à expedição",
@@ -1572,7 +1563,6 @@ const Verticais = () => {
       href: "/industria",
     },
     {
-      num: "02",
       ic: <Truck size={28} />,
       eyebrow: "Distribuição & Revenda",
       t: "Estoque, rotas e multicanal",
@@ -1581,7 +1571,6 @@ const Verticais = () => {
       href: "/distribuicao-revenda",
     },
     {
-      num: "03",
       ic: <Settings size={28} />,
       eyebrow: "Serviços",
       t: "OS, contratos e SLA",
@@ -1618,7 +1607,6 @@ const Verticais = () => {
               <div className="v-card-layer l1" />
               {/* Card frontal */}
               <div className="v-card-front">
-                <span className="v-num">{s.num}</span>
                 <div className="v-ic-3d">{s.ic}</div>
                 <div className="v-eyebrow">{s.eyebrow}</div>
                 <h3 className="v-title">{s.t}</h3>
