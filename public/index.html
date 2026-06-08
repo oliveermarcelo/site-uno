@@ -71,90 +71,122 @@ input::placeholder{color:rgba(255,255,255,.3)}
   background-size:200% 100%;animation:ecoLine 3.5s linear infinite;
 }
 @media (max-width:880px){.eco-line{display:none}}
-/* --- Verticais: cards com stacking layers em laranja UNO --- */
-@keyframes vIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
-@keyframes vGridShift{0%{background-position:0 0}100%{background-position:60px 60px}}
-@keyframes vScan{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
-.v-card{
-  position:relative;
+/* --- Verticais: acordeao vertical editorial --- */
+.v-acc{
+  border-top:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,transparent 0%,transparent 100%);
+}
+.v-row{
+  position:relative;display:block;text-decoration:none;color:inherit;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:0;overflow:hidden;
+  transition:background .4s cubic-bezier(.2,.7,.2,1);
+}
+.v-row:hover{background:rgba(255,95,0,.03)}
+.v-row.open{background:rgba(255,95,0,.04)}
+.v-row::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,#FF5F00,#FF8A00);
+  transform:scaleY(0);transform-origin:top;
   transition:transform .5s cubic-bezier(.2,.7,.2,1);
-  animation:vIn .9s cubic-bezier(.2,.7,.2,1) both;
-  cursor:pointer;
 }
-.v-card:nth-child(2){animation-delay:.18s}
-.v-card:nth-child(3){animation-delay:.36s}
-.v-card:hover{transform:translateY(-10px)}
-.v-card-layer{
-  position:absolute;inset:0;border-radius:22px;pointer-events:none;
-  border:1px solid rgba(255,95,0,.35);background:rgba(0,0,0,.4);
+.v-row:hover::before,.v-row.open::before{transform:scaleY(1)}
+.v-head{
+  display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:28px;
+  padding:32px 36px 32px 32px;cursor:pointer;
 }
-.v-card-layer.l1{transform:translate(10px,14px);opacity:.30}
-.v-card-layer.l2{transform:translate(20px,28px);opacity:.15}
-.v-card-front{
-  position:relative;border-radius:20px;overflow:hidden;
-  background:linear-gradient(160deg,rgba(20,16,12,.98) 0%,rgba(10,8,6,.98) 100%);
-  border:1px solid rgba(255,95,0,.25);
-  box-shadow:0 22px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.04);
-  padding:38px 32px;height:100%;
-  display:flex;flex-direction:column;
-  transition:border-color .35s,box-shadow .35s;
+.v-mono{
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
+  color:rgba(255,255,255,.35);letter-spacing:2px;
+  min-width:48px;transition:color .35s;
 }
-.v-card:hover .v-card-front{border-color:rgba(255,95,0,.55);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,95,0,.2),inset 0 1px 0 rgba(255,255,255,.04)}
-.v-card-front::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,95,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,95,0,.05) 1px,transparent 1px);
-  background-size:30px 30px;
-  mask-image:linear-gradient(180deg,rgba(0,0,0,.6) 0%,transparent 60%);
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.6) 0%,transparent 60%);
-  opacity:.5;animation:vGridShift 8s linear infinite;
+.v-row:hover .v-mono,.v-row.open .v-mono{color:#FF5F00}
+.v-headline{
+  font-family:Inter,sans-serif;font-weight:800;color:#fff;
+  font-size:clamp(20px,2.2vw,32px);letter-spacing:-.8px;line-height:1.15;
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
 }
-.v-card-front::after{
-  content:"";position:absolute;left:0;right:0;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,#FF5F00,transparent);
-  filter:blur(2px);opacity:0;transition:opacity .35s;
+.v-headline .v-vert{color:#FF5F00;font-style:italic;font-weight:700}
+.v-preview{
+  font-family:Inter,sans-serif;font-size:13.5px;color:rgba(255,255,255,.45);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;
+  transition:opacity .35s;
 }
-.v-card:hover .v-card-front::after{opacity:1;animation:vScan 2.4s linear infinite}
-.v-ic-3d{
-  position:relative;width:60px;height:60px;border-radius:16px;
-  background:linear-gradient(135deg,#FF5F00 0%,rgba(0,0,0,.4) 130%);
-  display:flex;align-items:center;justify-content:center;color:#fff;
-  box-shadow:0 10px 24px rgba(255,95,0,.4),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.35);
-  margin-bottom:22px;
+.v-row.open .v-preview{opacity:0}
+.v-toggle{
+  width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.12);color:#fff;flex-shrink:0;
+  transition:all .4s cubic-bezier(.2,.7,.2,1);
 }
-.v-eyebrow{
-  font-family:Inter,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
-  color:#FF5F00;display:block;margin-bottom:8px;
+.v-row:hover .v-toggle{border-color:rgba(255,95,0,.6);background:rgba(255,95,0,.08);color:#FF5F00}
+.v-row.open .v-toggle{background:#FF5F00;border-color:#FF5F00;color:#fff;transform:rotate(45deg)}
+.v-body{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1);
 }
-.v-title{
-  font-family:Inter,sans-serif;font-weight:800;font-size:22px;color:#fff;
-  letter-spacing:-.5px;margin:0 0 12px;line-height:1.2;
+.v-row.open .v-body{grid-template-rows:1fr}
+.v-body-inner{
+  overflow:hidden;
+  display:grid;grid-template-columns:120px 1fr 280px;gap:32px;align-items:start;
+  padding:0 36px 0 32px;
 }
-.v-desc{
-  font-family:Inter,sans-serif;font-size:14px;color:rgba(255,255,255,.55);
-  line-height:1.72;margin:0 0 22px;flex:1;
-}
-.v-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
-.v-tag{
-  font-family:Inter,sans-serif;font-size:11px;font-weight:600;
-  color:rgba(255,179,107,1);border:1px solid rgba(255,95,0,.35);
-  background:rgba(255,95,0,.06);border-radius:50px;padding:4px 12px;
+.v-body-content{padding:8px 0 36px}
+.v-row.open .v-body-inner{padding-top:0}
+.v-ic-big{
+  width:120px;height:120px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(255,95,0,.18),rgba(255,138,0,.04));
+  border:1px solid rgba(255,95,0,.3);
+  display:flex;align-items:center;justify-content:center;color:#FF5F00;
   position:relative;overflow:hidden;
 }
-.v-tag::before{
-  content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
-  transition:left .6s;
+.v-ic-big::after{
+  content:"";position:absolute;inset:0;border-radius:24px;
+  background:radial-gradient(circle at 30% 20%,rgba(255,95,0,.3),transparent 65%);
+  pointer-events:none;
 }
-.v-card:hover .v-tag::before{left:100%}
-.v-cta{
-  display:inline-flex;align-items:center;gap:8px;
+.v-desc-full{
+  font-family:Inter,sans-serif;font-size:15.5px;color:rgba(255,255,255,.6);
+  line-height:1.75;margin:0 0 22px;
+}
+.v-tags-full{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.v-tag-pill{
+  font-family:Inter,sans-serif;font-size:11.5px;font-weight:600;
+  color:#FFB36B;border:1px solid rgba(255,95,0,.35);
+  background:rgba(255,95,0,.06);border-radius:50px;padding:5px 13px;
+}
+.v-cta-full{
+  display:inline-flex;align-items:center;gap:10px;
   font-family:Inter,sans-serif;font-size:13px;font-weight:700;
-  color:#FF5F00;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);
+  color:#FF5F00;text-decoration:none;
+  padding:12px 22px;border-radius:50px;
+  background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.3);
+  transition:all .25s;
 }
-.v-cta-arrow{transition:transform .35s}
-.v-card:hover .v-cta-arrow{transform:translateX(6px)}
+.v-cta-full:hover{background:#FF5F00;color:#fff;border-color:#FF5F00}
+.v-side{
+  border-left:1px solid rgba(255,255,255,.08);padding-left:32px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.v-side-item{display:flex;gap:14px;align-items:flex-start}
+.v-side-dot{
+  width:8px;height:8px;border-radius:50%;background:#FF5F00;flex-shrink:0;margin-top:7px;
+  box-shadow:0 0 12px rgba(255,95,0,.6);
+}
+.v-side-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;
+  color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;
+}
+.v-side-value{
+  font-family:Inter,sans-serif;font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.45;
+}
 @media (max-width:880px){
-  .v-card-layer{display:none}
+  .v-head{grid-template-columns:auto 1fr auto;gap:16px;padding:24px 18px}
+  .v-mono{min-width:auto;font-size:11px}
+  .v-preview{display:none}
+  .v-body-inner{grid-template-columns:1fr;padding:0 18px;gap:20px}
+  .v-ic-big{width:80px;height:80px}
+  .v-side{border-left:none;border-top:1px solid rgba(255,255,255,.08);padding-left:0;padding-top:20px}
+  .v-headline{font-size:18px}
 }
 /* Tooltip "Hiperpersonalizado" */
 .hyper-tip{position:relative;display:inline-block}
@@ -1551,31 +1583,50 @@ const SegmentsOverview = () => {
   );
 };
 
-/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) — Cards 3D ═══════════ */
+/* ═══════════ VERTICAIS (Industria / Distribuicao / Servicos) — Acordeao Editorial ═══════════ */
 const Verticais = () => {
+  const [open, setOpen] = useState(0);
   const verts = [
     {
-      ic: <Factory size={28} />,
+      ic: <Factory size={56} />,
       eyebrow: "Indústria",
-      t: "Do chão de fábrica à expedição",
-      d: "PCP, MRP, rastreabilidade por lote e custo produtivo em tempo real — com IA preditiva no controle de qualidade e desvio de cronograma.",
-      tags: ["PCP", "MRP", "Rastreabilidade"],
+      headline: "Do chão de fábrica à expedição.",
+      preview: "PCP, MRP, rastreabilidade por lote, custo produtivo em tempo real.",
+      d: "Do orçamento ao chão de fábrica — passando por ficha técnica, ordem de produção e custos detalhados. A IA preditiva monitora qualidade, antecipa rupturas de matéria-prima e sinaliza desvios de cronograma antes que virem prejuízo.",
+      tags: ["PCP", "MRP", "Rastreabilidade", "Custo produtivo", "Ficha técnica"],
+      stats: [
+        { label: "Foco principal", value: "Eficiência produtiva e custo real" },
+        { label: "IA aplicada", value: "Predição de qualidade e desvio" },
+        { label: "Diferencial", value: "Rastreabilidade por lote nativa" },
+      ],
       href: "/industria",
     },
     {
-      ic: <Truck size={28} />,
+      ic: <Truck size={56} />,
       eyebrow: "Distribuição & Revenda",
-      t: "Estoque, rotas e multicanal",
-      d: "Multifilial, WMS, força de vendas mobile e marketplaces conectados ao ERP — alertas preditivos de ruptura e curva ABC automática.",
-      tags: ["Multifilial", "WMS", "Marketplaces"],
+      headline: "Estoque, rotas e multicanal.",
+      preview: "Multifilial, WMS, força de vendas mobile e marketplaces conectados.",
+      d: "Gestão multifilial com WMS, força de vendas mobile, marketplaces e e-commerce integrados ao ERP em tempo real. Alertas preditivos de ruptura, curva ABC automática e ações sugeridas para cada SKU — o cockpit completo do distribuidor moderno.",
+      tags: ["Multifilial", "WMS", "Força de Vendas", "Marketplaces", "Curva ABC"],
+      stats: [
+        { label: "Foco principal", value: "Giro, margem e multicanal" },
+        { label: "IA aplicada", value: "Alertas de ruptura e ABC dinâmico" },
+        { label: "Diferencial", value: "Integração nativa com marketplaces" },
+      ],
       href: "/distribuicao-revenda",
     },
     {
-      ic: <Settings size={28} />,
+      ic: <Settings size={56} />,
       eyebrow: "Serviços",
-      t: "OS, contratos e SLA",
-      d: "Ordens de serviço mobile, contratos recorrentes, controle de SLA e Health Score de clientes — para automação, TI, manutenção e prestadores.",
-      tags: ["OS Mobile", "SLA", "Contratos"],
+      headline: "OS, contratos e SLA.",
+      preview: "Ordens de serviço mobile, contratos recorrentes e Health Score.",
+      d: "Para automação, TI, manutenção e prestadores: ordens de serviço no campo via mobile (offline-first), contratos recorrentes com SLA configurável e Health Score de clientes calculado por IA para prever churn antes que aconteça.",
+      tags: ["OS Mobile", "SLA", "Contratos", "Health Score", "Recorrência"],
+      stats: [
+        { label: "Foco principal", value: "Recorrência e satisfação" },
+        { label: "IA aplicada", value: "Health Score preditivo de churn" },
+        { label: "Diferencial", value: "OS mobile com modo offline" },
+      ],
       href: "/servicos",
     },
   ];
@@ -1599,30 +1650,58 @@ const Verticais = () => {
           </div>
         </Reveal>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 32 }}>
-          {verts.map((s, i) => (
-            <a key={i} href={s.href} className="v-card" style={{ textDecoration: "none", display: "block" }}>
-              {/* Layers atras (stacking effect) */}
-              <div className="v-card-layer l2" />
-              <div className="v-card-layer l1" />
-              {/* Card frontal */}
-              <div className="v-card-front">
-                <div className="v-ic-3d">{s.ic}</div>
-                <div className="v-eyebrow">{s.eyebrow}</div>
-                <h3 className="v-title">{s.t}</h3>
-                <p className="v-desc">{s.d}</p>
-                <div className="v-tags">
-                  {s.tags.map((tag, j) => (
-                    <span key={j} className="v-tag">{tag}</span>
-                  ))}
+        <Reveal>
+          <div className="v-acc">
+            {verts.map((s, i) => {
+              const isOpen = open === i;
+              return (
+                <div key={i} className={`v-row ${isOpen ? "open" : ""}`}>
+                  <div className="v-head" onClick={() => setOpen(isOpen ? -1 : i)} role="button" tabIndex={0}
+                    onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? -1 : i); }}}>
+                    <span className="v-mono">0{i + 1}</span>
+                    <div className="v-headline">
+                      <span className="v-vert">{s.eyebrow}</span>
+                      <span>{s.headline}</span>
+                    </div>
+                    <span className="v-preview">{s.preview}</span>
+                    <button className="v-toggle" aria-label={isOpen ? "Recolher" : "Expandir"}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                        <path d="M12 5v14M5 12h14"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div className="v-body">
+                    <div className="v-body-inner">
+                      <div className="v-ic-big">{s.ic}</div>
+                      <div className="v-body-content">
+                        <p className="v-desc-full">{s.d}</p>
+                        <div className="v-tags-full">
+                          {s.tags.map((tag, j) => (
+                            <span key={j} className="v-tag-pill">{tag}</span>
+                          ))}
+                        </div>
+                        <a href={s.href} className="v-cta-full">
+                          Ver detalhes do segmento <ArrowRight size={14} />
+                        </a>
+                      </div>
+                      <div className="v-side">
+                        {s.stats.map((st, j) => (
+                          <div key={j} className="v-side-item">
+                            <span className="v-side-dot" />
+                            <div>
+                              <div className="v-side-label">{st.label}</div>
+                              <div className="v-side-value">{st.value}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <span className="v-cta">
-                  Ver o segmento <span className="v-cta-arrow"><ArrowRight size={14} /></span>
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+              );
+            })}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
