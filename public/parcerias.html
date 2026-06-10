@@ -523,7 +523,7 @@ const Form = () => {
   const submit = async e => {
     e.preventDefault();
     try {
-      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Parcerias"})});
+      if(window.unoTrack)window.unoTrack("form_submit_attempt",{form_id:"Form Parcerias"});let _r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Parcerias"})});if(_r&&_r.ok&&window.unoTrack)window.unoTrack("generate_lead",{form_id:"Form Parcerias",value:1,currency:"BRL"});
     } catch {}
     setSent(true);
   };

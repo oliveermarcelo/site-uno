@@ -725,13 +725,17 @@ const CTA = () => {
   const [sent,setSent] = useState(false);
   const handle = async e => {
     e.preventDefault();
+    if (window.unoTrack) window.unoTrack("form_submit_attempt", { form_id: "trabalhe_conosco" });
+    let ok = false;
     try {
-      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      const resp = await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:form.nome,email:form.email,phone:form.telefone,
         company:form.area,segment:form.cv,message:form.mensagem,
         page:"Form Trabalhe Conosco"
       })});
+      ok = resp.ok;
     } catch {}
+    if (ok && window.unoTrack) window.unoTrack("trabalhe_conosco_apply", { form_id: "trabalhe_conosco", area: form.area || "nao_informada" });
     setSent(true);
   };
   const inp = {width:"100%",padding:"12px 14px",borderRadius:9,border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",fontFamily:F.b,fontSize:14,color:"#fff",outline:"none",boxSizing:"border-box"};

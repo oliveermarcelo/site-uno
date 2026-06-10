@@ -765,7 +765,7 @@ const CTA = () => {
   const handle = async e => {
     e.preventDefault();
     try {
-      await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Desenvolvimento NoCode"})});
+      if(window.unoTrack)window.unoTrack("form_submit_attempt",{form_id:"Form Desenvolvimento NoCode"});let _r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Desenvolvimento NoCode"})});if(_r&&_r.ok&&window.unoTrack)window.unoTrack("generate_lead",{form_id:"Form Desenvolvimento NoCode",value:1,currency:"BRL"});
     } catch {}
     setSent(true);
   };

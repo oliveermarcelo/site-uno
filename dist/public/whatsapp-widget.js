@@ -215,7 +215,11 @@
   }
 
   /* ── Abrir / fechar form ── */
-  function openForm()  { overlay.classList.add("wa-open"); document.getElementById("wa-nome").focus(); }
+  function openForm()  {
+    overlay.classList.add("wa-open");
+    document.getElementById("wa-nome").focus();
+    if (window.unoTrack) window.unoTrack("form_start", { form_id: "whatsapp_lead", page: PAGE_LABEL });
+  }
   function close() { overlay.classList.remove("wa-open"); }
 
   // Mesma lógica do FAB: se já temos lead na sessão, abre o chat direto;
@@ -245,19 +249,26 @@
     if (!email || !email.includes("@")) { document.getElementById("wa-email").focus(); return; }
     if (!fone)  { document.getElementById("wa-fone").focus();  return; }
 
+    if (window.unoTrack) window.unoTrack("form_submit_attempt", { form_id: "whatsapp_lead", page: PAGE_LABEL });
+
     btnSend.disabled = true;
     btnSend.textContent = "Enviando…";
 
+    let leadSaved = false;
     try {
-      await fetch("/api/leads", {
+      const resp = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome, email, telefone: fone, empresa, page: PAGE_LABEL }),
       });
+      leadSaved = resp.ok;
     } catch (_) {}
 
     const lead = { nome, email, telefone: fone, empresa };
     saveLead(lead);
+    if (leadSaved && window.unoTrack) {
+      window.unoTrack("generate_lead", { form_id: "whatsapp_lead", page: PAGE_LABEL, value: 1, currency: "BRL" });
+    }
 
     formWrap.style.display = "none";
     success.style.display  = "block";

@@ -2201,12 +2201,14 @@ const CTA = () => {
     e.preventDefault();
     if (!form.nome || !form.email) return;
     setStatus("sending");
+    if (window.unoTrack) window.unoTrack("form_submit_attempt", { form_id: "Form Home" });
     try {
       const r = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: form.nome, email: form.email, phone: form.whatsapp, faturamento: form.faturamento, page: "Form Home" }) });
       if (!r.ok) throw new Error();
       setStatus("ok");
       setForm({ nome: "", email: "", whatsapp: "", faturamento: "" });
+      if (window.unoTrack) window.unoTrack("generate_lead", { form_id: "Form Home", value: 1, currency: "BRL" });
     } catch { setStatus("err"); }
   };
   return (
