@@ -1938,21 +1938,40 @@ const Services = () => (
 );
 
 /* ═══════════ PARTNERS / INTEGRATIONS ═══════════ */
-const Partners = () => (
-  <section style={{ padding: "52px 40px", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
-    <div style={{ maxWidth: 1240, margin: "0 auto", textAlign: "center" }}>
-      <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.28)", letterSpacing: 2.5, textTransform: "uppercase" }}>Integrações & Parceiros</span>
-      <div className="partners-row" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 44, marginTop: 24, flexWrap: "wrap" }}>
-        {["RD Station", "Concil", "Bling", "Tiny", "TOTVS", "Tray", "Nuvemshop", "Mercado Livre"].map((p, i) => (
-          <span key={i} style={{ fontFamily: F.h, fontSize: 16, fontWeight: 800, color: "rgba(255,255,255,.18)", letterSpacing: -.3, transition: "color .2s", cursor: "default" }}
-            onMouseEnter={e => e.currentTarget.style.color = "rgba(255,255,255,.6)"}
-            onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.18)"}
-          >{p}</span>
-        ))}
+const Partners = () => {
+  const partners = [
+    { name: "RD Station", src: "/uploads/parceiros/rd-station-black.svg" },
+    { name: "Concil",      src: "/uploads/parceiros/logo-consil.webp" },
+    { name: "Bling",       src: "/uploads/parceiros/logo-bling.webp" },
+    { name: "Tiny",        src: "/uploads/parceiros/logo-tiny.webp" },
+    { name: "TOTVS",       src: "/uploads/parceiros/totvs-logo.svg" },
+    { name: "Tray",        src: "/uploads/parceiros/logo-tray.webp" },
+    { name: "Nuvemshop",   src: "/uploads/parceiros/nuvemshop-logo.webp" },
+    { name: "Mercado Livre", src: "/uploads/parceiros/mercado-livre.webp" },
+  ];
+  return (
+    <section style={{ padding: "52px 40px", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", textAlign: "center" }}>
+        <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: 2.5, textTransform: "uppercase" }}>Integrações & Parceiros</span>
+        <div className="partners-row" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 44, marginTop: 28, flexWrap: "wrap" }}>
+          {partners.map((p, i) => (
+            <img key={i} src={p.src} alt={p.name} loading="lazy" height="36"
+              style={{
+                maxHeight: 36, width: "auto", maxWidth: 140, objectFit: "contain",
+                filter: "brightness(0) invert(1)",
+                opacity: .55,
+                transition: "opacity .25s, filter .25s",
+                cursor: "default",
+              }}
+              onMouseEnter={e => { e.currentTarget.style.opacity = 1; e.currentTarget.style.filter = "none"; }}
+              onMouseLeave={e => { e.currentTarget.style.opacity = .55; e.currentTarget.style.filter = "brightness(0) invert(1)"; }}
+            />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /* ═══════════ IAU (AI) SECTION ═══════════ */
 const IAUSection = () => (
