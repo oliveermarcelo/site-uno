@@ -14,5 +14,7 @@ uploads/*
 !uploads/*.pdf
 !uploads/imagens/
 !uploads/imagens/**
+!uploads/parceiros/
+!uploads/parceiros/**
 .env
 *.zip
