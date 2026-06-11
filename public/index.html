@@ -348,9 +348,8 @@ h1 > div:has(.hyper-tip.open){position:relative;z-index:1000}
   .marquee-strip span { font-size: 11px !important; padding: 0 16px !important; }
   
   /* Partners */
-  .partners-row { gap: 10px !important; }
-  .partners-row > div { width: calc(50% - 10px) !important; max-width: 160px !important; height: 56px !important; padding: 8px 14px !important; }
-  .partners-row img { max-height: 32px !important; }
+  .partners-marquee-item { height: 56px !important; min-width: 140px !important; padding: 8px 18px !important; }
+  .partners-marquee-item img { max-height: 30px !important; }
   
   /* Services */
   .service-card-img { height: 120px !important; }
@@ -1951,26 +1950,27 @@ const Partners = () => {
     { name: "Mercado Livre", src: "/uploads/parceiros/mercado-livre.webp" },
   ];
   return (
-    <section style={{ padding: "52px 40px", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
-      <div style={{ maxWidth: 1240, margin: "0 auto", textAlign: "center" }}>
+    <section style={{ padding: "52px 0", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
+      <div style={{ textAlign: "center", marginBottom: 28 }}>
         <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: 2.5, textTransform: "uppercase" }}>Integrações & Parceiros</span>
-        <div className="partners-row" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18, marginTop: 28, flexWrap: "wrap" }}>
-          {partners.map((p, i) => (
-            <div key={i}
+      </div>
+      {/* Marquee container — overflow hidden + mask fade nas bordas */}
+      <div style={{ position: "relative", overflow: "hidden", maskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)" }}>
+        <div style={{ display: "flex", gap: 16, width: "max-content", animation: "marquee 40s linear infinite" }}>
+          {/* duplicado para loop perfeito */}
+          {[...partners, ...partners].map((p, i) => (
+            <div key={i} className="partners-marquee-item"
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
-                height: 64, width: 150, padding: "10px 18px",
-                background: "#f3f4f6",
+                height: 64, minWidth: 170, padding: "10px 22px",
+                background: "rgba(229,231,235,.92)",
                 border: "1px solid rgba(255,255,255,.06)",
                 borderRadius: 10,
-                transition: "transform .25s, box-shadow .25s",
-                cursor: "default",
+                flexShrink: 0,
               }}
-              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,.45)"; }}
-              onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}
             >
               <img src={p.src} alt={p.name} loading="lazy"
-                style={{ maxHeight: 40, maxWidth: "100%", width: "auto", objectFit: "contain", display: "block" }}
+                style={{ maxHeight: 36, maxWidth: "100%", width: "auto", objectFit: "contain", display: "block" }}
               />
             </div>
           ))}
