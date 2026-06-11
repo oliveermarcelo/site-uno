@@ -1950,13 +1950,14 @@ const Partners = () => {
     { name: "Mercado Livre", src: "/uploads/parceiros/mercado-livre.webp" },
   ];
   return (
-    <section style={{ padding: "52px 0", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
-      <div style={{ textAlign: "center", marginBottom: 28 }}>
-        <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: 2.5, textTransform: "uppercase" }}>Integrações & Parceiros</span>
-      </div>
-      {/* Marquee container — overflow hidden + mask fade nas bordas */}
-      <div style={{ position: "relative", overflow: "hidden", maskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%)" }}>
-        <div style={{ display: "flex", gap: 16, width: "max-content", animation: "marquee 40s linear infinite" }}>
+    <section style={{ padding: "52px 40px", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 28 }}>
+          <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: 2.5, textTransform: "uppercase" }}>Integrações & Parceiros</span>
+        </div>
+        {/* Marquee container — overflow hidden + mask fade nas bordas internas */}
+        <div style={{ position: "relative", overflow: "hidden", maskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)" }}>
+          <div style={{ display: "flex", gap: 16, width: "max-content", animation: "marquee 40s linear infinite" }}>
           {/* duplicado para loop perfeito */}
           {[...partners, ...partners].map((p, i) => (
             <div key={i} className="partners-marquee-item"
@@ -1974,6 +1975,7 @@ const Partners = () => {
               />
             </div>
           ))}
+          </div>
         </div>
       </div>
     </section>
