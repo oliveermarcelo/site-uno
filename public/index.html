@@ -1940,14 +1940,14 @@ const Services = () => (
 /* ═══════════ PARTNERS / INTEGRATIONS ═══════════ */
 const Partners = () => {
   const partners = [
-    { name: "RD Station", src: "/uploads/parceiros/rd-station-black.svg" },
-    { name: "Concil",      src: "/uploads/parceiros/logo-consil.webp" },
-    { name: "Bling",       src: "/uploads/parceiros/logo-bling.webp" },
-    { name: "Tiny",        src: "/uploads/parceiros/logo-tiny.webp" },
-    { name: "TOTVS",       src: "/uploads/parceiros/totvs-logo.svg" },
-    { name: "Tray",        src: "/uploads/parceiros/logo-tray.webp" },
-    { name: "Nuvemshop",   src: "/uploads/parceiros/nuvemshop-logo.webp" },
-    { name: "Mercado Livre", src: "/uploads/parceiros/mercado-livre.webp" },
+    { name: "RD Station",    src: "/uploads/parceiros/rd-station-black.svg", h: 30 },
+    { name: "Concil",        src: "/uploads/parceiros/logo-consil.webp",     h: 28 },
+    { name: "Bling",         src: "/uploads/parceiros/logo-bling.webp",      h: 36 },
+    { name: "Tiny",          src: "/uploads/parceiros/logo-tiny.webp",       h: 48 },
+    { name: "TOTVS",         src: "/uploads/parceiros/totvs-logo.svg",       h: 44 },
+    { name: "Tray",          src: "/uploads/parceiros/logo-tray.webp",       h: 34 },
+    { name: "Nuvemshop",     src: "/uploads/parceiros/nuvemshop-logo.webp",  h: 26 },
+    { name: "Mercado Livre", src: "/uploads/parceiros/mercado-livre.webp",   h: 28 },
   ];
   return (
     <section style={{ padding: "52px 40px", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
@@ -1957,7 +1957,7 @@ const Partners = () => {
         </div>
         {/* Marquee container — overflow hidden + mask fade nas bordas internas */}
         <div style={{ position: "relative", overflow: "hidden", width: "100%", maskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)" }}>
-          <div style={{ display: "flex", gap: 16, width: "max-content", animation: "marquee 40s linear infinite" }}>
+          <div style={{ display: "flex", gap: 16, width: "max-content", animation: "marquee 35s linear infinite", willChange: "transform" }}>
           {/* duplicado para loop perfeito */}
           {[...partners, ...partners].map((p, i) => (
             <div key={i} className="partners-marquee-item"
@@ -1971,7 +1971,7 @@ const Partners = () => {
               }}
             >
               <img src={p.src} alt={p.name} loading="lazy"
-                style={{ maxHeight: 36, maxWidth: "100%", width: "auto", objectFit: "contain", display: "block" }}
+                style={{ maxHeight: p.h, maxWidth: "100%", width: "auto", objectFit: "contain", display: "block" }}
               />
             </div>
           ))}
