@@ -1468,20 +1468,22 @@ const Hero = () => {
         onClick={() => setVideoOpen(false)}
         style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.82)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)", zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", animation: "ddIn .2s ease both" }}>
         <div onClick={e => e.stopPropagation()}
-          style={{ position: "relative", width: "100%", maxWidth: 880, aspectRatio: "16 / 9", borderRadius: 14, overflow: "hidden", background: "#000", boxShadow: "0 30px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,95,0,.18)", animation: "heroPopIn .25s ease both" }}>
+          style={{ position: "relative", width: "100%", maxWidth: 880, animation: "heroPopIn .25s ease both" }}>
           <button type="button" onClick={() => setVideoOpen(false)} aria-label="Fechar"
-            style={{ position: "absolute", top: -16, right: -16, width: 40, height: 40, borderRadius: "50%", background: "#FF5F00", border: "2px solid #0a0a0a", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "transform .2s", zIndex: 2, boxShadow: "0 6px 20px rgba(0,0,0,.5)" }}
-            onMouseEnter={e => e.currentTarget.style.transform = "scale(1.08)"}
-            onMouseLeave={e => e.currentTarget.style.transform = "none"}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            style={{ position: "absolute", top: -52, right: 0, width: 40, height: 40, borderRadius: "50%", background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.2)", color: "#fff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "background .2s, border-color .2s", zIndex: 2 }}
+            onMouseEnter={e => { e.currentTarget.style.background = "#FF5F00"; e.currentTarget.style.borderColor = "#FF5F00"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,.08)"; e.currentTarget.style.borderColor = "rgba(255,255,255,.2)"; }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
-          <iframe
-            src="https://www.youtube.com/embed/wun7ZY8JRc8?autoplay=1&rel=0&modestbranding=1"
-            title="UNO ERP"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            style={{ width: "100%", height: "100%", border: 0, display: "block" }}
-          />
+          <div style={{ width: "100%", aspectRatio: "16 / 9", borderRadius: 14, overflow: "hidden", background: "#000", boxShadow: "0 30px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,95,0,.18)" }}>
+            <iframe
+              src="https://www.youtube.com/embed/wun7ZY8JRc8?autoplay=1&rel=0&modestbranding=1"
+              title="UNO ERP"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              style={{ width: "100%", height: "100%", border: 0, display: "block" }}
+            />
+          </div>
         </div>
       </div>
     )}
