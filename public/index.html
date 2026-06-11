@@ -348,8 +348,9 @@ h1 > div:has(.hyper-tip.open){position:relative;z-index:1000}
   .marquee-strip span { font-size: 11px !important; padding: 0 16px !important; }
   
   /* Partners */
-  .partners-row { gap: 24px !important; }
-  .partners-row span { font-size: 14px !important; }
+  .partners-row { gap: 10px !important; }
+  .partners-row > div { width: calc(50% - 10px) !important; max-width: 160px !important; height: 56px !important; padding: 8px 14px !important; }
+  .partners-row img { max-height: 32px !important; }
   
   /* Services */
   .service-card-img { height: 120px !important; }
@@ -1953,19 +1954,25 @@ const Partners = () => {
     <section style={{ padding: "52px 40px", background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,.05)", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", textAlign: "center" }}>
         <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.4)", letterSpacing: 2.5, textTransform: "uppercase" }}>Integrações & Parceiros</span>
-        <div className="partners-row" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 44, marginTop: 28, flexWrap: "wrap" }}>
+        <div className="partners-row" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 18, marginTop: 28, flexWrap: "wrap" }}>
           {partners.map((p, i) => (
-            <img key={i} src={p.src} alt={p.name} loading="lazy" height="36"
+            <div key={i}
               style={{
-                maxHeight: 36, width: "auto", maxWidth: 140, objectFit: "contain",
-                filter: "brightness(0) invert(1)",
-                opacity: .55,
-                transition: "opacity .25s, filter .25s",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                height: 64, width: 150, padding: "10px 18px",
+                background: "#f3f4f6",
+                border: "1px solid rgba(255,255,255,.06)",
+                borderRadius: 10,
+                transition: "transform .25s, box-shadow .25s",
                 cursor: "default",
               }}
-              onMouseEnter={e => { e.currentTarget.style.opacity = 1; e.currentTarget.style.filter = "none"; }}
-              onMouseLeave={e => { e.currentTarget.style.opacity = .55; e.currentTarget.style.filter = "brightness(0) invert(1)"; }}
-            />
+              onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,.45)"; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}
+            >
+              <img src={p.src} alt={p.name} loading="lazy"
+                style={{ maxHeight: 40, maxWidth: "100%", width: "auto", objectFit: "contain", display: "block" }}
+              />
+            </div>
           ))}
         </div>
       </div>
