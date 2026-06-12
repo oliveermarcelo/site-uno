@@ -152,6 +152,11 @@
         </div>
         <div id="wa-modal-body">
           <div id="wa-form-wrap">
+            <!-- Honeypot: campo invisivel pra humanos, irresistivel pra bots. Se preenchido, request e rejeitada. -->
+            <div style="position:absolute;left:-9999px;top:-9999px;visibility:hidden" aria-hidden="true">
+              <label>Website (deixe em branco)</label>
+              <input id="wa-hp" type="text" name="website" autocomplete="off" tabindex="-1"/>
+            </div>
             <div class="wa-field">
               <label>Nome completo *</label>
               <input id="wa-nome" type="text" placeholder="Seu nome" autocomplete="name"/>
@@ -244,6 +249,7 @@
     const email   = document.getElementById("wa-email").value.trim();
     const fone    = document.getElementById("wa-fone").value.trim();
     const empresa = document.getElementById("wa-empresa").value.trim();
+    const hp      = (document.getElementById("wa-hp") || {}).value || "";
 
     if (!nome)  { document.getElementById("wa-nome").focus();  return; }
     if (!email || !email.includes("@")) { document.getElementById("wa-email").focus(); return; }
@@ -259,7 +265,7 @@
       const resp = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome, email, telefone: fone, empresa, page: PAGE_LABEL }),
+        body: JSON.stringify({ nome, email, telefone: fone, empresa, page: PAGE_LABEL, website: hp }),
       });
       leadSaved = resp.ok;
     } catch (_) {}

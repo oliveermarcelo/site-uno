@@ -45,8 +45,14 @@ const blogPostTpl = fs.existsSync(path.join(srcDir, "blog-post.html")) ? path.jo
 
 app.use(helmetMiddleware);
 app.use(corsMiddleware);
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true }));
+// Body parser: 100KB para forms publicos (mais que suficiente: nome+email+msg
+// nao chegam nem perto disso). 10MB so para rotas /api/blog/admin, integrations
+// e plugins que aceitam imagens em base64.
+app.use(express.urlencoded({ extended: true, limit: "100kb" }));
+app.use((req, res, next) => {
+  const isAdminUpload = /^\/api\/(blog|integrations|plugins|optimize)\/admin/.test(req.path);
+  return express.json({ limit: isAdminUpload ? "10mb" : "100kb" })(req, res, next);
+});
 
 // ── Diagnóstico ───────────────────────────────────────────────────────────────
 app.get("/version", (_, res) => {

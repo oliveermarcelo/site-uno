@@ -2,6 +2,7 @@ const router = require("express").Router();
 const { auth } = require("../middleware/auth");
 const { leadLimiter } = require("../middleware/security");
 const { query, queryOne } = require("../db");
+const { cleanText, cleanMessage, isValidEmail, isValidPhone, antiSpamGuard } = require("../input-guard");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
@@ -32,27 +33,31 @@ async function sendToRDStation({ name, email, phone, company, segment, faturamen
   }
 }
 
-// Validacao basica de email (formato + tamanho)
-const isValidEmail = e =>
-  typeof e === "string" && e.length <= 191 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-
-// Trunca string ao tamanho do schema (VARCHAR(191)) — evita 1406 Data too long
-const cap = (s, n = 191) => (typeof s === "string" ? s.slice(0, n) : s);
-
-// POST /api/leads — public, called from site forms (rate-limited contra spam)
-router.post("/", leadLimiter, async (req, res) => {
+// POST /api/leads — public, called from site forms
+// Camadas de defesa:
+// 1. leadLimiter — 5 reqs/min/IP
+// 2. antiSpamGuard — honeypot + padroes XSS suspeitos
+// 3. cleanText/cleanMessage — strip de TAGS, controle chars, limites
+// 4. isValidEmail/isValidPhone — regex de formato
+router.post("/", leadLimiter, antiSpamGuard, async (req, res) => {
   try {
     const b = req.body || {};
-    const name    = cap(b.name    || b.nome);
-    const email   = cap(b.email);
-    const phone   = cap(b.phone   || b.telefone);
-    const company = cap(b.company || b.empresa);
-    const segment    = cap(b.segment || b.segmento || b.canais || b.interesse || b.necessidade);
-    const faturamento = cap(b.faturamento);
-    const message    = typeof (b.message || b.mensagem) === "string" ? (b.message || b.mensagem).slice(0, 5000) : null;
-    const page       = cap(b.page);
+    // Limpeza de tags + truncamento + rejeicao de tipo invalido
+    const name    = cleanText(b.name    || b.nome);
+    const email   = cleanText(b.email);
+    const phone   = cleanText(b.phone   || b.telefone, 40);
+    const company = cleanText(b.company || b.empresa);
+    const segment    = cleanText(b.segment || b.segmento || b.canais || b.interesse || b.necessidade);
+    const faturamento = cleanText(b.faturamento);
+    const message    = cleanMessage(b.message || b.mensagem);
+    const page       = cleanText(b.page);
+    // Validacao de obrigatorios + formato
     if (!name || !email) return res.status(400).json({ error: "nome e email são obrigatórios" });
     if (!isValidEmail(email)) return res.status(400).json({ error: "email inválido" });
+    if (phone && !isValidPhone(phone)) return res.status(400).json({ error: "telefone inválido" });
+    // Validacao de tamanho minimo no nome (evita "a" ou "x")
+    if (name.length < 2) return res.status(400).json({ error: "nome muito curto" });
+
     const result = await query(
       "INSERT INTO `Lead` (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       [name, email, phone||null, company||null, segment||faturamento||null, message||null, page||null, now()]

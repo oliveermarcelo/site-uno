@@ -1146,11 +1146,24 @@ const LeadsSection = () => {
     toast("Lead excluído","error"); setSelected(null); load();
   };
 
+  // Escapa um valor para CSV defendendo contra:
+  // - CSV injection (Excel executa = @ + - como formula)
+  // - Quebra de coluna por aspas duplas (RFC 4180: duplica as aspas)
+  // - Quebra de linha dentro do valor
+  const csvEscape = (v) => {
+    let s = v == null ? "" : String(v);
+    // Se comeca com caractere perigoso, prefixa com aspas simples (anula formula)
+    if (/^[=@+\-\t\r]/.test(s)) s = "'" + s;
+    // Escapa aspas duplas duplicando-as
+    s = s.replace(/"/g, '""');
+    return `"${s}"`;
+  };
   const exportCSV = () => {
     const header = ["Nome","E-mail","Telefone","Empresa","Segmento","Página","Data"];
     const rows = leads.map(l=>[l.name||l.nome||"",l.email||"",l.phone||l.telefone||"",l.company||l.empresa||"",l.segment||l.segmento||"",l.page||"",l.createdAt?new Date(l.createdAt).toLocaleDateString("pt-BR"):""]);
-    const csv = [header,...rows].map(r=>r.map(v=>`"${v}"`).join(",")).join("\n");
-    const blob = new Blob([csv], {type:"text/csv"});
+    const csv = [header,...rows].map(r=>r.map(csvEscape).join(",")).join("\r\n");
+    // BOM UTF-8 garante que acentos abrem certos no Excel
+    const blob = new Blob(["﻿" + csv], {type:"text/csv;charset=utf-8"});
     const a = document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="leads-uno-erp.csv"; a.click();
     toast("CSV exportado!");
   };
