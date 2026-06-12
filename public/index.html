@@ -2057,64 +2057,50 @@ const IAUSection = () => (
         </div>
 
         <Reveal delay={.12}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <div style={{ background: "rgba(255,255,255,.04)", borderRadius: 16, padding: "24px", border: "1px solid rgba(255,255,255,.08)" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(255,95,0,.12)", border: "1px solid rgba(255,95,0,.2)", display: "flex", alignItems: "center", justifyContent: "center" }}><TrendingUp size={16} color={C.orange} /></div>
-                  <div>
-                    <div style={{ fontFamily: F.h, fontSize: 14, fontWeight: 700, color: C.white }}>Previsão de Receita</div>
-                    <div style={{ fontFamily: F.b, fontSize: 11, color: "rgba(255,255,255,.32)" }}>Próximos 3 meses · IAU</div>
-                  </div>
+          <div className="iau-visual" style={{ position: "relative" }}>
+            {/* Glow orbital atras do monitor */}
+            <div style={{ position: "absolute", inset: -40, background: "radial-gradient(ellipse at center, rgba(255,95,0,.18), transparent 65%)", filter: "blur(40px)", pointerEvents: "none", zIndex: 0 }} />
+            {/* Frame do monitor */}
+            <div style={{ position: "relative", zIndex: 1, background: "linear-gradient(160deg,#2a2a2a 0%,#1a1a1a 100%)", borderRadius: 14, padding: 10, boxShadow: "0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.08)" }}>
+              {/* Barra do navegador */}
+              <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 10px 10px" }}>
+                <div style={{ display: "flex", gap: 6 }}>
+                  <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#ff5f57" }} />
+                  <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#febc2e" }} />
+                  <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#28c840" }} />
                 </div>
-                <div style={{ background: "rgba(40,200,64,.12)", padding: "4px 10px", borderRadius: 6 }}>
-                  <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "#28c840" }}>+18% previsto</span>
+                <div style={{ flex: 1, marginLeft: 8, padding: "5px 12px", background: "rgba(0,0,0,.35)", borderRadius: 6, fontFamily: F.mono, fontSize: 10.5, color: "rgba(255,255,255,.55)", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840", boxShadow: "0 0 6px #28c840" }} />
+                  app.unoerp.com.br/iau-studio
                 </div>
+                <span style={{ fontFamily: F.b, fontSize: 9.5, fontWeight: 700, color: C.orange, letterSpacing: 1.5, textTransform: "uppercase", padding: "3px 8px", background: "rgba(255,95,0,.12)", borderRadius: 4, border: "1px solid rgba(255,95,0,.3)" }}>IAU Studio</span>
               </div>
-              <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 80, padding: "0 4px" }}>
-                {[40,45,38,52,48,55,60,58,65,70,68,75,null,null,null].map((h, i) => (
-                  <div key={i} style={{ flex: 1, height: h ? `${h}%` : "0", borderRadius: 3, background: i >= 12 ? "transparent" : (i >= 9 ? C.orange : "rgba(255,255,255,.12)"), position: "relative", opacity: i >= 9 ? 1 : .5 }}>
-                    {i === 12 && <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "78%", borderRadius: 3, background: `repeating-linear-gradient(0deg, ${C.orange}22, ${C.orange}22 2px, transparent 2px, transparent 6px)`, border: `1px dashed ${C.orange}44` }} />}
-                    {i === 13 && <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "85%", borderRadius: 3, background: `repeating-linear-gradient(0deg, ${C.orange}22, ${C.orange}22 2px, transparent 2px, transparent 6px)`, border: `1px dashed ${C.orange}44` }} />}
-                    {i === 14 && <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "92%", borderRadius: 3, background: `repeating-linear-gradient(0deg, ${C.orange}22, ${C.orange}22 2px, transparent 2px, transparent 6px)`, border: `1px dashed ${C.orange}44` }} />}
-                  </div>
-                ))}
-              </div>
-              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}>
-                <span style={{ fontFamily: F.b, fontSize: 10, color: "rgba(255,255,255,.3)" }}>Jan</span>
-                <span style={{ fontFamily: F.b, fontSize: 10, color: "rgba(255,255,255,.3)" }}>Atual</span>
-                <span style={{ fontFamily: F.b, fontSize: 10, color: C.orange, fontWeight: 600 }}>Previsão →</span>
+              {/* Tela com a imagem */}
+              <div style={{ position: "relative", borderRadius: 8, overflow: "hidden", background: "#fff", boxShadow: "inset 0 0 0 1px rgba(0,0,0,.2)" }}>
+                <picture>
+                  <source srcSet="/uploads/iau-tela.webp" type="image/webp" />
+                  <img loading="lazy" src="/uploads/iau-tela.png" alt="Painel do IAU Studio com cockpit diretoria, vendas, fluxo de caixa e indicadores"
+                    style={{ width: "100%", display: "block" }}
+                  />
+                </picture>
               </div>
             </div>
+            {/* Pe do monitor (efeito sutil) */}
+            <div style={{ width: "30%", height: 6, margin: "0 auto", background: "linear-gradient(180deg,#2a2a2a,#0a0a0a)", borderRadius: "0 0 8px 8px", boxShadow: "0 6px 20px rgba(0,0,0,.4)" }} />
+            <div style={{ width: "12%", height: 4, margin: "0 auto", background: "#1a1a1a", borderRadius: "0 0 4px 4px" }} />
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-              <div style={{ background: "rgba(255,255,255,.04)", borderRadius: 14, padding: "18px 20px", border: "1px solid rgba(255,95,0,.2)", borderLeft: `3px solid ${C.orange}` }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}><Zap size={14} color={C.orange} /><span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: C.orange }}>ALERTA PREDITIVO</span></div>
-                <div style={{ fontFamily: F.h, fontSize: 13, fontWeight: 700, color: C.white, marginBottom: 4 }}>Produto SKU-4421</div>
-                <div style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.4)", lineHeight: 1.5 }}>Queda de 23% prevista. Sugestão: ajustar preço em +8%.</div>
-              </div>
-              <div style={{ background: "rgba(255,255,255,.04)", borderRadius: 14, padding: "18px 20px", border: "1px solid rgba(40,200,64,.15)", borderLeft: "3px solid #28c840" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}><Bell size={14} color="#28c840" /><span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "#28c840" }}>OPORTUNIDADE</span></div>
-                <div style={{ fontFamily: F.h, fontSize: 13, fontWeight: 700, color: C.white, marginBottom: 4 }}>Região Sudeste</div>
-                <div style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.4)", lineHeight: 1.5 }}>Potencial de +R$ 120K nos próximos 60 dias.</div>
-              </div>
+            {/* Badge flutuante: live data */}
+            <div style={{ position: "absolute", top: -14, right: -14, zIndex: 2, background: "#0a0a0a", border: "1px solid rgba(40,200,64,.4)", borderRadius: 50, padding: "6px 12px 6px 8px", display: "flex", alignItems: "center", gap: 6, boxShadow: "0 6px 18px rgba(0,0,0,.5)" }}>
+              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#28c840", boxShadow: "0 0 8px #28c840", animation: "pulse2 1.6s infinite" }} />
+              <span style={{ fontFamily: F.b, fontSize: 10.5, fontWeight: 700, color: "#28c840", letterSpacing: .5 }}>DADOS EM TEMPO REAL</span>
             </div>
 
-            <div style={{ background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.07)", borderRadius: 14, padding: "18px 24px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 10, background: "rgba(255,95,0,.12)", display: "flex", alignItems: "center", justifyContent: "center" }}><Brain size={18} color={C.orange} /></div>
-                <div>
-                  <div style={{ fontFamily: F.h, fontSize: 13, fontWeight: 700, color: C.white }}>IAU processou 12.847 transações</div>
-                  <div style={{ fontFamily: F.b, fontSize: 11, color: "rgba(255,255,255,.3)" }}>Última análise: há 3 minutos</div>
-                </div>
-              </div>
-              <div style={{ display: "flex", gap: 16 }}>
-                {[{n:"3",l:"Alertas"},{n:"7",l:"Insights"},{n:"2",l:"Ações"}].map((s,i) => (
-                  <div key={i} style={{ textAlign: "center" }}>
-                    <div style={{ fontFamily: F.h, fontSize: 20, fontWeight: 800, color: C.orange }}>{s.n}</div>
-                    <div style={{ fontFamily: F.b, fontSize: 10, color: "rgba(255,255,255,.35)" }}>{s.l}</div>
-                  </div>
-                ))}
+            {/* Stat card flutuante: transacoes */}
+            <div style={{ position: "absolute", bottom: -18, left: -14, zIndex: 2, background: "#0a0a0a", border: "1px solid rgba(255,95,0,.3)", borderRadius: 12, padding: "10px 14px", boxShadow: "0 10px 28px rgba(0,0,0,.55)", display: "flex", alignItems: "center", gap: 10 }}>
+              <div style={{ width: 30, height: 30, borderRadius: 8, background: "rgba(255,95,0,.12)", display: "flex", alignItems: "center", justifyContent: "center" }}><Brain size={16} color={C.orange} /></div>
+              <div>
+                <div style={{ fontFamily: F.h, fontSize: 12.5, fontWeight: 800, color: C.white }}>12.847 transações</div>
+                <div style={{ fontFamily: F.b, fontSize: 10, color: "rgba(255,255,255,.45)" }}>processadas pelo IAU · há 3 min</div>
               </div>
             </div>
           </div>
