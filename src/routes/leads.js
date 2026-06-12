@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const { auth } = require("../middleware/auth");
+const { leadLimiter } = require("../middleware/security");
 const { query, queryOne } = require("../db");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
@@ -31,19 +32,27 @@ async function sendToRDStation({ name, email, phone, company, segment, faturamen
   }
 }
 
-// POST /api/leads — public, called from site forms
-router.post("/", async (req, res) => {
+// Validacao basica de email (formato + tamanho)
+const isValidEmail = e =>
+  typeof e === "string" && e.length <= 191 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+// Trunca string ao tamanho do schema (VARCHAR(191)) — evita 1406 Data too long
+const cap = (s, n = 191) => (typeof s === "string" ? s.slice(0, n) : s);
+
+// POST /api/leads — public, called from site forms (rate-limited contra spam)
+router.post("/", leadLimiter, async (req, res) => {
   try {
-    const b = req.body;
-    const name    = b.name    || b.nome;
-    const email   = b.email;
-    const phone   = b.phone   || b.telefone;
-    const company = b.company || b.empresa;
-    const segment    = b.segment || b.segmento || b.canais || b.interesse || b.necessidade;
-    const faturamento = b.faturamento;
-    const message    = b.message || b.mensagem;
-    const page       = b.page;
+    const b = req.body || {};
+    const name    = cap(b.name    || b.nome);
+    const email   = cap(b.email);
+    const phone   = cap(b.phone   || b.telefone);
+    const company = cap(b.company || b.empresa);
+    const segment    = cap(b.segment || b.segmento || b.canais || b.interesse || b.necessidade);
+    const faturamento = cap(b.faturamento);
+    const message    = typeof (b.message || b.mensagem) === "string" ? (b.message || b.mensagem).slice(0, 5000) : null;
+    const page       = cap(b.page);
     if (!name || !email) return res.status(400).json({ error: "nome e email são obrigatórios" });
+    if (!isValidEmail(email)) return res.status(400).json({ error: "email inválido" });
     const result = await query(
       "INSERT INTO `Lead` (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
       [name, email, phone||null, company||null, segment||faturamento||null, message||null, page||null, now()]

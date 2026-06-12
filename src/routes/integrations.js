@@ -3,6 +3,7 @@ const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
 const { query, queryOne } = require("../db");
 const { audit } = require("../audit");
+const { sanitizeHtml } = require("../sanitize");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
@@ -11,6 +12,7 @@ function parseJson(str) {
 }
 
 function enrichItem(item) {
+  if (!item) return item;
   return {
     ...item,
     active: !!item.active,
@@ -18,6 +20,7 @@ function enrichItem(item) {
     benefits: parseJson(item.benefits),
     features: parseJson(item.features),
     useCases: parseJson(item.useCases),
+    longDescription: sanitizeHtml(item.longDescription),
   };
 }
 

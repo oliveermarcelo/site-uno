@@ -2,13 +2,14 @@ const router = require("express").Router();
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { auth, SECRET } = require("../middleware/auth");
+const { loginLimiter } = require("../middleware/security");
 const { query, queryOne } = require("../db");
 const { audit } = require("../audit");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
-// POST /api/auth/login
-router.post("/login", async (req, res) => {
+// POST /api/auth/login (rate-limited contra brute force)
+router.post("/login", loginLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await queryOne("SELECT * FROM User WHERE email = ?", [email]);

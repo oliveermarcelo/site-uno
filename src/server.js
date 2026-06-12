@@ -16,8 +16,11 @@ process.on("uncaughtException", (e) => logCrash("uncaughtException", e));
 process.on("unhandledRejection", (e) => logCrash("unhandledRejection", e));
 
 const express = require("express");
-const cors    = require("cors");
 const { query } = require("./db");
+const {
+  helmetMiddleware, corsMiddleware,
+  loginLimiter, leadLimiter, maintenanceGuard, assertJwtSecret,
+} = require("./middleware/security");
 
 const authRoutes        = require("./routes/auth");
 const blogRoutes        = require("./routes/blog");
@@ -29,6 +32,10 @@ const optimizeRoutes    = require("./routes/optimize");
 const app    = express();
 const PORT   = process.env.PORT || 3000;
 
+assertJwtSecret();
+// Express atras de reverse proxy (Hostinger) — necessario pro rate-limit ler IP real
+app.set("trust proxy", 1);
+
 const distDir  = path.join(__dirname, "..", "dist", "public");
 const srcDir   = path.join(__dirname, "..", "public");
 const publicDir = fs.existsSync(distDir) ? distDir : srcDir;
@@ -36,7 +43,8 @@ const publicDir = fs.existsSync(distDir) ? distDir : srcDir;
 const blogTpl     = fs.existsSync(path.join(srcDir, "blog.html"))      ? path.join(srcDir, "blog.html")      : path.join(distDir, "blog.html");
 const blogPostTpl = fs.existsSync(path.join(srcDir, "blog-post.html")) ? path.join(srcDir, "blog-post.html") : path.join(distDir, "blog-post.html");
 
-app.use(cors());
+app.use(helmetMiddleware);
+app.use(corsMiddleware);
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -58,7 +66,7 @@ app.get("/version", (_, res) => {
   });
 });
 
-app.get("/api/crashlog", (_, res) => {
+app.get("/api/crashlog", maintenanceGuard, (_, res) => {
   try {
     if (!fs.existsSync(crashLogPath)) return res.json({ crashes: "nenhum crash registrado" });
     res.type("text/plain").send(fs.readFileSync(crashLogPath, "utf8"));
@@ -67,7 +75,7 @@ app.get("/api/crashlog", (_, res) => {
 
 // Diagnóstico específico da tabela Lead — confirma se ela existe, tenta inserir
 // um lead de teste, e retorna o erro real se algo falhar.
-app.get("/api/leadtest", async (_, res) => {
+app.get("/api/leadtest", maintenanceGuard, async (_, res) => {
   const out = { steps: [] };
   try {
     // 1. Tabela existe?
@@ -121,7 +129,7 @@ app.get("/api/leadtest", async (_, res) => {
   }
 });
 
-app.get("/api/dbtest", async (_, res) => {
+app.get("/api/dbtest", maintenanceGuard, async (_, res) => {
   try {
     const rows = await query("SELECT 1 as ok");
     res.json({ ok: true, result: rows });
@@ -130,7 +138,7 @@ app.get("/api/dbtest", async (_, res) => {
   }
 });
 
-app.get("/api/debug", async (_, res) => {
+app.get("/api/debug", maintenanceGuard, async (_, res) => {
   try {
     const sockets = ["/var/run/mysqld/mysqld.sock","/tmp/mysql.sock","/var/lib/mysql/mysql.sock","/run/mysqld/mysqld.sock"].map(s => ({ path: s, exists: fs.existsSync(s) }));
     const blogJsonPath = path.join(__dirname, "..", "prisma", "blog-posts.json");
@@ -144,7 +152,7 @@ app.get("/api/debug", async (_, res) => {
 });
 
 // ── Migração: campos de imagem para LONGTEXT + limpeza de base64 truncado ─────
-app.get("/api/migrate-images", async (_, res) => {
+app.get("/api/migrate-images", maintenanceGuard, async (_, res) => {
   const done = [];
   try {
     // Amplia colunas de imagem para LONGTEXT (suporta base64)
@@ -181,7 +189,7 @@ app.get("/api/migrate-images", async (_, res) => {
 });
 
 // ── Seed manual endpoint ──────────────────────────────────────────────────────
-app.get("/api/seed-now", async (_req, res) => {
+app.get("/api/seed-now", maintenanceGuard, async (_req, res) => {
   try {
     const mysql2 = require("mysql2/promise");
     const bcrypt = require("bcryptjs");
@@ -210,12 +218,30 @@ app.get("/api/seed-now", async (_req, res) => {
     }
     const conn = await mysql2.createConnection(connConfig);
 
-    // Admin user — sempre garante que existe (não destrói nada)
-    const hash = await bcrypt.hash("Mm22051100!", 10);
-    await conn.execute(
-      "INSERT INTO User (name, email, password, role) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE password = VALUES(password)",
-      ["Administrador", "marcelo.oliveira@unosolucoes.com.br", hash, "admin"]
+    // Admin user — senha lida de env var (ADMIN_INITIAL_PASSWORD) ou gerada aleatoria.
+    // Em produção, defina ADMIN_INITIAL_PASSWORD via painel da Hostinger.
+    // NUNCA mantenha senha em codigo (vai pro repositorio publico).
+    let adminPassword = process.env.ADMIN_INITIAL_PASSWORD;
+    let passwordSource = "env";
+    if (!adminPassword) {
+      adminPassword = require("crypto").randomBytes(18).toString("base64").replace(/[^a-zA-Z0-9]/g, "").slice(0, 16) + "!1";
+      passwordSource = "gerada-temporaria";
+    }
+    // Só atualiza a senha do admin se ele AINDA NÃO EXISTIR.
+    // Se ja existe, preserva a senha atual (evita reset acidental).
+    const [existing] = await conn.execute(
+      "SELECT id FROM User WHERE email = ?",
+      ["marcelo.oliveira@unosolucoes.com.br"]
     );
+    let adminCreated = false;
+    if (existing.length === 0) {
+      const hash = await bcrypt.hash(adminPassword, 10);
+      await conn.execute(
+        "INSERT INTO User (name, email, password, role) VALUES (?, ?, ?, ?)",
+        ["Administrador", "marcelo.oliveira@unosolucoes.com.br", hash, "admin"]
+      );
+      adminCreated = true;
+    }
 
     // ── TRAVA DE SEGURANÇA ──────────────────────────────────────────────────
     // Cada tabela só é populada se estiver VAZIA. Se já tem conteúdo, pula —
@@ -288,15 +314,22 @@ app.get("/api/seed-now", async (_req, res) => {
     const [[{ totalPlug }]]  = await conn.execute("SELECT COUNT(*) as totalPlug FROM Plugin");
     await conn.end();
 
-    res.json({ ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug, skipped,
-      nota: skipped.length ? "Tabelas com conteúdo foram puladas (proteção). Use ?force=sim só se quiser repopular." : undefined });
+    res.json({
+      ok: true, postsInserted, intInserted, plugInserted, totalPosts, totalInt, totalPlug, skipped,
+      admin: adminCreated
+        ? (passwordSource === "env"
+            ? "criado com senha de ADMIN_INITIAL_PASSWORD"
+            : `criado com senha temporaria: ${adminPassword} (TROQUE IMEDIATAMENTE)`)
+        : "ja existia, senha preservada",
+      nota: skipped.length ? "Tabelas com conteúdo foram puladas (proteção). Use ?force=sim só se quiser repopular." : undefined,
+    });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
 });
 
 // ── Corrige datas dos posts em produção a partir do blog-posts.json ──────────
-app.get("/api/fix-blog-dates", async (_req, res) => {
+app.get("/api/fix-blog-dates", maintenanceGuard, async (_req, res) => {
   try {
     const blogJsonPath = path.resolve(__dirname, "..", "prisma", "blog-posts.json");
     if (!fs.existsSync(blogJsonPath)) return res.status(404).json({ error: "blog-posts.json não encontrado" });

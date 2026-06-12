@@ -3,9 +3,13 @@ const slugify = require("slugify");
 const { auth } = require("../middleware/auth");
 const { query, queryOne } = require("../db");
 const { audit } = require("../audit");
+const { sanitizeHtml } = require("../sanitize");
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
-const fixPost = (p) => p ? { ...p, published: !!p.published } : p;
+// Sanitiza o HTML do post no momento do RESPONSE (preserva conteudo no banco
+// como o admin salvou — XSS so seria explorado se algo escapar do DOMPurify,
+// e fazemos isso uma vez por leitura ao inves de bagunçar o conteudo armazenado).
+const fixPost = (p) => p ? { ...p, published: !!p.published, content: sanitizeHtml(p.content) } : p;
 
 // GET /api/blog — public, published only
 router.get("/", async (req, res) => {
