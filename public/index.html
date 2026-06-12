@@ -1927,14 +1927,6 @@ const MobileApp = () => {
                 </svg> App Store
               </a>
             </div>
-            <div style={{ display: "flex", gap: 24 }}>
-              {[{ ic: <Check size={13} />, t: "Sincronização em tempo real" }, { ic: <Check size={13} />, t: "Funciona 100% offline" }, { ic: <Check size={13} />, t: "iOS e Android nativos" }].map((x, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                  <span style={{ color: "#28c840", display: "flex" }}>{x.ic}</span>
-                  <span style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.35)" }}>{x.t}</span>
-                </div>
-              ))}
-            </div>
           </Reveal>
         </div>
       </div>
