@@ -408,106 +408,54 @@ const MarqueeStrip = () => (
 );
 
 /* ══ AI DASHBOARD MOCKUP ══ */
-const AIDashboardMockup = () => {
-  const [tick,setTick] = useState(0);
-  useEffect(()=>{const iv=setInterval(()=>setTick(t=>t+1),2000);return()=>clearInterval(iv);},[]);
-
-  const insights = [
-    {icon:"⚡",label:"Ruptura prevista em 3 dias",sub:"Produto: Cabo USB-C 2m",color:"#EF4444",bg:"rgba(239,68,68,.1)"},
-    {icon:"📈",label:"Pico de demanda detectado",sub:"+340% próxima semana",color:"#22C55E",bg:"rgba(34,197,94,.1)"},
-    {icon:"🔍",label:"Anomalia financeira",sub:"NF-e 45.320 — valor divergente",color:"#F59E0B",bg:"rgba(245,158,11,.1)"},
-  ];
-
-  const metrics = [
-    {l:"Precisão da IA",v:"95.7%",delta:"+2.1%",up:true},
-    {l:"Insights hoje",v:"47",delta:"+12",up:true},
-    {l:"Automações",v:"138",delta:"ativas",up:null},
-  ];
-
-  const sparkline = [28,35,32,48,41,55,62,58,70,75,68,82,88,92,85,94];
-
-  return (
-    <div style={{background:C.dark,borderRadius:20,overflow:"hidden",boxShadow:"0 0 100px 30px rgba(255,95,0,.15),0 40px 100px rgba(0,0,0,.4)",border:"1px solid rgba(255,255,255,.07)"}}>
-      {/* Browser chrome */}
-      <div style={{padding:"9px 14px",background:"rgba(255,255,255,.03)",borderBottom:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",gap:7}}>
-        <div style={{display:"flex",gap:5}}>{["#ff5f57","#febc2e","#28c840"].map((c,i)=><div key={i} style={{width:9,height:9,borderRadius:"50%",background:c}}/>)}</div>
-        <div style={{flex:1,background:"rgba(255,255,255,.05)",borderRadius:5,padding:"4px 10px",fontFamily:F.mono,fontSize:10.5,color:"rgba(255,255,255,.3)",border:"1px solid rgba(255,255,255,.06)"}}>app.unoerp.com.br/iau</div>
-        <div style={{width:24,height:24,borderRadius:6,background:"rgba(255,95,0,.2)",border:"1px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center"}}>
-          <Brain size={12} color="#FF8A00"/>
+const AIDashboardMockup = () => (
+  <div style={{position:"relative"}}>
+    {/* Glow orbital atras do monitor */}
+    <div style={{position:"absolute",inset:-40,background:"radial-gradient(ellipse at center, rgba(255,95,0,.22), transparent 65%)",filter:"blur(40px)",pointerEvents:"none",zIndex:0}}/>
+    {/* Frame do monitor */}
+    <div style={{position:"relative",zIndex:1,background:"linear-gradient(160deg,#2a2a2a 0%,#1a1a1a 100%)",borderRadius:14,padding:10,boxShadow:"0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.08)"}}>
+      {/* Barra do navegador */}
+      <div style={{display:"flex",alignItems:"center",gap:8,padding:"6px 10px 10px"}}>
+        <div style={{display:"flex",gap:6}}>
+          <span style={{width:11,height:11,borderRadius:"50%",background:"#ff5f57"}}/>
+          <span style={{width:11,height:11,borderRadius:"50%",background:"#febc2e"}}/>
+          <span style={{width:11,height:11,borderRadius:"50%",background:"#28c840"}}/>
         </div>
+        <div style={{flex:1,marginLeft:8,padding:"5px 12px",background:"rgba(0,0,0,.35)",borderRadius:6,fontFamily:F.mono,fontSize:10.5,color:"rgba(255,255,255,.55)",display:"flex",alignItems:"center",gap:6}}>
+          <span style={{width:9,height:9,borderRadius:"50%",background:"#28c840",boxShadow:"0 0 6px #28c840"}}/>
+          app.unoerp.com.br/iau
+        </div>
+        <span style={{fontFamily:F.b,fontSize:9.5,fontWeight:700,color:"#FF8A00",letterSpacing:1.5,textTransform:"uppercase",padding:"3px 8px",background:"rgba(255,95,0,.12)",borderRadius:4,border:"1px solid rgba(255,95,0,.3)"}}>IAU - KPI</span>
       </div>
-
-      {/* Dashboard body */}
-      <div style={{padding:16}}>
-        {/* Header row */}
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
-          <div>
-            <div style={{fontFamily:F.b,fontSize:13,fontWeight:700,color:C.white}}>IAU — Central de Inteligência</div>
-            <div style={{fontFamily:F.mono,fontSize:10,color:"rgba(255,255,255,.3)",marginTop:2}}>Atualizado agora mesmo · Modelo v4.2</div>
-          </div>
-          <div style={{display:"flex",alignItems:"center",gap:6,background:"rgba(34,197,94,.1)",border:"1px solid rgba(34,197,94,.2)",borderRadius:100,padding:"4px 10px"}}>
-            <div style={{width:6,height:6,borderRadius:"50%",background:"#22C55E",animation:"pulse2 1.5s ease-in-out infinite"}}/>
-            <span style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"#22C55E"}}>IA Ativa</span>
-          </div>
-        </div>
-
-        {/* Metrics row */}
-        <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8,marginBottom:12}}>
-          {metrics.map((m,i)=>(
-            <div key={i} style={{background:"rgba(255,255,255,.04)",borderRadius:10,padding:"10px 12px",border:"1px solid rgba(255,255,255,.06)"}}>
-              <div style={{fontFamily:F.b,fontSize:10,color:"rgba(255,255,255,.35)",marginBottom:4}}>{m.l}</div>
-              <div style={{fontFamily:F.mono,fontSize:17,fontWeight:700,color:C.white,marginBottom:2}}>{m.v}</div>
-              <div style={{fontFamily:F.b,fontSize:9.5,color:m.up===true?"#22C55E":m.up===false?"#EF4444":"rgba(255,255,255,.3)",fontWeight:600}}>{m.delta}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Sparkline */}
-        <div style={{background:"rgba(255,95,0,.06)",borderRadius:10,padding:"10px 12px",border:"1px solid rgba(255,95,0,.12)",marginBottom:12}}>
-          <div style={{fontFamily:F.b,fontSize:10,color:"rgba(255,255,255,.35)",marginBottom:6}}>Previsão de vendas — próximos 16 dias</div>
-          <svg width="100%" height="44" viewBox={`0 0 ${sparkline.length*16} 44`} preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FF5F00" stopOpacity="0.4"/>
-                <stop offset="100%" stopColor="#FF5F00" stopOpacity="0"/>
-              </linearGradient>
-            </defs>
-            <path
-              d={sparkline.map((v,i)=>`${i===0?"M":"L"}${i*16+8},${44-v*.38}`).join(" ")}
-              fill="none" stroke="#FF8A00" strokeWidth="1.5"/>
-            <path
-              d={[...sparkline.map((v,i)=>`${i===0?"M":"L"}${i*16+8},${44-v*.38}`).join(" "),`L${(sparkline.length-1)*16+8},44 L8,44 Z`].join(" ")}
-              fill="url(#sparkGrad)"/>
-          </svg>
-        </div>
-
-        {/* Insights */}
-        <div style={{fontFamily:F.b,fontSize:10,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:1.5,marginBottom:8}}>Insights em tempo real</div>
-        <div style={{display:"flex",flexDirection:"column",gap:6}}>
-          {insights.map((ins,i)=>(
-            <div key={i} style={{display:"flex",alignItems:"center",gap:10,background:"rgba(255,255,255,.03)",borderRadius:9,padding:"9px 11px",border:`1px solid rgba(255,255,255,.05)`,animation:i===tick%3?"aiTyping .4s ease both":"none"}}>
-              <div style={{width:30,height:30,borderRadius:8,background:ins.bg,border:`1px solid ${ins.color}25`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,fontSize:13}}>{ins.icon}</div>
-              <div style={{minWidth:0}}>
-                <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.white,marginBottom:1}}>{ins.label}</div>
-                <div style={{fontFamily:F.mono,fontSize:9.5,color:"rgba(255,255,255,.3)"}}>{ins.sub}</div>
-              </div>
-              <div style={{marginLeft:"auto",width:7,height:7,borderRadius:"50%",background:ins.color,flexShrink:0}}/>
-            </div>
-          ))}
-        </div>
-
-        {/* AI Prompt */}
-        <div style={{marginTop:12,background:"rgba(255,95,0,.08)",borderRadius:10,padding:"10px 12px",border:"1px solid rgba(255,95,0,.15)",display:"flex",alignItems:"center",gap:8}}>
-          <Brain size={14} color="#FF8A00"/>
-          <div style={{fontFamily:F.mono,fontSize:10.5,color:"rgba(255,255,255,.5)",flex:1}}>
-            <span style={{color:"#FF8A00"}}>IAU&gt;</span> Analisando padrão de compras de clientes...
-            <span style={{animation:"blinkCursor .9s infinite",color:"#FF8A00"}}>█</span>
-          </div>
-        </div>
+      {/* Tela com a imagem */}
+      <div style={{position:"relative",borderRadius:8,overflow:"hidden",background:"#fff",boxShadow:"inset 0 0 0 1px rgba(0,0,0,.2)"}}>
+        <picture>
+          <source srcSet="/uploads/iau-tela.webp" type="image/webp"/>
+          <img loading="lazy" src="/uploads/iau-tela.png" alt="Painel do IAU com cockpit diretoria, vendas, fluxo de caixa e indicadores"
+            style={{width:"100%",display:"block"}}/>
+        </picture>
       </div>
     </div>
-  );
-};
+    {/* Pe do monitor (efeito sutil) */}
+    <div style={{width:"30%",height:6,margin:"0 auto",background:"linear-gradient(180deg,#2a2a2a,#0a0a0a)",borderRadius:"0 0 8px 8px",boxShadow:"0 6px 20px rgba(0,0,0,.4)"}}/>
+    <div style={{width:"12%",height:4,margin:"0 auto",background:"#1a1a1a",borderRadius:"0 0 4px 4px"}}/>
+
+    {/* Badge flutuante: IA ativa */}
+    <div style={{position:"absolute",top:-14,right:-14,zIndex:2,background:"#0a0a0a",border:"1px solid rgba(40,200,64,.4)",borderRadius:50,padding:"6px 12px 6px 8px",display:"flex",alignItems:"center",gap:6,boxShadow:"0 6px 18px rgba(0,0,0,.5)"}}>
+      <span style={{width:7,height:7,borderRadius:"50%",background:"#28c840",boxShadow:"0 0 8px #28c840",animation:"pulse2 1.6s infinite"}}/>
+      <span style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"#28c840",letterSpacing:.5}}>IA ATIVA</span>
+    </div>
+
+    {/* Stat card flutuante: KPIs */}
+    <div style={{position:"absolute",bottom:-18,left:-14,zIndex:2,background:"#0a0a0a",border:"1px solid rgba(255,95,0,.3)",borderRadius:12,padding:"10px 14px",boxShadow:"0 10px 28px rgba(0,0,0,.55)",display:"flex",alignItems:"center",gap:10}}>
+      <div style={{width:30,height:30,borderRadius:8,background:"rgba(255,95,0,.12)",display:"flex",alignItems:"center",justifyContent:"center"}}><BarChart3 size={16} color="#FF8A00"/></div>
+      <div>
+        <div style={{fontFamily:F.h,fontSize:12.5,fontWeight:800,color:C.white}}>+50 KPIs monitorados</div>
+        <div style={{fontFamily:F.b,fontSize:10,color:"rgba(255,255,255,.45)"}}>com alertas preditivos · em tempo real</div>
+      </div>
+    </div>
+  </div>
+);
 
 /* ══ HERO ══ */
 const PageHero = () => (
