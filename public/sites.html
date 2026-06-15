@@ -148,10 +148,10 @@ const Badge = ({children}) => (
 /* ══ NAV ══ */
 const navLinks = {
   "Soluções":[
-    {n:"Sistema de Gestão",d:"Plataforma completa para PME",ic:<ClipboardList size={16}/>,href:"sistema-de-gestao.html"},
-    {n:"CRM",d:"Clientes e oportunidades",ic:<Handshake size={16}/>,href:"crm.html"},
-    {n:"IA",d:"IA preditiva, UNIA e Agentes",ic:<Brain size={16}/>,href:"ia.html"},
-    {n:"BI",d:"Dashboards hiperpersonalizados com IA",ic:<BarChart3 size={16}/>,href:"bi.html"},
+    {n:"Sistema de Gestão",d:"",ic:<ClipboardList size={16}/>,href:"sistema-de-gestao.html"},
+    {n:"CRM",d:"",ic:<Handshake size={16}/>,href:"crm.html"},
+    {n:"IA",d:"Dados, integrações API/MCP, agentes e automações com inteligência preditiva e prescritiva",ic:<Brain size={16}/>,href:"ia.html"},
+    {n:"BI",d:"Integração ou Criador de Dashboards Hyper personalizados através chat com IA",ic:<BarChart3 size={16}/>,href:"bi.html"},
     {n:"App UNO ERP",d:"Força de vendas mobile",ic:<Smartphone size={16}/>,href:"app-uno-erp.html"},
     {n:"M-Commerce",d:"App B2B para revendas",ic:<ShoppingCart size={16}/>,href:"m-commerce.html"},
     {n:"WMS para PME",d:"Gestão de armazém",ic:<Warehouse size={16}/>,href:"wms-para-pme.html"},
@@ -316,8 +316,8 @@ const Nav = () => {
                             onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
                             <div style={{width:34,height:34,borderRadius:9,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
                             <div style={{minWidth:0}}>
-                              <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.white,marginBottom:2}}>{item.n}</div>
-                              <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.3)",lineHeight:1.35}}>{item.d}</div>
+                              <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.white,marginBottom:item.d?2:0}}>{item.n}</div>
+                              {item.d&&<div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.3)",lineHeight:1.35}}>{item.d}</div>}
                             </div>
                           </a>
                         ))}
@@ -337,7 +337,7 @@ const Nav = () => {
                           <div style={{width:36,height:36,borderRadius:10,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
                           <div>
                             <div style={{fontFamily:F.b,fontSize:13.5,fontWeight:600,color:C.white}}>{item.n}</div>
-                            <div style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)"}}>{item.d}</div>
+                            {item.d&&<div style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)"}}>{item.d}</div>}
                           </div>
                           <ArrowRight size={14} color="rgba(255,255,255,.15)" style={{marginLeft:"auto"}}/>
                         </a>
