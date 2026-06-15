@@ -2321,7 +2321,7 @@ const CTA = () => {
 const Footer = () => (
   <footer style={{ background: C.black, padding: "56px 40px 28px" }}>
     <div style={{ maxWidth: 1240, margin: "0 auto" }}>
-      <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr 1.2fr", gap: 32, marginBottom: 48 }}>
+      <div className="footer-grid" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", gap: 32, marginBottom: 48 }}>
         <div>
           <div style={{ marginBottom: 14 }}>
             <Logo height={56} />
@@ -2355,14 +2355,6 @@ const Footer = () => (
             ))}
           </div>
         ))}
-        {/* Newsletter */}
-        <div>
-          <div style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: "rgba(255,255,255,.5)", textTransform: "uppercase", letterSpacing: 2, marginBottom: 16 }}>Newsletter</div>
-          <p style={{ fontFamily: F.b, fontSize: 13, color: "rgba(255,255,255,.55)", lineHeight: 1.6, marginBottom: 12 }}>Receba dicas de gestão e novidades do UNO ERP.</p>
-          <label htmlFor="newsletter-email" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0,0,0,0)" }}>E-mail para newsletter</label>
-          <input id="newsletter-email" type="email" placeholder="Seu e-mail" style={{ width: "100%", padding: "10px 14px", borderRadius: 8, border: "1px solid rgba(255,255,255,.1)", background: "rgba(255,255,255,.04)", fontFamily: F.b, fontSize: 13, color: C.white, outline: "none", marginBottom: 8, boxSizing: "border-box" }} />
-          <button style={{ width: "100%", padding: "10px 0", borderRadius: 8, border: "none", background: C.orange, color: C.white, fontFamily: F.b, fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Inscrever-se</button>
-        </div>
       </div>
       <div style={{ borderTop: "1px solid rgba(255,255,255,.06)", paddingTop: 20, display: "flex", justifyContent: "space-between" }}>
         <span style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)" }}>© 2026 UNO ERP · Todos os direitos reservados.</span>
