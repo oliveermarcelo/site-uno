@@ -16,5 +16,7 @@ uploads/*
 !uploads/imagens/**
 !uploads/parceiros/
 !uploads/parceiros/**
+!uploads/instagram/
+!uploads/instagram/**
 .env
 *.zip

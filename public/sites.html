@@ -851,7 +851,7 @@ const CTA = () => {
 const Footer = () => (
   <footer style={{background:C.black,padding:"56px 40px 28px"}}>
     <div style={{maxWidth:1240,margin:"0 auto"}}>
-      <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr",gap:32,marginBottom:48}}>
+      <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
         <div>
           <div style={{marginBottom:14}}><Logo height={56}/></div>
           <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
@@ -883,6 +883,25 @@ const Footer = () => (
             ))}
           </div>
         ))}
+        <div>
+          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Instagram</div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:12}}>
+            {["001","002","003"].map((n,i)=>(
+              <a key={i} href="https://www.instagram.com/unosistemaerp/" target="_blank" rel="noopener noreferrer" aria-label={`Post ${i+1} no Instagram`} style={{display:"block",aspectRatio:"1/1",borderRadius:6,overflow:"hidden",border:"1px solid rgba(255,255,255,.06)",transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.transform="translateY(-1px)";}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.06)";e.currentTarget.style.transform="none";}}>
+                <picture>
+                  <source srcSet={`/uploads/instagram/post-${n}.webp`} type="image/webp"/>
+                  <img src={`/uploads/instagram/post-${n}.png`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                </picture>
+              </a>
+            ))}
+          </div>
+          <a href="https://www.instagram.com/unosistemaerp/" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",transition:"opacity .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.opacity=".7"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
+            <InstagramIc size={14}/> @unosistemaerp
+          </a>
+        </div>
       </div>
       <div style={{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
         <span style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.18)"}}>© 2026 UNO ERP · Todos os direitos reservados.</span>
