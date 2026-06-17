@@ -69,6 +69,7 @@ const ArrowUpRight  = mkIc(<><path d="M7 7h10v10"/><path d="M7 17 17 7"/></>);
 const ChevronDown   = mkIc(<path d="m6 9 6 6 6-6"/>);
 const ChevronRight  = mkIc(<path d="m9 18 6-6-6-6"/>);
 const Check         = mkIc(<path d="M20 6 9 17l-5-5"/>);
+const Info          = mkIc(<><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></>);
 const Brain         = mkIc(<><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></>);
 const BarChart3     = mkIc(<><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></>);
 const ClipboardList = mkIc(<><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></>);
@@ -423,10 +424,10 @@ const Channels = () => {
     },
     {
       icon:<MessageCircle size={26}/>,color:"#25D366",
-      title:"WhatsApp",
-      sub:"Atendimento rápido",
-      desc:"Para dúvidas pontuais e alinhamentos rápidos. Nossos especialistas estão disponíveis via WhatsApp dentro do horário comercial para suporte ágil à sua equipe.",
-      cta:"Abrir WhatsApp",href:"#",action:"support-chat",primary:false,
+      title:"Chat dentro do UNO ERP",
+      sub:"Atendimento integrado ao sistema",
+      desc:"O atendimento por chat acontece direto dentro do UNO ERP, onde nossa equipe consegue identificar seu usuário, sua empresa e o contexto do que você está fazendo no momento. Acesse o sistema e clique no ícone de chat no canto da tela.",
+      cta:"Entendi",href:"#",action:"none",primary:false,info:true,
     },
   ];
   return (
@@ -453,13 +454,18 @@ const Channels = () => {
                 <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:4}}>{ch.title}</div>
                 <div style={{fontFamily:F.b,fontSize:11.5,fontWeight:600,color:ch.primary?C.orange:C.gray400,marginBottom:14,textTransform:"uppercase",letterSpacing:.6}}>{ch.sub}</div>
                 <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.7,flexGrow:1,marginBottom:24}}>{ch.desc}</p>
-                <a href={ch.href} target={ch.href.startsWith("http")?"_blank":undefined} rel={ch.href.startsWith("http")?"noopener noreferrer":undefined}
-                  onClick={ch.action==="support-chat"?(e=>{e.preventDefault();if(window.__openSupportChat)window.__openSupportChat();}):undefined}
-                  style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:ch.primary?C.white:C.orange,background:ch.primary?C.orange:"transparent",border:`1px solid ${C.orange}`,borderRadius:9,padding:"10px 18px",textDecoration:"none",transition:"all .2s",alignSelf:"flex-start",cursor:"pointer"}}
-                  onMouseEnter={e=>e.currentTarget.style.background=ch.primary?C.orangeHot:"rgba(255,95,0,.06)"}
-                  onMouseLeave={e=>e.currentTarget.style.background=ch.primary?C.orange:"transparent"}>
-                  {ch.cta} {ch.href.startsWith("http")?<ExternalLink size={12}/>:<ArrowRight size={12}/>}
-                </a>
+                {ch.info ? (
+                  <div style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray500,background:"rgba(0,0,0,.04)",border:"1px solid rgba(0,0,0,.06)",borderRadius:9,padding:"10px 16px",alignSelf:"flex-start"}}>
+                    <Info size={13}/> Disponível apenas dentro do sistema
+                  </div>
+                ) : (
+                  <a href={ch.href} target={ch.href.startsWith("http")?"_blank":undefined} rel={ch.href.startsWith("http")?"noopener noreferrer":undefined}
+                    style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:13,fontWeight:700,color:ch.primary?C.white:C.orange,background:ch.primary?C.orange:"transparent",border:`1px solid ${C.orange}`,borderRadius:9,padding:"10px 18px",textDecoration:"none",transition:"all .2s",alignSelf:"flex-start",cursor:"pointer"}}
+                    onMouseEnter={e=>e.currentTarget.style.background=ch.primary?C.orangeHot:"rgba(255,95,0,.06)"}
+                    onMouseLeave={e=>e.currentTarget.style.background=ch.primary?C.orange:"transparent"}>
+                    {ch.cta} {ch.href.startsWith("http")?<ExternalLink size={12}/>:<ArrowRight size={12}/>}
+                  </a>
+                )}
               </div>
             </Reveal>
           ))}
@@ -1011,11 +1017,9 @@ const CTA = () => (
             onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
             <Ticket size={16}/> Abrir Chamado <ArrowUpRight size={14}/>
           </a>
-          <a href="#" onClick={e=>{e.preventDefault();if(window.__openSupportChat)window.__openSupportChat();}}
-            style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(37,211,102,.1)",border:"1px solid rgba(37,211,102,.3)",color:"#25D366",fontFamily:F.b,fontSize:14,fontWeight:700,padding:"13px 28px",borderRadius:10,textDecoration:"none",transition:"all .2s",cursor:"pointer"}}
-            onMouseEnter={e=>e.currentTarget.style.background="rgba(37,211,102,.18)"} onMouseLeave={e=>e.currentTarget.style.background="rgba(37,211,102,.1)"}>
-            <MessageCircle size={16}/> WhatsApp
-          </a>
+        </div>
+        <div style={{display:"inline-flex",alignItems:"center",gap:8,marginTop:18,padding:"10px 18px",background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.08)",borderRadius:10,fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.55)"}}>
+          <Info size={13} color="rgba(255,255,255,.4)"/> O chat de atendimento fica dentro do UNO ERP, com contexto do seu usuário.
         </div>
       </Reveal>
     </div>
@@ -1072,73 +1076,6 @@ const Footer = () => (
   </footer>
 );
 
-/* ══ PAINEL DE CHAT DO SUPORTE TÉCNICO ══
-   Independente do FAB comercial. Usa agente Chatvolt próprio do suporte.
-   Exposto via window.__openSupportChat() para os botões da página chamarem. */
-const SupportChatPanel = () => {
-  const [open, setOpen] = useState(false);
-  const slotRef = useRef(null);
-
-  useEffect(() => {
-    window.__openSupportChat = () => setOpen(true);
-    return () => { delete window.__openSupportChat; };
-  }, []);
-
-  // Inicializa o Chatvolt UMA ÚNICA VEZ na vida da página.
-  // Guarda global (window) impede dupla inicialização mesmo se o componente
-  // re-renderizar (cada init criava uma conversation nova que falhava em 404).
-  useEffect(() => {
-    if (!open || !slotRef.current) return;
-    if (window.__supportChatInited) return;
-    window.__supportChatInited = true;
-
-    // 1. Insere o custom element ANTES do init.
-    slotRef.current.innerHTML = '<chatvolt-chatbox-standard style="width:100%;height:100%;display:block"></chatvolt-chatbox-standard>';
-
-    // 2. Injeta <script type="module"> com import nativo do browser
-    //    (Babel in-browser quebrava import() inline com "require is not defined").
-    const s = document.createElement("script");
-    s.type = "module";
-    s.textContent = `
-      import Chatbox from "https://cdn.jsdelivr.net/npm/@chatvolt/embeds@latest/dist/chatbox/index.js";
-      try {
-        Chatbox.initStandard({
-          agentId: "cmdncr5zo00kpueioybuqpret",
-          context: "Usuário acessou o canal de suporte técnico do UNO ERP pelo site institucional, falando em português brasileiro. Pode estar com dúvidas sobre o sistema, abertura de chamados na Extranet, ou alinhamentos pontuais.",
-          interface: { language: "pt-BR" },
-        });
-      } catch (e) { console.error("[Chatvolt suporte] init falhou", e); }
-    `;
-    document.body.appendChild(s);
-  }, [open]);
-
-  // Não retornamos null quando fechado — apenas escondemos visualmente.
-  // Assim o widget do Chatvolt (e sua conversation) persiste entre aberturas.
-  return (
-    <div role="dialog" aria-modal="true" aria-label="Chat do Suporte Técnico" aria-hidden={!open}
-      style={{position:"fixed",inset:0,zIndex:9999,background:"rgba(0,0,0,.5)",backdropFilter:"blur(4px)",display:open?"flex":"none",alignItems:"flex-end",justifyContent:"flex-end",padding:"20px"}}
-      onClick={() => setOpen(false)}>
-      <div onClick={e => e.stopPropagation()}
-        style={{width:"min(420px, 100%)",height:"min(680px, 90vh)",background:"#0d0d12",borderRadius:16,overflow:"hidden",border:"1px solid rgba(255,255,255,.08)",boxShadow:"0 30px 80px rgba(0,0,0,.6)",display:"flex",flexDirection:"column"}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 16px",background:"#141414",borderBottom:"1px solid rgba(255,255,255,.06)"}}>
-          <div style={{display:"flex",alignItems:"center",gap:10}}>
-            <div style={{width:32,height:32,borderRadius:8,background:"rgba(37,211,102,.18)",border:"1px solid rgba(37,211,102,.35)",color:"#25D366",display:"flex",alignItems:"center",justifyContent:"center"}}>
-              <MessageCircle size={16}/>
-            </div>
-            <div>
-              <div style={{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:"#fff"}}>Suporte Técnico</div>
-              <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.5)"}}>Atendimento em horário comercial</div>
-            </div>
-          </div>
-          <button onClick={() => setOpen(false)} aria-label="Fechar"
-            style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:8,color:"rgba(255,255,255,.7)",width:30,height:30,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,lineHeight:1}}>✕</button>
-        </div>
-        <div ref={slotRef} style={{flex:1,minHeight:0,position:"relative",background:"#0d0d12"}}/>
-      </div>
-    </div>
-  );
-};
-
 /* ══ APP ══ */
 function SupportPage() {
   return (
@@ -1154,7 +1091,6 @@ function SupportPage() {
       <FAQ/>
       <CTA/>
       <Footer/>
-      <SupportChatPanel/>
     </>
   );
 }
@@ -1162,10 +1098,8 @@ function SupportPage() {
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(SupportPage));
 </script>
 <script src="/lgpd.js"></script>
-<!-- Nesta página NÃO carregamos whatsapp-widget.js nem chatvolt-widget.js
-     (FAB comercial da Bárbara) — dois embeds do Chatvolt no mesmo navegador
-     brigam pelo mesmo storage/sessão, fazendo a conversa do suporte resetar
-     ("Your conversation has ended", mensagens em inglês). O suporte tem seu
-     próprio painel via SupportChatPanel com o agente cmdncr5zo. -->
+<!-- Nesta pagina nao carregamos whatsapp-widget.js nem chatvolt-widget.js.
+     O atendimento por chat acontece dentro do UNO ERP, com contexto do
+     usuario logado. O site so direciona o cliente para a Extranet. -->
 </body>
 </html>
