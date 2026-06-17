@@ -4,8 +4,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reforma Tributária | UNO ERP</title>
-<meta name="description" content="A Reforma Tributária está chegando. O UNO ERP acompanha cada etapa da transição — CBS, IBS e novas notas fiscais — mantendo sua empresa 100% em conformidade.">
+<title>Reforma Tributária: o que muda e como o UNO ERP prepara sua empresa | UNO ERP</title>
+<meta name="description" content="Entenda o que é a Reforma Tributária, os impactos para a sua operação em 2026 e 2027, e como o UNO ERP já emite NF-e, NFC-e e NFS-e com IBS e CBS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -90,6 +90,7 @@ const Code         = mkIc(<><polyline points="16 18 22 12 16 6"/><polyline point
 const Mail         = mkIc(<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>);
 const Phone        = mkIc(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>);
 const MapPin       = mkIc(<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>);
+const InstagramIc  = mkIc(<><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>);
 const Layers       = mkIc(<><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></>);
 const FileText     = mkIc(<><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></>);
 const Tool         = mkIc(<><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></>);
@@ -387,97 +388,166 @@ const PageHero = () => (
       </div>
       <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",color:C.orange,fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 14px",borderRadius:100,marginBottom:22,animation:"heroFadeUp .7s ease both .1s"}}>
         <div style={{width:5,height:5,borderRadius:"50%",background:C.orange,animation:"pulse2 1.5s ease-in-out infinite"}}/>
-        Sua empresa preparada
+        Obrigatório desde 01/08/2026
       </div>
       <h1 style={{fontFamily:F.h,fontSize:"clamp(30px,4.4vw,56px)",fontWeight:900,color:C.white,letterSpacing:-2,lineHeight:1.06,margin:"0 0 22px",animation:"heroFadeUp .8s ease both .2s"}}>
-        Reforma Tributária:<br/><span style={{color:C.orange}}>o UNO ERP já está pronto.</span>
+        A Reforma Tributária já começou.<br/><span style={{color:C.orange}}>E agora ela tem prazo.</span>
       </h1>
-      <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:680,margin:"0 auto 36px",animation:"heroFadeUp .8s ease both .35s"}}>
-        A maior mudança no sistema tributário brasileiro em décadas está chegando. O UNO ERP acompanha cada etapa da transição — CBS, IBS e o novo modelo de notas fiscais — para que sua empresa continue 100% em conformidade, sem dor de cabeça.
+      <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:780,margin:"0 auto 36px",animation:"heroFadeUp .8s ease both .35s"}}>
+        Em 2026 o seu imposto não aumenta, mas a forma de emitir mudou, e a partir de primeiro de agosto o registro de IBS e CBS nas notas passou a ser obrigatório para as empresas fora do Simples Nacional, com a ausência sujeita a sanção. O UNO ERP já emite com os novos campos, então a sua empresa atravessa essa virada sem travar a operação e chega preparada para o que vem em 2027.
       </p>
       <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}}>
         <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
           onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}}
           onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
-          Falar com um especialista <ArrowRight size={16}/>
+          Falar com a UNO sobre a Reforma <ArrowRight size={16}/>
         </a>
         <a href="#entenda" style={{fontFamily:F.b,fontSize:15,fontWeight:600,color:C.white,background:"rgba(255,255,255,.06)",padding:"14px 28px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,border:"1.5px solid rgba(255,255,255,.12)",transition:"all .25s"}}
           onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.3)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.12)"}>
           Entenda a reforma
         </a>
       </div>
+      <div style={{marginTop:48,maxWidth:760,marginLeft:"auto",marginRight:"auto",position:"relative",zIndex:2,animation:"heroFadeUp .8s ease both .65s"}}>
+        <div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,letterSpacing:2,textTransform:"uppercase",color:"rgba(255,255,255,.3)",marginBottom:14}}>Cronograma da transição</div>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,flexWrap:"wrap"}}>
+          {[
+            {y:"2026",l:"Testes",hi:false},
+            {y:"01/08/2026",l:"Obrigatório",hi:true},
+            {y:"2027",l:"CBS cheia",hi:false},
+            {y:"2029-2032",l:"Transição",hi:false},
+            {y:"2033",l:"Modelo final",hi:false},
+          ].map((m,i)=>(
+            <div key={i} style={{flex:"1 1 100px",textAlign:"center",padding:"10px 6px",borderRadius:8,background:m.hi?"rgba(255,95,0,.12)":"rgba(255,255,255,.03)",border:`1px solid ${m.hi?"rgba(255,95,0,.3)":"rgba(255,255,255,.06)"}`}}>
+              <div style={{fontFamily:F.mono,fontSize:12.5,fontWeight:700,color:m.hi?C.orange:"rgba(255,255,255,.7)"}}>{m.y}</div>
+              <div style={{fontFamily:F.b,fontSize:10.5,color:"rgba(255,255,255,.4)",marginTop:3,letterSpacing:.4}}>{m.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 );
 
-/* ══ O QUE MUDA ══ */
-const Entenda = () => {
-  const itens = [
-    {ic:<FileText size={22}/>,t:"CBS e IBS",d:"PIS, Cofins, ICMS e ISS dão lugar à CBS (federal) e ao IBS (estadual e municipal). Um modelo de IVA dual, mais simples e transparente."},
-    {ic:<ClipboardCheck size={22}/>,t:"Imposto Seletivo",d:"Um novo tributo incidirá sobre produtos específicos. O UNO ERP já contempla as regras de cálculo na emissão fiscal."},
-    {ic:<Settings size={22}/>,t:"Período de transição",d:"A mudança é gradual, de 2026 a 2033. O sistema acompanha cada fase, com cálculo paralelo dos modelos antigo e novo."},
-    {ic:<AlertCircle size={22}/>,t:"Nota fiscal eletrônica",d:"O layout das NF-e, NFC-e e NFS-e muda para refletir os novos tributos. As atualizações chegam automaticamente no UNO ERP."},
-  ];
-  return (
-    <section id="entenda" style={{background:C.cream,padding:"88px 40px"}}>
-      <div style={{maxWidth:1240,margin:"0 auto"}}>
-        <div style={{textAlign:"center",maxWidth:640,margin:"0 auto 56px"}}>
-          <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:12}}>O que muda</div>
-          <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3vw,38px)",fontWeight:900,color:C.dark,letterSpacing:-1,lineHeight:1.15,margin:0}}>
-            Entenda a Reforma Tributária em pontos
-          </h2>
+/* ══ PILAR 1 - O QUE É ══ */
+const Entenda = () => (
+  <section id="entenda" style={{background:C.cream,padding:"88px 40px"}}>
+    <div style={{maxWidth:880,margin:"0 auto"}}>
+      <Reveal>
+        <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Pilar 1 · O que é a Reforma</div>
+        <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.2vw,42px)",fontWeight:900,color:C.dark,letterSpacing:-1.2,lineHeight:1.12,margin:"0 0 32px"}}>
+          O que muda no modelo de impostos do Brasil.
+        </h2>
+      </Reveal>
+      <Reveal delay={.05}>
+        <p style={{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}}>
+          A Reforma Tributária, instituída pela Emenda Constitucional número 132 de 2023 e regulamentada pela Lei Complementar 214 de 2025, cria um novo modelo de tributação sobre o consumo. No lugar de cinco tributos atuais, que são o PIS, a Cofins, o IPI, o ICMS e o ISS, passam a existir dois, o Imposto sobre Bens e Serviços, de competência estadual e municipal, e a Contribuição sobre Bens e Serviços, de competência federal.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}}>
+          A transição é gradual e se estende até 2033, período em que o modelo atual e o novo convivem para evitar mudanças bruscas. Ela começou de fato em primeiro de janeiro de 2026, quando as empresas que já emitem documentos fiscais passaram a destacar o IBS e a CBS nas notas com caráter apenas informativo, em uma alíquota de teste que soma um por cento e que não compõe o total da operação. Esse valor não representa aumento de carga, porque é compensado com o que a empresa já recolhe.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:0}}>
+          Para os optantes pelo Simples Nacional e para os microempreendedores individuais, nada muda em 2026, e a obrigatoriedade só passa a valer a partir de 2027.
+        </p>
+      </Reveal>
+      <Reveal delay={.1}>
+        <div style={{marginTop:40,display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}} className="feat-grid">
+          {[
+            {t:"5 → 2 tributos",d:"PIS, Cofins, IPI, ICMS e ISS são substituídos por IBS (estadual/municipal) e CBS (federal)."},
+            {t:"EC 132/2023 · LC 214/2025",d:"Base legal da reforma, regulamentando o novo modelo de IVA dual brasileiro."},
+            {t:"Transição 2026 → 2033",d:"Modelos antigo e novo convivem para evitar mudanças bruscas na operação."},
+            {t:"Simples e MEI",d:"Sem mudança em 2026. Obrigatoriedade só a partir de 2027."},
+          ].map((it,i)=>(
+            <div key={i} style={{background:C.white,border:"1px solid #ececec",borderRadius:14,padding:"20px 22px"}}>
+              <h3 style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.dark,margin:"0 0 6px"}}>{it.t}</h3>
+              <p style={{fontFamily:F.b,fontSize:13.5,color:"#666",lineHeight:1.55,margin:0}}>{it.d}</p>
+            </div>
+          ))}
         </div>
-        <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:20}}>
-          {itens.map((it,i)=>(
-            <div key={i} style={{background:C.white,border:"1px solid #ececec",borderRadius:16,padding:"28px 26px",display:"flex",gap:18,alignItems:"flex-start"}}>
-              <div style={{flexShrink:0,width:48,height:48,borderRadius:12,background:"rgba(255,95,0,.1)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{it.ic}</div>
+      </Reveal>
+    </div>
+  </section>
+);
+
+/* ══ PILAR 2 - IMPACTOS ══ */
+const Impactos = () => (
+  <section style={{background:C.white,padding:"88px 40px",borderTop:"1px solid #ececec"}}>
+    <div style={{maxWidth:880,margin:"0 auto"}}>
+      <Reveal>
+        <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Pilar 2 · Impactos</div>
+        <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.2vw,42px)",fontWeight:900,color:C.dark,letterSpacing:-1.2,lineHeight:1.12,margin:"0 0 32px"}}>
+          O que isso exige da sua operação, agora e em 2027.
+        </h2>
+      </Reveal>
+      <Reveal delay={.05}>
+        <p style={{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}}>
+          O impacto de 2026 é operacional, e não financeiro. A nota fiscal passa a carregar campos novos, o sistema precisa consultar as regras tributárias de forma atualizada, e o cadastro fiscal precisa estar consistente para que a emissão não falhe. É aí que mora o maior risco do ano, porque uma classificação fiscal incorreta pode levar à rejeição da nota, e uma nota que não passa é uma venda que não acontece.
+        </p>
+        <div style={{display:"flex",gap:14,alignItems:"flex-start",background:"rgba(255,95,0,.06)",border:"1px solid rgba(255,95,0,.18)",borderRadius:14,padding:"18px 22px",margin:"0 0 22px"}}>
+          <div style={{flexShrink:0,width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.15)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}><AlertCircle size={18}/></div>
+          <div>
+            <div style={{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.dark,margin:"0 0 4px"}}>A urgência deixou de ser abstrata.</div>
+            <p style={{fontFamily:F.b,fontSize:14.5,color:"#444",lineHeight:1.65,margin:0}}>
+              Desde primeiro de agosto de 2026 o registro das alíquotas de IBS e CBS nos documentos fiscais passou a ser obrigatório para as empresas fora do Simples Nacional, e a ausência desse registro ficou sujeita a sanção.
+            </p>
+          </div>
+        </div>
+        <p style={{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}}>
+          No caso das empresas de serviço, que emitem NFS-e, surgem campos próprios, como o código NBS e o código de Tributação Nacional, e mesmo que cada município mantenha o seu layout, o documento autorizado precisa seguir o padrão nacional.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}}>
+          Olhando adiante, a mudança fica mais profunda em 2027, quando o PIS e a Cofins deixam de existir, a CBS passa a ser cobrada com a alíquota cheia e chega o pagamento dividido, em que o imposto é separado automaticamente no momento do pagamento e não entra no caixa da empresa, o que exige revisão do fluxo de caixa e do capital de giro.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:C.dark,fontWeight:700,lineHeight:1.85,margin:0}}>
+          Por isso 2026 não é um ano para esperar, é o ano para preparar.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+);
+
+/* ══ PILAR 3 - COMO O UNO AJUDA ══ */
+const ComoAjuda = () => (
+  <section style={{background:C.dark,padding:"88px 40px",position:"relative",overflow:"hidden"}}>
+    <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 80% 20%,rgba(255,95,0,.1),transparent 60%)",pointerEvents:"none"}}/>
+    <div style={{maxWidth:880,margin:"0 auto",position:"relative",zIndex:2}}>
+      <Reveal>
+        <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Pilar 3 · Como o UNO ERP ajuda</div>
+        <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.2vw,42px)",fontWeight:900,color:C.white,letterSpacing:-1.5,lineHeight:1.12,margin:"0 0 32px"}}>
+          O UNO ERP já está pronto para a Reforma.<br/><span style={{color:C.orange}}>E preparado para o que vem.</span>
+        </h2>
+      </Reveal>
+      <Reveal delay={.05}>
+        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.75)",lineHeight:1.85,margin:"0 0 22px"}}>
+          Tudo o que a Reforma exige acontece no lugar onde a sua empresa emite, classifica e fatura, e é exatamente onde o UNO ERP atua. Desde a versão 21.49.0, disponível em dezembro de 2025, o sistema está em conformidade com a Nota Técnica 2025.002-RTC, emitindo NF-e e NFC-e já com os campos de IBS e CBS, e a mesma adaptação foi feita para a NFS-e das empresas de serviço, seguindo o padrão nacional.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.75)",lineHeight:1.85,margin:"0 0 22px"}}>
+          Para organizar essa nova realidade, criamos uma tela de Classificação Tributária que já vem com a tabela oficial da SEFAZ importada e que centraliza alíquotas, classificações e reduções em um único lugar, simplificando a transição. Na prática, a mudança ficou restrita ao XML da nota, sem alterar o documento que o seu cliente recebe, e o sistema continua emitindo normalmente.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.75)",lineHeight:1.85,margin:"0 0 32px"}}>
+          Mais do que cumprir as exigências de 2026, preparamos a sua operação para o que vem em 2027. Você não precisa virar especialista em Reforma Tributária, precisa de um ERP que carregue essa complexidade por você, com a inteligência da UNO trabalhando nos bastidores para que a sua equipe siga focada em vender e atender.
+        </p>
+      </Reveal>
+      <Reveal delay={.1}>
+        <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:8}}>
+          {[
+            {ic:<Check size={14}/>,t:"Versão 21.49.0",d:"Em conformidade com a Nota Técnica 2025.002-RTC desde dezembro de 2025."},
+            {ic:<FileText size={14}/>,t:"NF-e, NFC-e e NFS-e",d:"Emissão com os campos de IBS e CBS conforme padrão nacional."},
+            {ic:<ClipboardCheck size={14}/>,t:"Classificação Tributária",d:"Tela dedicada com a tabela oficial da SEFAZ já importada."},
+            {ic:<Settings size={14}/>,t:"XML adaptado",d:"Mudança restrita ao XML — o documento que o seu cliente recebe segue igual."},
+          ].map((it,i)=>(
+            <div key={i} style={{display:"flex",gap:13,alignItems:"flex-start",background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.07)",borderRadius:12,padding:"15px 18px"}}>
+              <div style={{flexShrink:0,width:28,height:28,borderRadius:8,background:"rgba(255,95,0,.15)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{it.ic}</div>
               <div>
-                <h3 style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.dark,margin:"0 0 7px"}}>{it.t}</h3>
-                <p style={{fontFamily:F.b,fontSize:14.5,color:"#666",lineHeight:1.65,margin:0}}>{it.d}</p>
+                <div style={{fontFamily:F.h,fontSize:14,fontWeight:700,color:C.white,margin:"0 0 3px"}}>{it.t}</div>
+                <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.55)",lineHeight:1.55,margin:0}}>{it.d}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-};
-
-/* ══ COMO O UNO AJUDA ══ */
-const ComoAjuda = () => {
-  const pontos = [
-    "Atualizações fiscais automáticas a cada nova etapa da reforma",
-    "Cálculo paralelo dos modelos tributários antigo e novo durante a transição",
-    "Emissão de notas fiscais sempre no layout vigente da SEFAZ",
-    "Relatórios que mostram o impacto da reforma na sua operação",
-    "Suporte de especialistas fiscais durante toda a mudança",
-    "Sem custo extra de atualização — tudo incluso no UNO ERP",
-  ];
-  return (
-    <section style={{background:C.dark,padding:"88px 40px",position:"relative",overflow:"hidden"}}>
-      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 80% 20%,rgba(255,95,0,.1),transparent 60%)",pointerEvents:"none"}}/>
-      <div className="two-col" style={{maxWidth:1240,margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 1fr",gap:64,alignItems:"center",position:"relative",zIndex:2}}>
-        <div>
-          <div style={{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}}>Como o UNO ERP ajuda</div>
-          <h2 style={{fontFamily:F.h,fontSize:"clamp(26px,3vw,40px)",fontWeight:900,color:C.white,letterSpacing:-1.5,lineHeight:1.12,margin:"0 0 18px"}}>
-            Você cuida do negócio.<br/>O sistema cuida da conformidade.
-          </h2>
-          <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.55)",lineHeight:1.75,margin:0,maxWidth:460}}>
-            Enquanto a legislação muda, o UNO ERP se adapta por você — automaticamente. Sua equipe não precisa virar especialista em tributos para continuar em dia.
-          </p>
-        </div>
-        <div style={{display:"flex",flexDirection:"column",gap:14}}>
-          {pontos.map((p,i)=>(
-            <div key={i} style={{display:"flex",gap:13,alignItems:"flex-start",background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.07)",borderRadius:12,padding:"15px 18px"}}>
-              <div style={{flexShrink:0,width:22,height:22,borderRadius:7,background:"rgba(255,95,0,.15)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginTop:1}}><Check size={13}/></div>
-              <span style={{fontFamily:F.b,fontSize:14.5,color:"rgba(255,255,255,.8)",lineHeight:1.5}}>{p}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+      </Reveal>
+    </div>
+  </section>
+);
 
 /* ══ CTA ══ */
 const CTA = () => (
@@ -485,17 +555,22 @@ const CTA = () => (
     <div style={{maxWidth:880,margin:"0 auto",background:C.dark,borderRadius:24,padding:"56px 48px",textAlign:"center",position:"relative",overflow:"hidden"}}>
       <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 60% at 50% 0%,rgba(255,95,0,.16),transparent 65%)",pointerEvents:"none"}}/>
       <div style={{position:"relative",zIndex:2}}>
-        <h2 style={{fontFamily:F.h,fontSize:"clamp(24px,3vw,36px)",fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.15,margin:"0 0 14px"}}>
-          Prepare sua empresa para a Reforma Tributária
+        <h2 style={{fontFamily:F.h,fontSize:"clamp(24px,3vw,36px)",fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.15,margin:"0 0 18px"}}>
+          Converse com a UNO e atravesse a Reforma com segurança.
         </h2>
-        <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.6)",lineHeight:1.7,maxWidth:520,margin:"0 auto 32px"}}>
-          Fale com um especialista do UNO ERP e descubra como manter sua operação 100% em conformidade durante toda a transição.
+        <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:620,margin:"0 auto 32px"}}>
+          Cada empresa tem um cenário fiscal próprio, e a melhor forma de começar é entender exatamente em que ponto a sua está. A nossa equipe ajuda a revisar a sua emissão e o seu cadastro, e contamos ainda com especialistas parceiros que conduzem o diagnóstico e a consultoria fiscal quando você precisa de uma transição assistida de ponta a ponta.
         </p>
-        <a href="/#contato" style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"15px 36px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
+        <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"15px 36px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"}}
           onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";}}
           onMouseLeave={e=>{e.currentTarget.style.transform="none";}}>
-          Falar com um especialista <ArrowRight size={16}/>
+          Falar com a UNO sobre a Reforma <ArrowRight size={16}/>
         </a>
+        <div style={{marginTop:36,paddingTop:28,borderTop:"1px solid rgba(255,255,255,.08)"}}>
+          <p style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)",lineHeight:1.7,maxWidth:560,margin:"0 auto"}}>
+            Prefere tirar uma dúvida agora mesmo? Converse com a <strong style={{color:C.orange,fontWeight:700}}>ARIA</strong>, a inteligência artificial do UNO ERP, ali no canto da tela. Ela responde sobre a Reforma e sobre como o sistema trata os novos tributos.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -509,14 +584,19 @@ const Footer = () => (
       <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
         <div>
           <div style={{marginBottom:14}}><Logo height={56}/></div>
-          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:240}}>O UNO ERP acompanha cada etapa da Reforma Tributária para que a sua empresa opere sempre um passo à frente.</p>
           <div style={{display:"flex",gap:16,marginTop:16}}>
-            {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
-              <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}
+            {[
+              {ic:<Mail size={16}/>,href:"mailto:contato@unosolucoes.com.br",label:"E-mail"},
+              {ic:<Phone size={16}/>,href:"tel:+551130001000",label:"Telefone"},
+              {ic:<MapPin size={16}/>,href:"#contato",label:"Endereço"},
+              {ic:<InstagramIc size={16}/>,href:"https://www.instagram.com/unosistemaerp/",label:"Instagram",external:true},
+            ].map((x,i)=>(
+              <a key={i} href={x.href} aria-label={x.label} target={x.external?"_blank":undefined} rel={x.external?"noopener noreferrer":undefined} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s",textDecoration:"none"}}
                 onMouseEnter={e=>{e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor="rgba(255,95,0,.3)";}}
                 onMouseLeave={e=>{e.currentTarget.style.color="rgba(255,255,255,.35)";e.currentTarget.style.borderColor="rgba(255,255,255,.06)";}}>
-                {ic}
-              </div>
+                {x.ic}
+              </a>
             ))}
           </div>
         </div>
@@ -534,10 +614,23 @@ const Footer = () => (
           </div>
         ))}
         <div>
-          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Newsletter</div>
-          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.6,marginBottom:12}}>Receba dicas de gestão e novidades do UNO ERP.</p>
-          <input type="email" placeholder="Seu e-mail" style={{width:"100%",padding:"10px 14px",borderRadius:8,border:"1px solid rgba(255,255,255,.1)",background:"rgba(255,255,255,.04)",fontFamily:F.b,fontSize:13,color:C.white,outline:"none",marginBottom:8,boxSizing:"border-box"}}/>
-          <button style={{width:"100%",padding:"10px 0",borderRadius:8,border:"none",background:C.orange,color:C.white,fontFamily:F.b,fontSize:13,fontWeight:700,cursor:"pointer"}}>Inscrever-se</button>
+          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Instagram</div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:12}}>
+            {["001","002","003"].map((n,i)=>(
+              <a key={i} href="https://www.instagram.com/unosistemaerp/" target="_blank" rel="noopener noreferrer" aria-label={`Post ${i+1} no Instagram`} style={{display:"block",aspectRatio:"3/4",borderRadius:6,overflow:"hidden",border:"1px solid rgba(255,255,255,.06)",transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.transform="translateY(-1px)";}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.06)";e.currentTarget.style.transform="none";}}>
+                <picture>
+                  <source srcSet={`/uploads/instagram/post-${n}.webp`} type="image/webp"/>
+                  <img src={`/uploads/instagram/post-${n}.png`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                </picture>
+              </a>
+            ))}
+          </div>
+          <a href="https://www.instagram.com/unosistemaerp/" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",transition:"opacity .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.opacity=".7"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
+            <InstagramIc size={14}/> @unosistemaerp
+          </a>
         </div>
       </div>
       <div style={{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
@@ -559,6 +652,7 @@ function ReformaTributariaPage() {
       <Nav/>
       <PageHero/>
       <Entenda/>
+      <Impactos/>
       <ComoAjuda/>
       <CTA/>
       <Footer/>
