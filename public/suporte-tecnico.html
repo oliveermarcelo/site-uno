@@ -424,10 +424,19 @@ const Channels = () => {
     },
     {
       icon:<MessageCircle size={26}/>,color:"#25D366",
+      title:"WhatsApp — ARIA",
+      sub:"Atendente virtual do suporte",
+      desc:"Fale com a ARIA, nossa atendente virtual de suporte técnico, pelo WhatsApp. Ideal para dúvidas pontuais e alinhamentos rápidos dentro do horário comercial.",
+      cta:"Falar com a ARIA",
+      href:"https://wa.me/551140639301?text=" + encodeURIComponent("Olá ARIA, sou cliente UNO ERP e preciso de suporte técnico."),
+      primary:false,
+    },
+    {
+      icon:<MessageSquare size={26}/>,color:C.orange,
       title:"Chat dentro do UNO ERP",
       sub:"Atendimento integrado ao sistema",
-      desc:"O atendimento por chat acontece direto dentro do UNO ERP, onde nossa equipe consegue identificar seu usuário, sua empresa e o contexto do que você está fazendo no momento. Acesse o sistema e clique no ícone de chat no canto da tela.",
-      cta:"Entendi",href:"#",action:"none",primary:false,info:true,
+      desc:"Este canal é acessado exclusivamente por dentro do UNO ERP, através do Menu Usuário (toolbar superior direita com a sua foto). A equipe identifica seu usuário, empresa e contexto da operação.",
+      primary:false,info:true,
     },
   ];
   return (
@@ -440,7 +449,7 @@ const Channels = () => {
             O canal mais rápido é sempre a <strong style={{color:C.black}}>Extranet</strong> — ela centraliza o histórico e agiliza o diagnóstico do chamado.
           </p>
         </Reveal>
-        <div className="channels-grid" style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:24,maxWidth:820,margin:"0 auto"}}>
+        <div className="channels-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24,maxWidth:1100,margin:"0 auto"}}>
           {channels.map((ch,i)=>(
             <Reveal key={i} delay={i*0.1}>
               <div style={{background:C.white,borderRadius:20,padding:"32px 28px",border:ch.primary?`2px solid ${C.orange}`:"1px solid rgba(0,0,0,.07)",boxShadow:ch.primary?"0 16px 48px rgba(255,95,0,.1)":"0 4px 20px rgba(0,0,0,.05)",position:"relative",height:"100%",display:"flex",flexDirection:"column",transition:"transform .2s,box-shadow .2s"}}
@@ -456,7 +465,7 @@ const Channels = () => {
                 <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.7,flexGrow:1,marginBottom:24}}>{ch.desc}</p>
                 {ch.info ? (
                   <div style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray500,background:"rgba(0,0,0,.04)",border:"1px solid rgba(0,0,0,.06)",borderRadius:9,padding:"10px 16px",alignSelf:"flex-start"}}>
-                    <Info size={13}/> Disponível apenas dentro do sistema
+                    <Info size={13}/> Acesso exclusivo via Menu Usuário no sistema
                   </div>
                 ) : (
                   <a href={ch.href} target={ch.href.startsWith("http")?"_blank":undefined} rel={ch.href.startsWith("http")?"noopener noreferrer":undefined}
@@ -1017,9 +1026,11 @@ const CTA = () => (
             onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
             <Ticket size={16}/> Abrir Chamado <ArrowUpRight size={14}/>
           </a>
-        </div>
-        <div style={{display:"inline-flex",alignItems:"center",gap:8,marginTop:18,padding:"10px 18px",background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.08)",borderRadius:10,fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.55)"}}>
-          <Info size={13} color="rgba(255,255,255,.4)"/> O chat de atendimento fica dentro do UNO ERP, com contexto do seu usuário.
+          <a href={"https://wa.me/551140639301?text="+encodeURIComponent("Olá ARIA, sou cliente UNO ERP e preciso de suporte técnico.")} target="_blank" rel="noopener noreferrer"
+            style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(37,211,102,.1)",border:"1px solid rgba(37,211,102,.3)",color:"#25D366",fontFamily:F.b,fontSize:14,fontWeight:700,padding:"13px 28px",borderRadius:10,textDecoration:"none",transition:"all .2s"}}
+            onMouseEnter={e=>e.currentTarget.style.background="rgba(37,211,102,.18)"} onMouseLeave={e=>e.currentTarget.style.background="rgba(37,211,102,.1)"}>
+            <MessageCircle size={16}/> Falar com a ARIA
+          </a>
         </div>
       </Reveal>
     </div>
