@@ -4,8 +4,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trabalhe Conosco — Vagas e Carreira na UNO ERP</title>
-<meta name="description" content="Faça parte do time UNO ERP. Envie seu currículo, conheça nossa cultura, benefícios e oportunidades em tecnologia, atendimento, vendas e mais.">
+<title>Trabalhe Conosco | UNO ERP — Faça parte do nosso Dream Team</title>
+<meta name="description" content="Construa sua carreira em uma empresa que cresce junto com as pessoas. Cadastre seu currículo na UNO ERP e faça parte de um time apaixonado por tecnologia, IA e inovação.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -45,6 +45,8 @@ select{appearance:none}
   .diff-grid{grid-template-columns:1fr!important;gap:24px!important}
   .steps-row{grid-template-columns:1fr 1fr!important;gap:20px!important}
   .seg-grid{grid-template-columns:1fr!important}
+  .two-col{grid-template-columns:1fr!important;gap:32px!important}
+  .areas-grid{grid-template-columns:repeat(3,1fr)!important}
   .stats-row{grid-template-columns:1fr 1fr!important}
   .faq-cols{grid-template-columns:1fr!important}
   .cta-grid{grid-template-columns:1fr!important;gap:32px!important}
@@ -58,6 +60,7 @@ select{appearance:none}
   .steps-row{grid-template-columns:1fr!important}
   .stats-row{grid-template-columns:1fr!important}
   .footer-grid{grid-template-columns:1fr!important}
+  .areas-grid{grid-template-columns:repeat(2,1fr)!important}
 }
 </style>
   <script src="/rdstation-tracker.js"></script>
@@ -97,6 +100,8 @@ const Code         = mkIc(<><polyline points="16 18 22 12 16 6"/><polyline point
 const Mail         = mkIc(<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>);
 const Phone        = mkIc(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>);
 const MapPin       = mkIc(<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>);
+const Briefcase    = mkIc(<><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></>);
+const InstagramIc  = mkIc(<><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></>);
 const TrendingUp   = mkIc(<><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></>);
 const Users        = mkIc(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>);
 const Headphones   = mkIc(<><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1v-6Z"/><path d="M21 14h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2a1 1 0 0 0 1-1v-6Z"/><path d="M21 14a9 9 0 0 0-18 0"/></>);
@@ -432,11 +437,17 @@ const Hero = () => (
           <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:.8,textTransform:"uppercase"}}>Trabalhe Conosco</span>
           <span style={{background:C.orange,color:C.white,borderRadius:50,padding:"3px 10px",fontFamily:F.b,fontSize:11,fontWeight:700}}>Vagas + Cultura</span>
         </div>
-        <h1 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(34px,4.2vw,58px)",lineHeight:1.08,color:C.white,margin:"0 0 20px",letterSpacing:-2,animation:"heroFadeUp .8s .15s ease both"}}>
-          Construa o futuro do ERP <span style={{background:"linear-gradient(90deg,#FF5F00,#FF8A00)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>com a gente.</span>
+        <h1 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(32px,3.8vw,52px)",lineHeight:1.1,color:C.white,margin:"0 0 20px",letterSpacing:-1.8,animation:"heroFadeUp .8s .15s ease both"}}>
+          Construa sua carreira em uma <span style={{background:"linear-gradient(90deg,#FF5F00,#FF8A00)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>empresa que cresce junto com as pessoas.</span>
         </h1>
-        <p style={{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.55)",lineHeight:1.7,maxWidth:500,margin:"0 0 32px",animation:"heroFadeUp .8s .25s ease both"}}>
-          Somos um time apaixonado por transformar a gestão de PMEs com tecnologia e inteligência artificial. Aqui você aprende rápido, entrega de verdade e cresce junto com a UNO.
+        <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:520,margin:"0 0 18px",animation:"heroFadeUp .8s .25s ease both"}}>
+          Na UNOERP, acreditamos que tecnologia transforma negócios, mas são as pessoas que transformam a tecnologia em resultados.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.5)",lineHeight:1.75,maxWidth:520,margin:"0 0 18px",animation:"heroFadeUp .8s .3s ease both"}}>
+          Buscamos profissionais que gostem de aprender, inovar, resolver desafios e fazer parte de um ambiente colaborativo, onde cada ideia tem espaço para crescer.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.5)",lineHeight:1.75,maxWidth:520,margin:"0 0 32px",animation:"heroFadeUp .8s .35s ease both"}}>
+          Mais do que contratar talentos, queremos desenvolver carreiras de longo prazo. Aqui, valorizamos o aprendizado contínuo, a troca de conhecimento, a autonomia e o protagonismo.
         </p>
         <div style={{display:"flex",gap:12,flexWrap:"wrap",animation:"heroFadeUp .8s .35s ease both"}}>
           <a href="#candidatura" style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,background:C.orange,padding:"13px 28px",borderRadius:10,textDecoration:"none",boxShadow:"0 8px 28px rgba(255,95,0,.4)",transition:"all .25s"}}
@@ -473,12 +484,12 @@ const Hero = () => (
 /* ══ CULTURA / VALORES ══ */
 const Features = () => {
   const feats = [
-    {ic:<Users size={22}/>,title:"Pessoas no centro",desc:"Acreditamos que o time é o maior ativo da UNO. Aqui você é ouvido, valorizado e tem voz nas decisões que importam."},
-    {ic:<TrendingUp size={22}/>,title:"Crescimento real",desc:"Trilhas de carreira claras, mentoria interna e suporte para você desenvolver habilidades novas e dar passos firmes."},
-    {ic:<Brain size={22}/>,title:"Tecnologia + IA",desc:"Trabalhamos com IA preditiva, integrações modernas e arquitetura cloud. Aprende quem busca, contribui quem se envolve."},
-    {ic:<Handshake size={22}/>,title:"Cultura colaborativa",desc:"Squads multidisciplinares, decisões compartilhadas e celebração das entregas em conjunto. Ninguém entrega sozinho."},
-    {ic:<Zap size={22}/>,title:"Autonomia com propósito",desc:"Você toma decisões na sua área, propõe melhorias e vê o impacto direto do seu trabalho na vida de PMEs brasileiras."},
-    {ic:<Globe size={22}/>,title:"Remoto-friendly",desc:"Flexibilidade de local e horário para muitas posições. Foco no entregue, não em onde ou quando você sentou para trabalhar."},
+    {ic:<Brain size={22}/>,title:"Aprendizado contínuo",desc:"Cultura de evolução constante: a gente erra, ajusta, estuda e melhora — todo dia, junto."},
+    {ic:<Handshake size={22}/>,title:"Colaboração",desc:"Times multidisciplinares, decisões compartilhadas e troca aberta de conhecimento entre áreas."},
+    {ic:<Zap size={22}/>,title:"Inovação",desc:"Espaço para propor, testar e implementar ideias que melhoram produto, processo ou experiência."},
+    {ic:<TrendingUp size={22}/>,title:"Responsabilidade",desc:"Cada pessoa é dona do que entrega. Autonomia para decidir e compromisso com o resultado."},
+    {ic:<Users size={22}/>,title:"Respeito",desc:"Ambiente acolhedor, diverso e seguro para você ser quem é, perguntar o que precisa e crescer."},
+    {ic:<Globe size={22}/>,title:"Transparência",desc:"Comunicação clara sobre metas, decisões e feedbacks — em todas as direções, em todas as etapas."},
   ];
   return (
     <section id="cultura" style={{padding:"80px 40px",background:C.cream}}>
@@ -486,10 +497,10 @@ const Features = () => {
         <Reveal style={{textAlign:"center",marginBottom:52}}>
           <Badge>Nossa cultura</Badge>
           <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
-            O que você encontra na UNO
+            Ambiente baseado em pessoas
           </h2>
-          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:540,margin:"0 auto",lineHeight:1.7}}>
-            Mais do que uma empresa de software — um time que constrói tecnologia com propósito e cuida das pessoas que entregam.
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:580,margin:"0 auto",lineHeight:1.7}}>
+            Promovemos um ambiente baseado em aprendizado contínuo, colaboração, inovação, responsabilidade, respeito e transparência.
           </p>
         </Reveal>
         <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
@@ -510,57 +521,138 @@ const Features = () => {
   );
 };
 
-/* ══ ÁREAS DE ATUAÇÃO ══ */
-const Tipos = () => {
-  const tipos = [
+/* ══ DREAM TEAM ══ */
+const DreamTeam = () => {
+  const traits = [
+    "Gostam de aprender continuamente",
+    "Compartilham conhecimento com o time",
+    "Buscam excelência em tudo o que fazem",
+    "Valorizam a inovação e a melhoria contínua",
+    "Assumem responsabilidades e fazem acontecer",
+    "Crescem junto com a empresa",
+  ];
+  return (
+    <section style={{padding:"80px 40px",background:C.white}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <div className="two-col" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:60,alignItems:"center"}}>
+          <Reveal direction="left">
+            <Badge>Dream Team</Badge>
+            <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:18,lineHeight:1.12}}>
+              Faça parte do nosso Dream Team
+            </h2>
+            <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray500,lineHeight:1.75,marginBottom:14}}>
+              Na UNOERP, acreditamos que grandes empresas são construídas por pessoas que compartilham propósito, paixão por aprender e vontade de evoluir constantemente.
+            </p>
+            <p style={{fontFamily:F.b,fontSize:15.5,color:C.gray500,lineHeight:1.75,marginBottom:14}}>
+              Por isso, buscamos muito mais do que currículos. Procuramos profissionais que queiram fazer parte de um verdadeiro <strong style={{color:C.black}}>Dream Team</strong>.
+            </p>
+            <p style={{fontFamily:F.h,fontSize:16,fontWeight:700,color:C.orange,lineHeight:1.5,marginTop:24}}>
+              O próximo talento do nosso Dream Team pode ser você.
+            </p>
+          </Reveal>
+          <Reveal direction="right">
+            <div style={{background:C.cream,border:"1px solid rgba(0,0,0,.06)",borderRadius:20,padding:"32px 28px"}}>
+              <div style={{fontFamily:F.h,fontSize:13.5,fontWeight:700,color:C.gray600,textTransform:"uppercase",letterSpacing:1.2,marginBottom:18}}>
+                Nosso Dream Team é composto por profissionais que:
+              </div>
+              <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                {traits.map((t,i)=>(
+                  <div key={i} style={{display:"flex",alignItems:"flex-start",gap:12,padding:"12px 14px",background:C.white,border:"1px solid rgba(0,0,0,.05)",borderRadius:12}}>
+                    <div style={{width:24,height:24,borderRadius:"50%",background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}><Check size={13}/></div>
+                    <span style={{fontFamily:F.b,fontSize:14.5,color:C.black,lineHeight:1.5}}>{t}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ EMPLOYEE EXPERIENCE & DESENVOLVIMENTO ══ */
+const Experiencia = () => {
+  const blocks = [
     {
-      ic:<Code size={28}/>,
-      title:"Tecnologia & Produto",
-      desc:"Desenvolvedores back-end, front-end, mobile, DevOps, QA, Product Owners e Designers. Trabalhamos com Java, MySQL, React, microsserviços, IA e cloud.",
-      items:["Back-end (Java/MySQL)","Front-end (React)","Mobile","DevOps & SRE","QA & UX/UI","Produto & Dados"],
-    },
-    {
-      ic:<Headphones size={28}/>,
-      title:"Atendimento & Suporte",
-      desc:"Suporte técnico, customer success, implantação e treinamento de clientes. Você é a ponte entre o cliente e o time de produto.",
-      items:["Suporte técnico (N1/N2/N3)","Implantação","Treinamento","Customer Success","Sucesso do cliente"],
+      ic:<Users size={28}/>,
+      title:"Employee Experience",
+      desc:"Queremos que cada colaborador tenha uma experiência positiva desde o primeiro contato com a UNOERP.",
+      items:["Integração estruturada","Ambiente colaborativo","Lideranças acessíveis","Desenvolvimento contínuo","Oportunidades reais de crescimento","Reconhecimento por resultados"],
     },
     {
       ic:<TrendingUp size={28}/>,
-      title:"Comercial & Marketing",
-      desc:"Pré-vendas, vendas consultivas, parcerias e marketing digital. Apresentar a solução que muda a operação de PMEs no Brasil.",
-      items:["Pré-vendas (SDR)","Vendas consultivas","Parcerias e canais","Marketing digital","Conteúdo & Growth"],
+      title:"Desenvolvimento e Carreira",
+      desc:"Investimos no desenvolvimento dos nossos talentos por meio de práticas que constroem trajetórias de longo prazo.",
+      items:["Capacitação técnica e comportamental","Aprendizado prático","Acompanhamento de desempenho","Oportunidades internas","Desenvolvimento de lideranças"],
     },
   ];
   return (
-    <section id="areas" style={{padding:"80px 40px",background:C.white}}>
+    <section style={{padding:"80px 40px",background:C.cream}}>
       <div style={{maxWidth:1240,margin:"0 auto"}}>
         <Reveal style={{textAlign:"center",marginBottom:52}}>
-          <Badge>Áreas de atuação</Badge>
+          <Badge>Como cuidamos das pessoas</Badge>
           <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
-            Onde você pode trabalhar
+            Experiência positiva, carreira de longo prazo
           </h2>
-          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:520,margin:"0 auto",lineHeight:1.7}}>
-            Independente da sua área, tem espaço pra crescer. Confira os times e mande seu currículo — mesmo que não haja uma vaga aberta hoje.
-          </p>
         </Reveal>
-        <div className="seg-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
-          {tipos.map((s,i)=>(
+        <div className="two-col" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}>
+          {blocks.map((b,i)=>(
             <Reveal key={i} delay={i*0.1} style={{height:"100%"}}>
-              <div style={{background:C.cream,border:"1px solid rgba(0,0,0,.07)",borderRadius:20,padding:"32px 28px",height:"100%",transition:"all .25s"}}
+              <div style={{background:C.white,border:"1px solid rgba(0,0,0,.07)",borderRadius:20,padding:"32px 28px",height:"100%",transition:"all .25s"}}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.25)";e.currentTarget.style.boxShadow="0 12px 40px rgba(255,95,0,.08)";e.currentTarget.style.transform="translateY(-3px)"}}
                 onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(0,0,0,.07)";e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none"}}>
-                <div style={{width:56,height:56,borderRadius:16,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:20}}>{s.ic}</div>
-                <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:10}}>{s.title}</div>
-                <div style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65,marginBottom:20}}>{s.desc}</div>
+                <div style={{width:56,height:56,borderRadius:16,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:20}}>{b.ic}</div>
+                <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:10}}>{b.title}</div>
+                <div style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65,marginBottom:20}}>{b.desc}</div>
                 <div style={{display:"flex",flexDirection:"column",gap:8}}>
-                  {s.items.map((it,j)=>(
+                  {b.items.map((it,j)=>(
                     <div key={j} style={{display:"flex",alignItems:"center",gap:8}}>
                       <Check size={13} color={C.orange}/>
                       <span style={{fontFamily:F.b,fontSize:13,color:C.gray600}}>{it}</span>
                     </div>
                   ))}
                 </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ ÁREAS DE INTERESSE ══ */
+const Areas = () => {
+  const areas = [
+    {ic:<Headphones size={22}/>,t:"Suporte Técnico"},
+    {ic:<Settings size={22}/>,t:"Implantações"},
+    {ic:<Code size={22}/>,t:"Desenvolvimento"},
+    {ic:<TrendingUp size={22}/>,t:"Marketing"},
+    {ic:<Briefcase size={22}/>,t:"Financeiro"},
+    {ic:<Handshake size={22}/>,t:"Comercial"},
+    {ic:<Sparkles size={22}/>,t:"Outros"},
+  ];
+  return (
+    <section id="areas" style={{padding:"80px 40px",background:C.white}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:52}}>
+          <Badge>Áreas de interesse</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
+            Onde você pode atuar
+          </h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:520,margin:"0 auto",lineHeight:1.7}}>
+            Independente da sua área de interesse, tem espaço pra crescer. Cadastre seu currículo — mesmo que não haja uma vaga aberta hoje.
+          </p>
+        </Reveal>
+        <div className="areas-grid" style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:14}}>
+          {areas.map((a,i)=>(
+            <Reveal key={i} delay={i*0.04} style={{height:"100%"}}>
+              <div style={{background:C.cream,border:"1px solid rgba(0,0,0,.07)",borderRadius:14,padding:"22px 14px",textAlign:"center",height:"100%",transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.background=C.orangeSoft;e.currentTarget.style.transform="translateY(-3px)"}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(0,0,0,.07)";e.currentTarget.style.background=C.cream;e.currentTarget.style.transform="none"}}>
+                <div style={{width:46,height:46,borderRadius:12,background:C.white,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 12px"}}>{a.ic}</div>
+                <div style={{fontFamily:F.h,fontSize:13.5,fontWeight:700,color:C.black,lineHeight:1.3}}>{a.t}</div>
               </div>
             </Reveal>
           ))}
@@ -721,7 +813,7 @@ const FAQ = () => {
 
 /* ══ CTA — formulário de candidatura ══ */
 const CTA = () => {
-  const [form,setForm] = useState({nome:"",email:"",telefone:"",area:"",cv:"",mensagem:""});
+  const [form,setForm] = useState({nome:"",email:"",telefone:"",cidade:"",linkedin:"",area:"",cv:"",mensagem:""});
   const [sent,setSent] = useState(false);
   const handle = async e => {
     e.preventDefault();
@@ -730,7 +822,8 @@ const CTA = () => {
     try {
       const resp = await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         name:form.nome,email:form.email,phone:form.telefone,
-        company:form.area,segment:form.cv,message:form.mensagem,
+        company:form.cidade,segment:form.area,
+        message:`LinkedIn: ${form.linkedin || "—"}\nCV/Portfólio: ${form.cv || "—"}\n\n${form.mensagem || ""}`,
         page:"Form Trabalhe Conosco"
       })});
       ok = resp.ok;
@@ -745,25 +838,27 @@ const CTA = () => {
       <div style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:1}}>
         <div className="cta-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:60,alignItems:"center"}}>
           <Reveal direction="left">
-            <Badge>Envie seu currículo</Badge>
+            <Badge>Cadastre seu currículo</Badge>
             <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3vw,42px)",color:C.white,letterSpacing:-1.5,lineHeight:1.1,margin:"12px 0 20px"}}>
               Vamos construir<br/>juntos.
             </h2>
-            <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.45)",lineHeight:1.7,marginBottom:32}}>
-              Preencha o formulário e nossa equipe de Gente entra em contato. Você também pode mandar diretamente para <a href="mailto:recrutamento@unosolucoes.com.br" style={{color:C.orange,textDecoration:"none"}}>recrutamento@unosolucoes.com.br</a>.
+            <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.55)",lineHeight:1.75,marginBottom:16}}>
+              Estamos crescendo e buscamos pessoas apaixonadas por tecnologia, inovação e desenvolvimento profissional.
             </p>
-            <div style={{display:"flex",flexDirection:"column",gap:14}}>
-              {[
-                {ic:<Users size={18}/>,t:"Processo humano, com feedback em todas as etapas"},
-                {ic:<TrendingUp size={18}/>,t:"Crescimento real, com plano de carreira"},
-                {ic:<Globe size={18}/>,t:"Remoto-friendly para muitas posições"},
-                {ic:<Handshake size={18}/>,t:"Onboarding estruturado e buddy desde o primeiro dia"},
-              ].map((it,i)=>(
-                <div key={i} style={{display:"flex",alignItems:"center",gap:12}}>
-                  <div style={{width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.2)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{it.ic}</div>
-                  <span style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.65)"}}>{it.t}</span>
-                </div>
-              ))}
+            <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.55)",lineHeight:1.75,marginBottom:24}}>
+              Se você acredita que pode contribuir para nossa jornada, teremos prazer em conhecer sua história.
+            </p>
+            <div style={{padding:"18px 20px",background:"rgba(255,95,0,.06)",border:"1px solid rgba(255,95,0,.18)",borderRadius:12,marginBottom:14}}>
+              <div style={{fontFamily:F.h,fontSize:12,fontWeight:700,color:C.orange,letterSpacing:1.2,textTransform:"uppercase",marginBottom:8}}>Envio por e-mail</div>
+              <p style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.7)",lineHeight:1.7,margin:"0 0 6px"}}>
+                Você também pode encaminhar seu currículo ou portfólio diretamente para:
+              </p>
+              <a href="mailto:rh@unoerp.com.br?subject=Currículo – Seu Nome – Área de Interesse" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.mono,fontSize:14,fontWeight:700,color:C.orange,textDecoration:"none"}}>
+                <Mail size={14}/> rh@unoerp.com.br
+              </a>
+              <p style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.4)",lineHeight:1.6,margin:"10px 0 0"}}>
+                Assunto sugerido: <span style={{color:"rgba(255,255,255,.7)"}}>Currículo – Nome Completo – Área de Interesse</span>
+              </p>
             </div>
           </Reveal>
           <Reveal direction="right">
@@ -776,29 +871,36 @@ const CTA = () => {
                 </div>
               ):(
                 <>
-                  <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.white,marginBottom:4}}>Candidatura</div>
-                  <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",marginBottom:24}}>Preencha o formulário abaixo.</div>
+                  <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.white,marginBottom:4}}>Cadastre seu Currículo</div>
+                  <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",marginBottom:24}}>Preencha os campos abaixo e envie sua candidatura.</div>
                   <form onSubmit={handle} style={{display:"flex",flexDirection:"column",gap:12}}>
+                    <input style={inp} placeholder="Nome completo *" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})} required/>
                     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-                      <input style={inp} placeholder="Nome completo" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})} required/>
-                      <input style={inp} placeholder="E-mail" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
+                      <input style={inp} placeholder="E-mail *" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
+                      <input style={inp} placeholder="Telefone *" value={form.telefone} onChange={e=>setForm({...form,telefone:e.target.value})} required/>
                     </div>
-                    <input style={inp} placeholder="Telefone / WhatsApp" value={form.telefone} onChange={e=>setForm({...form,telefone:e.target.value})} required/>
+                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                      <input style={inp} placeholder="Cidade / Estado *" value={form.cidade} onChange={e=>setForm({...form,cidade:e.target.value})} required/>
+                      <input style={inp} placeholder="LinkedIn (opcional)" value={form.linkedin} onChange={e=>setForm({...form,linkedin:e.target.value})}/>
+                    </div>
                     <div style={{position:"relative"}}>
                       <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.area} onChange={e=>setForm({...form,area:e.target.value})} required>
-                        <option value="" disabled>Área de interesse</option>
-                        <option>Tecnologia & Produto</option>
-                        <option>Atendimento & Suporte</option>
-                        <option>Comercial & Marketing</option>
-                        <option>Banco de talentos</option>
+                        <option value="" disabled>Área de interesse *</option>
+                        <option>Suporte Técnico</option>
+                        <option>Implantações</option>
+                        <option>Desenvolvimento</option>
+                        <option>Marketing</option>
+                        <option>Financeiro</option>
+                        <option>Comercial</option>
+                        <option>Outros</option>
                       </select>
                       <ChevronDown size={14} color="rgba(255,255,255,.4)" style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",pointerEvents:"none"}}/>
                     </div>
-                    <input style={inp} placeholder="Link do CV (Google Drive, LinkedIn…)" value={form.cv} onChange={e=>setForm({...form,cv:e.target.value})}/>
-                    <textarea style={{...inp,minHeight:90,resize:"vertical",fontFamily:F.b}} placeholder="Conte um pouco sobre você (opcional)" value={form.mensagem} onChange={e=>setForm({...form,mensagem:e.target.value})}/>
+                    <input style={inp} placeholder="Link do CV ou Portfólio (Google Drive, Dropbox…)" value={form.cv} onChange={e=>setForm({...form,cv:e.target.value})}/>
+                    <textarea style={{...inp,minHeight:90,resize:"vertical",fontFamily:F.b}} placeholder="Mensagem (opcional)" value={form.mensagem} onChange={e=>setForm({...form,mensagem:e.target.value})}/>
                     <button type="submit" style={{marginTop:4,padding:"14px",background:C.orange,border:"none",borderRadius:10,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,transition:"all .2s"}}
                       onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
-                      <Mail size={16}/>Enviar candidatura
+                      <Mail size={16}/>Enviar Candidatura
                     </button>
                     <p style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)",textAlign:"center",marginTop:4}}>
                       Ao enviar, você concorda com nossa <a href="/politica-de-privacidade" style={{color:"rgba(255,255,255,.5)",textDecoration:"underline"}}>Política de Privacidade</a>.
@@ -823,12 +925,17 @@ const Footer = () => (
           <div style={{marginBottom:14}}><Logo height={56}/></div>
           <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
           <div style={{display:"flex",gap:16,marginTop:16}}>
-            {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
-              <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}
+            {[
+              {ic:<Mail size={16}/>,href:"mailto:contato@unosolucoes.com.br",label:"E-mail"},
+              {ic:<Phone size={16}/>,href:"tel:+551130001000",label:"Telefone"},
+              {ic:<MapPin size={16}/>,href:"#contato",label:"Endereço"},
+              {ic:<InstagramIc size={16}/>,href:"https://www.instagram.com/unosistemaerp/",label:"Instagram",external:true},
+            ].map((x,i)=>(
+              <a key={i} href={x.href} aria-label={x.label} target={x.external?"_blank":undefined} rel={x.external?"noopener noreferrer":undefined} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s",textDecoration:"none"}}
                 onMouseEnter={e=>{e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor="rgba(255,95,0,.3)";}}
                 onMouseLeave={e=>{e.currentTarget.style.color="rgba(255,255,255,.35)";e.currentTarget.style.borderColor="rgba(255,255,255,.06)";}}>
-                {ic}
-              </div>
+                {x.ic}
+              </a>
             ))}
           </div>
         </div>
@@ -846,10 +953,23 @@ const Footer = () => (
           </div>
         ))}
         <div>
-          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Newsletter</div>
-          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.6,marginBottom:12}}>Receba dicas de gestão e novidades do UNO ERP.</p>
-          <input type="email" placeholder="Seu e-mail" style={{width:"100%",padding:"10px 14px",borderRadius:8,border:"1px solid rgba(255,255,255,.1)",background:"rgba(255,255,255,.04)",fontFamily:F.b,fontSize:13,color:C.white,outline:"none",marginBottom:8,boxSizing:"border-box"}}/>
-          <button style={{width:"100%",padding:"10px 0",borderRadius:8,border:"none",background:C.orange,color:C.white,fontFamily:F.b,fontSize:13,fontWeight:700,cursor:"pointer"}}>Inscrever-se</button>
+          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Instagram</div>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:12}}>
+            {["001","002","003"].map((n,i)=>(
+              <a key={i} href="https://www.instagram.com/unosistemaerp/" target="_blank" rel="noopener noreferrer" aria-label={`Post ${i+1} no Instagram`} style={{display:"block",aspectRatio:"3/4",borderRadius:6,overflow:"hidden",border:"1px solid rgba(255,255,255,.06)",transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.transform="translateY(-1px)";}}
+                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.06)";e.currentTarget.style.transform="none";}}>
+                <picture>
+                  <source srcSet={`/uploads/instagram/post-${n}.webp`} type="image/webp"/>
+                  <img src={`/uploads/instagram/post-${n}.png`} alt="" loading="lazy" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+                </picture>
+              </a>
+            ))}
+          </div>
+          <a href="https://www.instagram.com/unosistemaerp/" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",transition:"opacity .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.opacity=".7"} onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
+            <InstagramIc size={14}/> @unosistemaerp
+          </a>
         </div>
       </div>
       <div style={{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
@@ -871,7 +991,9 @@ function TrabalheConoscoPage() {
       <Nav/>
       <Hero/>
       <Features/>
-      <Tipos/>
+      <DreamTeam/>
+      <Experiencia/>
+      <Areas/>
       <HowItWorks/>
       <Differentials/>
       <FAQ/>
