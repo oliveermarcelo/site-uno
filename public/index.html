@@ -1329,7 +1329,7 @@ const Hero = () => {
 
           {/* CTAs */}
           <div className="hero-btns" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} className="hero-cta" style={{ fontFamily: F.b, fontSize: 15, fontWeight: 700, color: C.white, background: C.orange, padding: "14px 32px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, transition: "all .25s", boxShadow: "0 6px 24px rgba(255,95,0,.35)" }}
+            <a href="#contato" className="hero-cta" style={{ fontFamily: F.b, fontSize: 15, fontWeight: 700, color: C.white, background: C.orange, padding: "14px 32px", borderRadius: 10, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, transition: "all .25s", boxShadow: "0 6px 24px rgba(255,95,0,.35)" }}
               onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 10px 36px rgba(255,95,0,.45)"; }}
               onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 6px 24px rgba(255,95,0,.35)"; }}>
               Agendar Demonstração <ArrowRight size={16} />
