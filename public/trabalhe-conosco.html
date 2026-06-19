@@ -481,41 +481,30 @@ const Hero = () => (
   </section>
 );
 
-/* ══ CULTURA / VALORES ══ */
+/* ══ NOSSA CULTURA ══ */
 const Features = () => {
-  const feats = [
-    {ic:<Brain size={22}/>,title:"Aprendizado contínuo",desc:"Cultura de evolução constante: a gente erra, ajusta, estuda e melhora — todo dia, junto."},
-    {ic:<Handshake size={22}/>,title:"Colaboração",desc:"Times multidisciplinares, decisões compartilhadas e troca aberta de conhecimento entre áreas."},
-    {ic:<Zap size={22}/>,title:"Inovação",desc:"Espaço para propor, testar e implementar ideias que melhoram produto, processo ou experiência."},
-    {ic:<TrendingUp size={22}/>,title:"Responsabilidade",desc:"Cada pessoa é dona do que entrega. Autonomia para decidir e compromisso com o resultado."},
-    {ic:<Users size={22}/>,title:"Respeito",desc:"Ambiente acolhedor, diverso e seguro para você ser quem é, perguntar o que precisa e crescer."},
-    {ic:<Globe size={22}/>,title:"Transparência",desc:"Comunicação clara sobre metas, decisões e feedbacks — em todas as direções, em todas as etapas."},
-  ];
+  const valores = ["Aprendizado contínuo","Colaboração","Inovação","Responsabilidade","Respeito","Transparência"];
   return (
     <section id="cultura" style={{padding:"80px 40px",background:C.cream}}>
-      <div style={{maxWidth:1240,margin:"0 auto"}}>
-        <Reveal style={{textAlign:"center",marginBottom:52}}>
-          <Badge>Nossa cultura</Badge>
-          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
-            Ambiente baseado em pessoas
+      <div style={{maxWidth:880,margin:"0 auto",textAlign:"center"}}>
+        <Reveal>
+          <Badge>Nossa Cultura</Badge>
+          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:22}}>
+            Nossa Cultura
           </h2>
-          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:580,margin:"0 auto",lineHeight:1.7}}>
+          <p style={{fontFamily:F.b,fontSize:17,color:C.gray600,maxWidth:680,margin:"0 auto 32px",lineHeight:1.75}}>
             Promovemos um ambiente baseado em aprendizado contínuo, colaboração, inovação, responsabilidade, respeito e transparência.
           </p>
         </Reveal>
-        <div className="feat-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
-          {feats.map((f,i)=>(
-            <Reveal key={i} delay={i*0.07} style={{height:"100%"}}>
-              <div style={{background:C.white,border:"1px solid rgba(0,0,0,.07)",borderRadius:18,padding:"28px 26px",height:"100%",transition:"all .25s",cursor:"default"}}
-                onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.25)";e.currentTarget.style.boxShadow="0 12px 40px rgba(255,95,0,.08)";e.currentTarget.style.transform="translateY(-3px)"}}
-                onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(0,0,0,.07)";e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none"}}>
-                <div style={{width:48,height:48,borderRadius:14,background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,color:C.orange,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18}}>{f.ic}</div>
-                <div style={{fontFamily:F.h,fontSize:15,fontWeight:700,color:C.black,marginBottom:9,lineHeight:1.35}}>{f.title}</div>
-                <div style={{fontFamily:F.b,fontSize:13.5,color:C.gray500,lineHeight:1.65}}>{f.desc}</div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={.1}>
+          <div style={{display:"flex",flexWrap:"wrap",gap:10,justifyContent:"center"}}>
+            {valores.map((v,i)=>(
+              <span key={i} style={{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:14,fontWeight:600,color:C.black,background:C.white,border:`1px solid ${C.orangeBorder}`,borderRadius:50,padding:"8px 16px"}}>
+                <span style={{width:6,height:6,borderRadius:"50%",background:C.orange}}/> {v}
+              </span>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -590,12 +579,6 @@ const Experiencia = () => {
   return (
     <section style={{padding:"80px 40px",background:C.cream}}>
       <div style={{maxWidth:1240,margin:"0 auto"}}>
-        <Reveal style={{textAlign:"center",marginBottom:52}}>
-          <Badge>Como cuidamos das pessoas</Badge>
-          <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
-            Experiência positiva, carreira de longo prazo
-          </h2>
-        </Reveal>
         <div className="two-col" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}>
           {blocks.map((b,i)=>(
             <Reveal key={i} delay={i*0.1} style={{height:"100%"}}>
@@ -637,13 +620,10 @@ const Areas = () => {
     <section id="areas" style={{padding:"80px 40px",background:C.white}}>
       <div style={{maxWidth:1240,margin:"0 auto"}}>
         <Reveal style={{textAlign:"center",marginBottom:52}}>
-          <Badge>Áreas de interesse</Badge>
+          <Badge>Áreas de Interesse</Badge>
           <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3.5vw,44px)",color:C.black,letterSpacing:-1.5,marginBottom:14}}>
-            Onde você pode atuar
+            Áreas de Interesse
           </h2>
-          <p style={{fontFamily:F.b,fontSize:16,color:C.gray500,maxWidth:520,margin:"0 auto",lineHeight:1.7}}>
-            Independente da sua área de interesse, tem espaço pra crescer. Cadastre seu currículo — mesmo que não haja uma vaga aberta hoje.
-          </p>
         </Reveal>
         <div className="areas-grid" style={{display:"grid",gridTemplateColumns:"repeat(7,1fr)",gap:14}}>
           {areas.map((a,i)=>(
@@ -838,16 +818,10 @@ const CTA = () => {
       <div style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:1}}>
         <div className="cta-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:60,alignItems:"center"}}>
           <Reveal direction="left">
-            <Badge>Cadastre seu currículo</Badge>
-            <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3vw,42px)",color:C.white,letterSpacing:-1.5,lineHeight:1.1,margin:"12px 0 20px"}}>
-              Vamos construir<br/>juntos.
+            <Badge>Cadastre seu Currículo</Badge>
+            <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(28px,3vw,42px)",color:C.white,letterSpacing:-1.5,lineHeight:1.1,margin:"12px 0 28px"}}>
+              Cadastre seu Currículo
             </h2>
-            <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.55)",lineHeight:1.75,marginBottom:16}}>
-              Estamos crescendo e buscamos pessoas apaixonadas por tecnologia, inovação e desenvolvimento profissional.
-            </p>
-            <p style={{fontFamily:F.b,fontSize:15,color:"rgba(255,255,255,.55)",lineHeight:1.75,marginBottom:24}}>
-              Se você acredita que pode contribuir para nossa jornada, teremos prazer em conhecer sua história.
-            </p>
             <div style={{padding:"18px 20px",background:"rgba(255,95,0,.06)",border:"1px solid rgba(255,95,0,.18)",borderRadius:12,marginBottom:14}}>
               <div style={{fontFamily:F.h,fontSize:12,fontWeight:700,color:C.orange,letterSpacing:1.2,textTransform:"uppercase",marginBottom:8}}>Envio por e-mail</div>
               <p style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.7)",lineHeight:1.7,margin:"0 0 6px"}}>
@@ -872,7 +846,7 @@ const CTA = () => {
               ):(
                 <>
                   <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.white,marginBottom:4}}>Cadastre seu Currículo</div>
-                  <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",marginBottom:24}}>Preencha os campos abaixo e envie sua candidatura.</div>
+                  <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",marginBottom:24}}>Informações sugeridas para o formulário:</div>
                   <form onSubmit={handle} style={{display:"flex",flexDirection:"column",gap:12}}>
                     <input style={inp} placeholder="Nome completo *" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})} required/>
                     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
@@ -915,6 +889,25 @@ const CTA = () => {
     </section>
   );
 };
+
+/* ══ MENSAGEM FINAL ══ */
+const MensagemFinal = () => (
+  <section style={{padding:"80px 40px",background:C.orange}}>
+    <div style={{maxWidth:880,margin:"0 auto",textAlign:"center"}}>
+      <Reveal>
+        <h2 style={{fontFamily:F.h,fontWeight:900,fontSize:"clamp(26px,3.2vw,40px)",color:C.white,letterSpacing:-1.2,lineHeight:1.2,marginBottom:24}}>
+          Mensagem Final
+        </h2>
+        <p style={{fontFamily:F.b,fontSize:18,color:"rgba(255,255,255,.95)",lineHeight:1.75,marginBottom:16}}>
+          Estamos crescendo e buscamos pessoas apaixonadas por tecnologia, inovação e desenvolvimento profissional.
+        </p>
+        <p style={{fontFamily:F.b,fontSize:18,color:"rgba(255,255,255,.95)",lineHeight:1.75,margin:0}}>
+          Se você acredita que pode contribuir para nossa jornada, teremos prazer em conhecer sua história.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+);
 
 /* ══ FOOTER ══ */
 const Footer = () => (
@@ -994,10 +987,8 @@ function TrabalheConoscoPage() {
       <DreamTeam/>
       <Experiencia/>
       <Areas/>
-      <HowItWorks/>
-      <Differentials/>
-      <FAQ/>
       <CTA/>
+      <MensagemFinal/>
       <Footer/>
     </>
   );
