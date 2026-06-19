@@ -2242,11 +2242,16 @@ const Blog = () => {
 /* ═══════════ CTA / FORM ═══════════ */
 const CTA = () => {
   const [form, setForm] = React.useState({ nome: "", email: "", whatsapp: "", empresa: "", cnpj: "", segmento: "", faturamento: "", mensagem: "" });
+  const [step, setStep] = React.useState(1); // 1 | 2
   const [status, setStatus] = React.useState(null); // null | "sending" | "ok" | "err"
   const set = k => e => setForm(p => ({ ...p, [k]: e.target.value }));
-  const submit = async e => {
+  const goStep2 = e => {
     e.preventDefault();
     if (!form.nome || !form.email) return;
+    setStep(2);
+  };
+  const submit = async e => {
+    e.preventDefault();
     setStatus("sending");
     if (window.unoTrack) window.unoTrack("form_submit_attempt", { form_id: "Form Home" });
     try {
@@ -2255,6 +2260,7 @@ const CTA = () => {
       if (!r.ok) throw new Error();
       setStatus("ok");
       setForm({ nome: "", email: "", whatsapp: "", empresa: "", cnpj: "", segmento: "", faturamento: "", mensagem: "" });
+      setStep(1);
       if (window.unoTrack) window.unoTrack("generate_lead", { form_id: "Form Home", value: 1, currency: "BRL" });
     } catch { setStatus("err"); }
   };
@@ -2289,61 +2295,90 @@ const CTA = () => {
               <button onClick={() => setStatus(null)} style={{ marginTop: 20, fontFamily: F.b, fontSize: 13, color: C.orange, background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Enviar outro</button>
             </div>
           ) : (
-            <form onSubmit={submit}>
+            <form onSubmit={step === 1 ? goStep2 : submit}>
               {(() => {
                 const inputStyle = { width: "100%", padding: "12px 14px", borderRadius: 10, border: "1.5px solid rgba(255,255,255,.1)", fontFamily: F.b, fontSize: 14, outline: "none", transition: "border .2s", background: "rgba(255,255,255,.05)", color: C.white, boxSizing: "border-box" };
                 const labelStyle = { fontFamily: F.b, fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,.55)", marginBottom: 6, display: "block" };
                 const onFocus = e => e.target.style.borderColor = "rgba(255,95,0,.5)";
                 const onBlur = e => e.target.style.borderColor = "rgba(255,255,255,.1)";
-                const fields = [
-                  { l: "Nome completo *", ph: "Seu nome", t: "text", k: "nome", required: true },
-                  { l: "E-mail corporativo *", ph: "email@empresa.com.br", t: "email", k: "email", required: true },
-                  { l: "Telefone / WhatsApp", ph: "(00) 00000-0000", t: "tel", k: "whatsapp" },
-                  { l: "Nome da empresa", ph: "Razão social ou nome fantasia", t: "text", k: "empresa" },
-                  { l: "CNPJ", ph: "00.000.000/0000-00", t: "text", k: "cnpj" },
-                ];
                 return (
                   <>
-                    {fields.map((f, i) => (
-                      <div key={i} style={{ marginBottom: 14 }}>
-                        <label style={labelStyle}>{f.l}</label>
-                        <input type={f.t} placeholder={f.ph} value={form[f.k]} onChange={set(f.k)} required={f.required} style={inputStyle} onFocus={onFocus} onBlur={onBlur} />
+                    {/* Progresso */}
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 22 }}>
+                      <span style={{ fontFamily: F.b, fontSize: 11, fontWeight: 700, color: C.orange, letterSpacing: 1, textTransform: "uppercase" }}>Passo {step} de 2</span>
+                      <div style={{ flex: 1, height: 3, borderRadius: 3, background: "rgba(255,255,255,.08)", overflow: "hidden" }}>
+                        <div style={{ width: step === 1 ? "50%" : "100%", height: "100%", background: C.orange, transition: "width .25s" }} />
                       </div>
-                    ))}
-                    <div style={{ marginBottom: 14 }}>
-                      <label style={labelStyle}>Segmento</label>
-                      <select value={form.segmento} onChange={set("segmento")} style={{ ...inputStyle, background: "#1a1a1a", color: form.segmento ? C.white : "rgba(255,255,255,.55)", cursor: "pointer" }}>
-                        <option value="">Selecione o segmento</option>
-                        <option>Indústria</option>
-                        <option>Distribuição & Revenda</option>
-                        <option>Serviços</option>
-                        <option>Comércio</option>
-                        <option>E-commerce</option>
-                        <option>Outros</option>
-                      </select>
                     </div>
-                    <div style={{ marginBottom: 14 }}>
-                      <label style={labelStyle}>Faturamento mensal</label>
-                      <select value={form.faturamento} onChange={set("faturamento")} style={{ ...inputStyle, background: "#1a1a1a", color: form.faturamento ? C.white : "rgba(255,255,255,.55)", cursor: "pointer" }}>
-                        <option value="">Selecione uma faixa</option>
-                        <option>Abaixo de R$ 200.000</option>
-                        <option>R$ 200.000 a R$ 500.000</option>
-                        <option>R$ 500.000 a R$ 1.000.000</option>
-                        <option>Acima de R$ 1.000.000</option>
-                      </select>
-                    </div>
-                    <div style={{ marginBottom: 20 }}>
-                      <label style={labelStyle}>Mensagem (opcional)</label>
-                      <textarea placeholder="Conte um pouco sobre seu cenário (opcional)" value={form.mensagem} onChange={set("mensagem")} rows={3} style={{ ...inputStyle, resize: "vertical", minHeight: 80, fontFamily: F.b }} onFocus={onFocus} onBlur={onBlur} />
-                    </div>
+                    {step === 1 ? (
+                      <>
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={labelStyle}>Nome completo *</label>
+                          <input type="text" placeholder="Seu nome" value={form.nome} onChange={set("nome")} required style={inputStyle} onFocus={onFocus} onBlur={onBlur} />
+                        </div>
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={labelStyle}>E-mail corporativo *</label>
+                          <input type="email" placeholder="email@empresa.com.br" value={form.email} onChange={set("email")} required style={inputStyle} onFocus={onFocus} onBlur={onBlur} />
+                        </div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={labelStyle}>Telefone / WhatsApp</label>
+                          <input type="tel" placeholder="(00) 00000-0000" value={form.whatsapp} onChange={set("whatsapp")} style={inputStyle} onFocus={onFocus} onBlur={onBlur} />
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={labelStyle}>Nome da empresa</label>
+                          <input type="text" placeholder="Razão social ou nome fantasia" value={form.empresa} onChange={set("empresa")} style={inputStyle} onFocus={onFocus} onBlur={onBlur} />
+                        </div>
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={labelStyle}>CNPJ</label>
+                          <input type="text" placeholder="00.000.000/0000-00" value={form.cnpj} onChange={set("cnpj")} style={inputStyle} onFocus={onFocus} onBlur={onBlur} />
+                        </div>
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={labelStyle}>Segmento</label>
+                          <select value={form.segmento} onChange={set("segmento")} style={{ ...inputStyle, background: "#1a1a1a", color: form.segmento ? C.white : "rgba(255,255,255,.55)", cursor: "pointer" }}>
+                            <option value="">Selecione o segmento</option>
+                            <option>Indústria</option>
+                            <option>Distribuição & Revenda</option>
+                            <option>Serviços</option>
+                            <option>Comércio</option>
+                            <option>E-commerce</option>
+                            <option>Outros</option>
+                          </select>
+                        </div>
+                        <div style={{ marginBottom: 14 }}>
+                          <label style={labelStyle}>Faturamento mensal</label>
+                          <select value={form.faturamento} onChange={set("faturamento")} style={{ ...inputStyle, background: "#1a1a1a", color: form.faturamento ? C.white : "rgba(255,255,255,.55)", cursor: "pointer" }}>
+                            <option value="">Selecione uma faixa</option>
+                            <option>Abaixo de R$ 200.000</option>
+                            <option>R$ 200.000 a R$ 500.000</option>
+                            <option>R$ 500.000 a R$ 1.000.000</option>
+                            <option>Acima de R$ 1.000.000</option>
+                          </select>
+                        </div>
+                        <div style={{ marginBottom: 20 }}>
+                          <label style={labelStyle}>Mensagem (opcional)</label>
+                          <textarea placeholder="Conte um pouco sobre seu cenário (opcional)" value={form.mensagem} onChange={set("mensagem")} rows={3} style={{ ...inputStyle, resize: "vertical", minHeight: 70, fontFamily: F.b }} onFocus={onFocus} onBlur={onBlur} />
+                        </div>
+                      </>
+                    )}
                   </>
                 );
               })()}
               {status === "err" && <p style={{ fontFamily: F.b, fontSize: 13, color: "#e53e3e", marginBottom: 12 }}>Erro ao enviar. Tente novamente.</p>}
-              <button type="submit" disabled={status === "sending"} style={{ width: "100%", padding: "15px 0", borderRadius: 12, border: "none", background: status === "sending" ? "rgba(255,255,255,.1)" : C.orange, color: C.white, fontFamily: F.b, fontSize: 15, fontWeight: 700, cursor: status === "sending" ? "not-allowed" : "pointer", transition: "all .2s", boxShadow: status === "sending" ? "none" : "0 6px 24px rgba(255,95,0,.35)" }}
-                onMouseEnter={e => { if (status !== "sending") { e.target.style.background = C.orangeHot; e.target.style.transform = "translateY(-1px)"; } }} onMouseLeave={e => { if (status !== "sending") { e.target.style.background = C.orange; e.target.style.transform = "none"; } }}>
-                {status === "sending" ? "Enviando..." : "Agendar Demonstração Gratuita →"}
-              </button>
+              <div style={{ display: "flex", gap: 10 }}>
+                {step === 2 && (
+                  <button type="button" onClick={() => setStep(1)} style={{ padding: "15px 20px", borderRadius: 12, border: "1.5px solid rgba(255,255,255,.12)", background: "transparent", color: "rgba(255,255,255,.7)", fontFamily: F.b, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all .2s" }}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = "rgba(255,255,255,.3)"} onMouseLeave={e => e.currentTarget.style.borderColor = "rgba(255,255,255,.12)"}>
+                    ← Voltar
+                  </button>
+                )}
+                <button type="submit" disabled={status === "sending"} style={{ flex: 1, padding: "15px 0", borderRadius: 12, border: "none", background: status === "sending" ? "rgba(255,255,255,.1)" : C.orange, color: C.white, fontFamily: F.b, fontSize: 15, fontWeight: 700, cursor: status === "sending" ? "not-allowed" : "pointer", transition: "all .2s", boxShadow: status === "sending" ? "none" : "0 6px 24px rgba(255,95,0,.35)" }}
+                  onMouseEnter={e => { if (status !== "sending") { e.target.style.background = C.orangeHot; e.target.style.transform = "translateY(-1px)"; } }} onMouseLeave={e => { if (status !== "sending") { e.target.style.background = C.orange; e.target.style.transform = "none"; } }}>
+                  {status === "sending" ? "Enviando..." : (step === 1 ? "Continuar →" : "Agendar Demonstração Gratuita →")}
+                </button>
+              </div>
             </form>
           )}
         </div>
