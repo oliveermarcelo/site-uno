@@ -136,6 +136,116 @@ const Reveal = ({children,delay=0,style={},direction="up"}) => {
   return <div ref={ref} style={{...style}}>{children}</div>;
 };
 
+/* ══ LEAD FORM WIZARD - DARK (2 passos) ══ */
+const LeadFormWizard = ({title="Agende sua demonstração",icon=null,submitLabel="Agendar Demonstração Gratuita"}) => {
+  const [form,setForm] = useState({nome:"",email:"",whatsapp:"",empresa:"",cnpj:"",segmento:"",faturamento:"",mensagem:""});
+  const [step,setStep] = useState(1);
+  const [status,setStatus] = useState(null);
+  const set = k => e => setForm(p => ({...p,[k]:e.target.value}));
+  const goStep2 = e => { e.preventDefault(); if(!form.nome||!form.email)return; setStep(2); };
+  const PAGE_ID = (typeof document!=="undefined"&&document.title)||"Form";
+  const submit = async e => {
+    e.preventDefault();
+    setStatus("sending");
+    if(window.unoTrack)window.unoTrack("form_submit_attempt",{form_id:PAGE_ID});
+    try {
+      const r = await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name:form.nome,email:form.email,phone:form.whatsapp,company:form.empresa,cnpj:form.cnpj,segment:form.segmento,faturamento:form.faturamento,message:form.mensagem,page:PAGE_ID})});
+      if(!r.ok)throw new Error();
+      setStatus("ok");
+      setForm({nome:"",email:"",whatsapp:"",empresa:"",cnpj:"",segmento:"",faturamento:"",mensagem:""});
+      setStep(1);
+      if(window.unoTrack)window.unoTrack("generate_lead",{form_id:PAGE_ID,value:1,currency:"BRL"});
+    } catch { setStatus("err"); }
+  };
+  const inputStyle = {width:"100%",padding:"11px 14px",borderRadius:9,border:"1.5px solid rgba(255,255,255,.1)",fontFamily:F.b,fontSize:14,outline:"none",transition:"border .2s",background:"rgba(255,255,255,.05)",color:C.white,boxSizing:"border-box"};
+  const labelStyle = {fontFamily:F.b,fontSize:13,fontWeight:600,color:"rgba(255,255,255,.4)",marginBottom:5,display:"block"};
+  const onFocus = e => e.target.style.borderColor = C.orange;
+  const onBlur = e => e.target.style.borderColor = "rgba(255,255,255,.1)";
+  if(status==="ok") return (
+    <>
+      <h3 style={{fontFamily:F.h,fontSize:19,fontWeight:800,color:C.white,margin:"0 0 18px"}}>{title}</h3>
+      <div style={{textAlign:"center",padding:"24px 0"}}>
+        <div style={{width:52,height:52,borderRadius:"50%",background:"rgba(40,200,64,.1)",border:"1px solid rgba(40,200,64,.2)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 14px"}}><Check size={22} color="#28c840"/></div>
+        <p style={{fontFamily:F.b,fontSize:15,fontWeight:600,color:C.white,margin:"0 0 6px"}}>Solicitação enviada!</p>
+        <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",margin:0}}>Entraremos em contato em breve.</p>
+        <button onClick={()=>setStatus(null)} style={{marginTop:16,fontFamily:F.b,fontSize:13,color:C.orange,background:"none",border:"none",cursor:"pointer",textDecoration:"underline"}}>Enviar outro</button>
+      </div>
+    </>
+  );
+  return (
+    <>
+      <h3 style={{fontFamily:F.h,fontSize:19,fontWeight:800,color:C.white,margin:"0 0 18px"}}>{title}</h3>
+      <form onSubmit={step===1?goStep2:submit}>
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18}}>
+          <span style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:C.orange,letterSpacing:1,textTransform:"uppercase"}}>Passo {step} de 2</span>
+          <div style={{flex:1,height:3,borderRadius:3,background:"rgba(255,255,255,.08)",overflow:"hidden"}}>
+            <div style={{width:step===1?"50%":"100%",height:"100%",background:C.orange,transition:"width .25s"}}/>
+          </div>
+        </div>
+        {step===1 ? (
+          <>
+            <div style={{marginBottom:12}}>
+              <label style={labelStyle}>Nome completo *</label>
+              <input type="text" placeholder="Seu nome" value={form.nome} onChange={set("nome")} required style={inputStyle} onFocus={onFocus} onBlur={onBlur}/>
+            </div>
+            <div style={{marginBottom:12}}>
+              <label style={labelStyle}>E-mail corporativo *</label>
+              <input type="email" placeholder="email@empresa.com.br" value={form.email} onChange={set("email")} required style={inputStyle} onFocus={onFocus} onBlur={onBlur}/>
+            </div>
+            <div style={{marginBottom:18}}>
+              <label style={labelStyle}>Telefone / WhatsApp</label>
+              <input type="tel" placeholder="(00) 00000-0000" value={form.whatsapp} onChange={set("whatsapp")} style={inputStyle} onFocus={onFocus} onBlur={onBlur}/>
+            </div>
+          </>
+        ) : (
+          <>
+            <div style={{marginBottom:12}}>
+              <label style={labelStyle}>Nome da empresa</label>
+              <input type="text" placeholder="Razão social ou nome fantasia" value={form.empresa} onChange={set("empresa")} style={inputStyle} onFocus={onFocus} onBlur={onBlur}/>
+            </div>
+            <div style={{marginBottom:12}}>
+              <label style={labelStyle}>CNPJ</label>
+              <input type="text" placeholder="00.000.000/0000-00" value={form.cnpj} onChange={set("cnpj")} style={inputStyle} onFocus={onFocus} onBlur={onBlur}/>
+            </div>
+            <div style={{marginBottom:12}}>
+              <label style={labelStyle}>Segmento</label>
+              <select value={form.segmento} onChange={set("segmento")} style={{...inputStyle,cursor:"pointer",color:form.segmento?C.white:"rgba(255,255,255,.5)"}}>
+                <option value="" style={{background:"#1a1a1a"}}>Selecione o segmento</option>
+                <option style={{background:"#1a1a1a"}}>Indústria</option><option style={{background:"#1a1a1a"}}>Distribuição & Revenda</option><option style={{background:"#1a1a1a"}}>Serviços</option>
+                <option style={{background:"#1a1a1a"}}>Comércio</option><option style={{background:"#1a1a1a"}}>E-commerce</option><option style={{background:"#1a1a1a"}}>Outros</option>
+              </select>
+            </div>
+            <div style={{marginBottom:12}}>
+              <label style={labelStyle}>Faturamento mensal</label>
+              <select value={form.faturamento} onChange={set("faturamento")} style={{...inputStyle,cursor:"pointer",color:form.faturamento?C.white:"rgba(255,255,255,.5)"}}>
+                <option value="" style={{background:"#1a1a1a"}}>Selecione uma faixa</option>
+                <option style={{background:"#1a1a1a"}}>Abaixo de R$ 200.000</option><option style={{background:"#1a1a1a"}}>R$ 200.000 a R$ 500.000</option>
+                <option style={{background:"#1a1a1a"}}>R$ 500.000 a R$ 1.000.000</option><option style={{background:"#1a1a1a"}}>Acima de R$ 1.000.000</option>
+              </select>
+            </div>
+            <div style={{marginBottom:18}}>
+              <label style={labelStyle}>Mensagem (opcional)</label>
+              <textarea placeholder="Conte um pouco sobre seu cenário (opcional)" value={form.mensagem} onChange={set("mensagem")} rows={3} style={{...inputStyle,resize:"vertical",minHeight:70,fontFamily:F.b}} onFocus={onFocus} onBlur={onBlur}/>
+            </div>
+          </>
+        )}
+        {status==="err" && <p style={{fontFamily:F.b,fontSize:13,color:"#e53e3e",marginBottom:12}}>Erro ao enviar. Tente novamente.</p>}
+        <div style={{display:"flex",gap:10}}>
+          {step===2 && (
+            <button type="button" onClick={()=>setStep(1)} style={{padding:"14px 18px",borderRadius:10,border:"1.5px solid rgba(255,255,255,.12)",background:"transparent",color:"rgba(255,255,255,.7)",fontFamily:F.b,fontSize:14,fontWeight:600,cursor:"pointer",transition:"all .2s"}}
+              onMouseEnter={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.3)"} onMouseLeave={e=>e.currentTarget.style.borderColor="rgba(255,255,255,.12)"}>← Voltar</button>
+          )}
+          <button type="submit" disabled={status==="sending"} style={{flex:1,padding:"14px 0",borderRadius:10,border:"none",background:status==="sending"?"rgba(255,255,255,.1)":C.orange,color:C.white,fontFamily:F.b,fontSize:15,fontWeight:700,cursor:status==="sending"?"not-allowed":"pointer",transition:"all .2s",boxShadow:status==="sending"?"none":"0 4px 16px rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}
+            onMouseEnter={e=>{if(status!=="sending")e.target.style.background=C.orangeHot;}} onMouseLeave={e=>{if(status!=="sending")e.target.style.background=C.orange;}}>
+            {status==="sending"?"Enviando...":(step===1?"Continuar →":<>{icon}{submitLabel} →</>)}
+          </button>
+        </div>
+      </form>
+    </>
+  );
+};
+
 const Badge = ({children}) => (
   <span style={{display:"inline-block",fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",marginBottom:10}}>{children}</span>
 );
@@ -832,16 +942,6 @@ const FAQ = () => {
 
 /* ══ CTA ══ */
 const CTA = () => {
-  const [form,setForm] = useState({nome:"",email:"",telefone:"",empresa:"",segmento:""});
-  const [sent,setSent] = useState(false);
-  const handle = async e => {
-    e.preventDefault();
-    try {
-      if(window.unoTrack)window.unoTrack("form_submit_attempt",{form_id:"Form Site B2B"});let _r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Site B2B"})});if(_r&&_r.ok&&window.unoTrack)window.unoTrack("generate_lead",{form_id:"Form Site B2B",value:1,currency:"BRL"});
-    } catch {}
-    setSent(true);
-  };
-  const inp = {width:"100%",padding:"12px 14px",borderRadius:9,border:"1px solid rgba(255,255,255,.12)",background:"rgba(255,255,255,.06)",fontFamily:F.b,fontSize:14,color:"#fff",outline:"none",boxSizing:"border-box"};
   return (
     <section id="contato" style={{padding:"80px 40px",background:"linear-gradient(135deg,#0a0704 0%,#100b04 100%)",position:"relative",overflow:"hidden"}}>
       <div style={{position:"absolute",top:"50%",left:"50%",transform:"translate(-50%,-50%)",width:800,height:400,background:"radial-gradient(ellipse,rgba(255,95,0,.08) 0%,transparent 65%)",pointerEvents:"none"}}/>
@@ -871,43 +971,7 @@ const CTA = () => {
           </Reveal>
           <Reveal direction="right">
             <div style={{background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.08)",borderRadius:20,padding:"36px 32px",backdropFilter:"blur(12px)"}}>
-              {sent?(
-                <div style={{textAlign:"center",padding:"32px 0"}}>
-                  <div style={{width:64,height:64,borderRadius:"50%",background:"rgba(255,95,0,.1)",border:"2px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 20px"}}><Check size={28} color={C.orange}/></div>
-                  <div style={{fontFamily:F.h,fontSize:20,fontWeight:800,color:C.white,marginBottom:8}}>Solicitação enviada!</div>
-                  <div style={{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.4)",lineHeight:1.6}}>Nossa equipe entrará em contato em até 1 dia útil para apresentar o Site B2B.</div>
-                </div>
-              ):(
-                <>
-                  <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.white,marginBottom:4}}>Solicite uma demonstração</div>
-                  <div style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",marginBottom:24}}>Preencha e nossa equipe entra em contato.</div>
-                  <form onSubmit={handle} style={{display:"flex",flexDirection:"column",gap:12}}>
-                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-                      <input style={inp} placeholder="Nome completo" value={form.nome} onChange={e=>setForm({...form,nome:e.target.value})} required/>
-                      <input style={inp} placeholder="E-mail corporativo" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
-                    </div>
-                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
-                      <input style={inp} placeholder="Telefone / WhatsApp" value={form.telefone} onChange={e=>setForm({...form,telefone:e.target.value})}/>
-                      <input style={inp} placeholder="Empresa" value={form.empresa} onChange={e=>setForm({...form,empresa:e.target.value})} required/>
-                    </div>
-                    <div style={{position:"relative"}}>
-                      <select style={{...inp,cursor:"pointer",paddingRight:36}} value={form.segmento} onChange={e=>setForm({...form,segmento:e.target.value})}>
-                        <option value="" disabled>Segmento da empresa</option>
-                        <option>Indústria</option>
-                        <option>Distribuição & Atacado</option>
-                        <option>Revenda</option>
-                        <option>E-commerce B2B</option>
-                        <option>Outro</option>
-                      </select>
-                      <ChevronDown size={14} color="rgba(255,255,255,.4)" style={{position:"absolute",right:12,top:"50%",transform:"translateY(-50%)",pointerEvents:"none"}}/>
-                    </div>
-                    <button type="submit" style={{marginTop:4,padding:"14px",background:C.orange,border:"none",borderRadius:10,fontFamily:F.b,fontSize:14,fontWeight:700,color:C.white,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,transition:"all .2s"}}
-                      onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
-                      <Globe size={16}/>Quero ativar meu portal B2B
-                    </button>
-                  </form>
-                </>
-              )}
+              <LeadFormWizard title="Solicite uma demonstração" icon={<Globe size={16}/>} submitLabel="Quero ativar meu portal B2B"/>
             </div>
           </Reveal>
         </div>
