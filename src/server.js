@@ -96,7 +96,9 @@ app.get("/api/leadtest", maintenanceGuard, async (_, res) => {
           email VARCHAR(191) NOT NULL,
           phone VARCHAR(191) NULL,
           company VARCHAR(191) NULL,
+          cnpj VARCHAR(32) NULL,
           segment VARCHAR(191) NULL,
+          faturamento VARCHAR(64) NULL,
           message TEXT NULL,
           page VARCHAR(191) NULL,
           createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -505,13 +507,28 @@ app.listen(PORT, () => {
         email VARCHAR(191) NOT NULL,
         phone VARCHAR(191) NULL,
         company VARCHAR(191) NULL,
+        cnpj VARCHAR(32) NULL,
         segment VARCHAR(191) NULL,
+        faturamento VARCHAR(64) NULL,
         message TEXT NULL,
         page VARCHAR(191) NULL,
         createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         PRIMARY KEY (id),
         INDEX Lead_createdAt_idx (createdAt)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+      // Migration: adiciona cnpj e faturamento se a tabela ja existia sem essas colunas
+      try {
+        const cols = await query("SHOW COLUMNS FROM `Lead`");
+        const names = cols.map(c => c.Field);
+        if (!names.includes("cnpj")) {
+          await query("ALTER TABLE `Lead` ADD COLUMN cnpj VARCHAR(32) NULL AFTER company");
+          console.log("  + coluna cnpj adicionada em Lead");
+        }
+        if (!names.includes("faturamento")) {
+          await query("ALTER TABLE `Lead` ADD COLUMN faturamento VARCHAR(64) NULL AFTER segment");
+          console.log("  + coluna faturamento adicionada em Lead");
+        }
+      } catch (e) { console.warn("  migration Lead:", e.message.split("\n")[0]); }
       console.log("✓ Tabela Lead verificada");
     } catch (e) { console.warn("⚠️  Lead:", e.message.split("\n")[0]); }
   }, 3000);

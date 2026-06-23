@@ -6,11 +6,11 @@ const { cleanText, cleanMessage, isValidEmail, isValidPhone, antiSpamGuard } = r
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
-async function sendToRDStation({ name, email, phone, company, segment, faturamento, message, page }) {
+async function sendToRDStation({ name, email, phone, company, cnpj, segment, faturamento, message, page }) {
   const token = process.env.RDSTATION_TOKEN;
   if (!token) return;
   try {
-    await fetch("https://www.rdstation.com.br/api/1.3/conversions", {
+    const r = await fetch("https://www.rdstation.com.br/api/1.3/conversions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -20,14 +20,19 @@ async function sendToRDStation({ name, email, phone, company, segment, faturamen
         nome:            name,
         telefone:        phone       || undefined,
         empresa:         company     || undefined,
-        cargo:           segment     || undefined,
-        "Faturamento Mensal": faturamento || undefined,
-        "Mensagem":      message     || undefined,
+        cnpj:            cnpj        || undefined,
+        segmento:        segment     || undefined,
+        faturamento_mensal: faturamento || undefined,
+        mensagem:        message     || undefined,
         traffic_source:  "Site UNO ERP",
         traffic_medium:  "formulario",
         traffic_campaign: page       || undefined,
       }),
     });
+    if (!r.ok) {
+      const body = await r.text().catch(() => "");
+      console.error("[RDStation] Resposta nao-OK:", r.status, body.slice(0, 200));
+    }
   } catch (err) {
     console.error("[RDStation] Falha ao enviar lead:", err.message);
   }
@@ -47,6 +52,7 @@ router.post("/", leadLimiter, antiSpamGuard, async (req, res) => {
     const email   = cleanText(b.email);
     const phone   = cleanText(b.phone   || b.telefone, 40);
     const company = cleanText(b.company || b.empresa);
+    const cnpj    = cleanText(b.cnpj, 32);
     const segment    = cleanText(b.segment || b.segmento || b.canais || b.interesse || b.necessidade);
     const faturamento = cleanText(b.faturamento);
     const message    = cleanMessage(b.message || b.mensagem);
@@ -59,11 +65,11 @@ router.post("/", leadLimiter, antiSpamGuard, async (req, res) => {
     if (name.length < 2) return res.status(400).json({ error: "nome muito curto" });
 
     const result = await query(
-      "INSERT INTO `Lead` (name, email, phone, company, segment, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-      [name, email, phone||null, company||null, segment||faturamento||null, message||null, page||null, now()]
+      "INSERT INTO `Lead` (name, email, phone, company, cnpj, segment, faturamento, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [name, email, phone||null, company||null, cnpj||null, segment||null, faturamento||null, message||null, page||null, now()]
     );
     const lead = await queryOne("SELECT * FROM `Lead` WHERE id = ?", [result.insertId]);
-    sendToRDStation({ name, email, phone, company, segment, faturamento, message, page });
+    sendToRDStation({ name, email, phone, company, cnpj, segment, faturamento, message, page });
     res.status(201).json(lead);
   } catch (err) {
     console.error("[Lead] erro ao registrar:", err.message, "body:", JSON.stringify(req.body).slice(0, 300));
