@@ -6,6 +6,30 @@ const { cleanText, cleanMessage, isValidEmail, isValidPhone, antiSpamGuard } = r
 
 const now = () => new Date().toISOString().slice(0, 19).replace("T", " ");
 
+// Garante que as colunas cnpj e faturamento existem na tabela Lead.
+// Roda uma unica vez por processo (cache em variavel modulo) — proxima
+// chamada e no-op. Se a tabela ainda nao existe, ignora silenciosamente
+// (CREATE TABLE acontece no boot do server).
+let _migrationDone = false;
+async function ensureLeadColumns() {
+  if (_migrationDone) return;
+  try {
+    const cols = await query("SHOW COLUMNS FROM `Lead`");
+    const names = cols.map(c => c.Field);
+    if (!names.includes("cnpj")) {
+      await query("ALTER TABLE `Lead` ADD COLUMN cnpj VARCHAR(32) NULL AFTER company");
+      console.log("[Lead migration] coluna cnpj adicionada");
+    }
+    if (!names.includes("faturamento")) {
+      await query("ALTER TABLE `Lead` ADD COLUMN faturamento VARCHAR(64) NULL AFTER segment");
+      console.log("[Lead migration] coluna faturamento adicionada");
+    }
+    _migrationDone = true;
+  } catch (e) {
+    console.warn("[Lead migration] falhou:", e.message.split("\n")[0]);
+  }
+}
+
 async function sendToRDStation({ name, email, phone, company, cnpj, segment, faturamento, message, page }) {
   const token = process.env.RDSTATION_TOKEN;
   if (!token) return;
@@ -46,6 +70,7 @@ async function sendToRDStation({ name, email, phone, company, cnpj, segment, fat
 // 4. isValidEmail/isValidPhone — regex de formato
 router.post("/", leadLimiter, antiSpamGuard, async (req, res) => {
   try {
+    await ensureLeadColumns();
     const b = req.body || {};
     // Limpeza de tags + truncamento + rejeicao de tipo invalido
     const name    = cleanText(b.name    || b.nome);
