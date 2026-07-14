@@ -26,6 +26,7 @@ const helmetMiddleware = helmet({
         "https://*.rdstation.com.br",
         "https://*.rdstation-analytics.com",
         "https://*.rdstation.live",
+        "https://marketing.unoerp.com.br",
       ],
       scriptSrcAttr: ["'unsafe-inline'"], // onclick handlers inline
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com"],
@@ -42,6 +43,7 @@ const helmetMiddleware = helmet({
         "https://*.rdstation.com.br",
         "https://*.rdstation-analytics.com",
         "https://*.rdstation.live",
+        "https://marketing.unoerp.com.br",
       ],
       workerSrc: ["'self'", "blob:"],
       objectSrc: ["'none'"],
