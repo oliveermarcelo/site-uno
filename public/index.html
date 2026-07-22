@@ -26,6 +26,9 @@ body{background:#141414;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 input::placeholder{color:rgba(255,255,255,.3)}
 @keyframes heroPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.3);opacity:1}}
 @keyframes auroraShift{0%,100%{opacity:.65;transform:rotate(-2deg) scaleX(1)}40%{opacity:1;transform:rotate(1.5deg) scaleX(1.06)}70%{opacity:.75;transform:rotate(-1deg) scaleX(.97)}}
+/* Perf mobile: aurora animada + blur(24px) pesa no GPU. Desktop mantém. */
+@media (max-width:768px){.hero-orb{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.hero-orb{animation:none!important}}
 @keyframes horizonPulse{0%,100%{opacity:.4}50%{opacity:.7}}
 @keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
@@ -1079,6 +1082,11 @@ const Hero = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    // Perf: no mobile (main-thread fraca) e com prefers-reduced-motion, pulamos
+    // o campo de partículas (loop O(n²) por frame). Efeito é decorativo e quase
+    // imperceptível no mobile; desktop segue idêntico. Melhora TBT/LCP no mobile.
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.innerWidth <= 768 || reduceMotion) return;
     const ctx = canvas.getContext("2d");
     let animId;
     let w, h;

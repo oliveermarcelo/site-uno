@@ -174,10 +174,34 @@ function processHtml(content, filename) {
   );
 
   // 3b. Add defer to local widget scripts (não bloqueiam a renderização)
+  //     Regex tolera query string (?v=...) — antes o whatsapp-widget.js?v=...
+  //     não batia e ficava bloqueando a renderização.
   content = content.replace(
-    /<script src="(\/(?:whatsapp-widget|lgpd|rdstation-tracker)\.js)"(?!\s*defer)([^>]*)>/g,
+    /<script src="(\/(?:whatsapp-widget|lgpd|rdstation-tracker)\.js(?:\?[^"]*)?)"(?![^>]*\bdefer\b)([^>]*)>/g,
     '<script src="$1" defer$2>'
   );
+
+  // 3c. Lazy-load dos widgets de CHAT (whatsapp + chatvolt).
+  //     São bolhas de atendimento, não fazem parte do conteúdo above-the-fold.
+  //     Carregá-los só na primeira interação (ou após idle) tira peso enorme
+  //     da main-thread no mobile (reduz TBT) sem perder funcionalidade.
+  const lazyChatSrcs = [];
+  content = content.replace(
+    /<script src="(\/(?:whatsapp-widget|chatvolt-widget)\.js(?:\?[^"]*)?)"[^>]*><\/script>\s*/g,
+    (_, src) => { lazyChatSrcs.push(src); return ""; }
+  );
+  if (lazyChatSrcs.length) {
+    const loader =
+      `<script>(function(){var s=${JSON.stringify(lazyChatSrcs)},done=false;` +
+      `function load(){if(done)return;done=true;` +
+      `s.forEach(function(u){var e=document.createElement("script");e.src=u;e.defer=true;document.body.appendChild(e);});` +
+      `evs.forEach(function(ev){window.removeEventListener(ev,load,{passive:true});});}` +
+      `var evs=["scroll","pointerdown","keydown","touchstart","mousemove"];` +
+      `evs.forEach(function(ev){window.addEventListener(ev,load,{passive:true,once:true});});` +
+      `if("requestIdleCallback"in window){requestIdleCallback(load,{timeout:6000});}else{setTimeout(load,5000);}` +
+      `})();</script>`;
+    content = content.replace(/<\/body>/, `${loader}\n</body>`);
+  }
 
   // 4. Compile JSX inline
   // React/ReactDOM/GSAP usam `defer`, então o código da página precisa
