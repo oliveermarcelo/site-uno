@@ -3,14 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NTB934');</script>
-  <!-- End Google Tag Manager -->
-  <script src="/analytics.js" defer></script>
+  <!-- GTM + analytics carregam diferidos (após 1a interação/idle) — loader antes de </body>. dataLayer criado já pra enfileirar eventos. -->
+  <script>window.dataLayer=window.dataLayer||[];</script>
     <title>Suporte Técnico | UNO ERP</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,10 +79,8 @@ input::placeholder{color:#bbb}
   .guia-card .guia-cta a{width:100%;justify-content:center}
 }
 </style>
-  <script src="/rdstation-tracker.js" defer></script>
   <!-- UNO Marketing - Rastreamento -->
-  <script src="https://marketing.unoerp.com.br/uno-tracker.js" data-site="marketing.unoerp.com.br" defer></script>
-</head>
+  </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTB934" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -99,5 +91,6 @@ input::placeholder{color:#bbb}
 <!-- Nesta pagina nao carregamos whatsapp-widget.js nem chatvolt-widget.js.
      O atendimento por chat acontece dentro do UNO ERP, com contexto do
      usuario logado. O site so direciona o cliente para a Extranet. -->
+<script>(function(){var items=[{"src":"/analytics.js"},{"src":"/rdstation-tracker.js"},{"src":"https://marketing.unoerp.com.br/uno-tracker.js","site":"marketing.unoerp.com.br"}],done=false;function boot(){if(done)return;done=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NTB934');items.forEach(function(it){var e=document.createElement('script');e.src=it.src;e.async=true;if(it.site){e.setAttribute('data-site',it.site);}document.body.appendChild(e);});}var evs=['scroll','pointerdown','keydown','touchstart','mousemove'];evs.forEach(function(ev){window.addEventListener(ev,boot,{passive:true,once:true});});if('requestIdleCallback'in window){requestIdleCallback(boot,{timeout:3500});}else{setTimeout(boot,3000);}})();</script>
 </body>
 </html>

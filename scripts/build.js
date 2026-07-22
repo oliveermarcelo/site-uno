@@ -206,6 +206,37 @@ function processHtml(content, filename) {
     content = content.replace(/<\/body>/, `${loader}\n</body>`);
   }
 
+  // 3d. Diferir GTM + analytics/trackers até 1a interação/idle (aprovado pelo dono).
+  //     É o maior ganho de TBT restante — GTM/analytics são o grosso do trabalho
+  //     de main-thread no carregamento. dataLayer já existe (head) p/ enfileirar.
+  const deferredAnalytics = [{ src: "/analytics.js" }];
+  content = content.replace(
+    /<script src="(\/rdstation-tracker\.js(?:\?[^"]*)?)"[^>]*><\/script>\s*/g,
+    (_, src) => { deferredAnalytics.push({ src }); return ""; }
+  );
+  content = content.replace(
+    /<script src="(https:\/\/marketing\.unoerp\.com\.br\/uno-tracker\.js)"([^>]*)><\/script>\s*/g,
+    (_, src, attrs) => {
+      const m = attrs.match(/data-site="([^"]*)"/);
+      deferredAnalytics.push(m ? { src, site: m[1] } : { src });
+      return "";
+    }
+  );
+  const analyticsLoader =
+    `<script>(function(){var items=${JSON.stringify(deferredAnalytics)},done=false;` +
+    `function boot(){if(done)return;done=true;` +
+    `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});` +
+    `var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;` +
+    `j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);` +
+    `})(window,document,'script','dataLayer','GTM-NTB934');` +
+    `items.forEach(function(it){var e=document.createElement('script');e.src=it.src;e.async=true;` +
+    `if(it.site){e.setAttribute('data-site',it.site);}document.body.appendChild(e);});}` +
+    `var evs=['scroll','pointerdown','keydown','touchstart','mousemove'];` +
+    `evs.forEach(function(ev){window.addEventListener(ev,boot,{passive:true,once:true});});` +
+    `if('requestIdleCallback'in window){requestIdleCallback(boot,{timeout:3500});}else{setTimeout(boot,3000);}` +
+    `})();</script>`;
+  content = content.replace(/<\/body>/, `${analyticsLoader}\n</body>`);
+
   // 4. Compile JSX inline
   // React/ReactDOM/GSAP usam `defer`, então o código da página precisa
   // esperar o DOM + esses scripts. Scripts `defer` rodam, em ordem, antes
@@ -276,14 +307,8 @@ function processHtml(content, filename) {
       return `<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NTB934');</script>
-  <!-- End Google Tag Manager -->
-  <script src="/analytics.js" defer></script>
+  <!-- GTM + analytics carregam diferidos (após 1a interação/idle) — loader antes de </body>. dataLayer criado já pra enfileirar eventos. -->
+  <script>window.dataLayer=window.dataLayer||[];</script>
   ${titleTag}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
