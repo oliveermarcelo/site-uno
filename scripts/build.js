@@ -326,8 +326,10 @@ ${imgPreloadBlock ? imgPreloadBlock + "\n" : ""}  <link rel="preload" as="script
   <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
   <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- GSAP/ScrollTrigger só no desktop: parallax não roda no mobile (guard >900px).
+       Evita ~110KB de JS não usado + reflow do ScrollTrigger no mobile. document.write
+       é síncrono aqui (durante o parse do <head>), então mantém defer/ordem no desktop. -->
+  <script>if(window.innerWidth>900){document.write('<scr'+'ipt defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\\/scr'+'ipt><scr'+'ipt defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"><\\/scr'+'ipt>');}</script>
   ${styleAndRest}`;
     }
   );
