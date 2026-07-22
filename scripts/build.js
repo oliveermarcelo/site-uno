@@ -13,6 +13,9 @@ const SEO = {
     description: "Plataforma sob medida. Site, WMS, CRM, B2C, B2B, BI e ERP JUNTOS, conforto e experiência com múltiplas interfaces.",
     canonical: "/",
     keywords: "ERP, sistema de gestão, ERP com IA, ERP para PME, WMS, CRM, B2C, B2B, BI, software ERP Brasil",
+    // Preload da imagem LCP (mockup do hero, visível no mobile). Torna o recurso
+    // detectável no HTML inicial mesmo com a página renderizada via JS → LCP mais rápido.
+    preload: [{ href: "/uploads/mockup-pc-e-mobile-uno.webp", as: "image", fetchpriority: "high" }],
     jsonld: [
       {
         "@context": "https://schema.org",
@@ -258,6 +261,11 @@ function processHtml(content, filename) {
     jsonldTags,
   ].filter(Boolean).join("\n");
 
+  // 7b. Preloads de recursos LCP (por página, via SEO[].preload)
+  const imgPreloadBlock = (seo.preload || [])
+    .map(p => `  <link rel="preload" href="${p.href}" as="${p.as || "image"}"${p.type ? ` type="${p.type}"` : ""}${p.fetchpriority ? ` fetchpriority="${p.fetchpriority}"` : ""}${p.as === "font" ? " crossorigin" : ""}>`)
+    .join("\n");
+
   // 8. Rebuild <head> in correct order: charset first, then everything else
   content = content.replace(
     /<head>[\s\S]*?(<style[\s\S]*)/,
@@ -289,7 +297,7 @@ function processHtml(content, filename) {
     body{font-family:"Inter","Inter-fallback",Arial,sans-serif}
   </style>
 ${seoBlock}
-  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
+${imgPreloadBlock ? imgPreloadBlock + "\n" : ""}  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
   <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
   <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>

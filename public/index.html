@@ -1313,12 +1313,13 @@ const Hero = () => {
             </span>
           </div>
 
-          {/* Mockup mobile-only */}
+          {/* Mockup mobile-only — elemento LCP no mobile: prioridade alta */}
           <div className="hero-mockup-mobile" style={{ display: "none" }}>
             <img
               src="/uploads/mockup-pc-e-mobile-uno.webp"
               alt="UNO ERP — PC e Mobile"
               width={534} height={479}
+              fetchpriority="high" loading="eager" decoding="async"
               style={{ width: "100%", height: "auto", display: "block", filter: "drop-shadow(0 16px 40px rgba(0,0,0,.5))" }}
             />
           </div>
