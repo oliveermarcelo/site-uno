@@ -665,6 +665,8 @@ const SITE_PAGES = [
 const SearchModal = ({ aberto, onClose }) => {
   const [q, setQ] = useState("");
   const [posts, setPosts] = useState([]);
+  const [integracoes, setIntegracoes] = useState([]);
+  const [plugins, setPlugins] = useState([]);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -674,9 +676,9 @@ const SearchModal = ({ aberto, onClose }) => {
 
   useEffect(() => {
     if (!aberto) return;
-    if (posts.length === 0) {
-      fetch("/api/blog").then(r => r.json()).then(d => setPosts(Array.isArray(d) ? d : [])).catch(() => {});
-    }
+    if (posts.length === 0) fetch("/api/blog").then(r => r.json()).then(d => setPosts(Array.isArray(d) ? d : [])).catch(() => {});
+    if (integracoes.length === 0) fetch("/api/integrations").then(r => r.json()).then(d => setIntegracoes(Array.isArray(d) ? d : [])).catch(() => {});
+    if (plugins.length === 0) fetch("/api/plugins").then(r => r.json()).then(d => setPlugins(Array.isArray(d) ? d : [])).catch(() => {});
     const fn = (e) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", fn);
     document.body.style.overflow = "hidden";
@@ -686,9 +688,11 @@ const SearchModal = ({ aberto, onClose }) => {
   if (!aberto) return null;
   const termo = q.trim().toLowerCase();
   const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const resPaginas = termo ? SITE_PAGES.filter(p => norm(p.t + " " + p.d).includes(norm(termo))).slice(0, 8) : [];
-  const resPosts = termo ? posts.filter(p => norm(p.title + " " + (p.excerpt || "")).includes(norm(termo))).slice(0, 8) : [];
-  const temResultado = resPaginas.length > 0 || resPosts.length > 0;
+  const resPaginas = termo ? SITE_PAGES.filter(p => norm(p.t + " " + p.d).includes(norm(termo))).slice(0, 6) : [];
+  const resIntegracoes = termo ? integracoes.filter(i => norm((i.name||"") + " " + (i.description||"") + " " + (i.category||"")).includes(norm(termo))).slice(0, 6) : [];
+  const resPlugins = termo ? plugins.filter(p => norm((p.name||"") + " " + (p.description||"") + " " + (p.category||"")).includes(norm(termo))).slice(0, 6) : [];
+  const resPosts = termo ? posts.filter(p => norm((p.title||"") + " " + (p.excerpt||"")).includes(norm(termo))).slice(0, 6) : [];
+  const temResultado = resPaginas.length > 0 || resIntegracoes.length > 0 || resPlugins.length > 0 || resPosts.length > 0;
 
   return (
     <div onClick={onClose} role="dialog" aria-modal="true" aria-label="Busca"
@@ -697,7 +701,7 @@ const SearchModal = ({ aberto, onClose }) => {
         style={{ width: "min(640px, 92vw)", background: "#0d0d12", border: "1px solid rgba(255,255,255,.08)", borderRadius: 16, boxShadow: "0 40px 100px rgba(0,0,0,.5)", overflow: "hidden", animation: "ddIn .25s ease both" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 20px", borderBottom: "1px solid rgba(255,255,255,.06)" }}>
           <SearchIc size={18} color="rgba(255,255,255,.5)" aria-hidden="true" />
-          <input ref={inputRef} value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar páginas e artigos…"
+          <input ref={inputRef} value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar páginas, integrações, plugins e artigos…"
             style={{ flex: 1, background: "none", border: "none", outline: "none", color: "#fff", fontFamily: F.b, fontSize: 16 }} />
           <button onClick={onClose} aria-label="Fechar busca"
             style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", borderRadius: 6, cursor: "pointer", color: "rgba(255,255,255,.55)", padding: "3px 8px", fontSize: 11, fontFamily: F.b }}>ESC</button>
@@ -719,6 +723,26 @@ const SearchModal = ({ aberto, onClose }) => {
                   onMouseEnter={e => e.currentTarget.style.background = "rgba(255,95,0,.1)"} onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                   <div style={{ fontFamily: F.b, fontSize: 14, fontWeight: 600, color: "#fff" }}>{p.t}</div>
                   <div style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)", marginTop: 2 }}>{p.d}</div>
+                </a>
+              ))}
+              {resIntegracoes.length > 0 && (
+                <div style={{ fontFamily: F.b, fontSize: 10.5, fontWeight: 700, color: "rgba(255,255,255,.4)", textTransform: "uppercase", letterSpacing: 1.5, padding: "12px 12px 6px" }}>Integrações</div>
+              )}
+              {resIntegracoes.map((it, i) => (
+                <a key={"in" + i} href={"/integracoes/" + (it.slug || "")} style={{ display: "block", padding: "11px 14px", borderRadius: 10, textDecoration: "none", transition: "background .15s" }}
+                  onMouseEnter={e => e.currentTarget.style.background = "rgba(255,95,0,.1)"} onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
+                  <div style={{ fontFamily: F.b, fontSize: 14, fontWeight: 600, color: "#fff" }}>{it.name}</div>
+                  {it.category && <div style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)", marginTop: 2 }}>{it.category}</div>}
+                </a>
+              ))}
+              {resPlugins.length > 0 && (
+                <div style={{ fontFamily: F.b, fontSize: 10.5, fontWeight: 700, color: "rgba(255,255,255,.4)", textTransform: "uppercase", letterSpacing: 1.5, padding: "12px 12px 6px" }}>Plugins</div>
+              )}
+              {resPlugins.map((pl, i) => (
+                <a key={"pl" + i} href={"/plugins/" + (pl.slug || "")} style={{ display: "block", padding: "11px 14px", borderRadius: 10, textDecoration: "none", transition: "background .15s" }}
+                  onMouseEnter={e => e.currentTarget.style.background = "rgba(255,95,0,.1)"} onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
+                  <div style={{ fontFamily: F.b, fontSize: 14, fontWeight: 600, color: "#fff" }}>{pl.name}</div>
+                  {pl.category && <div style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.5)", marginTop: 2 }}>{pl.category}</div>}
                 </a>
               ))}
               {resPosts.length > 0 && (
@@ -1690,10 +1714,10 @@ const modulesData = {
   "Produção": { ic: <Factory size={20} />, color: "#7c3aed", desc: "Do PCP à rastreabilidade por lote. Controle completo de ordens, insumos, custos e roteiros produtivos.", items: ["Ordens de produção (OP)","Ficha técnica de produtos","Controle de insumos e perdas","Rastreabilidade por lote","PCP — Planejamento de produção","Custo de produção detalhado","MRP — Necessidade de materiais","Roteiros e processos produtivos"] },
   "Estoque": { ic: <Box size={20} />, color: "#0284c7", desc: "Múltiplos depósitos, WMS, picking, packing, lote e validade — tudo integrado ao financeiro e vendas.", items: ["Controle de múltiplos depósitos","Inventário cíclico e geral","Curva ABC de estoque","Movimentações e transferências","Controle de lote e validade","Estoque mínimo e máximo","Endereçamento (WMS)","Separação e conferência (Picking)"] },
   "Fiscal": { ic: <FileText size={20} />, color: "#b45309", desc: "NF-e, SPED, apuração automática de impostos e regime tributário configurável para qualquer operação.", items: ["NF-e, NFS-e, NFC-e, CT-e","SPED Fiscal e Contribuições","Livros de entrada e saída","Apuração de ICMS, IPI, PIS, COFINS","Guias de recolhimento automáticas","Regime tributário configurável","CST, CFOP e NCM inteligentes","Integração contábil completa"] },
-  "Comex": { ic: <Globe size={20} />, color: "#0891b2", desc: "Gestão completa de importação e exportação integrada ao fiscal, financeiro e estoque. Tira o Comex da planilha e coloca dentro do ERP.", items: ["Importação da Duimp via webservice Siscomex","Apuração automática de custos (impostos, câmbio, frete, seguro)","NF complementar de importação sem rejeição no Sefaz","Custo real do produto atualizado no estoque","Controle do processo do início ao desembaraço","Processo de exportação com status em cada etapa","NF de exportação com grupos fiscais corretos","Vinculação com Siscomex e documentos exigidos"] },
-  "IA": { ic: <Brain size={20} />, color: "#FF5F00", desc: "KPIs preditivos, alertas inteligentes e análise automática. O diferencial AI-First do UNO ERP.", items: ["KPIs preditivos de vendas e estoque","Alertas automáticos de riscos","Análise de tendências por IA","Relatórios em linguagem natural","Detecção de anomalias financeiras","Previsão de fluxo de caixa","Recomendações acionáveis","Dashboards adaptativos (BigQuery + Looker)"] },
-  "Integrações": { ic: <Plug size={20} />, color: "#dc2626", desc: "Marketplaces, e-commerces, logística, contábil, marketing e muito mais. APIs abertas para customização.", items: ["Marketplaces (Mercado Livre, Shopee, Amazon)","E-commerce (Tray, VTEX, Nuvemshop)","Logística (Correios, Jadlog, Sequoia)","Marketing (RD Station, Google Ads)","Contábil (Domínio, Fortes, Questor)","PDV e frente de caixa","Bancos e financeiras","APIs abertas para customização"] },
-  "App Mobile": { ic: <Smartphone size={20} />, color: "#0d9488", desc: "Força de vendas, OS, inventário e picking no celular. Funciona offline com sincronização em tempo real.", items: ["Força de vendas em campo","Ordens de serviço mobile","Contagem de inventário","Picking e packing","Funciona offline","Sincronização em tempo real","Catálogo digital para revendas","Assinatura digital no app"] },
+  "Comex": { ic: <Globe size={20} />, color: "#0891b2", desc: "Gestão completa de importação e exportação integrada ao fiscal, financeiro e estoque. Tira o Comex da planilha e coloca dentro do ERP.", items: ["Importação da Duimp via webservice Siscomex","Apuração automática de custos (impostos, câmbio, frete, seguro)","NF complementar de importação sem rejeição no Sefaz","Custo real do produto atualizado no estoque","Controle do processo do início ao desembaraço","Processo de exportação com status em cada etapa","NF de exportação com grupos fiscais corretos","Vinculação com Siscomex e documentos exigidos"], saibaMais: "/plugins/comex" },
+  "IA": { ic: <Brain size={20} />, color: "#FF5F00", desc: "KPIs preditivos, alertas inteligentes e análise automática. O diferencial AI-First do UNO ERP.", items: ["KPIs preditivos de vendas e estoque","Alertas automáticos de riscos","Análise de tendências por IA","Relatórios em linguagem natural","Detecção de anomalias financeiras","Previsão de fluxo de caixa","Recomendações acionáveis","Dashboards adaptativos (BigQuery + Looker)"], saibaMais: "/ia.html" },
+  "Integrações": { ic: <Plug size={20} />, color: "#dc2626", desc: "Marketplaces, e-commerces, logística, contábil, marketing e muito mais. APIs abertas para customização.", items: ["Marketplaces (Mercado Livre, Shopee, Amazon)","E-commerce (Tray, VTEX, Nuvemshop)","Logística (Correios, Jadlog, Sequoia)","Marketing (RD Station, Google Ads)","Contábil (Domínio, Fortes, Questor)","PDV e frente de caixa","Bancos e financeiras","APIs abertas para customização"], saibaMais: "/integracoes-e-plugins.html" },
+  "App Mobile": { ic: <Smartphone size={20} />, color: "#0d9488", desc: "Força de vendas, OS, inventário e picking no celular. Funciona offline com sincronização em tempo real.", items: ["Força de vendas em campo","Ordens de serviço mobile","Contagem de inventário","Picking e packing","Funciona offline","Sincronização em tempo real","Catálogo digital para revendas","Assinatura digital no app"], saibaMais: "/app-uno-erp.html" },
 };
 
 const ModulesSection = () => {
@@ -1765,10 +1789,19 @@ const ModulesSection = () => {
                   <Brain size={15} color={C.orange} />
                   <span style={{ fontFamily: F.b, fontSize: 13, color: "rgba(255,255,255,.32)" }}>Todos os módulos incluem análise da IAU integrada</span>
                 </div>
-                <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: F.b, fontSize: 13, fontWeight: 700, color: C.white, background: C.orange, padding: "11px 24px", borderRadius: 10, textDecoration: "none", transition: "all .2s" }}
-                onMouseEnter={e => { e.currentTarget.style.background = C.orangeHot; e.currentTarget.style.transform = "translateY(-1px)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = C.orange; e.currentTarget.style.transform = "none"; }}
-                >Solicitar demonstração <ArrowRight size={14} /></a>
+                <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                  {data.saibaMais && (
+                    <a href={data.saibaMais} style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: F.b, fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,.75)", background: "rgba(255,255,255,.06)", padding: "10px 18px", borderRadius: 10, textDecoration: "none", border: "1px solid rgba(255,255,255,.1)", transition: "all .2s" }}
+                      onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,.1)"; e.currentTarget.style.borderColor = "rgba(255,255,255,.2)"; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,.06)"; e.currentTarget.style.borderColor = "rgba(255,255,255,.1)"; }}>
+                      Saiba mais <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  <a href="#contato" onClick={e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}}} style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: F.b, fontSize: 13, fontWeight: 700, color: C.white, background: C.orange, padding: "11px 24px", borderRadius: 10, textDecoration: "none", transition: "all .2s" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = C.orangeHot; e.currentTarget.style.transform = "translateY(-1px)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = C.orange; e.currentTarget.style.transform = "none"; }}
+                  >Solicitar demonstração <ArrowRight size={14} /></a>
+                </div>
               </div>
             </div>
           </div>
@@ -1795,6 +1828,7 @@ const Differentials = () => (
           { ic: <Rocket size={22} />, t: "Performance Total", d: "Processamento otimizado para milhares de transações simultâneas. Zero travamentos." },
           { ic: <Shield size={22} />, t: "Segurança Avançada", d: "Criptografia, backups automáticos, logs de auditoria e controle de acesso granular." },
           { ic: <Code size={22} />, t: "100% Customizável", d: "APIs abertas, plugins nativos e desenvolvimento sob medida para seu negócio." },
+          { ic: <MessageSquare size={22} />, t: "Relatórios Diários por WhatsApp", d: "Sua operação chega no seu WhatsApp todo dia: vendas, caixa e alertas — sem precisar abrir o sistema." },
           { ic: <Target size={22} />, t: "Multi-Empresa", d: "Gerencie filiais, CNPJs e operações distintas em um único painel centralizado." },
           { ic: <Workflow size={22} />, t: "Automação de Processos", d: "Regras de negócio, aprovações automáticas, notificações e workflows configuráveis." },
           { ic: <Globe size={22} />, t: "Acesso em Qualquer Lugar", d: "100% cloud, responsivo e com app nativo para iOS e Android." },
@@ -1903,23 +1937,33 @@ const MobileApp = () => {
         <div>
           <div className="mobile-features" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gridAutoRows: "1fr", gap: 14, marginBottom: 28 }}>
             {[
-              { ic: <ShoppingCart size={20} />, t: "Força de Vendas", d: "Catálogo, pedidos, orçamentos e metas em campo" },
-              { ic: <ClipboardList size={20} />, t: "Ordens de Serviço", d: "Abertura, execução e assinatura digital no app" },
+              { ic: <ShoppingCart size={20} />, t: "Força de Vendas", d: "Catálogo, pedidos, orçamentos e metas em campo", href: "/plugins/app-uno-forca-de-vendas" },
+              { ic: <ClipboardList size={20} />, t: "Ordens de Serviço", d: "Abertura, execução e assinatura digital no app", href: "/plugins/app-uno-ordem-de-servico" },
               { ic: <Package size={20} />, t: "Inventário", d: "Contagem cíclica e geral com leitura de código de barras" },
               { ic: <Warehouse size={20} />, t: "Separação / Picking", d: "Separação e conferência de pedidos em tempo real" },
               { ic: <Globe size={20} />, t: "Catálogo Digital", d: "Compartilhe produtos com fotos e preços via WhatsApp" },
-              { ic: <Zap size={20} />, t: "Insights IAU", d: "Alertas preditivos e recomendações" },
-            ].map((f, i) => (
-              <Reveal key={i} delay={i * .06} style={{ height: "100%", display: "flex" }}>
-                <div style={{ background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.06)", borderRadius: 14, padding: "20px 18px", transition: "all .3s", cursor: "default", flex: 1, minHeight: 130 }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(255,95,0,.25)"; e.currentTarget.style.background = "rgba(255,95,0,.04)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,.06)"; e.currentTarget.style.background = "rgba(255,255,255,.04)"; }}>
+              { ic: <Zap size={20} />, t: "Insights IAU", d: "Alertas preditivos e recomendações", href: "/iau.html" },
+            ].map((f, i) => {
+              const cardStyle = { background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.06)", borderRadius: 14, padding: "20px 18px", transition: "all .3s", cursor: f.href ? "pointer" : "default", flex: 1, minHeight: 130, textDecoration: "none", display: "block" };
+              const onEnter = e => { e.currentTarget.style.borderColor = "rgba(255,95,0,.25)"; e.currentTarget.style.background = "rgba(255,95,0,.04)"; };
+              const onLeave = e => { e.currentTarget.style.borderColor = "rgba(255,255,255,.06)"; e.currentTarget.style.background = "rgba(255,255,255,.04)"; };
+              const inner = (
+                <>
                   <div style={{ width: 38, height: 38, borderRadius: 10, marginBottom: 12, background: "rgba(255,95,0,.1)", border: "1px solid rgba(255,95,0,.18)", display: "flex", alignItems: "center", justifyContent: "center", color: C.orange }}>{f.ic}</div>
                   <div style={{ fontFamily: F.h, fontSize: 14, fontWeight: 700, color: C.white, marginBottom: 4 }}>{f.t}</div>
                   <div style={{ fontFamily: F.b, fontSize: 12, color: "rgba(255,255,255,.4)", lineHeight: 1.5 }}>{f.d}</div>
-                </div>
-              </Reveal>
-            ))}
+                </>
+              );
+              return (
+                <Reveal key={i} delay={i * .06} style={{ height: "100%", display: "flex" }}>
+                  {f.href ? (
+                    <a href={f.href} style={cardStyle} onMouseEnter={onEnter} onMouseLeave={onLeave}>{inner}</a>
+                  ) : (
+                    <div style={cardStyle} onMouseEnter={onEnter} onMouseLeave={onLeave}>{inner}</div>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
 
           {/* Download + Trust */}
@@ -2111,6 +2155,15 @@ const IAUSection = () => (
           </div>
         </Reveal>
       </div>
+      <Reveal delay={.2}>
+        <div style={{ textAlign: "center", marginTop: 48 }}>
+          <a href="/iau.html" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: F.b, fontSize: 14, fontWeight: 700, color: C.white, background: C.orange, padding: "13px 28px", borderRadius: 10, textDecoration: "none", transition: "all .2s", boxShadow: "0 6px 24px rgba(255,95,0,.35)" }}
+            onMouseEnter={e => { e.currentTarget.style.background = C.orangeHot; e.currentTarget.style.transform = "translateY(-2px)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = C.orange; e.currentTarget.style.transform = "none"; }}>
+            Saiba mais sobre a IAU <ArrowRight size={15} />
+          </a>
+        </div>
+      </Reveal>
     </div>
   </section>
 );
@@ -2178,6 +2231,15 @@ const CognitiveArchSection = () => (
             style={{ width: "100%", height: "auto", display: "block", borderRadius: 20, boxShadow: "0 24px 80px rgba(0,0,0,.5)" }}
           />
         </picture>
+      </Reveal>
+      <Reveal delay={0.2}>
+        <div style={{ textAlign: "center", marginTop: 40 }}>
+          <a href="/ia.html" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: F.b, fontSize: 14, fontWeight: 700, color: C.white, background: C.orange, padding: "13px 28px", borderRadius: 10, textDecoration: "none", transition: "all .2s", boxShadow: "0 6px 24px rgba(255,95,0,.35)" }}
+            onMouseEnter={e => { e.currentTarget.style.background = C.orangeHot; e.currentTarget.style.transform = "translateY(-2px)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = C.orange; e.currentTarget.style.transform = "none"; }}>
+            Conheça a jornada completa <ArrowRight size={15} />
+          </a>
+        </div>
       </Reveal>
     </div>
   </section>
