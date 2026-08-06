@@ -23,6 +23,35 @@ async function ensureTable() {
       PRIMARY KEY (id),
       INDEX PluginCategory_sort_idx (sortOrder)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+    // Seed automatico: se a tabela esta vazia, importa as categorias/modulos ja
+    // em uso pelos plugins existentes (Plugin.module + JSON categories).
+    const [{ c: count }] = await query("SELECT COUNT(*) as c FROM PluginCategory");
+    if (count === 0) {
+      try {
+        const rows = await query("SELECT module, categories FROM Plugin");
+        const set = new Set();
+        for (const r of rows) {
+          if (r.module) set.add(r.module);
+          if (r.categories) {
+            try { const arr = JSON.parse(r.categories); if (Array.isArray(arr)) arr.forEach(x => x && set.add(x)); } catch {}
+          }
+        }
+        const ts = new Date().toISOString().slice(0, 19).replace("T", " ");
+        const slugify = require("slugify");
+        let seeded = 0;
+        for (const name of [...set].sort()) {
+          const slug = slugify(name, { lower: true, strict: true });
+          try {
+            await query(
+              "INSERT INTO PluginCategory (name, slug, sortOrder, active, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?)",
+              [name, slug, 0, 1, ts, ts]
+            );
+            seeded++;
+          } catch {}
+        }
+        if (seeded > 0) console.log(`[PluginCategory] seed inicial: ${seeded} categorias importadas de Plugin`);
+      } catch (e) { console.warn("[PluginCategory] seed:", e.message.split("\n")[0]); }
+    }
     _migrationDone = true;
   } catch (e) {
     console.warn("[PluginCategory] migration:", e.message.split("\n")[0]);

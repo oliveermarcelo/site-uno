@@ -22,6 +22,35 @@ async function ensureTable() {
       PRIMARY KEY (id),
       INDEX IntegrationCategory_sort_idx (sortOrder)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`);
+    // Seed automatico: se a tabela esta vazia, importa as categorias ja em uso
+    // pelas integracoes existentes (Integration.category + JSON categories).
+    const [{ c: count }] = await query("SELECT COUNT(*) as c FROM IntegrationCategory");
+    if (count === 0) {
+      try {
+        const rows = await query("SELECT category, categories FROM Integration");
+        const set = new Set();
+        for (const r of rows) {
+          if (r.category) set.add(r.category);
+          if (r.categories) {
+            try { const arr = JSON.parse(r.categories); if (Array.isArray(arr)) arr.forEach(x => x && set.add(x)); } catch {}
+          }
+        }
+        const ts = new Date().toISOString().slice(0, 19).replace("T", " ");
+        const slugify = require("slugify");
+        let seeded = 0;
+        for (const name of [...set].sort()) {
+          const slug = slugify(name, { lower: true, strict: true });
+          try {
+            await query(
+              "INSERT INTO IntegrationCategory (name, slug, sortOrder, active, createdAt, updatedAt) VALUES (?, ?, ?, ?, ?, ?)",
+              [name, slug, 0, 1, ts, ts]
+            );
+            seeded++;
+          } catch {}
+        }
+        if (seeded > 0) console.log(`[IntegrationCategory] seed inicial: ${seeded} categorias importadas de Integration`);
+      } catch (e) { console.warn("[IntegrationCategory] seed:", e.message.split("\n")[0]); }
+    }
     _migrationDone = true;
   } catch (e) {
     console.warn("[IntegrationCategory] migration:", e.message.split("\n")[0]);
