@@ -32,7 +32,7 @@ select{appearance:none}
 <body>
 <div id="root" style="height:100%"></div>
 <script type="text/babel">
-const { useState, useEffect, useRef, useCallback } = React;
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
 const API = window.location.origin + "/api";
 
@@ -71,6 +71,7 @@ const IcSearch     = Ic(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.
 const IcLogout     = Ic(<><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></>);
 const IcStar       = Ic(<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>);
 const IcGlobe      = Ic(<><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></>);
+const IcTag        = Ic(<><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></>);
 const IcChevronDown= Ic(<path d="m6 9 6 6 6-6"/>);
 const IcEye        = Ic(<><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></>);
 const IcMail       = Ic(<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>);
@@ -790,23 +791,170 @@ const JsonFeaturesEditor = ({value, onChange}) => {
 };
 
 /* ════════════════════════════════════════
+   COMPONENTES DE CATEGORIA
+════════════════════════════════════════ */
+
+// Multi-select de categorias em formato de chips + input de busca.
+// options: string[] disponiveis; value: string[] selecionadas; onChange(next).
+const MultiSelectChips = ({ options=[], value=[], onChange, placeholder="Selecione uma ou mais categorias…" }) => {
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const val = Array.isArray(value) ? value : [];
+  useEffect(() => {
+    const h = e => { if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+  const filtered = options.filter(o => !val.includes(o) && (!q || o.toLowerCase().includes(q.toLowerCase())));
+  const add = (opt) => { onChange([...val, opt]); setQ(""); };
+  const remove = (opt) => onChange(val.filter(v => v !== opt));
+  return (
+    <div ref={rootRef} style={{position:"relative"}}>
+      <div onClick={()=>setOpen(true)} style={{...inp,minHeight:38,display:"flex",flexWrap:"wrap",gap:6,alignItems:"center",cursor:"text",padding:"7px 12px"}}>
+        {val.map(v => (
+          <span key={v} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 6px 3px 10px",background:C.orangeSoft,border:`1px solid ${C.orangeBorder}`,borderRadius:6,fontSize:12,fontWeight:600,color:C.orange}}>
+            {v}
+            <button onClick={e=>{e.stopPropagation();remove(v);}} style={{background:"none",border:"none",cursor:"pointer",color:C.orange,padding:2,display:"flex",alignItems:"center"}} aria-label={`Remover ${v}`}><IcClose size={11}/></button>
+          </span>
+        ))}
+        <input value={q} onChange={e=>{setQ(e.target.value);setOpen(true);}} onFocus={()=>setOpen(true)}
+          placeholder={val.length===0?placeholder:""}
+          style={{flex:1,minWidth:120,border:"none",outline:"none",background:"none",fontSize:13,color:C.black,padding:"2px 0"}}/>
+      </div>
+      {open && filtered.length > 0 && (
+        <div style={{position:"absolute",top:"calc(100% + 4px)",left:0,right:0,zIndex:10,background:C.white,border:`1px solid ${C.gray200}`,borderRadius:8,boxShadow:"0 8px 32px rgba(0,0,0,.08)",maxHeight:220,overflowY:"auto"}}>
+          {filtered.slice(0,20).map(opt => (
+            <button key={opt} onClick={()=>add(opt)} style={{display:"block",width:"100%",textAlign:"left",padding:"8px 12px",border:"none",background:"none",cursor:"pointer",fontSize:13,color:C.gray700,transition:"background .1s"}}
+              onMouseEnter={e=>e.currentTarget.style.background=C.gray50} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+              {opt}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// Modal de manutenção de categorias. entity define o endpoint:
+//  "plugin-categories" ou "integration-categories".
+const CategoriesManagerModal = ({ open, onClose, entity, title, onChanged }) => {
+  const toast = useToast();
+  const [items, setItems] = useState([]);
+  const [name, setName] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const load = async () => {
+    setLoading(true);
+    try { const d = await api(`/${entity}/admin/all`); setItems(d||[]); }
+    finally { setLoading(false); }
+  };
+  useEffect(() => { if (open) load(); }, [open, entity]);
+
+  const create = async () => {
+    if (!name.trim()) return;
+    try {
+      await api(`/${entity}/admin`, { method:"POST", body:JSON.stringify({ name: name.trim() }) });
+      setName(""); toast("Categoria criada!"); load(); if (onChanged) onChanged();
+    } catch (e) { toast(e.message || "Erro ao criar categoria","error"); }
+  };
+  const startEdit = (row) => { setEditingId(row.id); setEditName(row.name); };
+  const saveEdit = async () => {
+    if (!editName.trim()) return;
+    await api(`/${entity}/admin/${editingId}`, { method:"PUT", body:JSON.stringify({ name: editName.trim() }) });
+    setEditingId(null); toast("Categoria atualizada!"); load(); if (onChanged) onChanged();
+  };
+  const toggleActive = async (row) => {
+    await api(`/${entity}/admin/${row.id}`, { method:"PUT", body:JSON.stringify({ active: !row.active }) });
+    load(); if (onChanged) onChanged();
+  };
+  const del = async (row) => {
+    if (!confirm(`Excluir a categoria "${row.name}"? Registros existentes continuarão marcados com o nome antigo, mas ela sai da lista.`)) return;
+    await api(`/${entity}/admin/${row.id}`, { method:"DELETE" });
+    toast("Categoria excluída","error"); load(); if (onChanged) onChanged();
+  };
+
+  if (!open) return null;
+  return (
+    <div onClick={onClose} role="dialog" aria-modal="true" aria-label={title}
+      style={{position:"fixed",inset:0,zIndex:2000,background:"rgba(15,15,20,.55)",backdropFilter:"blur(4px)",display:"flex",alignItems:"center",justifyContent:"center",padding:20,animation:"fadeIn .18s ease both"}}>
+      <div onClick={e=>e.stopPropagation()}
+        style={{width:"min(560px, 96vw)",maxHeight:"85vh",background:C.white,borderRadius:16,boxShadow:"0 30px 100px rgba(0,0,0,.28)",display:"flex",flexDirection:"column",overflow:"hidden"}}>
+        <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <div style={{fontSize:15,fontWeight:800,color:C.black}}>{title}</div>
+          <button onClick={onClose} style={{background:"none",border:"none",cursor:"pointer",color:C.gray400,padding:4,display:"flex"}} aria-label="Fechar"><IcClose size={16}/></button>
+        </div>
+        <div style={{padding:"18px 22px",borderBottom:`1px solid ${C.gray100}`,display:"flex",gap:8}}>
+          <input value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")create();}} placeholder="Nome da nova categoria" style={{...inp,flex:1}}/>
+          <Btn onClick={create} icon={<IcPlus size={13}/>} size="sm">Adicionar</Btn>
+        </div>
+        <div style={{flex:1,overflowY:"auto"}}>
+          {loading ? (
+            <div style={{padding:32,textAlign:"center",fontSize:13,color:C.gray400}}>Carregando…</div>
+          ) : items.length === 0 ? (
+            <div style={{padding:32,textAlign:"center",fontSize:13,color:C.gray400}}>Nenhuma categoria cadastrada.</div>
+          ) : items.map((row,i) => (
+            <div key={row.id} style={{display:"flex",alignItems:"center",gap:10,padding:"12px 22px",borderBottom:i<items.length-1?`1px solid ${C.gray50}`:"none"}}>
+              {editingId === row.id ? (
+                <>
+                  <input value={editName} onChange={e=>setEditName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")saveEdit();if(e.key==="Escape")setEditingId(null);}} autoFocus style={{...inp,flex:1}}/>
+                  <Btn onClick={saveEdit} size="sm">Salvar</Btn>
+                  <Btn onClick={()=>setEditingId(null)} size="sm" variant="ghost">Cancelar</Btn>
+                </>
+              ) : (
+                <>
+                  <div style={{flex:1,fontSize:14,color:C.black,fontWeight:600}}>{row.name}</div>
+                  <Pill color={row.active?"green":"gray"}>{row.active?"Ativa":"Inativa"}</Pill>
+                  <button onClick={()=>toggleActive(row)} style={{background:"none",border:"none",cursor:"pointer",fontSize:11,color:C.gray500,padding:"4px 8px"}}>{row.active?"Desativar":"Ativar"}</button>
+                  <button onClick={()=>startEdit(row)} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,display:"flex"}} aria-label="Editar"
+                    onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}><IcEdit size={14}/></button>
+                  <button onClick={()=>del(row)} style={{background:"none",border:"none",cursor:"pointer",color:C.gray300,padding:4,display:"flex"}} aria-label="Excluir"
+                    onMouseEnter={e=>e.currentTarget.style.color=C.red} onMouseLeave={e=>e.currentTarget.style.color=C.gray300}><IcTrash size={14}/></button>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ════════════════════════════════════════
    INTEGRAÇÕES
 ════════════════════════════════════════ */
 const IntegrationsSection = () => {
   const toast = useToast();
   const [items, setItems] = useState([]);
   const [search, setSearch] = useState("");
+  const [filterCat, setFilterCat] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", category:"", website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"", notes:"" };
+  const [catsMgrOpen, setCatsMgrOpen] = useState(false);
+  const [catsDB, setCatsDB] = useState([]); // categorias vindas do backend
+  const blank = { name:"", description:"", category:"", categories:[], website:"", videoUrl:"", icon:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"", notes:"" };
   const [form, setForm] = useState(blank);
-  const cats = ["CRM & Vendas","E-commerce","Marketplaces","Logística","Financeiro","Fiscal","Contábil","Atendimento","Serviços","PDV","Outros"];
 
   const load = async () => { const d = await api("/integrations/admin/all"); setItems(d||[]); };
-  useEffect(()=>{ load(); },[]);
+  const loadCats = async () => {
+    try { const d = await api("/integration-categories"); setCatsDB(Array.isArray(d)?d:[]); }
+    catch { setCatsDB([]); }
+  };
+  useEffect(()=>{ load(); loadCats(); },[]);
+
+  // Nomes de categorias a oferecer: uniao das do banco (ativas) + as ja usadas
+  // pelos itens atuais (para nao perder as "orfas" quando editar).
+  const catOptions = useMemo(()=>{
+    const set = new Set();
+    catsDB.forEach(c => c.active !== false && set.add(c.name));
+    items.forEach(it => (it.categories || []).forEach(c => c && set.add(c)));
+    return [...set].sort();
+  }, [catsDB, items]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||"",notes:row.notes||""}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",category:row.category||"",categories:Array.isArray(row.categories)?row.categories:(row.category?[row.category]:[]),website:row.website||"",videoUrl:row.videoUrl||"",icon:row.icon||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||"",notes:row.notes||""}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -824,16 +972,37 @@ const IntegrationsSection = () => {
     toast("Integração excluída","error"); load();
   };
 
-  const filtered = items.filter(p => !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.category?.toLowerCase().includes(search.toLowerCase()));
+  const filtered = items.filter(p => {
+    if (search) {
+      const s = search.toLowerCase();
+      const cats = (p.categories||[]).join(" ").toLowerCase();
+      if (!p.name?.toLowerCase().includes(s) && !p.category?.toLowerCase().includes(s) && !cats.includes(s)) return false;
+    }
+    if (filterCat && !(p.categories||[]).includes(filterCat) && p.category !== filterCat) return false;
+    return true;
+  });
 
   return (
     <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Integrações" sub={`${items.length} integrações cadastradas`}
-          action={<Btn onClick={openNew} icon={<IcPlus size={14}/>}>Nova Integração</Btn>}/>
-        <div style={{position:"relative",marginBottom:20}}>
-          <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar integrações…" style={{...inp,paddingLeft:36,background:C.white}}/>
+          action={
+            <div style={{display:"flex",gap:8}}>
+              <Btn onClick={()=>setCatsMgrOpen(true)} variant="secondary" icon={<IcTag size={14}/>}>Categorias</Btn>
+              <Btn onClick={openNew} icon={<IcPlus size={14}/>}>Nova Integração</Btn>
+            </div>
+          }/>
+        <div style={{display:"flex",gap:10,marginBottom:20}}>
+          <div style={{position:"relative",flex:1}}>
+            <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar integrações…" style={{...inp,paddingLeft:36,background:C.white}}/>
+          </div>
+          <div style={{width:220}}>
+            <Select value={filterCat} onChange={e=>setFilterCat(e.target.value)}>
+              <option value="">Todas as categorias</option>
+              {catOptions.map(c=><option key={c} value={c}>{c}</option>)}
+            </Select>
+          </div>
         </div>
         <div style={{background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,overflow:"hidden"}}>
           {filtered.length===0
@@ -851,8 +1020,10 @@ const IntegrationsSection = () => {
                     <span style={{fontSize:14,fontWeight:600,color:C.black}}>{it.name}</span>
                     {it.featured&&<IcStar size={12} color="#f59e0b" style={{fill:"#f59e0b",stroke:"none"}}/>}
                   </div>
-                  <div style={{fontSize:12,color:C.gray400,marginTop:1,display:"flex",gap:6,alignItems:"center"}}>
-                    {it.category&&<span style={{background:C.gray100,borderRadius:4,padding:"1px 6px",fontSize:11,fontWeight:600,color:C.gray500}}>{it.category}</span>}
+                  <div style={{fontSize:12,color:C.gray400,marginTop:1,display:"flex",gap:6,alignItems:"center",flexWrap:"wrap"}}>
+                    {(it.categories&&it.categories.length?it.categories:[it.category].filter(Boolean)).map(c=>(
+                      <span key={c} style={{background:C.gray100,borderRadius:4,padding:"1px 6px",fontSize:11,fontWeight:600,color:C.gray500}}>{c}</span>
+                    ))}
                     {it.website&&<span style={{color:C.blue,fontSize:11}}>{it.website.replace(/https?:\/\//,"")}</span>}
                   </div>
                 </div>
@@ -886,11 +1057,8 @@ const IntegrationsSection = () => {
               </div>
             </div>
             <Div label="Detalhes"/>
-            <Field label="Categoria">
-              <Select value={form.category} onChange={e=>setForm({...form,category:e.target.value})}>
-                <option value="">Selecione uma categoria</option>
-                {cats.map(c=><option key={c}>{c}</option>)}
-              </Select>
+            <Field label="Categorias (pode selecionar mais de uma)">
+              <MultiSelectChips options={catOptions} value={form.categories} onChange={next=>setForm({...form,categories:next,category:next[0]||""})}/>
             </Field>
             <Field label="Website">
               <Inp value={form.website} onChange={e=>setForm({...form,website:e.target.value})} placeholder="https://www.exemplo.com"/>
@@ -956,6 +1124,7 @@ const IntegrationsSection = () => {
           </div>
         </div>
       )}
+      <CategoriesManagerModal open={catsMgrOpen} onClose={()=>setCatsMgrOpen(false)} entity="integration-categories" title="Categorias de Integrações" onChanged={loadCats}/>
     </div>
   );
 };
@@ -967,17 +1136,30 @@ const PluginsSection = () => {
   const toast = useToast();
   const [items, setItems] = useState([]);
   const [search, setSearch] = useState("");
+  const [filterCat, setFilterCat] = useState("");
   const [panel, setPanel] = useState(null);
   const [saving, setSaving] = useState(false);
-  const blank = { name:"", description:"", module:"", icon:"", videoUrl:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"", notes:"" };
+  const [catsMgrOpen, setCatsMgrOpen] = useState(false);
+  const [catsDB, setCatsDB] = useState([]);
+  const blank = { name:"", description:"", module:"", categories:[], icon:"", videoUrl:"", active:true, featured:false, sortOrder:0, longDescription:"", benefits:"[]", features:"[]", useCases:"[]", coverImage:"", metaDescription:"", ctaText:"", ctaUrl:"", notes:"" };
   const [form, setForm] = useState(blank);
-  const modules = ["Comercial","Financeiro","Estoque","Produção","Fiscal","Logística","CRM","BI","Serviços","Administrativo","Manutenção","Qualidade","Projetos","Aplicativos","Outros"];
 
   const load = async () => { const d = await api("/plugins/admin/all"); setItems(d||[]); };
-  useEffect(()=>{ load(); },[]);
+  const loadCats = async () => {
+    try { const d = await api("/plugin-categories"); setCatsDB(Array.isArray(d)?d:[]); }
+    catch { setCatsDB([]); }
+  };
+  useEffect(()=>{ load(); loadCats(); },[]);
+
+  const catOptions = useMemo(()=>{
+    const set = new Set();
+    catsDB.forEach(c => c.active !== false && set.add(c.name));
+    items.forEach(it => (it.categories || []).forEach(c => c && set.add(c)));
+    return [...set].sort();
+  }, [catsDB, items]);
 
   const openNew  = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||"",notes:row.notes||""}); setPanel(row); };
+  const openEdit = (row) => { setForm({name:row.name,description:row.description||"",module:row.module||"",categories:Array.isArray(row.categories)?row.categories:(row.module?[row.module]:[]),icon:row.icon||"",videoUrl:row.videoUrl||"",active:!!row.active,featured:!!row.featured,sortOrder:row.sortOrder||0,longDescription:row.longDescription||"",benefits:Array.isArray(row.benefits)?JSON.stringify(row.benefits):(row.benefits||"[]"),features:Array.isArray(row.features)?JSON.stringify(row.features):(row.features||"[]"),useCases:Array.isArray(row.useCases)?JSON.stringify(row.useCases):(row.useCases||"[]"),coverImage:row.coverImage||"",metaDescription:row.metaDescription||"",ctaText:row.ctaText||"",ctaUrl:row.ctaUrl||"",notes:row.notes||""}); setPanel(row); };
   const close = () => setPanel(null);
 
   const save = async () => {
@@ -995,16 +1177,37 @@ const PluginsSection = () => {
     toast("Plugin excluído","error"); load();
   };
 
-  const filtered = items.filter(p => !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.module?.toLowerCase().includes(search.toLowerCase()));
+  const filtered = items.filter(p => {
+    if (search) {
+      const s = search.toLowerCase();
+      const cats = (p.categories||[]).join(" ").toLowerCase();
+      if (!p.name?.toLowerCase().includes(s) && !p.module?.toLowerCase().includes(s) && !cats.includes(s)) return false;
+    }
+    if (filterCat && !(p.categories||[]).includes(filterCat) && p.module !== filterCat) return false;
+    return true;
+  });
 
   return (
     <div style={{display:"flex",gap:24,height:"100%",minWidth:0,animation:"fadeIn .35s ease both"}}>
       <div style={{flex:1,minWidth:0}}>
         <SectionHeader title="Plugins" sub={`${items.length} plugins cadastrados`}
-          action={<Btn onClick={openNew} icon={<IcPlus size={14}/>}>Novo Plugin</Btn>}/>
-        <div style={{position:"relative",marginBottom:20}}>
-          <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar plugins…" style={{...inp,paddingLeft:36,background:C.white}}/>
+          action={
+            <div style={{display:"flex",gap:8}}>
+              <Btn onClick={()=>setCatsMgrOpen(true)} variant="secondary" icon={<IcTag size={14}/>}>Categorias</Btn>
+              <Btn onClick={openNew} icon={<IcPlus size={14}/>}>Novo Plugin</Btn>
+            </div>
+          }/>
+        <div style={{display:"flex",gap:10,marginBottom:20}}>
+          <div style={{position:"relative",flex:1}}>
+            <IcSearch size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar plugins…" style={{...inp,paddingLeft:36,background:C.white}}/>
+          </div>
+          <div style={{width:220}}>
+            <Select value={filterCat} onChange={e=>setFilterCat(e.target.value)}>
+              <option value="">Todas as categorias</option>
+              {catOptions.map(c=><option key={c} value={c}>{c}</option>)}
+            </Select>
+          </div>
         </div>
         <div style={{background:C.white,borderRadius:16,border:`1px solid ${C.gray100}`,overflow:"hidden"}}>
           {filtered.length===0
@@ -1022,9 +1225,11 @@ const PluginsSection = () => {
                     <span style={{fontSize:14,fontWeight:600,color:C.black}}>{it.name}</span>
                     {it.featured&&<IcStar size={12} color="#f59e0b" style={{fill:"#f59e0b",stroke:"none"}}/>}
                   </div>
-                  <div style={{fontSize:12,color:C.gray400,marginTop:1,display:"flex",gap:6}}>
-                    {it.module&&<span style={{background:C.gray100,borderRadius:4,padding:"1px 6px",fontSize:11,fontWeight:600,color:C.gray500}}>{it.module}</span>}
-                    <span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{it.description}</span>
+                  <div style={{fontSize:12,color:C.gray400,marginTop:1,display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}>
+                    {(it.categories&&it.categories.length?it.categories:[it.module].filter(Boolean)).map(c=>(
+                      <span key={c} style={{background:C.gray100,borderRadius:4,padding:"1px 6px",fontSize:11,fontWeight:600,color:C.gray500}}>{c}</span>
+                    ))}
+                    <span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",minWidth:0}}>{it.description}</span>
                   </div>
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
@@ -1056,11 +1261,8 @@ const PluginsSection = () => {
               </div>
             </div>
             <Div label="Detalhes"/>
-            <Field label="Módulo">
-              <Select value={form.module} onChange={e=>setForm({...form,module:e.target.value})}>
-                <option value="">Selecione o módulo</option>
-                {modules.map(m=><option key={m}>{m}</option>)}
-              </Select>
+            <Field label="Categorias (pode selecionar mais de uma)">
+              <MultiSelectChips options={catOptions} value={form.categories} onChange={next=>setForm({...form,categories:next,module:next[0]||""})}/>
             </Field>
             <Field label="Descrição">
               <Textarea value={form.description} onChange={e=>setForm({...form,description:e.target.value})} rows={3} placeholder="Descreva o que o plugin faz…"/>
@@ -1123,6 +1325,7 @@ const PluginsSection = () => {
           </div>
         </div>
       )}
+      <CategoriesManagerModal open={catsMgrOpen} onClose={()=>setCatsMgrOpen(false)} entity="plugin-categories" title="Categorias de Plugins" onChanged={loadCats}/>
     </div>
   );
 };
