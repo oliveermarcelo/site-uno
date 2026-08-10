@@ -94,6 +94,7 @@ const Mail          = mkIc(<><rect width="20" height="16" x="2" y="4" rx="2"/><p
 const Phone         = mkIc(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>);
 const MapPin        = mkIc(<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>);
 const Search        = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></>);
+const X             = mkIc(<><path d="M18 6 6 18"/><path d="m6 6 12 12"/></>);
 const Star          = mkIc(<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>);
 const Zap           = mkIc(<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>);
 const Link2         = mkIc(<><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></>);
@@ -1029,16 +1030,26 @@ function App() {
   const intCats = ["Todos", ...Array.from(new Set(integrations.map(i=>i.category).filter(Boolean)))];
   const plMods  = ["Todos", ...Array.from(new Set(plugins.map(p=>p.module).filter(Boolean)))];
 
-  const filteredInts = integrations.filter(i=>{
-    const matchCat = intCat==="Todos" || i.category===intCat;
-    const matchSearch = !search || i.name?.toLowerCase().includes(search.toLowerCase()) || i.category?.toLowerCase().includes(search.toLowerCase());
-    return matchCat && matchSearch;
+  // Busca cross-tab: sempre filtra em nome + descricao + categoria + module.
+  // A filter de categoria/modulo so aplica quando NAO tem busca ativa —
+  // quando o usuario esta buscando, ele quer ver TUDO que casa (ignora
+  // o pill "Todos/X" selecionado). Isso evita "sumir" resultados da
+  // outra aba porque a categoria dela nao bateu.
+  const matchesSearch = (item, extraFields) => {
+    if (!search) return true;
+    const s = search.toLowerCase();
+    const fields = [item.name, item.description, item.category, item.module, ...(extraFields||[])];
+    return fields.some(f => f && String(f).toLowerCase().includes(s));
+  };
+  const filteredInts = integrations.filter(i => {
+    if (!matchesSearch(i)) return false;
+    if (!search && intCat !== "Todos" && i.category !== intCat) return false;
+    return true;
   });
-
-  const filteredPls = plugins.filter(p=>{
-    const matchMod = plMod==="Todos" || p.module===plMod;
-    const matchSearch = !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.module?.toLowerCase().includes(search.toLowerCase());
-    return matchMod && matchSearch;
+  const filteredPls = plugins.filter(p => {
+    if (!matchesSearch(p)) return false;
+    if (!search && plMod !== "Todos" && p.module !== plMod) return false;
+    return true;
   });
 
   const [selectedItem, setSelectedItem] = useState(null);
@@ -1100,34 +1111,54 @@ function App() {
             {/* Main tabs */}
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:16,marginBottom:20}}>
               <div style={{display:"flex",gap:4,background:C.white,padding:4,borderRadius:12,border:`1px solid ${C.gray100}`}}>
-                {[{id:"integracoes",label:"Integrações",count:integrations.length},{id:"plugins",label:"Plugins",count:plugins.length}].map(tab=>(
-                  <button key={tab.id} onClick={()=>{setActiveTab(tab.id);setSearch("");}}
+                {[
+                  {id:"integracoes",label:"Integrações",count:filteredInts.length,total:integrations.length},
+                  {id:"plugins",label:"Plugins",count:filteredPls.length,total:plugins.length},
+                ].map(tab=>(
+                  <button key={tab.id} onClick={()=>setActiveTab(tab.id)}
                     style={{padding:"8px 20px",borderRadius:9,border:"none",cursor:"pointer",fontFamily:F.b,fontSize:13.5,fontWeight:700,transition:"all .2s",
                       background:activeTab===tab.id?C.orange:"transparent",
-                      color:activeTab===tab.id?C.white:C.gray500}}>
+                      color:activeTab===tab.id?C.white:C.gray500,
+                      opacity:search&&tab.count===0?.55:1}}>
                     {tab.label}
-                    <span style={{marginLeft:6,fontSize:11,fontWeight:600,opacity:.7}}>({tab.count})</span>
+                    <span style={{marginLeft:6,fontSize:11,fontWeight:600,opacity:.7}}>({search?`${tab.count}/${tab.total}`:tab.total})</span>
                   </button>
                 ))}
               </div>
-              {/* Search */}
+              {/* Search — busca cross-tab (filtra tanto integracoes quanto plugins) */}
               <div style={{position:"relative",minWidth:260}}>
                 <Search size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
-                <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={activeTab==="integracoes"?"Buscar integrações…":"Buscar plugins…"}
-                  style={{width:"100%",padding:"9px 12px 9px 36px",borderRadius:9,border:`1.5px solid ${C.gray200}`,fontFamily:F.b,fontSize:13.5,outline:"none",background:C.white,color:C.black,transition:"border-color .15s"}}
+                <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar integrações e plugins…"
+                  style={{width:"100%",padding:"9px 36px 9px 36px",borderRadius:9,border:`1.5px solid ${C.gray200}`,fontFamily:F.b,fontSize:13.5,outline:"none",background:C.white,color:C.black,transition:"border-color .15s"}}
                   onFocus={e=>e.target.style.borderColor=C.orange} onBlur={e=>e.target.style.borderColor=C.gray200}/>
+                {search&&(
+                  <button onClick={()=>setSearch("")} aria-label="Limpar busca"
+                    style={{position:"absolute",right:8,top:"50%",transform:"translateY(-50%)",background:C.gray100,border:"none",borderRadius:"50%",width:22,height:22,cursor:"pointer",color:C.gray500,display:"flex",alignItems:"center",justifyContent:"center"}}>
+                    <X size={12}/>
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Category filter */}
-            <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-              {(activeTab==="integracoes"?intCats:plMods).map(cat=>(
-                <button key={cat} onClick={()=>activeTab==="integracoes"?setIntCat(cat):setPlMod(cat)}
-                  style={{fontFamily:F.b,fontSize:12.5,fontWeight:600,padding:"6px 16px",borderRadius:50,border:`1.5px solid ${(activeTab==="integracoes"?intCat:plMod)===cat?C.orange:C.gray200}`,background:(activeTab==="integracoes"?intCat:plMod)===cat?C.orange:"transparent",color:(activeTab==="integracoes"?intCat:plMod)===cat?C.white:C.gray500,cursor:"pointer",transition:"all .2s"}}>
-                  {cat}
-                </button>
-              ))}
-            </div>
+            {/* Category filter — oculto quando ha busca ativa (search cross-tab tem prioridade) */}
+            {!search && (
+              <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+                {(activeTab==="integracoes"?intCats:plMods).map(cat=>(
+                  <button key={cat} onClick={()=>activeTab==="integracoes"?setIntCat(cat):setPlMod(cat)}
+                    style={{fontFamily:F.b,fontSize:12.5,fontWeight:600,padding:"6px 16px",borderRadius:50,border:`1.5px solid ${(activeTab==="integracoes"?intCat:plMod)===cat?C.orange:C.gray200}`,background:(activeTab==="integracoes"?intCat:plMod)===cat?C.orange:"transparent",color:(activeTab==="integracoes"?intCat:plMod)===cat?C.white:C.gray500,cursor:"pointer",transition:"all .2s"}}>
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            )}
+            {search && (
+              <div style={{fontFamily:F.b,fontSize:12.5,color:C.gray500}}>
+                <strong style={{color:C.black,fontWeight:700}}>{filteredInts.length + filteredPls.length}</strong> resultado{filteredInts.length + filteredPls.length !== 1 ? "s" : ""} para <strong style={{color:C.black,fontWeight:700}}>"{search}"</strong>
+                {filteredInts.length + filteredPls.length > 0 && (
+                  <span style={{color:C.gray400}}> — {filteredInts.length} integraç{filteredInts.length !== 1 ? "ões" : "ão"} e {filteredPls.length} plugin{filteredPls.length !== 1 ? "s" : ""}</span>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Cards grid */}
@@ -1140,7 +1171,17 @@ function App() {
             <>
               {activeTab==="integracoes"&&(
                 filteredInts.length===0
-                  ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>Nenhuma integração encontrada.</div>
+                  ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>
+                      Nenhuma integração encontrada{search?` para "${search}"`:""}.
+                      {search && filteredPls.length>0 && (
+                        <div style={{marginTop:16}}>
+                          <button onClick={()=>setActiveTab("plugins")}
+                            style={{fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,background:"none",border:`1.5px solid ${C.orange}`,padding:"8px 20px",borderRadius:9,cursor:"pointer"}}>
+                            Ver {filteredPls.length} plugin{filteredPls.length!==1?"s":""} que casa{filteredPls.length===1?"":"m"} com a busca →
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredInts.map((item,i)=>(
                         <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
@@ -1151,7 +1192,17 @@ function App() {
               )}
               {activeTab==="plugins"&&(
                 filteredPls.length===0
-                  ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>Nenhum plugin encontrado.</div>
+                  ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>
+                      Nenhum plugin encontrado{search?` para "${search}"`:""}.
+                      {search && filteredInts.length>0 && (
+                        <div style={{marginTop:16}}>
+                          <button onClick={()=>setActiveTab("integracoes")}
+                            style={{fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,background:"none",border:`1.5px solid ${C.orange}`,padding:"8px 20px",borderRadius:9,cursor:"pointer"}}>
+                            Ver {filteredInts.length} integraç{filteredInts.length===1?"ão":"ões"} que casa{filteredInts.length===1?"":"m"} com a busca →
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredPls.map((item,i)=>(
                         <div key={item.id||i} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
