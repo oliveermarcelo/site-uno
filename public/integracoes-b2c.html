@@ -337,11 +337,15 @@ const SearchIc = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/
 const SearchModal = ({aberto,onClose}) => {
   const [q,setQ] = useState("");
   const [posts,setPosts] = useState([]);
+  const [integracoes,setIntegracoes] = useState([]);
+  const [plugins,setPlugins] = useState([]);
   const inputRef = useRef(null);
   useEffect(()=>{ if(aberto&&inputRef.current) setTimeout(()=>inputRef.current.focus(),50); if(!aberto) setQ(""); },[aberto]);
   useEffect(()=>{
     if(!aberto) return;
-    if(posts.length===0){ fetch("/api/blog").then(r=>r.json()).then(d=>setPosts(Array.isArray(d)?d:[])).catch(()=>{}); }
+    if(posts.length===0) fetch("/api/blog").then(r=>r.json()).then(d=>setPosts(Array.isArray(d)?d:[])).catch(()=>{});
+    if(integracoes.length===0) fetch("/api/integrations").then(r=>r.json()).then(d=>setIntegracoes(Array.isArray(d)?d:[])).catch(()=>{});
+    if(plugins.length===0) fetch("/api/plugins").then(r=>r.json()).then(d=>setPlugins(Array.isArray(d)?d:[])).catch(()=>{});
     const fn=(e)=>{ if(e.key==="Escape") onClose(); };
     document.addEventListener("keydown",fn);
     document.body.style.overflow="hidden";
@@ -350,9 +354,11 @@ const SearchModal = ({aberto,onClose}) => {
   if(!aberto) return null;
   const termo = q.trim().toLowerCase();
   const norm = (s)=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-  const resPaginas = termo ? SITE_PAGES.filter(p=>norm(p.t+" "+p.d).includes(norm(termo))).slice(0,8) : [];
-  const resPosts = termo ? posts.filter(p=>norm(p.title+" "+(p.excerpt||"")).includes(norm(termo))).slice(0,8) : [];
-  const temResultado = resPaginas.length>0||resPosts.length>0;
+  const resPaginas = termo ? SITE_PAGES.filter(p=>norm(p.t+" "+p.d).includes(norm(termo))).slice(0,6) : [];
+  const resIntegracoes = termo ? integracoes.filter(i=>norm((i.name||"")+" "+(i.description||"")+" "+(i.category||"")).includes(norm(termo))).slice(0,6) : [];
+  const resPlugins = termo ? plugins.filter(p=>norm((p.name||"")+" "+(p.description||"")+" "+(p.category||"")).includes(norm(termo))).slice(0,6) : [];
+  const resPosts = termo ? posts.filter(p=>norm((p.title||"")+" "+(p.excerpt||"")).includes(norm(termo))).slice(0,6) : [];
+  const temResultado = resPaginas.length>0||resIntegracoes.length>0||resPlugins.length>0||resPosts.length>0;
   return (
     <div onClick={onClose} role="dialog" aria-modal="true" aria-label="Busca"
       style={{position:"fixed",inset:0,zIndex:1100,background:"rgba(10,10,16,.82)",backdropFilter:"blur(10px)",display:"flex",flexDirection:"column",alignItems:"center",paddingTop:"10vh",animation:"fadeIn .2s ease both"}}>
@@ -360,7 +366,7 @@ const SearchModal = ({aberto,onClose}) => {
         style={{width:"min(640px, 92vw)",background:"#0d0d12",border:"1px solid rgba(255,255,255,.08)",borderRadius:16,boxShadow:"0 40px 100px rgba(0,0,0,.5)",overflow:"hidden",animation:"ddIn .25s ease both"}}>
         <div style={{display:"flex",alignItems:"center",gap:12,padding:"16px 20px",borderBottom:"1px solid rgba(255,255,255,.06)"}}>
           <SearchIc size={18} color="rgba(255,255,255,.5)" aria-hidden="true"/>
-          <input ref={inputRef} value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar páginas e artigos…"
+          <input ref={inputRef} value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar páginas, integrações, plugins e artigos…"
             style={{flex:1,background:"none",border:"none",outline:"none",color:"#fff",fontFamily:F.b,fontSize:16}}/>
           <button onClick={onClose} aria-label="Fechar busca"
             style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:6,cursor:"pointer",color:"rgba(255,255,255,.55)",padding:"3px 8px",fontSize:11,fontFamily:F.b}}>ESC</button>
@@ -378,6 +384,22 @@ const SearchModal = ({aberto,onClose}) => {
                   onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
                   <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{p.t}</div>
                   <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{p.d}</div>
+                </a>
+              ))}
+              {resIntegracoes.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Integrações</div>}
+              {resIntegracoes.map((it,i)=>(
+                <a key={"in"+i} href={"/integracoes/"+(it.slug||"")} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{it.name}</div>
+                  {it.category&&<div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{it.category}</div>}
+                </a>
+              ))}
+              {resPlugins.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Plugins</div>}
+              {resPlugins.map((pl,i)=>(
+                <a key={"pl"+i} href={"/plugins/"+(pl.slug||"")} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{pl.name}</div>
+                  {pl.category&&<div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{pl.category}</div>}
                 </a>
               ))}
               {resPosts.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Blog</div>}
