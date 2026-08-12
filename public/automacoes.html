@@ -33,8 +33,15 @@ select{appearance:none}
 @keyframes rowIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @keyframes typing{0%{width:0}60%,100%{width:100%}}
 @keyframes blink{50%{opacity:0}}
+@keyframes wfDotDown{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 2px);opacity:0}}
+
+/* Workflow: alterna versao desktop vs mobile */
+.wf-desktop{display:block}
+.wf-mobile{display:none}
 
 @media(max-width:900px){
+  .wf-desktop{display:none!important}
+  .wf-mobile{display:block!important}
   .nav-links{display:none!important}
   .nav-reforma{display:none!important}
   .nav-mobile-btn{display:flex!important}
@@ -128,6 +135,7 @@ const Filter         = mkIc(<><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 
 const Inbox          = mkIc(<><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></>);
 const Send           = mkIc(<><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></>);
 const Clock          = mkIc(<><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>);
+const AlertCircle    = mkIc(<><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></>);
 
 /* ══ TOKENS ══ */
 const C = {
@@ -422,7 +430,7 @@ const Nav = () => {
 /* ══ MOCKUP — fluxo de automação n8n ══ */
 /* ══ WORKFLOW N8N — SVG animado (nós + conexões curvas + bolinhas viajando) ══ */
 const SiteMockup = () => (
-  <div style={{background:"linear-gradient(160deg,#15110d 0%,#0f0d0b 100%)",border:"1px solid rgba(255,95,0,.18)",borderRadius:20,overflow:"hidden",boxShadow:"0 40px 100px rgba(0,0,0,.5)",padding:14,position:"relative"}}>
+  <div className="wf-desktop" style={{background:"linear-gradient(160deg,#15110d 0%,#0f0d0b 100%)",border:"1px solid rgba(255,95,0,.18)",borderRadius:20,overflow:"hidden",boxShadow:"0 40px 100px rgba(0,0,0,.5)",padding:14,position:"relative"}}>
       <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style={{width:"100%",height:"auto",display:"block",borderRadius:12}}>
         <defs>
           <linearGradient id="wf-bg" x1="0" y1="0" x2="900" y2="340" gradientUnits="userSpaceOnUse">
@@ -553,6 +561,61 @@ const SiteMockup = () => (
   </div>
 );
 
+/* ══ WORKFLOW N8N — versão mobile (empilhada vertical) ══ */
+const SiteMockupMobile = () => {
+  const nodes = [
+    {tag:"trigger",title:"Webhook",sub:"XML Recebido",color:"#FF5F00",ic:<Zap size={14}/>},
+    {tag:"xml parser",title:"Leitura XML",sub:"Parse & Extract",color:"#FF8A00",ic:<FileSearch size={14}/>},
+    {tag:"function",title:"Validação",sub:"Regras de Negócio",color:"#34d399",ic:<Check size={14}/>},
+    {tag:"analysis",title:"Diagnóstico",sub:"Erros & Alertas",color:"#e8899a",ic:<AlertCircle size={14}/>},
+    {tag:"http request",title:"UNO ERP",sub:"POST /api/lancamento",color:"#FF5F00",ic:<Workflow size={14}/>,featured:true},
+    {tag:"notification",title:"Notificação",sub:"E-mail / Slack",color:"#FF8A00",ic:<Send size={14}/>},
+  ];
+  return (
+    <div className="wf-mobile" style={{background:"linear-gradient(160deg,#15110d 0%,#0f0d0b 100%)",border:"1px solid rgba(255,95,0,.18)",borderRadius:16,overflow:"hidden",boxShadow:"0 24px 64px rgba(0,0,0,.5)",padding:"18px 14px",position:"relative"}}>
+      {/* Header */}
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14,padding:"0 4px"}}>
+        <div style={{display:"flex",alignItems:"center",gap:8}}>
+          <span style={{fontFamily:F.mono,fontSize:11,color:C.orange,fontWeight:700}}>n8n</span>
+          <span style={{fontFamily:F.b,fontSize:10,color:"rgba(255,255,255,.4)"}}>workflow</span>
+        </div>
+        <span style={{fontFamily:F.mono,fontSize:9,color:"rgba(255,255,255,.35)"}}>6 nós · 0.8s</span>
+      </div>
+      {/* Fluxo vertical */}
+      <div style={{display:"flex",flexDirection:"column",alignItems:"stretch"}}>
+        {nodes.map((n,i)=>(
+          <div key={i}>
+            <div style={{background:"linear-gradient(160deg,#2a1e1e,#1a1414)",border:`1.5px solid ${n.color}`,borderRadius:10,padding:"10px 12px",position:"relative",boxShadow:n.featured?`0 6px 20px ${n.color}30`:"0 2px 8px rgba(0,0,0,.3)",animation:`rowIn .4s ${i*0.08}s both`}}>
+              {/* barra superior colorida */}
+              <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:n.color,borderRadius:"10px 10px 0 0"}}/>
+              <div style={{display:"flex",alignItems:"center",gap:10}}>
+                <div style={{width:28,height:28,borderRadius:7,background:`${n.color}18`,border:`1px solid ${n.color}40`,color:n.color,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{n.ic}</div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={{fontFamily:F.b,fontSize:10,color:"rgba(255,255,255,.4)",lineHeight:1.2}}>{n.tag}</div>
+                  <div style={{fontFamily:F.h,fontSize:n.featured?14:13,fontWeight:n.featured?800:700,color:"#f5f0e8",lineHeight:1.25,marginTop:1}}>{n.title}</div>
+                </div>
+                <div style={{fontFamily:F.mono,fontSize:9,color:n.color,textAlign:"right",flexShrink:0,maxWidth:110,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{n.sub}</div>
+              </div>
+            </div>
+            {/* Conector com bolinha animada */}
+            {i < nodes.length - 1 && (
+              <div style={{position:"relative",height:22,display:"flex",justifyContent:"center",alignItems:"center"}}>
+                <div style={{width:2,height:"100%",background:"linear-gradient(180deg,rgba(255,95,0,.6),rgba(255,138,0,.4))",borderRadius:1}}/>
+                <div style={{position:"absolute",top:0,width:6,height:6,borderRadius:"50%",background:C.orange,boxShadow:"0 0 8px rgba(255,95,0,.8)",animation:`wfDotDown 1.6s ${i*0.25}s linear infinite`}}/>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      {/* Status */}
+      <div style={{marginTop:14,padding:"8px 12px",background:"rgba(52,211,153,.06)",border:"1px solid rgba(52,211,153,.2)",borderRadius:8,display:"flex",alignItems:"center",gap:8}}>
+        <div style={{width:6,height:6,borderRadius:"50%",background:"#34d399",animation:"pulse2 1.6s infinite"}}/>
+        <span style={{fontFamily:F.mono,fontSize:10,color:"#34d399",fontWeight:600}}>Execução bem-sucedida</span>
+      </div>
+    </div>
+  );
+};
+
 /* ══ HERO — centralizado, com fluxo N8N abaixo ══ */
 const Hero = () => (
   <section className="hero-section" style={{padding:"140px 40px 80px",background:"linear-gradient(160deg,#080502 0%,#0f0900 50%,#080502 100%)",position:"relative",overflow:"hidden"}}>
@@ -601,9 +664,10 @@ const Hero = () => (
           ))}
         </div>
       </div>
-      {/* Fluxo N8N — full width, abaixo do texto */}
+      {/* Fluxo N8N — full width, abaixo do texto. Desktop = SVG horizontal, mobile = fluxo vertical */}
       <div style={{animation:"heroFadeUp .9s .5s ease both"}}>
         <SiteMockup/>
+        <SiteMockupMobile/>
       </div>
     </div>
   </section>
