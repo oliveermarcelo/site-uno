@@ -420,42 +420,136 @@ const Nav = () => {
 };
 
 /* ══ MOCKUP — fluxo de automação n8n ══ */
+/* ══ WORKFLOW N8N — SVG animado (nós + conexões curvas + bolinhas viajando) ══ */
 const SiteMockup = () => (
-  <div style={{background:"linear-gradient(160deg,#15110d 0%,#0f0d0b 100%)",border:"1px solid rgba(255,95,0,.18)",borderRadius:20,overflow:"hidden",boxShadow:"0 40px 100px rgba(0,0,0,.5)",fontFamily:F.b,padding:"28px 26px"}}>
-    {/* Header */}
-    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:22}}>
-      <div style={{display:"flex",alignItems:"center",gap:10}}>
-        <div style={{width:38,height:38,borderRadius:10,background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.3)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}><Zap size={18}/></div>
-        <div>
-          <div style={{fontFamily:F.h,fontSize:14,fontWeight:800,color:C.white}}>Fluxo de Automação · n8n</div>
-          <div style={{fontSize:11,color:"rgba(255,255,255,.45)"}}>Gatilho → IA → ERP, sem mão humana</div>
-        </div>
-      </div>
-      <span style={{fontFamily:F.mono,fontSize:9.5,fontWeight:700,color:C.orange,letterSpacing:1,textTransform:"uppercase",background:"rgba(255,95,0,.1)",border:"1px solid rgba(255,95,0,.25)",borderRadius:50,padding:"3px 10px"}}>Piloto Auto</span>
-    </div>
-    {/* Etapas do fluxo */}
-    <div style={{display:"flex",flexDirection:"column",gap:8}}>
-      {[
-        {label:"1. Gatilho",detail:"E-mail · NF-e · agenda · webhook",ic:<Zap size={13}/>,c:"#FF5F00",border:"rgba(255,95,0,.4)",bg:"rgba(255,95,0,.08)"},
-        {label:"2. Leitura e parsing",detail:"XML, PDF, e-mail, áudio de reunião",ic:<FileSearch size={13}/>,c:"#FF8A00",border:"rgba(255,138,0,.35)",bg:"rgba(255,138,0,.07)"},
-        {label:"3. IA classifica e decide",detail:"Categoria, prioridade, próxima ação",ic:<Bot size={13}/>,c:"#FFB36B",border:"rgba(255,179,107,.3)",bg:"rgba(255,179,107,.06)"},
-        {label:"4. Executa no ERP",detail:"Cadastra · roteia · gera · notifica",ic:<Workflow size={13}/>,c:"#22D3EE",border:"rgba(34,211,238,.3)",bg:"rgba(34,211,238,.06)"},
-        {label:"5. Notifica e registra",detail:"Alerta no canal certo + log do fluxo",ic:<Send size={13}/>,c:"#A78BFA",border:"rgba(167,139,250,.3)",bg:"rgba(167,139,250,.06)"},
-      ].map((step,i)=>(
-        <div key={i} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,padding:"11px 14px",background:step.bg,border:`1px solid ${step.border}`,borderRadius:10,animation:`rowIn .5s ${i*0.08}s both`}}>
-          <div style={{display:"flex",alignItems:"center",gap:9}}>
-            <div style={{width:22,height:22,borderRadius:6,background:"rgba(0,0,0,.25)",border:`1px solid ${step.border}`,color:step.c,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{step.ic}</div>
-            <span style={{fontFamily:F.b,fontSize:12,fontWeight:700,color:"rgba(255,255,255,.85)"}}>{step.label}</span>
-          </div>
-          <span style={{fontFamily:F.mono,fontSize:9.5,color:step.c,background:"rgba(0,0,0,.25)",border:`1px solid ${step.border}`,borderRadius:5,padding:"2px 7px"}}>{step.detail}</span>
-        </div>
-      ))}
-    </div>
-    {/* Rodapé */}
-    <div style={{marginTop:18,paddingTop:16,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",gap:10}}>
-      <div style={{width:6,height:6,borderRadius:"50%",background:"#28c840",boxShadow:"0 0 8px #28c840",animation:"pulse2 1.6s infinite"}}/>
-      <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.6)"}}>Horas de cadastro e conferência manual viram minutos de execução automática.</span>
-    </div>
+  <div style={{background:"linear-gradient(160deg,#15110d 0%,#0f0d0b 100%)",border:"1px solid rgba(255,95,0,.18)",borderRadius:20,overflow:"hidden",boxShadow:"0 40px 100px rgba(0,0,0,.5)",padding:14,position:"relative"}}>
+      <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style={{width:"100%",height:"auto",display:"block",borderRadius:12}}>
+        <defs>
+          <linearGradient id="wf-bg" x1="0" y1="0" x2="900" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#1a1414"/>
+            <stop offset="100%" stopColor="#120e0e"/>
+          </linearGradient>
+          <linearGradient id="wf-accent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FF5F00"/>
+            <stop offset="100%" stopColor="#FF8A00"/>
+          </linearGradient>
+          <linearGradient id="wf-node" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2a1e1e"/>
+            <stop offset="100%" stopColor="#1a1414"/>
+          </linearGradient>
+          <filter id="wf-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="wf-shadow"><feDropShadow dx="0" dy="4" stdDeviation="8" floodColor="#000" floodOpacity="0.4"/></filter>
+          <pattern id="wf-dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="0.8" fill="#3a2a2a"/>
+          </pattern>
+        </defs>
+
+        {/* fundo + grid de pontos */}
+        <rect width="900" height="340" rx="16" fill="url(#wf-bg)"/>
+        <rect width="900" height="340" rx="16" fill="url(#wf-dots)"/>
+
+        {/* label n8n workflow */}
+        <text x="28" y="30" fontFamily="monospace" fontSize="13" fill="#FF5F00" fontWeight="bold" opacity="0.7">n8n</text>
+        <text x="56" y="30" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">workflow</text>
+
+        {/* Linhas de conexão trigger → 3 nós centrais */}
+        <path d="M 195 170 C 230 170, 230 110, 265 110" stroke="#FF5F00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+        <path d="M 195 170 C 230 170, 230 170, 265 170" stroke="#FF5F00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+        <path d="M 195 170 C 230 170, 230 230, 265 230" stroke="#FF5F00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+
+        {/* Linhas dos 3 nós centrais → ERP */}
+        <path d="M 405 110 C 440 110, 440 140, 475 140" stroke="#FF8A00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+        <path d="M 405 170 C 440 170, 440 170, 475 170" stroke="#FF8A00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+        <path d="M 405 230 C 440 230, 440 200, 475 200" stroke="#FF8A00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+
+        {/* Linha ERP → notificação */}
+        <path d="M 615 170 C 660 170, 660 170, 700 170" stroke="#FF5F00" strokeWidth="2.5" opacity="0.5" fill="none"/>
+
+        {/* Bolinhas animadas viajando pelas linhas */}
+        <circle r="4" fill="#FF5F00" filter="url(#wf-glow)">
+          <animateMotion dur="2s" repeatCount="indefinite" path="M 195 170 C 230 170, 230 110, 265 110"/>
+        </circle>
+        <circle r="4" fill="#FF5F00" filter="url(#wf-glow)">
+          <animateMotion dur="2s" repeatCount="indefinite" begin="0.3s" path="M 195 170 C 230 170, 230 170, 265 170"/>
+        </circle>
+        <circle r="4" fill="#FF5F00" filter="url(#wf-glow)">
+          <animateMotion dur="2s" repeatCount="indefinite" begin="0.6s" path="M 195 170 C 230 170, 230 230, 265 230"/>
+        </circle>
+        <circle r="4" fill="#FF8A00" filter="url(#wf-glow)">
+          <animateMotion dur="2s" repeatCount="indefinite" begin="1s" path="M 405 110 C 440 110, 440 140, 475 140"/>
+        </circle>
+        <circle r="4" fill="#FF8A00" filter="url(#wf-glow)">
+          <animateMotion dur="2s" repeatCount="indefinite" begin="1.2s" path="M 615 170 C 660 170, 660 170, 700 170"/>
+        </circle>
+
+        {/* NÓ 1: Trigger (Webhook) */}
+        <g filter="url(#wf-shadow)">
+          <rect x="55" y="130" width="140" height="80" rx="12" fill="url(#wf-node)" stroke="#FF5F00" strokeWidth="1.5"/>
+          <rect x="55" y="130" width="140" height="4" rx="2" fill="#FF5F00"/>
+          <text x="82" y="162" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">trigger</text>
+          <text x="82" y="182" fontFamily="sans-serif" fontSize="13" fill="#f5f0e8" fontWeight="600">Webhook</text>
+          <text x="82" y="200" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">XML Recebido</text>
+          <polygon points="66,164 66,176 76,170" fill="#FF5F00"/>
+        </g>
+
+        {/* NÓ 2a: Leitura XML */}
+        <g filter="url(#wf-shadow)">
+          <rect x="265" y="70" width="140" height="80" rx="12" fill="url(#wf-node)" stroke="#FF8A00" strokeWidth="1.5"/>
+          <rect x="265" y="70" width="140" height="4" rx="2" fill="#FF8A00"/>
+          <text x="292" y="102" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">xml parser</text>
+          <text x="292" y="122" fontFamily="sans-serif" fontSize="13" fill="#f5f0e8" fontWeight="600">Leitura XML</text>
+          <text x="292" y="140" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">Parse &amp; Extract</text>
+          <circle cx="282" cy="110" r="8" fill="none" stroke="#FF8A00" strokeWidth="1.5"/>
+          <text x="278" y="114" fontFamily="sans-serif" fontSize="10" fill="#FF8A00">{"{ }"}</text>
+        </g>
+
+        {/* NÓ 2b: Validação */}
+        <g filter="url(#wf-shadow)">
+          <rect x="265" y="130" width="140" height="80" rx="12" fill="url(#wf-node)" stroke="#34d399" strokeWidth="1.5"/>
+          <rect x="265" y="130" width="140" height="4" rx="2" fill="#34d399"/>
+          <text x="292" y="162" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">function</text>
+          <text x="292" y="182" fontFamily="sans-serif" fontSize="13" fill="#f5f0e8" fontWeight="600">Validação</text>
+          <text x="292" y="200" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">Regras de Negócio</text>
+          <text x="278" y="180" fontFamily="monospace" fontSize="12" fill="#34d399">✓</text>
+        </g>
+
+        {/* NÓ 2c: Diagnóstico */}
+        <g filter="url(#wf-shadow)">
+          <rect x="265" y="190" width="140" height="80" rx="12" fill="url(#wf-node)" stroke="#e8899a" strokeWidth="1.5"/>
+          <rect x="265" y="190" width="140" height="4" rx="2" fill="#e8899a"/>
+          <text x="292" y="222" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">analysis</text>
+          <text x="292" y="242" fontFamily="sans-serif" fontSize="13" fill="#f5f0e8" fontWeight="600">Diagnóstico</text>
+          <text x="292" y="260" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">Erros &amp; Alertas</text>
+          <text x="278" y="240" fontFamily="sans-serif" fontSize="12" fill="#e8899a">⚡</text>
+        </g>
+
+        {/* NÓ 3: UNO ERP (destaque) */}
+        <g filter="url(#wf-shadow)">
+          <rect x="475" y="110" width="140" height="120" rx="12" fill="url(#wf-node)" stroke="#FF5F00" strokeWidth="2"/>
+          <rect x="475" y="110" width="140" height="4" rx="2" fill="url(#wf-accent)"/>
+          <text x="502" y="145" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">http request</text>
+          <text x="502" y="168" fontFamily="sans-serif" fontSize="15" fill="#f5f0e8" fontWeight="700">UNO ERP</text>
+          <text x="502" y="188" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">Lançamento</text>
+          <text x="502" y="204" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">Automático</text>
+          <text x="502" y="220" fontFamily="monospace" fontSize="9" fill="#FF5F00">POST /api/lancamento</text>
+        </g>
+
+        {/* NÓ 4: Notificação */}
+        <g filter="url(#wf-shadow)">
+          <rect x="700" y="130" width="140" height="80" rx="12" fill="url(#wf-node)" stroke="#FF8A00" strokeWidth="1.5"/>
+          <rect x="700" y="130" width="140" height="4" rx="2" fill="#FF8A00"/>
+          <text x="727" y="162" fontFamily="sans-serif" fontSize="11" fill="#7a6b5d">notification</text>
+          <text x="727" y="182" fontFamily="sans-serif" fontSize="13" fill="#f5f0e8" fontWeight="600">Notificação</text>
+          <text x="727" y="200" fontFamily="sans-serif" fontSize="10" fill="#7a6b5d">E-mail / Slack</text>
+          <text x="716" y="180" fontFamily="sans-serif" fontSize="12" fill="#FF8A00">✉</text>
+        </g>
+
+        {/* Barra de status */}
+        <rect x="28" y="305" width="844" height="24" rx="6" fill="#1a1414" stroke="#2a1e1e" strokeWidth="1"/>
+        <circle cx="46" cy="317" r="4" fill="#34d399"/>
+        <text x="56" y="321" fontFamily="monospace" fontSize="10" fill="#34d399">Execução bem-sucedida</text>
+        <text x="760" y="321" fontFamily="monospace" fontSize="10" fill="#7a6b5d">5 nós · 0.8s</text>
+      </svg>
   </div>
 );
 
