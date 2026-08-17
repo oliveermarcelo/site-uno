@@ -580,9 +580,13 @@ const IntCard = ({item,showTypeBadge}) => (
     )}
     <div style={{display:"flex",alignItems:"center",gap:12,marginTop:showTypeBadge?12:0}}>
       <LogoAvatar item={item} size={48} radius={12}/>
-      <div style={{minWidth:0}}>
-        <div style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.black,marginBottom:2}}>{item.name}</div>
-        <span style={{display:"inline-flex",alignItems:"center",gap:4,padding:"2px 9px",borderRadius:50,background:C.orangeSoft,fontFamily:F.b,fontSize:10.5,fontWeight:600,color:C.orange}}>{item.category}</span>
+      <div style={{minWidth:0,flex:1}}>
+        <div style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.black,marginBottom:4}}>{item.name}</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:4}}>
+          {((item.categories&&item.categories.length?item.categories:[item.category].filter(Boolean))).map((c,i)=>(
+            <span key={i} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"2px 9px",borderRadius:50,background:C.orangeSoft,fontFamily:F.b,fontSize:10.5,fontWeight:600,color:C.orange}}>{c}</span>
+          ))}
+        </div>
       </div>
     </div>
     <p style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.6,flex:1}}>{item.description}</p>
@@ -625,9 +629,13 @@ const PlCard = ({item,showTypeBadge}) => (
             <Plug size={22} color={C.orange}/>
           </div>
       }
-      <div style={{minWidth:0}}>
-        <div style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.black,marginBottom:2}}>{item.name}</div>
-        <span style={{display:"inline-flex",alignItems:"center",gap:4,padding:"2px 9px",borderRadius:50,background:C.gray50,border:`1px solid ${C.gray100}`,fontFamily:F.b,fontSize:10.5,fontWeight:600,color:C.gray500}}>{item.module}</span>
+      <div style={{minWidth:0,flex:1}}>
+        <div style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.black,marginBottom:4}}>{item.name}</div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:4}}>
+          {((item.categories&&item.categories.length?item.categories:[item.module].filter(Boolean))).map((c,i)=>(
+            <span key={i} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"2px 9px",borderRadius:50,background:C.gray50,border:`1px solid ${C.gray100}`,fontFamily:F.b,fontSize:10.5,fontWeight:600,color:C.gray500}}>{c}</span>
+          ))}
+        </div>
       </div>
     </div>
     <p style={{fontFamily:F.b,fontSize:13,color:C.gray500,lineHeight:1.6,flex:1}}>{item.description}</p>
@@ -664,9 +672,14 @@ const CAROUSEL_CATEGORY_COLORS = {
   "Qualidade":     {bg:"rgba(132,204,22,.12)", bd:"rgba(132,204,22,.3)",  tx:"#84cc16"},
   "Aplicativos":   {bg:"rgba(139,92,246,.12)", bd:"rgba(139,92,246,.3)",  tx:"#c4b5fd"},
 };
-const catClr = (item) =>
-  CAROUSEL_CATEGORY_COLORS[item._type==="plugin"?item.module:item.category]
-  || {bg:"rgba(255,95,0,.1)",bd:"rgba(255,95,0,.25)",tx:C.orange};
+// Retorna cor da primeira categoria/module encontrada — usa array `categories`
+// se disponivel, senao cai no campo legacy category/module.
+const catClr = (item) => {
+  const first = (Array.isArray(item.categories) && item.categories[0])
+    || (item._type==="plugin" ? item.module : item.category);
+  return CAROUSEL_CATEGORY_COLORS[first]
+    || {bg:"rgba(255,95,0,.1)",bd:"rgba(255,95,0,.25)",tx:C.orange};
+};
 
 const getEmbedUrl = (url) => {
   if (!url) return null;
@@ -684,7 +697,9 @@ const IntegrationModal = ({item, onClose}) => {
   const d = isPlugin ? PLUGIN_DETAILS[item.id] : INTEGRATION_DETAILS[item.id];
   const embedUrl = getEmbedUrl(item.videoUrl);
   const cl = catClr({...item, _type: isPlugin?"plugin":"integration"});
-  const lbl = isPlugin ? item.module : item.category;
+  const cats = (Array.isArray(item.categories) && item.categories.length)
+    ? item.categories
+    : [isPlugin ? item.module : item.category].filter(Boolean);
 
   useEffect(()=>{
     const fn = e => { if(e.key==="Escape") onClose(); };
@@ -707,9 +722,14 @@ const IntegrationModal = ({item, onClose}) => {
             <LogoAvatar item={item} size={64} radius={16}/>
             <div>
               <div style={{fontFamily:F.h,fontSize:24,fontWeight:900,color:C.white,lineHeight:1.15,marginBottom:7}}>{item.name}</div>
-              <span style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 12px",borderRadius:50,background:cl.bg,border:`1px solid ${cl.bd}`,fontFamily:F.b,fontSize:11,fontWeight:700,color:cl.tx,letterSpacing:.5}}>
-                {isPlugin ? "Plugin" : "Integração"} · {lbl}
-              </span>
+              <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
+                <span style={{display:"inline-flex",alignItems:"center",padding:"3px 12px",borderRadius:50,background:cl.bg,border:`1px solid ${cl.bd}`,fontFamily:F.b,fontSize:11,fontWeight:700,color:cl.tx,letterSpacing:.5}}>
+                  {isPlugin ? "Plugin" : "Integração"}
+                </span>
+                {cats.map((c,i)=>(
+                  <span key={i} style={{display:"inline-flex",alignItems:"center",padding:"3px 10px",borderRadius:50,background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.12)",fontFamily:F.b,fontSize:10.5,fontWeight:600,color:"rgba(255,255,255,.7)",letterSpacing:.3}}>{c}</span>
+                ))}
+              </div>
             </div>
           </div>
           {d?.tagline && <p style={{fontFamily:F.b,fontSize:14.5,color:"rgba(255,255,255,.4)",lineHeight:1.6,margin:0,maxWidth:520}}>{d.tagline}</p>}
@@ -797,7 +817,9 @@ const CARD_G = 24;
 /* ── Infinite-loop carousel card ── */
 const CarouselCard = ({item, act, onClick, w=CARD_W}) => {
   const cl  = catClr(item);
-  const lbl = item._type==="plugin" ? item.module : item.category;
+  const cats = (Array.isArray(item.categories) && item.categories.length)
+    ? item.categories
+    : [item._type==="plugin" ? item.module : item.category].filter(Boolean);
   return (
     <div onClick={onClick}
       style={{flexShrink:0,width:w,borderRadius:20,padding:"0 0 24px",
@@ -825,7 +847,12 @@ const CarouselCard = ({item, act, onClick, w=CARD_W}) => {
           <LogoAvatar item={item} size={56} radius={15}/>
           <div style={{minWidth:0}}>
             <div style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.white,lineHeight:1.2,marginBottom:5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{item.name}</div>
-            <span style={{display:"inline-flex",alignItems:"center",gap:4,background:cl.bg,border:`1px solid ${cl.bd}`,borderRadius:50,padding:"2px 9px",fontFamily:F.b,fontSize:10.5,fontWeight:600,color:cl.tx}}>{lbl}</span>
+            <div style={{display:"flex",flexWrap:"wrap",gap:4}}>
+              {cats.slice(0,3).map((c,i)=>(
+                <span key={i} style={{display:"inline-flex",alignItems:"center",gap:4,background:cl.bg,border:`1px solid ${cl.bd}`,borderRadius:50,padding:"2px 9px",fontFamily:F.b,fontSize:10.5,fontWeight:600,color:cl.tx}}>{c}</span>
+              ))}
+              {cats.length>3&&<span style={{fontFamily:F.b,fontSize:10.5,fontWeight:600,color:"rgba(255,255,255,.35)",padding:"2px 4px"}}>+{cats.length-3}</span>}
+            </div>
           </div>
         </div>
         {/* description */}
@@ -1037,28 +1064,47 @@ function App() {
     loadData();
   },[]);
 
-  const intCats = ["Todos", ...Array.from(new Set(integrations.map(i=>i.category).filter(Boolean)))];
-  const plMods  = ["Todos", ...Array.from(new Set(plugins.map(p=>p.module).filter(Boolean)))];
+  // Coleta todas as categorias em uso — considera array `categories` (novo)
+  // e cai no campo legacy category/module quando o item ainda nao tem o array.
+  const collectCats = (items, legacyKey) => {
+    const set = new Set();
+    items.forEach(it => {
+      if (Array.isArray(it.categories) && it.categories.length) {
+        it.categories.forEach(c => c && set.add(c));
+      } else if (it[legacyKey]) {
+        set.add(it[legacyKey]);
+      }
+    });
+    return [...set].sort();
+  };
+  const intCats = ["Todos", ...collectCats(integrations, "category")];
+  const plMods  = ["Todos", ...collectCats(plugins, "module")];
 
-  // Busca cross-tab: sempre filtra em nome + descricao + categoria + module.
-  // A filter de categoria/modulo so aplica quando NAO tem busca ativa —
-  // quando o usuario esta buscando, ele quer ver TUDO que casa (ignora
-  // o pill "Todos/X" selecionado). Isso evita "sumir" resultados da
-  // outra aba porque a categoria dela nao bateu.
-  const matchesSearch = (item, extraFields) => {
+  // Helper: item pertence a uma categoria X? Considera array + legacy.
+  const itemHasCategory = (item, cat, legacyKey) => {
+    if (Array.isArray(item.categories) && item.categories.length) {
+      return item.categories.includes(cat);
+    }
+    return item[legacyKey] === cat;
+  };
+
+  // Busca cross-tab: sempre filtra em nome + descricao + categorias (todas).
+  // A filter de categoria/modulo so aplica quando NAO tem busca ativa.
+  const matchesSearch = (item) => {
     if (!search) return true;
     const s = search.toLowerCase();
-    const fields = [item.name, item.description, item.category, item.module, ...(extraFields||[])];
+    const catsText = Array.isArray(item.categories) ? item.categories.join(" ") : "";
+    const fields = [item.name, item.description, item.category, item.module, catsText];
     return fields.some(f => f && String(f).toLowerCase().includes(s));
   };
   const filteredInts = integrations.filter(i => {
     if (!matchesSearch(i)) return false;
-    if (!search && intCat !== "Todos" && i.category !== intCat) return false;
+    if (!search && intCat !== "Todos" && !itemHasCategory(i, intCat, "category")) return false;
     return true;
   });
   const filteredPls = plugins.filter(p => {
     if (!matchesSearch(p)) return false;
-    if (!search && plMod !== "Todos" && p.module !== plMod) return false;
+    if (!search && plMod !== "Todos" && !itemHasCategory(p, plMod, "module")) return false;
     return true;
   });
 
