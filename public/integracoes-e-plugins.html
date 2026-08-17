@@ -564,16 +564,21 @@ const toSlug = (name) => (name||"").toLowerCase()
   .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
 /* ══ INTEGRATION CARD ══ */
-const IntCard = ({item}) => (
+const IntCard = ({item,showTypeBadge}) => (
   <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
+    {showTypeBadge&&(
+      <div style={{position:"absolute",top:14,left:14,background:"rgba(59,130,246,.1)",color:"#2563eb",fontSize:9,fontWeight:800,padding:"2px 8px",borderRadius:50,letterSpacing:.5,border:"1px solid rgba(59,130,246,.25)"}}>
+        INTEGRAÇÃO
+      </div>
+    )}
     {item.featured&&(
       <div style={{position:"absolute",top:14,right:14,background:C.orange,color:C.white,fontSize:9,fontWeight:800,padding:"2px 8px",borderRadius:50,letterSpacing:.5,display:"flex",alignItems:"center",gap:3}}>
         <Star size={8} color="#fff" style={{fill:"#fff",stroke:"none"}}/>DESTAQUE
       </div>
     )}
-    <div style={{display:"flex",alignItems:"center",gap:12}}>
+    <div style={{display:"flex",alignItems:"center",gap:12,marginTop:showTypeBadge?12:0}}>
       <LogoAvatar item={item} size={48} radius={12}/>
       <div style={{minWidth:0}}>
         <div style={{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.black,marginBottom:2}}>{item.name}</div>
@@ -599,16 +604,21 @@ const IntCard = ({item}) => (
 );
 
 /* ══ PLUGIN CARD ══ */
-const PlCard = ({item}) => (
+const PlCard = ({item,showTypeBadge}) => (
   <div style={{background:C.white,borderRadius:18,padding:"22px 20px",border:`1px solid ${C.gray100}`,display:"flex",flexDirection:"column",gap:14,transition:"all .22s",cursor:"default",position:"relative",height:"100%",boxSizing:"border-box"}}
     onMouseEnter={e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.boxShadow="0 8px 28px rgba(255,95,0,.09)";e.currentTarget.style.transform="translateY(-3px)";}}
     onMouseLeave={e=>{e.currentTarget.style.borderColor=C.gray100;e.currentTarget.style.boxShadow="none";e.currentTarget.style.transform="none";}}>
+    {showTypeBadge&&(
+      <div style={{position:"absolute",top:14,left:14,background:"rgba(147,51,234,.1)",color:"#7c3aed",fontSize:9,fontWeight:800,padding:"2px 8px",borderRadius:50,letterSpacing:.5,border:"1px solid rgba(147,51,234,.25)"}}>
+        PLUGIN
+      </div>
+    )}
     {item.featured&&(
       <div style={{position:"absolute",top:14,right:14,background:C.orange,color:C.white,fontSize:9,fontWeight:800,padding:"2px 8px",borderRadius:50,letterSpacing:.5,display:"flex",alignItems:"center",gap:3}}>
         <Star size={8} color="#fff" style={{fill:"#fff",stroke:"none"}}/>DESTAQUE
       </div>
     )}
-    <div style={{display:"flex",alignItems:"center",gap:12}}>
+    <div style={{display:"flex",alignItems:"center",gap:12,marginTop:showTypeBadge?12:0}}>
       {(item.icon || item.iconUrl)
         ? <img src={item.icon || item.iconUrl} alt={item.name} style={{width:48,height:48,objectFit:"contain",borderRadius:12,border:`1px solid ${C.gray100}`,padding:4}}/>
         : <div style={{width:48,height:48,borderRadius:12,background:C.orangeSoft,border:`1.5px solid ${C.orangeBorder}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
@@ -1108,24 +1118,33 @@ function App() {
 
           {/* Sticky filter bar */}
           <div style={{position:"sticky",top:72,zIndex:100,background:C.cream,paddingTop:32,paddingBottom:20,borderBottom:`1px solid ${C.gray100}`,marginBottom:32}}>
-            {/* Main tabs */}
+            {/* Header row: tabs (quando sem busca) OU titulo unificado (quando com busca) + search input */}
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:16,marginBottom:20}}>
-              <div style={{display:"flex",gap:4,background:C.white,padding:4,borderRadius:12,border:`1px solid ${C.gray100}`}}>
-                {[
-                  {id:"integracoes",label:"Integrações",count:filteredInts.length,total:integrations.length},
-                  {id:"plugins",label:"Plugins",count:filteredPls.length,total:plugins.length},
-                ].map(tab=>(
-                  <button key={tab.id} onClick={()=>setActiveTab(tab.id)}
-                    style={{padding:"8px 20px",borderRadius:9,border:"none",cursor:"pointer",fontFamily:F.b,fontSize:13.5,fontWeight:700,transition:"all .2s",
-                      background:activeTab===tab.id?C.orange:"transparent",
-                      color:activeTab===tab.id?C.white:C.gray500,
-                      opacity:search&&tab.count===0?.55:1}}>
-                    {tab.label}
-                    <span style={{marginLeft:6,fontSize:11,fontWeight:600,opacity:.7}}>({search?`${tab.count}/${tab.total}`:tab.total})</span>
-                  </button>
-                ))}
-              </div>
-              {/* Search — busca cross-tab (filtra tanto integracoes quanto plugins) */}
+              {search ? (
+                // ── COM BUSCA: sem abas, so titulo "Integracoes + Plugins" ──
+                <div style={{display:"flex",alignItems:"center",gap:10,padding:"8px 16px",background:C.white,borderRadius:12,border:`1px solid ${C.gray100}`}}>
+                  <Search size={14} color={C.orange}/>
+                  <span style={{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.black}}>Integrações + Plugins</span>
+                  <span style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray400}}>{filteredInts.length + filteredPls.length} resultado{filteredInts.length + filteredPls.length !== 1 ? "s" : ""}</span>
+                </div>
+              ) : (
+                // ── SEM BUSCA: abas normais ──
+                <div style={{display:"flex",gap:4,background:C.white,padding:4,borderRadius:12,border:`1px solid ${C.gray100}`}}>
+                  {[
+                    {id:"integracoes",label:"Integrações",count:integrations.length},
+                    {id:"plugins",label:"Plugins",count:plugins.length},
+                  ].map(tab=>(
+                    <button key={tab.id} onClick={()=>setActiveTab(tab.id)}
+                      style={{padding:"8px 20px",borderRadius:9,border:"none",cursor:"pointer",fontFamily:F.b,fontSize:13.5,fontWeight:700,transition:"all .2s",
+                        background:activeTab===tab.id?C.orange:"transparent",
+                        color:activeTab===tab.id?C.white:C.gray500}}>
+                      {tab.label}
+                      <span style={{marginLeft:6,fontSize:11,fontWeight:600,opacity:.7}}>({tab.count})</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {/* Search — busca unificada em integracoes + plugins */}
               <div style={{position:"relative",minWidth:260}}>
                 <Search size={14} color={C.gray400} style={{position:"absolute",left:12,top:"50%",transform:"translateY(-50%)"}}/>
                 <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar integrações e plugins…"
@@ -1140,7 +1159,7 @@ function App() {
               </div>
             </div>
 
-            {/* Category filter — oculto quando ha busca ativa (search cross-tab tem prioridade) */}
+            {/* Category filter — apenas quando nao ha busca ativa */}
             {!search && (
               <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                 {(activeTab==="integracoes"?intCats:plMods).map(cat=>(
@@ -1151,14 +1170,6 @@ function App() {
                 ))}
               </div>
             )}
-            {search && (
-              <div style={{fontFamily:F.b,fontSize:12.5,color:C.gray500}}>
-                <strong style={{color:C.black,fontWeight:700}}>{filteredInts.length + filteredPls.length}</strong> resultado{filteredInts.length + filteredPls.length !== 1 ? "s" : ""} para <strong style={{color:C.black,fontWeight:700}}>"{search}"</strong>
-                {filteredInts.length + filteredPls.length > 0 && (
-                  <span style={{color:C.gray400}}> — {filteredInts.length} integraç{filteredInts.length !== 1 ? "ões" : "ão"} e {filteredPls.length} plugin{filteredPls.length !== 1 ? "s" : ""}</span>
-                )}
-              </div>
-            )}
           </div>
 
           {/* Cards grid */}
@@ -1167,20 +1178,33 @@ function App() {
               <div style={{width:32,height:32,border:`3px solid ${C.gray200}`,borderTopColor:C.orange,borderRadius:"50%",animation:"spin .8s linear infinite",margin:"0 auto 16px"}}/>
               <span style={{fontFamily:F.b,fontSize:14}}>Carregando...</span>
             </div>
+          ):search?(
+            // ── COM BUSCA: grid unificada (integracoes + plugins juntos), badge indica tipo ──
+            (filteredInts.length + filteredPls.length === 0) ? (
+              <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>
+                Nenhum resultado para "{search}".
+              </div>
+            ) : (
+              <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
+                {filteredInts.map((item,i)=>(
+                  <div key={"int-"+(item.id||i)} style={{animation:`cardIn .4s ease ${i*.04}s both`,height:"100%"}}>
+                    <IntCard item={item} showTypeBadge={true}/>
+                  </div>
+                ))}
+                {filteredPls.map((item,i)=>(
+                  <div key={"pl-"+(item.id||i)} style={{animation:`cardIn .4s ease ${(filteredInts.length+i)*.04}s both`,height:"100%"}}>
+                    <PlCard item={item} showTypeBadge={true}/>
+                  </div>
+                ))}
+              </div>
+            )
           ):(
+            // ── SEM BUSCA: comportamento normal de abas ──
             <>
               {activeTab==="integracoes"&&(
                 filteredInts.length===0
                   ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>
-                      Nenhuma integração encontrada{search?` para "${search}"`:""}.
-                      {search && filteredPls.length>0 && (
-                        <div style={{marginTop:16}}>
-                          <button onClick={()=>setActiveTab("plugins")}
-                            style={{fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,background:"none",border:`1.5px solid ${C.orange}`,padding:"8px 20px",borderRadius:9,cursor:"pointer"}}>
-                            Ver {filteredPls.length} plugin{filteredPls.length!==1?"s":""} que casa{filteredPls.length===1?"":"m"} com a busca →
-                          </button>
-                        </div>
-                      )}
+                      Nenhuma integração encontrada.
                     </div>
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredInts.map((item,i)=>(
@@ -1193,15 +1217,7 @@ function App() {
               {activeTab==="plugins"&&(
                 filteredPls.length===0
                   ? <div style={{textAlign:"center",padding:"80px 0",color:C.gray400,fontFamily:F.b,fontSize:15}}>
-                      Nenhum plugin encontrado{search?` para "${search}"`:""}.
-                      {search && filteredInts.length>0 && (
-                        <div style={{marginTop:16}}>
-                          <button onClick={()=>setActiveTab("integracoes")}
-                            style={{fontFamily:F.b,fontSize:13,fontWeight:700,color:C.orange,background:"none",border:`1.5px solid ${C.orange}`,padding:"8px 20px",borderRadius:9,cursor:"pointer"}}>
-                            Ver {filteredInts.length} integraç{filteredInts.length===1?"ão":"ões"} que casa{filteredInts.length===1?"":"m"} com a busca →
-                          </button>
-                        </div>
-                      )}
+                      Nenhum plugin encontrado.
                     </div>
                   : <div className="cards-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
                       {filteredPls.map((item,i)=>(
