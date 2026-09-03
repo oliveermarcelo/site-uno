@@ -17,7 +17,10 @@
  * Eventos disparados manualmente via unoTrack():
  *   - form_start           form do whatsapp aberto
  *   - form_submit_attempt  usuario clicou em enviar
- *   - generate_lead        lead salvo com sucesso no backend
+ *   - generate_lead           lead de FORMULARIO salvo com sucesso no backend
+ *   - generate_lead_whatsapp  lead do WIDGET DO WHATSAPP salvo com sucesso
+ *                             (nome separado de proposito: permite distinguir
+ *                              as duas origens de conversao no GA4/Google Ads)
  *   - trabalhe_conosco_apply  candidatura enviada com sucesso
  *   - cta_click            click em CTA principal (uso opcional)
  */
