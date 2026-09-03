@@ -48,7 +48,8 @@
       box-shadow: 0 24px 80px rgba(0,0,0,.22);
       transform: translateY(16px) scale(.97);
       transition: transform .25s ease;
-      overflow: hidden;
+      overflow: hidden auto;
+      max-height: 92vh;
     }
     #wa-overlay.wa-open #wa-modal { transform: none; }
 
@@ -91,6 +92,12 @@
     }
     .wa-field input:focus  { border-color: #25D366; }
     .wa-field input::placeholder { color: #b0a89f; }
+    .wa-field input.wa-err { border-color: #ef4444; background: #fef2f2; }
+    .wa-field .wa-hint {
+      display: none; margin-top: 5px;
+      font-family: 'Inter', sans-serif; font-size: 11.5px; color: #ef4444;
+    }
+    .wa-field.wa-invalid .wa-hint { display: block; }
 
     #wa-submit {
       width: 100%; margin-top: 6px; padding: 13px;
@@ -170,8 +177,14 @@
               <input id="wa-fone" type="tel" placeholder="(11) 9 9999-9999" autocomplete="tel"/>
             </div>
             <div class="wa-field">
-              <label>Empresa</label>
-              <input id="wa-empresa" type="text" placeholder="Nome da empresa (opcional)" autocomplete="organization"/>
+              <label>Empresa *</label>
+              <input id="wa-empresa" type="text" placeholder="Nome da empresa" autocomplete="organization"/>
+              <span class="wa-hint">Informe o nome da empresa.</span>
+            </div>
+            <div class="wa-field">
+              <label>CNPJ *</label>
+              <input id="wa-cnpj" type="text" placeholder="00.000.000/0000-00" inputmode="numeric" maxlength="18" autocomplete="off"/>
+              <span class="wa-hint">Informe um CNPJ com 14 dígitos.</span>
             </div>
             <button id="wa-submit" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -206,6 +219,33 @@
   const btnSend  = document.getElementById("wa-submit");
   const formWrap = document.getElementById("wa-form-wrap");
   const success  = document.getElementById("wa-success");
+  const inputEmpresa = document.getElementById("wa-empresa");
+  const inputCnpj    = document.getElementById("wa-cnpj");
+
+  /* ── CNPJ: máscara progressiva 00.000.000/0000-00 ── */
+  function soDigitos(v) { return (v || "").replace(/\D/g, "").slice(0, 14); }
+  function maskCnpj(v) {
+    const d = soDigitos(v);
+    let out = d.slice(0, 2);
+    if (d.length > 2)  out += "." + d.slice(2, 5);
+    if (d.length > 5)  out += "." + d.slice(5, 8);
+    if (d.length > 8)  out += "/" + d.slice(8, 12);
+    if (d.length > 12) out += "-" + d.slice(12, 14);
+    return out;
+  }
+  inputCnpj.addEventListener("input", function () { inputCnpj.value = maskCnpj(inputCnpj.value); });
+
+  /* ── Feedback de erro por campo ── */
+  function setInvalid(el, invalid) {
+    const field = el.closest(".wa-field");
+    if (field) field.classList.toggle("wa-invalid", invalid);
+    el.classList.toggle("wa-err", invalid);
+  }
+  function fail(el) { setInvalid(el, true); el.focus(); }
+  ["wa-nome", "wa-email", "wa-fone", "wa-empresa", "wa-cnpj"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", function () { setInvalid(el, false); });
+  });
 
   function botaoHtml() {
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Iniciar atendimento';
@@ -248,12 +288,15 @@
     const nome    = document.getElementById("wa-nome").value.trim();
     const email   = document.getElementById("wa-email").value.trim();
     const fone    = document.getElementById("wa-fone").value.trim();
-    const empresa = document.getElementById("wa-empresa").value.trim();
+    const empresa = inputEmpresa.value.trim();
+    const cnpj    = inputCnpj.value.trim();
     const hp      = (document.getElementById("wa-hp") || {}).value || "";
 
-    if (!nome)  { document.getElementById("wa-nome").focus();  return; }
-    if (!email || !email.includes("@")) { document.getElementById("wa-email").focus(); return; }
-    if (!fone)  { document.getElementById("wa-fone").focus();  return; }
+    if (!nome)  { fail(document.getElementById("wa-nome"));  return; }
+    if (!email || !email.includes("@")) { fail(document.getElementById("wa-email")); return; }
+    if (!fone)  { fail(document.getElementById("wa-fone"));  return; }
+    if (!empresa) { fail(inputEmpresa); return; }
+    if (soDigitos(cnpj).length !== 14) { fail(inputCnpj); return; }
 
     if (window.unoTrack) window.unoTrack("form_submit_attempt", { form_id: "whatsapp_lead", page: PAGE_LABEL });
 
@@ -265,15 +308,24 @@
       const resp = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome, email, telefone: fone, empresa, page: PAGE_LABEL, website: hp }),
+        body: JSON.stringify({ nome, email, telefone: fone, empresa, cnpj, page: PAGE_LABEL, website: hp }),
       });
       leadSaved = resp.ok;
     } catch (_) {}
 
-    const lead = { nome, email, telefone: fone, empresa };
+    const lead = { nome, email, telefone: fone, empresa, cnpj };
     saveLead(lead);
     if (leadSaved && window.unoTrack) {
-      window.unoTrack("generate_lead", { form_id: "whatsapp_lead", page: PAGE_LABEL, value: 1, currency: "BRL" });
+      // Evento EXCLUSIVO do widget do WhatsApp. Nao usar "generate_lead" aqui:
+      // esse nome fica reservado aos formularios das paginas, para que GA4/Ads
+      // consigam separar leads de formulario x leads de WhatsApp.
+      window.unoTrack("generate_lead_whatsapp", {
+        form_id: "whatsapp_lead",
+        lead_source: "whatsapp_widget",
+        page: PAGE_LABEL,
+        value: 1,
+        currency: "BRL",
+      });
     }
 
     formWrap.style.display = "none";
@@ -301,6 +353,11 @@
         document.getElementById("wa-email").value = "";
         document.getElementById("wa-fone").value = "";
         document.getElementById("wa-empresa").value = "";
+        document.getElementById("wa-cnpj").value = "";
+        ["wa-nome", "wa-email", "wa-fone", "wa-empresa", "wa-cnpj"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) setInvalid(el, false);
+        });
       }, 1500);
     }, 700);
   });
