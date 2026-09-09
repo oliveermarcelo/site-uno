@@ -1,0 +1,85 @@
+name: Deploy produção (unoerp.com.br)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-unoerp-producao
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      REMOTE_BASE: /home/u160691198/domains/unoerp.com.br/hbuilds
+      REMOTE_SHARED: /home/u160691198/domains/unoerp.com.br/shared
+      SITE_URL: https://unoerp.com.br
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build + pré-renderização
+        run: npm run build:full
+
+      - name: Empacotar release
+        run: |
+          RELEASE_ID="gh-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE_ID=$RELEASE_ID" >> "$GITHUB_ENV"
+          tar -czf /tmp/release.tar.gz \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./node_modules' \
+            --exclude='./.claude' \
+            --exclude='*.xlsx' \
+            --exclude='*.csv' \
+            --exclude='./relatorio-uno-erp.html' \
+            -C . .
+
+      - name: Configurar chave SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${{ secrets.HOSTINGER_SSH_PORT }}" -H "${{ secrets.HOSTINGER_SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Enviar artefatos
+        run: |
+          scp -i ~/.ssh/deploy_key -P "${{ secrets.HOSTINGER_SSH_PORT }}" \
+            /tmp/release.tar.gz scripts/deploy-remote.sh \
+            "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}:/tmp/"
+
+      - name: Ativar release
+        id: ativar
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${{ secrets.HOSTINGER_SSH_PORT }}" \
+            "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}" \
+            "RELEASE_ID='$RELEASE_ID' REMOTE_BASE='$REMOTE_BASE' REMOTE_SHARED='$REMOTE_SHARED' bash /tmp/deploy-remote.sh"
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/" || true)
+            echo "tentativa $i → HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Site não respondeu 200 após o deploy"
+          exit 1
+
+      - name: Rollback automático
+        if: failure() && steps.ativar.conclusion != 'skipped'
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${{ secrets.HOSTINGER_SSH_PORT }}" \
+            "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}" \
+            "REMOTE_BASE='$REMOTE_BASE' bash /tmp/deploy-remote.sh --rollback" || true
