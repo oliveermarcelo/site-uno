@@ -12,19 +12,57 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       REMOTE_BASE: /home/u160691198/domains/unoerp.com.br/hbuilds
       REMOTE_SHARED: /home/u160691198/domains/unoerp.com.br/shared
       SITE_URL: https://unoerp.com.br
+      SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+      SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+      SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
 
     steps:
       - uses: actions/checkout@v4
 
+      # ── SSH primeiro: falha em 1 minuto, nao em 20 ──────────────────────────
+      - name: Configurar chave SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.HOSTINGER_SSH_KEY }}" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "--- validando formato da chave ---"
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null && echo "chave OK"
+          echo "--- coletando host key (best-effort) ---"
+          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts || \
+            echo "AVISO: ssh-keyscan falhou; seguindo com accept-new"
+          cat >> ~/.ssh/config <<CFG
+          Host hostinger
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking accept-new
+            ConnectTimeout 20
+            ServerAliveInterval 30
+          CFG
+          chmod 600 ~/.ssh/config
+
+      - name: Testar conexao com o servidor
+        run: |
+          ssh hostinger 'echo "conectado como $(whoami) em $(hostname)"; test -d "'"$REMOTE_BASE"'" && echo "hbuilds encontrado"'
+
+      # ── build ───────────────────────────────────────────────────────────────
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+
+      - name: Cache do Chrome do Puppeteer
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/puppeteer
+          key: puppeteer-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Instalar dependências
         run: npm ci
@@ -45,33 +83,26 @@ jobs:
             --exclude='*.csv' \
             --exclude='./relatorio-uno-erp.html' \
             -C . .
-
-      - name: Configurar chave SSH
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${{ secrets.HOSTINGER_SSH_PORT }}" -H "${{ secrets.HOSTINGER_SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+          ls -lh /tmp/release.tar.gz
 
       - name: Enviar artefatos
-        run: |
-          scp -i ~/.ssh/deploy_key -P "${{ secrets.HOSTINGER_SSH_PORT }}" \
-            /tmp/release.tar.gz scripts/deploy-remote.sh \
-            "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}:/tmp/"
+        run: scp /tmp/release.tar.gz scripts/deploy-remote.sh hostinger:/tmp/
 
       - name: Ativar release
         id: ativar
         run: |
-          ssh -i ~/.ssh/deploy_key -p "${{ secrets.HOSTINGER_SSH_PORT }}" \
-            "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}" \
-            "RELEASE_ID='$RELEASE_ID' REMOTE_BASE='$REMOTE_BASE' REMOTE_SHARED='$REMOTE_SHARED' bash /tmp/deploy-remote.sh"
+          ssh hostinger "RELEASE_ID='$RELEASE_ID' REMOTE_BASE='$REMOTE_BASE' REMOTE_SHARED='$REMOTE_SHARED' bash /tmp/deploy-remote.sh"
 
       - name: Health check
         run: |
-          for i in $(seq 1 12); do
+          for i in $(seq 1 15); do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/" || true)
             echo "tentativa $i → HTTP $code"
-            if [ "$code" = "200" ]; then exit 0; fi
+            if [ "$code" = "200" ]; then
+              echo "--- /version ---"
+              curl -s "$SITE_URL/version" || true
+              exit 0
+            fi
             sleep 5
           done
           echo "::error::Site não respondeu 200 após o deploy"
@@ -79,7 +110,4 @@ jobs:
 
       - name: Rollback automático
         if: failure() && steps.ativar.conclusion != 'skipped'
-        run: |
-          ssh -i ~/.ssh/deploy_key -p "${{ secrets.HOSTINGER_SSH_PORT }}" \
-            "${{ secrets.HOSTINGER_SSH_USER }}@${{ secrets.HOSTINGER_SSH_HOST }}" \
-            "REMOTE_BASE='$REMOTE_BASE' bash /tmp/deploy-remote.sh --rollback" || true
+        run: ssh hostinger "REMOTE_BASE='$REMOTE_BASE' bash /tmp/deploy-remote.sh --rollback" || true
