@@ -23,6 +23,17 @@ mkdir -p "$OPS" "$SHARED/uploads" "$BASE/versions"
 
 log() { echo "[$(date -u +%FT%TZ)] $*" >> "$LOG"; }
 
+# O Passenger/LiteSpeed resolve o caminho real no spawn, entao trocar o symlink
+# `current` nao e percebido e o restart.txt sozinho nao recarrega o app. Mata os
+# processos deste app (e so deste) — o LiteSpeed sobe de novo na requisicao
+# seguinte, em menos de um segundo.
+reiniciar_app() {
+  mkdir -p "$BASE/current/nodejs/tmp"
+  touch "$BASE/current/nodejs/tmp/restart.txt"
+  pkill -f "lsnode:$BASE/current/nodejs" 2>/dev/null || true
+  sleep 2
+}
+
 # uma execucao por vez
 exec 9>"$OPS/.lock"
 if command -v flock >/dev/null 2>&1; then
@@ -37,6 +48,20 @@ fi
 cd "$SRC"
 git fetch -q --force --depth 1 origin "$BRANCH"
 NEW="$(git rev-parse "origin/$BRANCH")"
+
+# o script se atualiza a partir do commit remoto (troca atomica + re-exec unico).
+# le de origin/$BRANCH e nao da arvore de trabalho, que este script nunca atualiza.
+if [ "${DEPLOY_PULL_REEXEC:-}" != "1" ]; then
+  if git show "origin/$BRANCH:scripts/deploy-pull.sh" > "$0.novo" 2>/dev/null \
+     && [ -s "$0.novo" ] && ! cmp -s "$0.novo" "$0"; then
+    log "atualizando o proprio deploy-pull.sh"
+    chmod +x "$0.novo"
+    mv -f "$0.novo" "$0"
+    DEPLOY_PULL_REEXEC=1 exec bash "$0" "$@"
+  fi
+  rm -f "$0.novo"
+fi
+
 OLD="$(cat "$STATE" 2>/dev/null || true)"
 
 if [ "$NEW" = "${OLD:-}" ]; then
@@ -72,7 +97,7 @@ if [ -L "$BASE/current" ]; then
 fi
 
 ln -sfn "$REL" "$BASE/current"
-touch "$BASE/current/nodejs/tmp/restart.txt"
+reiniciar_app
 log "release ativa: $REL"
 
 # ---------- health check ----------
@@ -92,7 +117,7 @@ if [ "$OK" != "1" ]; then
   if [ -n "$PREV" ] && [ -d "$PREV" ]; then
     log "FALHOU — rollback para $PREV"
     ln -sfn "$PREV" "$BASE/current"
-    touch "$BASE/current/nodejs/tmp/restart.txt"
+    reiniciar_app
   else
     log "FALHOU e nao ha release anterior para rollback"
   fi
