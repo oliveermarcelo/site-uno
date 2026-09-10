@@ -3,10 +3,12 @@
 
   // Garante que o chatvolt-widget.js (que define window.UnoChat) seja carregado,
   // mesmo se a tag <script> separada falhar/for cacheada de forma estranha.
-  if (!window.UnoChat && !document.getElementById("uno-chatvolt-loader")) {
+  // O loader diferido do HTML ja injeta o chatvolt (com outra query string), entao
+  // procurar so pelo id duplicava o download e a execucao do widget. Checa o src.
+  if (!window.UnoChat && !document.querySelector('script[src*="/chatvolt-widget.js"]')) {
     var cv = document.createElement("script");
     cv.id = "uno-chatvolt-loader";
-    cv.src = "/chatvolt-widget.js?v=20260528f";
+    cv.src = "/chatvolt-widget.js?v=20260602";
     document.head.appendChild(cv);
   }
 

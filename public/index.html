@@ -2033,7 +2033,7 @@ const Partners = () => {
     { name: "Concil",        src: "/uploads/parceiros/logo-consil.webp",     h: 28 },
     { name: "Bling",         src: "/uploads/parceiros/logo-bling.webp",      h: 36 },
     { name: "Tiny",          src: "/uploads/parceiros/logo-tiny.webp",       h: 48 },
-    { name: "TOTVS",         src: "/uploads/parceiros/totvs-logo.svg",       h: 44 },
+    { name: "TOTVS",         src: "/uploads/parceiros/totvs-logo.webp",      h: 44 },
     { name: "Tray",          src: "/uploads/parceiros/logo-tray.webp",       h: 34 },
     { name: "Nuvemshop",     src: "/uploads/parceiros/nuvemshop-logo.webp",  h: 26 },
     { name: "Mercado Livre", src: "/uploads/parceiros/mercado-livre.webp",   h: 28 },
@@ -2287,8 +2287,11 @@ const Blog = () => {
                 <a href={"/blog/" + p.slug} style={{ textDecoration: "none", display: "flex", flexDirection: "column", height: "100%", borderRadius: 20, border: "1px solid rgba(255,255,255,.07)", overflow: "hidden", cursor: "pointer", transition: "all .3s", background: "rgba(255,255,255,.03)" }}
                   onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-5px)"; e.currentTarget.style.borderColor = "rgba(255,95,0,.28)"; e.currentTarget.style.boxShadow = "0 24px 64px rgba(0,0,0,.45)"; }}
                   onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,.07)"; e.currentTarget.style.boxShadow = "none"; }}>
-                  <div style={{ height: 160, flexShrink: 0, backgroundColor: p.coverImage ? "transparent" : "rgba(255,255,255,.02)", backgroundImage: p.coverImage ? "url(" + p.coverImage + ")" : "none", backgroundSize: "cover", backgroundPosition: "center", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
-                    {!p.coverImage && <span style={{ fontFamily: F.h, fontSize: 52, fontWeight: 900, color: "rgba(255,255,255,.04)", letterSpacing: -2 }}>UNO</span>}
+                  <div style={{ height: 160, flexShrink: 0, position: "relative", backgroundColor: p.coverImage ? "transparent" : "rgba(255,255,255,.02)", display: "flex", alignItems: "center", justifyContent: "center", borderBottom: "1px solid rgba(255,255,255,.05)" }}>
+                    {p.coverImage
+                      ? <img src={p.coverImage} alt="" loading="lazy" decoding="async"
+                             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                      : <span style={{ fontFamily: F.h, fontSize: 52, fontWeight: 900, color: "rgba(255,255,255,.04)", letterSpacing: -2 }}>UNO</span>}
                   </div>
                   <div style={{ padding: "22px 24px 28px", flex: 1, display: "flex", flexDirection: "column" }}>
                     {p.tag && <span style={{ alignSelf: "flex-start", fontFamily: F.b, fontSize: 10, fontWeight: 700, color: C.orange, textTransform: "uppercase", letterSpacing: 1.5, background: "rgba(255,95,0,.1)", border: "1px solid rgba(255,95,0,.18)", borderRadius: 50, padding: "3px 10px" }}>{p.tag}</span>}
