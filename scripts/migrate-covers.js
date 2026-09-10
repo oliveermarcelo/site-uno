@@ -22,6 +22,28 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { execFileSync } = require("child_process");
+
+// Rodando pelo shell nao existe DATABASE_URL: as variaveis vem do vhost do
+// Passenger, nao do ambiente do terminal. Carrega hbuilds/config/.env, que fica
+// tres niveis acima do app (versions/<release>/nodejs -> hbuilds/config).
+if (!process.env.DATABASE_URL) {
+  const envPath = path.resolve(__dirname, "..", "..", "..", "..", "config", ".env");
+  if (fs.existsSync(envPath)) {
+    for (const linha of fs.readFileSync(envPath, "utf8").split("\n")) {
+      const m = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/.exec(linha);
+      if (!m) continue;
+      let v = m[2].trim().replace(/\s+#.*$/, "");
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
+      if (!(m[1] in process.env)) process.env[m[1]] = v;
+    }
+    console.log(`env carregado de ${envPath}`);
+  } else {
+    console.error(`DATABASE_URL ausente e ${envPath} nao encontrado.`);
+    console.error("Rode a partir de hbuilds/current/nodejs, ou exporte DATABASE_URL na mao.");
+    process.exit(1);
+  }
+}
+
 const { query, queryOne } = require("../src/db");
 
 const APLICAR   = process.argv.includes("--executar");
