@@ -20,3 +20,6 @@ uploads/*
 !uploads/instagram/**
 .env
 *.zip
+
+# saidas entregues pelo assistente
+Claude outputs/
