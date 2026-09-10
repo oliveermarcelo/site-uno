@@ -1,58 +1,29 @@
-name: Deploy produção (unoerp.com.br)
+name: Build e publicar release (unoerp.com.br)
+
+# O runner do GitHub nao alcanca a porta SSH da Hostinger, entao o fluxo e
+# invertido: aqui so construimos e publicamos o resultado na branch `deploy`.
+# Um cron no servidor (ops/deploy-pull.sh) puxa essa branch e ativa a release.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
-  group: deploy-unoerp-producao
+  group: build-unoerp
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env:
-      REMOTE_BASE: /home/u160691198/domains/unoerp.com.br/hbuilds
-      REMOTE_SHARED: /home/u160691198/domains/unoerp.com.br/shared
-      SITE_URL: https://unoerp.com.br
-      SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
-      SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
-      SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
 
     steps:
       - uses: actions/checkout@v4
 
-      # ── SSH primeiro: falha em 1 minuto, nao em 20 ──────────────────────────
-      - name: Configurar chave SSH
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.HOSTINGER_SSH_KEY }}" | tr -d '\r' > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          echo "--- validando formato da chave ---"
-          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null && echo "chave OK"
-          echo "--- coletando host key (best-effort) ---"
-          ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts || \
-            echo "AVISO: ssh-keyscan falhou; seguindo com accept-new"
-          cat >> ~/.ssh/config <<CFG
-          Host hostinger
-            HostName $SSH_HOST
-            Port $SSH_PORT
-            User $SSH_USER
-            IdentityFile ~/.ssh/deploy_key
-            IdentitiesOnly yes
-            StrictHostKeyChecking accept-new
-            ConnectTimeout 20
-            ServerAliveInterval 30
-          CFG
-          chmod 600 ~/.ssh/config
-
-      - name: Testar conexao com o servidor
-        run: |
-          ssh hostinger 'echo "conectado como $(whoami) em $(hostname)"; test -d "'"$REMOTE_BASE"'" && echo "hbuilds encontrado"'
-
-      # ── build ───────────────────────────────────────────────────────────────
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -70,44 +41,38 @@ jobs:
       - name: Build + pré-renderização
         run: npm run build:full
 
-      - name: Empacotar release
+      - name: Conferir que a pré-renderização saiu
         run: |
-          RELEASE_ID="gh-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
-          echo "RELEASE_ID=$RELEASE_ID" >> "$GITHUB_ENV"
-          tar -czf /tmp/release.tar.gz \
-            --exclude='./.git' \
-            --exclude='./.github' \
-            --exclude='./node_modules' \
-            --exclude='./.claude' \
+          idx=dist/public/index.html
+          test -f "$idx" || { echo "::error::$idx nao foi gerado"; exit 1; }
+          if grep -qE '<div id="root">[[:space:]]*</div>' "$idx"; then
+            echo "::warning::index.html saiu sem pré-renderização"
+          else
+            echo "pré-renderização confirmada"
+          fi
+
+      - name: Publicar na branch deploy
+        run: |
+          STAGE=/tmp/deploy-stage
+          rm -rf "$STAGE"; mkdir -p "$STAGE"
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='.claude/' \
             --exclude='*.xlsx' \
             --exclude='*.csv' \
-            --exclude='./relatorio-uno-erp.html' \
-            -C . .
-          ls -lh /tmp/release.tar.gz
-
-      - name: Enviar artefatos
-        run: scp /tmp/release.tar.gz scripts/deploy-remote.sh hostinger:/tmp/
-
-      - name: Ativar release
-        id: ativar
-        run: |
-          ssh hostinger "RELEASE_ID='$RELEASE_ID' REMOTE_BASE='$REMOTE_BASE' REMOTE_SHARED='$REMOTE_SHARED' bash /tmp/deploy-remote.sh"
-
-      - name: Health check
-        run: |
-          for i in $(seq 1 15); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/" || true)
-            echo "tentativa $i → HTTP $code"
-            if [ "$code" = "200" ]; then
-              echo "--- /version ---"
-              curl -s "$SITE_URL/version" || true
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "::error::Site não respondeu 200 após o deploy"
-          exit 1
-
-      - name: Rollback automático
-        if: failure() && steps.ativar.conclusion != 'skipped'
-        run: ssh hostinger "REMOTE_BASE='$REMOTE_BASE' bash /tmp/deploy-remote.sh --rollback" || true
+            --exclude='relatorio-uno-erp.html' \
+            ./ "$STAGE"/
+          printf 'source_sha=%s\nsource_ref=%s\nbuilt_at=%s\nrun=%s\n' \
+            "$GITHUB_SHA" "$GITHUB_REF_NAME" "$(date -u +%FT%TZ)" "$GITHUB_RUN_NUMBER" \
+            > "$STAGE/RELEASE.txt"
+          cd "$STAGE"
+          git init -q -b deploy
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "build de ${GITHUB_SHA::7} (run #${GITHUB_RUN_NUMBER})"
+          git push -q --force \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" deploy
+          echo "branch deploy atualizada — o servidor puxa em ate 5 minutos"
