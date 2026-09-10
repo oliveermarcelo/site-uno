@@ -2263,7 +2263,7 @@ function stripHtml(str) {
 const Blog = () => {
   const [posts, setPosts] = useState([]);
   useEffect(() => {
-    fetch("/api/blog")
+    fetch("/api/blog?limit=3")
       .then(r => r.json())
       .then(d => Array.isArray(d) ? setPosts(d.slice(0, 3)) : null)
       .catch(() => {});
