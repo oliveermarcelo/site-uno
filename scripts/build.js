@@ -233,7 +233,15 @@ function processHtml(content, filename) {
     `if(it.site){e.setAttribute('data-site',it.site);}document.body.appendChild(e);});}` +
     `var evs=['scroll','pointerdown','keydown','touchstart','mousemove'];` +
     `evs.forEach(function(ev){window.addEventListener(ev,boot,{passive:true,once:true});});` +
-    `if('requestIdleCallback'in window){requestIdleCallback(boot,{timeout:3500});}else{setTimeout(boot,3000);}` +
+    // Piso de 5s antes do disparo automatico. O requestIdleCallback sozinho
+    // disparava 1-2s apos o load, jogando ~744KiB de tags de terceiros
+    // (GTM 506 + Facebook 175 + CAPI 63) dentro da janela que o Lighthouse
+    // mede — eram 1.066ms de Script Evaluation + 293ms de parsing no TBT.
+    // Interacao (scroll/toque/clique/tecla) continua disparando na hora, e o
+    // dataLayer do <head> enfileira conversoes ate o GTM subir, entao nenhuma
+    // conversao se perde. So nao sao contadas visitas de menos de 5s sem
+    // nenhuma interacao.
+    `setTimeout(function(){if('requestIdleCallback'in window){requestIdleCallback(boot,{timeout:2000});}else{boot();}},5000);` +
     `})();</script>`;
   content = content.replace(/<\/body>/, `${analyticsLoader}\n</body>`);
 
@@ -307,7 +315,7 @@ function processHtml(content, filename) {
       return `<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- GTM + analytics carregam diferidos (após 1a interação/idle) — loader antes de </body>. dataLayer criado já pra enfileirar eventos. -->
+  <!-- GTM + analytics carregam diferidos (1a interação, ou 5s de piso) — loader antes de </body>. dataLayer criado já pra enfileirar eventos. -->
   <script>window.dataLayer=window.dataLayer||[];</script>
   ${titleTag}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
