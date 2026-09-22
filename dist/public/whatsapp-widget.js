@@ -1,12 +1,15 @@
+// rev: 2026-09-22
 (function () {
   const PAGE_LABEL = "Chat Widget";
 
   // Garante que o chatvolt-widget.js (que define window.UnoChat) seja carregado,
   // mesmo se a tag <script> separada falhar/for cacheada de forma estranha.
-  if (!window.UnoChat && !document.getElementById("uno-chatvolt-loader")) {
+  // O loader diferido do HTML ja injeta o chatvolt (com outra query string), entao
+  // procurar so pelo id duplicava o download e a execucao do widget. Checa o src.
+  if (!window.UnoChat && !document.querySelector('script[src*="/chatvolt-widget.js"]')) {
     var cv = document.createElement("script");
     cv.id = "uno-chatvolt-loader";
-    cv.src = "/chatvolt-widget.js?v=20260528f";
+    cv.src = "/chatvolt-widget.js?v=20260602";
     document.head.appendChild(cv);
   }
 
@@ -177,9 +180,9 @@
               <input id="wa-fone" type="tel" placeholder="(11) 9 9999-9999" autocomplete="tel"/>
             </div>
             <div class="wa-field">
-              <label>Empresa *</label>
-              <input id="wa-empresa" type="text" placeholder="Nome da empresa" autocomplete="organization"/>
-              <span class="wa-hint">Informe o nome da empresa.</span>
+              <label>Segmento *</label>
+              <input id="wa-segmento" type="text" placeholder="Ex: Indústria, Varejo, Serviços" autocomplete="off"/>
+              <span class="wa-hint">Informe o segmento da empresa.</span>
             </div>
             <div class="wa-field">
               <label>CNPJ *</label>
@@ -219,7 +222,7 @@
   const btnSend  = document.getElementById("wa-submit");
   const formWrap = document.getElementById("wa-form-wrap");
   const success  = document.getElementById("wa-success");
-  const inputEmpresa = document.getElementById("wa-empresa");
+  const inputSegmento = document.getElementById("wa-segmento");
   const inputCnpj    = document.getElementById("wa-cnpj");
 
   /* ── CNPJ: máscara progressiva 00.000.000/0000-00 ── */
@@ -242,7 +245,7 @@
     el.classList.toggle("wa-err", invalid);
   }
   function fail(el) { setInvalid(el, true); el.focus(); }
-  ["wa-nome", "wa-email", "wa-fone", "wa-empresa", "wa-cnpj"].forEach(function (id) {
+  ["wa-nome", "wa-email", "wa-fone", "wa-segmento", "wa-cnpj"].forEach(function (id) {
     const el = document.getElementById(id);
     if (el) el.addEventListener("input", function () { setInvalid(el, false); });
   });
@@ -288,14 +291,14 @@
     const nome    = document.getElementById("wa-nome").value.trim();
     const email   = document.getElementById("wa-email").value.trim();
     const fone    = document.getElementById("wa-fone").value.trim();
-    const empresa = inputEmpresa.value.trim();
+    const segmento = inputSegmento.value.trim();
     const cnpj    = inputCnpj.value.trim();
     const hp      = (document.getElementById("wa-hp") || {}).value || "";
 
     if (!nome)  { fail(document.getElementById("wa-nome"));  return; }
     if (!email || !email.includes("@")) { fail(document.getElementById("wa-email")); return; }
     if (!fone)  { fail(document.getElementById("wa-fone"));  return; }
-    if (!empresa) { fail(inputEmpresa); return; }
+    if (!segmento) { fail(inputSegmento); return; }
     if (soDigitos(cnpj).length !== 14) { fail(inputCnpj); return; }
 
     if (window.unoTrack) window.unoTrack("form_submit_attempt", { form_id: "whatsapp_lead", page: PAGE_LABEL });
@@ -308,12 +311,12 @@
       const resp = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome, email, telefone: fone, empresa, cnpj, page: PAGE_LABEL, website: hp }),
+        body: JSON.stringify({ nome, email, telefone: fone, segmento, cnpj, page: PAGE_LABEL, website: hp }),
       });
       leadSaved = resp.ok;
     } catch (_) {}
 
-    const lead = { nome, email, telefone: fone, empresa, cnpj };
+    const lead = { nome, email, telefone: fone, segmento, cnpj };
     saveLead(lead);
     if (leadSaved && window.unoTrack) {
       // Evento EXCLUSIVO do widget do WhatsApp. Nao usar "generate_lead" aqui:
@@ -352,9 +355,9 @@
         document.getElementById("wa-nome").value = "";
         document.getElementById("wa-email").value = "";
         document.getElementById("wa-fone").value = "";
-        document.getElementById("wa-empresa").value = "";
+        document.getElementById("wa-segmento").value = "";
         document.getElementById("wa-cnpj").value = "";
-        ["wa-nome", "wa-email", "wa-fone", "wa-empresa", "wa-cnpj"].forEach(function (id) {
+        ["wa-nome", "wa-email", "wa-fone", "wa-segmento", "wa-cnpj"].forEach(function (id) {
           const el = document.getElementById(id);
           if (el) setInvalid(el, false);
         });
