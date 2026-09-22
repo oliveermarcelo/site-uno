@@ -1,3 +1,4 @@
+// rev: 2026-09-22
 (function () {
   const PAGE_LABEL = "Chat Widget";
 
