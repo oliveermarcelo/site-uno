@@ -79,11 +79,53 @@ router.get("/cover/:id", async (req, res) => {
 
 // ─── ADMIN ROUTES (auth required) — must come before /:slug ───
 
-// GET /api/blog/admin/all — all posts including drafts
+// GET /api/blog/admin/stats — contagens para os cards do dashboard.
+// Existe para o dashboard nao precisar baixar a tabela inteira so pra contar.
+router.get("/admin/stats", auth, async (req, res) => {
+  try {
+    const row = await queryOne(
+      "SELECT COUNT(*) AS total, SUM(published = 1) AS published FROM BlogPost"
+    );
+    res.json({ total: Number(row.total) || 0, published: Number(row.published) || 0 });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/blog/admin/all — all posts including drafts.
+// Sem a coluna `content`: a listagem nao usa o corpo do post e ele responde por
+// quase todo o peso da tabela (~2MB). Quem edita busca o post por id.
 router.get("/admin/all", auth, async (req, res) => {
   try {
-    const posts = await query("SELECT * FROM BlogPost ORDER BY createdAt DESC");
-    res.json(posts.map(fixPost));
+    let sql = "SELECT id, title, slug, excerpt, tag, coverImage, published, createdAt, updatedAt FROM BlogPost ORDER BY createdAt DESC";
+    const params = [];
+    // LIMIT interpolado, nao como placeholder: mysql2 usa execute() (prepared
+    // statement) e `LIMIT ?` falha com ER_WRONG_ARGUMENTS. Seguro porque o valor
+    // passa por parseInt e so entra na query se for inteiro positivo.
+    const limit = parseInt(req.query.limit);
+    if (Number.isInteger(limit) && limit > 0) sql += ` LIMIT ${Math.min(limit, 500)}`;
+    const posts = await query(sql, params);
+    // coverImage vira URL (mesma troca feita na listagem publica): as capas sao
+    // data: URI de ~100KB no banco e sozinhas pesam mais que o resto da lista.
+    // Rascunho continua com o data: URI embutido porque /cover/:id so serve post
+    // publicado — e <img src> nao manda o header de auth para pedir o contrario.
+    res.json(posts.map(p => ({
+      ...p,
+      published: !!p.published,
+      coverImage: p.published ? coverUrl(p) : p.coverImage,
+    })));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// GET /api/blog/admin/:id — post completo (com content) para a tela de edicao.
+// A listagem nao traz mais `content`, entao o editor busca por id ao abrir.
+router.get("/admin/:id", auth, async (req, res) => {
+  try {
+    const post = await queryOne("SELECT * FROM BlogPost WHERE id = ?", [parseInt(req.params.id)]);
+    if (!post) return res.status(404).json({ error: "Post não encontrado" });
+    res.json(fixPost(post));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

@@ -439,8 +439,8 @@ const Dashboard = ({ counts }) => {
   const [recentPosts, setRecentPosts] = useState([]);
   const [recentLeads, setRecentLeads] = useState([]);
   useEffect(()=>{
-    api("/blog/admin/all").then(d=>setRecentPosts((d||[]).slice(0,4)));
-    api("/leads/admin/all").then(d=>setRecentLeads((d||[]).slice(0,5)));
+    api("/blog/admin/all?limit=4").then(d=>setRecentPosts(d||[])).catch(()=>{});
+    api("/leads/admin/all").then(d=>setRecentLeads((d||[]).slice(0,5))).catch(()=>{});
   },[]);
 
   return (
@@ -514,6 +514,7 @@ const BlogSection = () => {
   const [yearFilter, setYearFilter] = useState(""); // "" | "2024" | etc
   const [panel, setPanel] = useState(null); // null | "new" | row
   const [saving, setSaving] = useState(false);
+  const [loadingContent, setLoadingContent] = useState(false);
   const [selected, setSelected] = useState(() => new Set());
   const [bulkDeleting, setBulkDeleting] = useState(false);
   const blank = { title:"", slug:"", excerpt:"", content:"", tag:"", coverImage:"", published:false };
@@ -523,13 +524,29 @@ const BlogSection = () => {
   useEffect(()=>{ load(); },[]);
 
   const openNew = () => { setForm(blank); setPanel("new"); };
-  const openEdit = (row) => { setForm({title:row.title,slug:row.slug||"",excerpt:row.excerpt||"",content:row.content||"",tag:row.tag||"",coverImage:row.coverImage||"",published:!!row.published}); setPanel(row); };
+  // A listagem nao traz `content` (peso), entao buscamos o post completo ao abrir.
+  const openEdit = async (row) => {
+    setForm({title:row.title,slug:row.slug||"",excerpt:row.excerpt||"",content:"",tag:row.tag||"",coverImage:row.coverImage||"",published:!!row.published});
+    setPanel(row);
+    setLoadingContent(true);
+    try {
+      const full = await api(`/blog/admin/${row.id}`);
+      if (full && full.id) setForm(f => ({...f, content: full.content || ""}));
+      else toast("Não foi possível carregar o conteúdo do post","error");
+    } catch (err) {
+      toast("Não foi possível carregar o conteúdo do post","error");
+    } finally {
+      setLoadingContent(false);
+    }
+  };
   const close = () => setPanel(null);
 
   const autoSlug = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s-]/g,"").trim().replace(/\s+/g,"-");
 
   const save = async () => {
     if (!form.title.trim()) { toast("Título é obrigatório","error"); return; }
+    // Trava: salvar antes do content chegar gravaria o post vazio.
+    if (loadingContent) { toast("Aguarde o conteúdo terminar de carregar","error"); return; }
     setSaving(true);
     const payload = { ...form, slug: form.slug || autoSlug(form.title), coverImage: form.coverImage || null };
     const isEdit = panel && panel !== "new";
@@ -1766,8 +1783,9 @@ function AdminApp() {
 
   useEffect(()=>{
     if(!user) return;
-    Promise.all([
-      api("/blog/admin/all").then(d=>(d||[]).length),
+    // allSettled: uma chamada lenta nao pode zerar os cards das outras.
+    Promise.allSettled([
+      api("/blog/admin/stats"),
       api("/integrations/admin/all").then(d=>(d||[]).length),
       api("/plugins/admin/all").then(d=>(d||[]).length),
       api("/leads/admin/all").then(d=>{
@@ -1776,8 +1794,19 @@ function AdminApp() {
         const unread = arr.filter(l => l.createdAt && new Date(l.createdAt).getTime() > seenAt).length;
         return { total: arr.length, unread };
       }),
-      api("/blog/admin/all").then(d=>(d||[]).filter(p=>p.published).length),
-    ]).then(([blog,integrations,plugins,leadsInfo,published])=>setCounts({blog,integrations,plugins,leads:leadsInfo.total,leadsUnread:leadsInfo.unread,published}));
+    ]).then(([blogStats,integrations,plugins,leadsInfo])=>{
+      const val = (r, fallback) => r.status === "fulfilled" && r.value != null ? r.value : fallback;
+      const blog = val(blogStats, {});
+      const leads = val(leadsInfo, { total: 0, unread: 0 });
+      setCounts({
+        blog: blog.total ?? 0,
+        published: blog.published ?? 0,
+        integrations: val(integrations, 0),
+        plugins: val(plugins, 0),
+        leads: leads.total,
+        leadsUnread: leads.unread,
+      });
+    });
   },[user, tab]);
 
   // Marca leads como lidos quando o usuário entra na aba
