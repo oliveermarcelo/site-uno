@@ -90,7 +90,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("uno-open")) close(); });
 
   /* ---------- estado ---------- */
-  var lead = null, lastAt = null, timer = null, started = false, seen = {}, typingEl = null, handedOff = false;
+  var lead = null, lastAt = null, timer = null, started = false, seen = {}, typingEl = null, handedOff = false, greetingShown = null;
 
   function scrollDown() { log.scrollTop = log.scrollHeight; }
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
@@ -137,11 +137,12 @@
       handedOff = !!(d && d.handedOff);
       updateStatus();
       if (d && d.messages && d.messages.length) { render(d.messages); }
-      else if (lead && lead.nome) {
-        var nome = String(lead.nome).trim().split(/\s+/)[0];
-        addBubble("out", "Oi " + nome + "! 👋 Sou o assistente de IA da UNO. Como posso te ajudar hoje?", "Assistente de IA");
-      } else {
-        addBubble("out", "Oi! 👋 Sou o assistente de IA da UNO. Pra te atender melhor, me conta: qual o seu nome e de qual empresa você fala?", "Assistente de IA");
+      else {
+        var g = (lead && lead.nome)
+          ? "Oi " + String(lead.nome).trim().split(/\s+/)[0] + "! 👋 Sou o assistente de IA da UNO. Como posso te ajudar hoje?"
+          : "Oi! 👋 Sou o assistente de IA da UNO. Pra te atender melhor, me conta: qual o seu nome e de qual empresa você fala?";
+        greetingShown = g;
+        addBubble("out", g, "Assistente de IA");
       }
     }).catch(function () {
       addBubble("out", "Oi! 👋 Sou o assistente de IA da UNO. Como posso te ajudar?", "Assistente de IA");
@@ -165,6 +166,7 @@
     addBubble("in", text, null);
     showTyping(true);
     var body = { visitorId: VID, text: text, page: location.pathname };
+    if (greetingShown) { body.greeting = greetingShown; greetingShown = null; }
     if (lead) { if (lead.nome) body.name = lead.nome; if (lead.email) body.email = lead.email; if (lead.telefone) body.phone = lead.telefone; if (lead.empresa) body.company = lead.empresa; if (lead.segmento) body.segment = lead.segmento; if (lead.cnpj) body.cnpj = lead.cnpj; }
     api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (d) { if (d && d.at && !lastAt) lastAt = d.at; })
