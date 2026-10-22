@@ -137,9 +137,11 @@
       handedOff = !!(d && d.handedOff);
       updateStatus();
       if (d && d.messages && d.messages.length) { render(d.messages); }
-      else {
-        var nome = lead && lead.nome ? (" " + String(lead.nome).trim().split(/\s+/)[0]) : "";
-        addBubble("out", "Oi" + nome + "! 👋 Sou o assistente de IA da UNO. Como posso te ajudar hoje?", "Assistente de IA");
+      else if (lead && lead.nome) {
+        var nome = String(lead.nome).trim().split(/\s+/)[0];
+        addBubble("out", "Oi " + nome + "! 👋 Sou o assistente de IA da UNO. Como posso te ajudar hoje?", "Assistente de IA");
+      } else {
+        addBubble("out", "Oi! 👋 Sou o assistente de IA da UNO. Pra te atender melhor, me conta: qual o seu nome e de qual empresa você fala?", "Assistente de IA");
       }
     }).catch(function () {
       addBubble("out", "Oi! 👋 Sou o assistente de IA da UNO. Como posso te ajudar?", "Assistente de IA");
