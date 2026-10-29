@@ -95,11 +95,23 @@
   function scrollDown() { log.scrollTop = log.scrollHeight; }
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
 
+  // Escapa HTML, colapsa markdown [texto](url) -> url e transforma URLs em links clicáveis.
+  function linkify(text) {
+    var s = esc(text);
+    s = s.replace(/\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g, "$1");
+    s = s.replace(/(https?:\/\/[^\s<]+)/g, function (u) {
+      var tail = (u.match(/[.,;:!?)\]]+$/) || [""])[0];
+      var href = tail ? u.slice(0, u.length - tail.length) : u;
+      return '<a href="' + href + '" target="_blank" rel="noopener" style="color:#FF5F00;text-decoration:underline;word-break:break-all">' + href + "</a>" + tail;
+    });
+    return s;
+  }
+
   function addBubble(dir, text, who) {
     if (who) { var w = document.createElement("div"); w.className = "uno-who"; w.textContent = who; log.appendChild(w); }
     var b = document.createElement("div");
     b.className = "uno-b " + (dir === "in" ? "in" : "out");
-    b.innerHTML = esc(text);
+    b.innerHTML = linkify(text);
     log.appendChild(b);
     scrollDown();
   }
