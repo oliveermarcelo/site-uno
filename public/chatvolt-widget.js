@@ -152,7 +152,7 @@
       else {
         var g = (lead && lead.nome)
           ? "Oi " + String(lead.nome).trim().split(/\s+/)[0] + "! 👋 Sou o assistente de IA da UNO. Como posso te ajudar hoje?"
-          : "Oi! 👋 Sou o assistente de IA da UNO. Pra te atender melhor, me conta: qual o seu nome e de qual empresa você fala?";
+          : "Oi! 👋 Sou o assistente de IA da UNO. Pra começar um cadastro rápido, como é o seu nome?";
         greetingShown = g;
         addBubble("out", g, "Assistente de IA");
       }
