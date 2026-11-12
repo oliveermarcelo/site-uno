@@ -116,7 +116,7 @@
   panel.querySelector("#uno-chat-close").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("uno-open")) close(); });
 
-  var lead = null, lastAt = null, timer = null, chatStarted = false, seen = {}, typingEl = null, handedOff = false, greetingShown = null;
+  var lead = null, lastAt = null, timer = null, chatStarted = false, seen = {}, typingEl = null, handedOff = false;
 
   function scrollDown() { log.scrollTop = log.scrollHeight; }
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
@@ -158,8 +158,8 @@
     return api("?visitorId=" + encodeURIComponent(VID), { method: "GET" }).then(function (d) {
       handedOff = !!(d && d.handedOff); updateStatus();
       if (d && d.messages && d.messages.length) { render(d.messages); }
-      else { var nm = (fNome.value || (lead && lead.nome) || "").trim().split(/\s+/)[0]; var g = "Prontinho" + (nm ? ", " + nm : "") + "! 👋 Como posso te ajudar?"; greetingShown = g; addBubble("out", g, "Assistente de IA"); }
-    }).catch(function () { var g = "Pronto! 👋 Como posso te ajudar?"; greetingShown = g; addBubble("out", g, "Assistente de IA"); });
+      else { var nm = (fNome.value || (lead && lead.nome) || "").trim().split(/\s+/)[0]; addBubble("out", "Prontinho" + (nm ? ", " + nm : "") + "! 👋 Como posso te ajudar?", "Assistente de IA"); }
+    }).catch(function () { addBubble("out", "Pronto! 👋 Como posso te ajudar?", "Assistente de IA"); });
   }
   function poll() {
     if (!lastAt) return;
@@ -180,7 +180,6 @@
     input.value = ""; input.style.height = "auto";
     addBubble("in", text, null); showTyping(true);
     var body = { visitorId: VID, text: text, page: location.pathname };
-    if (greetingShown) { body.greeting = greetingShown; greetingShown = null; }
     api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (d) { if (d && d.at && !lastAt) lastAt = d.at; })
       .catch(function () { showTyping(false); addBubble("out", "Ops, não consegui enviar agora. Tenta de novo em instantes.", "Assistente de IA"); });
