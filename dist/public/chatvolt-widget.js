@@ -148,7 +148,7 @@
     }
   }
   function api(path, opts) { return fetch(CRM + "/api/webchat" + path, opts).then(function (r) { return r.json().catch(function () { return {}; }); }); }
-  function updateStatus() { panel.querySelector("#uno-chat-status").textContent = handedOff ? "Atendente humano • online" : "Assistente de IA • online"; }
+  function updateStatus() { panel.querySelector("#uno-chat-status").textContent = handedOff ? "Um consultor vai te retornar" : "Assistente de IA • online"; }
 
   function showChat() {
     formEl.style.display = "none"; log.style.display = "flex"; foot.style.display = "flex"; footHint.style.display = "block";
