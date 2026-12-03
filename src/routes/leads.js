@@ -102,6 +102,74 @@ router.post("/", leadLimiter, antiSpamGuard, async (req, res) => {
   }
 });
 
+// POST /api/leads/chat — lead do widget "Atendimento UNO" (whatsapp-widget.js).
+// O widget envia no formato de conversao do UNO Marketing (estilo RD Station):
+// { event_type, event_family, payload: { conversion_identifier, name, email, ... } }.
+// O endpoint do UNO Marketing nao responde CORS, entao o navegador nao consegue
+// postar direto nele: o site grava o lead e repassa pelo servidor.
+// URL completa com ?api_key=... vem da env UNO_CONVERSION_URL (hPanel) — nunca no codigo.
+const UNO_CONVERSION_URL = process.env.UNO_CONVERSION_URL || "";
+
+router.post("/chat", leadLimiter, async (req, res) => {
+  try {
+    const p = (req.body && req.body.payload) || {};
+    if (p._hp || p.website) return res.status(201).json({ ok: true });
+    const name        = cleanText(p.name);
+    const email       = cleanText(p.email);
+    const phone       = cleanText(p.mobile_phone, 40);
+    const company     = cleanText(p.company_name);
+    const cnpj        = cleanText(p.cf_cnpj, 32);
+    const faturamento = cleanText(p.cf_faturamento);
+    const page        = cleanText(req.body.page) || "chat-site-uno";
+    if (!name || name.length < 2 || !email) return res.status(400).json({ error: "nome e email são obrigatórios" });
+    if (!isValidEmail(email)) return res.status(400).json({ error: "email inválido" });
+    if (phone && !isValidPhone(phone)) return res.status(400).json({ error: "telefone inválido" });
+
+    await ensureLeadColumns();
+    await query(
+      "INSERT INTO `Lead` (name, email, phone, company, cnpj, segment, faturamento, message, page, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      [name, email, phone||null, company||null, cnpj||null, null, faturamento||null, null, page, now()]
+    ).catch(e => console.warn("[Lead chat] nao gravou no banco:", e.message.split("\n")[0]));
+
+    if (!UNO_CONVERSION_URL) {
+      console.error("[Lead chat] UNO_CONVERSION_URL nao configurada — lead salvo so no banco do site");
+      return res.status(503).json({ error: "crm nao configurado" });
+    }
+    const str = v => (typeof v === "string" ? cleanText(v) : undefined);
+    const body = {
+      event_type: "CONVERSION",
+      event_family: "CDP",
+      payload: {
+        conversion_identifier: str(p.conversion_identifier) || "chat-site-uno",
+        name, email,
+        mobile_phone: phone || undefined,
+        company_name: company || undefined,
+        cf_cnpj: cnpj || undefined,
+        cf_faturamento: faturamento || undefined,
+        traffic_source: str(p.traffic_source) || undefined,
+        traffic_medium: str(p.traffic_medium) || undefined,
+        traffic_campaign: str(p.traffic_campaign) || undefined,
+        traffic_value: str(p.traffic_value) || undefined,
+        available_for_mailing: true,
+      },
+    };
+    const r = await fetch(UNO_CONVERSION_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) {
+      const t = await r.text().catch(() => "");
+      console.error("[Lead chat] UNO Marketing respondeu", r.status, t.slice(0, 200));
+      return res.status(502).json({ error: "crm", status: r.status });
+    }
+    res.status(201).json({ ok: true });
+  } catch (err) {
+    console.error("[Lead chat] erro:", err.message);
+    res.status(500).json({ error: "erro ao registrar" });
+  }
+});
+
 // GET /api/leads/admin/all — protected
 router.get("/admin/all", auth, async (req, res) => {
   try {
