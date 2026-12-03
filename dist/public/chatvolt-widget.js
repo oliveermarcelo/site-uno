@@ -1,19 +1,27 @@
 /**
- * UNO Chat — chat nativo do site, conectado ao Atendimento do CRM (UNO Marketing).
+ * UNO Chat — chat nativo do site, conectado ao Atendimento do CRM (UNO Marketing),
+ * COM rastreamento completo de tráfego (UTM / gclid / gbraid / wbraid / fbclid / _fbp / _fbc / _ga)
+ * e eventos de dataLayer (GTM / GA4 / Google Ads Enhanced Conversions / Meta).
  *
- * Fluxo: cadastro CONVERSACIONAL (perguntas em sequência, estilo chat, mas determinístico —
- * ainda NÃO é a IA): Nome, E-mail, WhatsApp, Empresa, CNPJ, Faturamento → registra o lead no
- * CRM (funil "Contato Inicial") → só então o Bot de IA assume o atendimento.
+ * Fluxo: cadastro CONVERSACIONAL determinístico (Nome, E-mail, WhatsApp, Empresa, CNPJ,
+ * Faturamento) → registra o lead no CRM via /api/webchat (NÃO depende da Integração ERP)
+ * já com o rastreio → o Bot de IA assume → humano pode assumir a qualquer momento.
  *
- * API pública: window.UnoChat.open(lead) / window.UnoChat.close()
- *   lead opcional: { nome, email, telefone, empresa, segmento, cnpj } — pré-preenche e pula.
- * Endpoint do CRM: window.UNO_CRM_URL (padrão: marketing.unoerp.com.br).
+ * O lead e o rastreio chegam na ficha do CRM; o gestor de tráfego recebe tudo pelo dataLayer.
+ *
+ * API pública: window.UnoChat.open(lead) / window.UnoChat.close() / window.unoChatOpen()
+ * Config opcional (antes deste script):
+ *   window.UNO_CRM_URL     = "https://marketing.unoerp.com.br"  (endpoint do CRM)
+ *   window.UNO_CHAT_BRAND  = "unoerp" | "unosolucoes"           (força a marca; padrão: pelo domínio)
+ *   window.UNO_CHAT_NO_FAB = true                                (não mostra o botão flutuante próprio)
  */
 (function () {
-  if (window.UnoChat) return;
+  if (window.__unoChatWidget) return; window.__unoChatWidget = true;
   var CRM = (window.UNO_CRM_URL || "https://marketing.unoerp.com.br").replace(/\/+$/, "");
   var POLL_MS = 3000;
+  var SHOW_FAB = window.UNO_CHAT_NO_FAB !== true;
 
+  /* ============================ IDENTIDADE / MARCA ============================ */
   function visitorId() {
     try {
       var k = "uno_chat_vid", v = localStorage.getItem(k);
@@ -22,11 +30,46 @@
     } catch (e) { return "web-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
   }
   var VID = visitorId();
+  var BRAND = window.UNO_CHAT_BRAND || (/unosolucoes/i.test(location.hostname) ? "unosolucoes" : "unoerp");
   function isRegistered() { try { return localStorage.getItem("uno_chat_reg_" + VID) === "1"; } catch (e) { return false; } }
   function setRegistered() { try { localStorage.setItem("uno_chat_reg_" + VID, "1"); } catch (e) {} }
 
+  /* ============================ RASTREAMENTO ============================ */
+  function onlyDigits(s) { return String(s || "").replace(/\D/g, ""); }
+  function firstName(n) { return String(n || "").trim().split(/\s+/)[0]; }
+  function phoneE164(v) { var dd = onlyDigits(v).replace(/^55(?=\d{10,11}$)/, ""); return dd ? "+55" + dd : ""; }
+  function getParam(name) { try { return new URLSearchParams(location.search).get(name) || ""; } catch (e) { return ""; } }
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1") + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  // First-touch: guarda UTMs/IDs de clique da PRIMEIRA página da sessão e não sobrescreve ao navegar.
+  function captureTracking() {
+    var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid"];
+    var saved = {}; try { saved = JSON.parse(localStorage.getItem("uno_trk") || "{}"); } catch (e) {}
+    keys.forEach(function (k) { if (!saved[k]) { var v = getParam(k); if (v) saved[k] = v; } });
+    try { localStorage.setItem("uno_trk", JSON.stringify(saved)); } catch (e) {}
+    return saved;
+  }
+  var TRK = captureTracking();
+  // Monta o bloco de rastreio enviado ao CRM (UTMs persistidos + cookies lidos na hora).
+  function trackingBody() {
+    return {
+      utm_source: TRK.utm_source || "", utm_medium: TRK.utm_medium || "", utm_campaign: TRK.utm_campaign || "",
+      utm_term: TRK.utm_term || "", utm_content: TRK.utm_content || "",
+      gclid: TRK.gclid || "", gbraid: TRK.gbraid || "", wbraid: TRK.wbraid || "", fbclid: TRK.fbclid || "",
+      fbp: getCookie("_fbp") || "", fbc: getCookie("_fbc") || "", referrer: document.referrer || "",
+      page: location.pathname
+    };
+  }
+  function dl(obj) { window.dataLayer = window.dataLayer || []; window.dataLayer.push(obj); }
+
+  /* ============================ ESTILO ============================ */
   var css = "\
-  #uno-chat-panel{position:fixed;bottom:28px;right:28px;z-index:9100;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100vh - 90px));background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4);display:none;flex-direction:column;font-family:'Inter',system-ui,sans-serif;animation:uno-pop .26s cubic-bezier(.2,.8,.2,1)}\
+  #uno-fab{position:fixed;right:24px;bottom:24px;z-index:9099;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#FF8A00,#FF5F00);color:#fff;box-shadow:0 8px 24px rgba(255,90,0,.45);display:flex;align-items:center;justify-content:center;transition:transform .2s ease}\
+  #uno-fab:hover{transform:scale(1.07)}#uno-fab svg{width:28px;height:28px}#uno-fab.uno-hide{display:none}\
+  #uno-fab .uno-badge{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:2px solid #fff}\
+  #uno-chat-panel{position:fixed;bottom:24px;right:24px;z-index:9100;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100vh - 90px));background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.4);display:none;flex-direction:column;font-family:'Inter',system-ui,sans-serif;animation:uno-pop .26s cubic-bezier(.2,.8,.2,1)}\
   @keyframes uno-pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}\
   #uno-chat-panel.uno-open{display:flex}\
   #uno-chat-head{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#FF5F00 0%,#FF8A00 100%);padding:13px 16px;color:#fff;flex-shrink:0}\
@@ -53,8 +96,19 @@
   #uno-chat-input:focus{border-color:#FF8A00}\
   #uno-chat-send{background:linear-gradient(135deg,#FF5F00,#FF8A00);border:none;color:#fff;width:40px;height:40px;border-radius:12px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}\
   #uno-chat-send:disabled{opacity:.5;cursor:default}\
-  .uno-foothint{font-size:10px;color:#b0b0b8;text-align:center;padding:0 0 6px}";
+  .uno-foothint{font-size:10px;color:#b0b0b8;text-align:center;padding:0 0 6px}\
+  @media (max-width:480px){#uno-chat-panel{right:8px;left:8px;bottom:84px;width:auto;height:calc(100vh - 104px)}#uno-fab{right:16px;bottom:16px}}";
   var style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
+
+  /* ============================ DOM ============================ */
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+  var fab = null;
+  if (SHOW_FAB) {
+    fab = document.createElement("button");
+    fab.id = "uno-fab"; fab.setAttribute("aria-label", "Abrir atendimento");
+    fab.innerHTML = ICON + '<span class="uno-badge"></span>';
+    document.body.appendChild(fab);
+  }
 
   var panel = document.createElement("div");
   panel.id = "uno-chat-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Atendimento UNO");
@@ -81,7 +135,7 @@
   panel.querySelector("#uno-chat-close").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("uno-open")) close(); });
 
-  var lead = null, mode = "intake", lastAt = null, timer = null, chatStarted = false, seen = {}, typingEl = null, handedOff = false;
+  var lead = null, mode = "intake", lastAt = null, timer = null, chatStarted = false, seen = {}, typingEl = null, typingTimer = null, handedOff = false;
 
   function scrollDown() { log.scrollTop = log.scrollHeight; }
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
@@ -98,7 +152,7 @@
   }
   function showTyping(on) {
     if (on) { if (typingEl) return; typingEl = document.createElement("div"); typingEl.className = "uno-typing"; typingEl.innerHTML = "<span></span><span></span><span></span>"; log.appendChild(typingEl); scrollDown(); }
-    else if (typingEl) { typingEl.remove(); typingEl = null; }
+    else { if (typingTimer) { clearTimeout(typingTimer); typingTimer = null; } if (typingEl) { typingEl.remove(); typingEl = null; } }
   }
   function api(path, opts) { return fetch(CRM + "/api/webchat" + path, opts).then(function (r) { return r.json().catch(function () { return {}; }); }); }
   function updateStatus() { statusEl.textContent = handedOff ? "Um consultor vai te retornar" : "Assistente de IA • online"; }
@@ -115,10 +169,11 @@
   var pending = [], pi = 0, data = {};
 
   function startIntake() {
-    // Pré-preenche com o que veio do site e monta a fila só com o que falta.
+    // UNO Soluções: cadastro leve (sem CNPJ/faturamento). UNO ERP: completo.
+    var active = BRAND === "unosolucoes" ? FIELDS.filter(function (f) { return ["name", "email", "phone", "company"].indexOf(f.key) >= 0; }) : FIELDS;
     pending = [];
-    for (var i = 0; i < FIELDS.length; i++) {
-      var f = FIELDS[i], pre = f.from && lead ? (lead[f.from] || "").trim() : "";
+    for (var i = 0; i < active.length; i++) {
+      var f = active[i], pre = f.from && lead ? (lead[f.from] || "").trim() : "";
       if (pre) data[f.key] = pre; else pending.push(f);
     }
     pi = 0;
@@ -146,19 +201,37 @@
   }
   function answerIntake(val) {
     var f = pending[pi];
-    if (f.ok && !f.ok(val)) { addBubble("out", f.err || "Pode conferir essa resposta?"); return; }
+    if (f.ok && !f.ok(val)) { addBubble("out", f.err || "Pode conferir essa resposta?"); dl({ event: "chat_erro_validacao", chat_etapa: f.key }); return; }
     data[f.key] = val.trim();
     addBubble("in", val);
+    dl({ event: "chat_etapa", chat_etapa: f.key }); // etapa concluída (sem PII — bom pro funil GA4)
     pi++;
     askNext();
   }
   function finishIntake() {
     showTyping(true);
-    var body = { visitorId: VID, register: true, name: data.name, email: data.email, phone: data.phone, company: data.company, cnpj: data.cnpj, faturamento: data.faturamento, page: location.pathname };
+    var body = Object.assign({
+      visitorId: VID, register: true, brand: BRAND,
+      name: data.name, email: data.email, phone: data.phone, company: data.company, cnpj: data.cnpj, faturamento: data.faturamento
+    }, trackingBody());
     if (lead && lead.segmento) body.segment = lead.segmento;
+    // Evento-chave para o gestor de tráfego (Google Ads Enhanced Conversions / Meta via GTM).
+    dl({
+      event: "chat_lead_concluido", chat_brand: BRAND,
+      lead_nome: data.name, lead_primeiro_nome: firstName(data.name), lead_email: (data.email || "").toLowerCase(),
+      lead_whatsapp: data.phone, lead_telefone_e164: phoneE164(data.phone),
+      lead_empresa: data.company, lead_cnpj: data.cnpj, lead_faturamento: data.faturamento,
+      user_data: { email: (data.email || "").toLowerCase(), phone_number: phoneE164(data.phone), address: { first_name: firstName(data.name) } }
+    });
     api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function () { setRegistered(); showTyping(false); var nm = (data.name || "").split(/\s+/)[0]; addBubble("out", "Prontinho" + (nm ? ", " + nm : "") + "! 👋 Como posso te ajudar?"); switchToChat(); })
-      .catch(function () { showTyping(false); addBubble("out", "Tive um probleminha pra registrar. Pode tentar enviar de novo?"); });
+      .then(function (r) {
+        dl({ event: (r && r.ok) ? "chat_crm_ok" : "chat_crm_erro" });
+        setRegistered(); showTyping(false);
+        var nm = (data.name || "").split(/\s+/)[0];
+        addBubble("out", "Prontinho" + (nm ? ", " + nm : "") + "! 👋 Como posso te ajudar?");
+        switchToChat();
+      })
+      .catch(function () { dl({ event: "chat_crm_erro" }); showTyping(false); addBubble("out", "Tive um probleminha pra registrar. Pode tentar enviar de novo?"); });
   }
 
   /* ================= CHAT COM A IA (após o cadastro) ================= */
@@ -181,13 +254,16 @@
   function poll() {
     if (!lastAt) return;
     api("?visitorId=" + encodeURIComponent(VID) + "&after=" + encodeURIComponent(lastAt), { method: "GET" }).then(function (d) {
-      if (d && typeof d.handedOff === "boolean") { handedOff = d.handedOff; updateStatus(); }
+      if (d && typeof d.handedOff === "boolean") { if (d.handedOff && !handedOff) dl({ event: "chat_handoff" }); handedOff = d.handedOff; updateStatus(); }
       if (d && d.messages) render(d.messages);
     }).catch(function () {});
   }
   function sendChat(text) {
     addBubble("in", text, null); showTyping(true);
-    api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ visitorId: VID, text: text, page: location.pathname }) })
+    dl({ event: "chat_mensagem" });
+    typingTimer = setTimeout(function () { showTyping(false); }, 25000); // trava: não deixa "digitando" eterno
+    var body = Object.assign({ visitorId: VID, text: text, brand: BRAND }, trackingBody());
+    api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (d) { if (d && d.at && !lastAt) lastAt = d.at; })
       .catch(function () { showTyping(false); addBubble("out", "Ops, não consegui enviar agora. Tenta de novo em instantes.", "Assistente de IA"); });
   }
@@ -203,15 +279,31 @@
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSubmitInput(); } });
   input.addEventListener("input", function () { input.style.height = "auto"; input.style.height = Math.min(96, input.scrollHeight) + "px"; });
 
+  /* ================= abrir / fechar ================= */
   function open(l) {
     if (l) lead = l;
     panel.classList.add("uno-open");
-    if (chatStarted) return;
-    if (isRegistered()) { mode = "chat"; chatStarted = true; loadHistoryChat().then(function () { if (!lastAt) lastAt = new Date().toISOString(); }); timer = setInterval(poll, POLL_MS); setTimeout(function () { input.focus(); }, 300); return; }
+    if (fab) fab.classList.add("uno-hide");
+    if (chatStarted) { setTimeout(function () { input.focus(); }, 150); return; }
+    dl({ event: "chat_open", chat_brand: BRAND });
+    if (isRegistered()) {
+      mode = "chat"; chatStarted = true;
+      loadHistoryChat().then(function () { if (!lastAt) lastAt = new Date().toISOString(); });
+      timer = setInterval(poll, POLL_MS); setTimeout(function () { input.focus(); }, 300); return;
+    }
     mode = "intake";
     startIntake();
   }
-  function close() { panel.classList.remove("uno-open"); }
+  function close() {
+    panel.classList.remove("uno-open");
+    if (fab) fab.classList.remove("uno-hide");
+    dl({ event: "chat_close", chat_etapa: (mode === "chat" ? "chat" : (pending[pi] ? pending[pi].key : "inicio")) });
+  }
 
+  if (fab) fab.addEventListener("click", function () { panel.classList.contains("uno-open") ? close() : open(); });
+
+  // API pública + compatibilidade com botões já existentes no site.
   window.UnoChat = { open: open, close: close };
+  window.unoChatOpen = function () { open(); };
+  window.UnoLeadForm = { open: function () { open(); } }; // "Fale com especialista" / "Solicitar demo"
 })();
