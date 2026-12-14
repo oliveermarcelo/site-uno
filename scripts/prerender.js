@@ -22,6 +22,8 @@ const SKIP = new Set([
   "blog.html", "blog-post.html",
   "integracao-detalhe.html", "plugin-detalhe.html",
   "politica-de-privacidade.html", "termos-de-uso.html",
+  // estática e autocontida (conteúdo já no HTML, sem React)
+  "reforma-tributaria.html",
 ]);
 
 // Servidor estático mínimo para o Puppeteer consumir

@@ -1,96 +1,853 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- GTM + analytics carregam diferidos (1a interação, ou 5s de piso) — loader antes de </body>. dataLayer criado já pra enfileirar eventos. -->
-  <script>window.dataLayer=window.dataLayer||[];</script>
-    <title>Reforma Tributária: o que muda e como o UNO ERP prepara sua empresa | UNO ERP</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-  <style>
-    /* Fonte fallback ajustada às métricas da Inter — elimina reflow (CLS) na troca de fonte */
-    @font-face{font-family:"Inter-fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
-    body{font-family:"Inter","Inter-fallback",Arial,sans-serif}
-  </style>
-  <meta name="description" content="UNO ERP — Sistema ERP com IA para PMEs brasileiras.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://unoerp.com.br">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Reforma Tributária: o que muda e como o UNO ERP prepara sua empresa | UNO ERP">
-  <meta property="og:url" content="https://unoerp.com.br">
-  <meta property="og:description" content="">
-  <meta property="og:image" content="https://unoerp.com.br/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="UNO ERP — ERP com IA. Sua empresa um passo à frente.">
-  <meta property="og:site_name" content="UNO ERP">
-  <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Reforma Tributária: o que muda e como o UNO ERP prepara sua empresa | UNO ERP">
-  <meta name="twitter:description" content="">
-  <meta name="twitter:image" content="https://unoerp.com.br/og-image.jpg">
-  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
-  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
-  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <!-- GSAP/ScrollTrigger só no desktop: parallax não roda no mobile (guard >900px).
-       Evita ~110KB de JS não usado + reflow do ScrollTrigger no mobile. document.write
-       é síncrono aqui (durante o parse do <head>), então mantém defer/ordem no desktop. -->
-  <script>if(window.innerWidth>900){document.write('<scr'+'ipt defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/scr'+'ipt><scr'+'ipt defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"><\/scr'+'ipt>');}</script>
-  <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{background:#FDFCFA;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:#f8f8f6}
-::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:#FF5F00}
-input::placeholder{color:#bbb}
-select{appearance:none}
-@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.4}}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-
-@media(max-width:900px){
-  .nav-links{display:none!important}
-  .nav-reforma{display:none!important}
-  .nav-mobile-btn{display:flex!important}
-  .hero-section{padding:100px 16px 56px!important}
-  .hero-grid{grid-template-columns:1fr!important;gap:32px!important}
-  .feat-grid{grid-template-columns:1fr 1fr!important}
-  .seg-grid{grid-template-columns:1fr 1fr!important}
-  .two-col{grid-template-columns:1fr!important;gap:40px!important}
-  .cta-grid{grid-template-columns:1fr!important;gap:32px!important}
-  .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
-  .stats-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
-  section:not(.hero-section){padding:56px 16px!important}
-}
-@media(max-width:560px){
-  .hero-section{padding:96px 16px 48px!important}
-  .feat-grid{grid-template-columns:1fr!important}
-  .seg-grid{grid-template-columns:1fr 1fr!important}
-  .footer-grid{grid-template-columns:1fr!important}
-}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Reforma Tributária: o que muda e como o UNO ERP prepara sua empresa | UNO ERP</title>
+<meta name="description" content="Central da Reforma Tributária do UNO ERP: cadastro fiscal, formação de preço com IBS, CBS e IS, novo DANFE, notas de crédito e débito, cancelamento de notas e serviços.">
+<link rel="canonical" href="https://unoerp.com.br/reforma-tributaria">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reforma Tributária: o que muda e como o UNO ERP prepara sua empresa">
+<meta property="og:description" content="Guia prático para operar o UNO ERP em conformidade com a Reforma Tributária 2027.">
+<meta property="og:url" content="https://unoerp.com.br/reforma-tributaria">
+<meta property="og:image" content="https://unoerp.com.br/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="/rdstation-tracker.js"></script>
+<style>
+/* Plano: central de ajuda editorial, preto e laranja (identidade UNO). Barra lateral fixa + coluna de leitura; tabelas e simulador como ferramentas. */
+:root{--ink:#141414;--paper:#f7f6f3;--panel:#ffffff;--line:#e2dfd8;--muted:#5d5a55;--accent:#ee6a1f;--accent-soft:#fdeadf;--on-accent:#ffffff;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f1efea;--paper:#121211;--panel:#1c1b1a;--line:#33312e;--muted:#aaa59d;--accent:#ff7b30;--accent-soft:#3a2416;--on-accent:#141414;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#f1efea;--paper:#121211;--panel:#1c1b1a;--line:#33312e;--muted:#aaa59d;--accent:#ff7b30;--accent-soft:#3a2416;--on-accent:#141414;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-  <!-- UNO Marketing - Rastreamento -->
-  </head>
+</head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTB934" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-<div id="root"></div>
-<script>(function(){function __run(){const{useState,useEffect,useRef}=React;const mkIc=paths=>({size=16,color="currentColor",style:s={}}={})=>React.createElement("svg",{width:size,height:size,viewBox:"0 0 24 24",fill:"none",stroke:color,strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{display:"inline-block",verticalAlign:"middle",flexShrink:0,...s}},paths);const ArrowRight=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M5 12h14"}),React.createElement("path",{d:"m12 5 7 7-7 7"})));const ArrowUpRight=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M7 7h10v10"}),React.createElement("path",{d:"M7 17 17 7"})));const ChevronDown=mkIc(React.createElement("path",{d:"m6 9 6 6 6-6"}));const ChevronRight=mkIc(React.createElement("path",{d:"m9 18 6-6-6-6"}));const Check=mkIc(React.createElement("path",{d:"M20 6 9 17l-5-5"}));const Brain=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"}),React.createElement("path",{d:"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"}),React.createElement("path",{d:"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"})));const BarChart3=mkIc(React.createElement(React.Fragment,null,React.createElement("line",{x1:"12",x2:"12",y1:"20",y2:"10"}),React.createElement("line",{x1:"18",x2:"18",y1:"20",y2:"4"}),React.createElement("line",{x1:"6",x2:"6",y1:"20",y2:"16"})));const ClipboardList=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"8",height:"4",x:"8",y:"2",rx:"1"}),React.createElement("path",{d:"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}),React.createElement("path",{d:"M12 11h4"}),React.createElement("path",{d:"M12 16h4"}),React.createElement("path",{d:"M8 11h.01"}),React.createElement("path",{d:"M8 16h.01"})));const Handshake=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"m11 17 2 2a1 1 0 1 0 3-3"}),React.createElement("path",{d:"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"}),React.createElement("path",{d:"m21 3 1 11h-2"}),React.createElement("path",{d:"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"}),React.createElement("path",{d:"M3 4h8"})));const Smartphone=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"14",height:"20",x:"5",y:"2",rx:"2"}),React.createElement("path",{d:"M12 18h.01"})));const Warehouse=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 0-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"}),React.createElement("path",{d:"M6 18h12"}),React.createElement("path",{d:"M6 14h12"}),React.createElement("path",{d:"M6 10h12"})));const ShoppingCart=mkIc(React.createElement(React.Fragment,null,React.createElement("circle",{cx:"8",cy:"21",r:"1"}),React.createElement("circle",{cx:"19",cy:"21",r:"1"}),React.createElement("path",{d:"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"})));const Factory=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"}),React.createElement("path",{d:"M17 18h1"}),React.createElement("path",{d:"M12 18h1"}),React.createElement("path",{d:"M7 18h1"})));const Truck=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"}),React.createElement("path",{d:"M15 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 13.52 8H14"}),React.createElement("circle",{cx:"17",cy:"18",r:"2"}),React.createElement("circle",{cx:"7",cy:"18",r:"2"})));const Settings=mkIc(React.createElement(React.Fragment,null,React.createElement("circle",{cx:"12",cy:"12",r:"3"}),React.createElement("path",{d:"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"})));const Workflow=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"8",height:"8",x:"3",y:"3",rx:"2"}),React.createElement("path",{d:"M7 11v4a2 2 0 0 0 2 2h4"}),React.createElement("rect",{width:"8",height:"8",x:"13",y:"13",rx:"2"})));const MessageSquare=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"})));const Sparkles=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"}),React.createElement("path",{d:"M20 3v4"}),React.createElement("path",{d:"M22 5h-4"}),React.createElement("path",{d:"M4 17v2"}),React.createElement("path",{d:"M5 18H3"})));const Plug=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M12 22v-5"}),React.createElement("path",{d:"M9 8V2"}),React.createElement("path",{d:"M15 8V2"}),React.createElement("path",{d:"M18 8v5a6 6 0 0 1-6 6v0a6 6 0 0 1-6-6V8Z"})));const Globe=mkIc(React.createElement(React.Fragment,null,React.createElement("circle",{cx:"12",cy:"12",r:"10"}),React.createElement("path",{d:"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"}),React.createElement("path",{d:"M2 12h20"})));const Monitor2=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"20",height:"14",x:"2",y:"3",rx:"2"}),React.createElement("line",{x1:"8",x2:"16",y1:"21",y2:"21"}),React.createElement("line",{x1:"12",x2:"12",y1:"17",y2:"21"})));const Package=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"m7.5 4.27 9 5.15"}),React.createElement("path",{d:"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"}),React.createElement("path",{d:"m3.3 7 8.7 5 8.7-5"}),React.createElement("path",{d:"M12 22V12"})));const Code=mkIc(React.createElement(React.Fragment,null,React.createElement("polyline",{points:"16 18 22 12 16 6"}),React.createElement("polyline",{points:"8 6 2 12 8 18"})));const Mail=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"20",height:"16",x:"2",y:"4",rx:"2"}),React.createElement("path",{d:"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"})));const Phone=mkIc(React.createElement("path",{d:"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"}));const MapPin=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"}),React.createElement("circle",{cx:"12",cy:"10",r:"3"})));const InstagramIc=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"20",height:"20",x:"2",y:"2",rx:"5",ry:"5"}),React.createElement("path",{d:"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"}),React.createElement("line",{x1:"17.5",x2:"17.51",y1:"6.5",y2:"6.5"})));const Layers=mkIc(React.createElement(React.Fragment,null,React.createElement("polygon",{points:"12 2 2 7 12 12 22 7 12 2"}),React.createElement("polyline",{points:"2 17 12 22 22 17"}),React.createElement("polyline",{points:"2 12 12 17 22 12"})));const FileText=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"}),React.createElement("path",{d:"M14 2v4a2 2 0 0 0 2 2h4"}),React.createElement("path",{d:"M10 9H8"}),React.createElement("path",{d:"M16 13H8"}),React.createElement("path",{d:"M16 17H8"})));const Tool=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"})));const Wifi=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M5 12.55a11 11 0 0 1 14.08 0"}),React.createElement("path",{d:"M1.42 9a16 16 0 0 1 21.16 0"}),React.createElement("path",{d:"M8.53 16.11a6 6 0 0 1 6.95 0"}),React.createElement("circle",{cx:"12",cy:"20",r:"1"})));const Cpu=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"16",height:"16",x:"4",y:"4",rx:"2"}),React.createElement("rect",{width:"6",height:"6",x:"9",y:"9",rx:"1"}),React.createElement("path",{d:"M15 2v2"}),React.createElement("path",{d:"M15 20v2"}),React.createElement("path",{d:"M2 15h2"}),React.createElement("path",{d:"M2 9h2"}),React.createElement("path",{d:"M20 15h2"}),React.createElement("path",{d:"M20 9h2"}),React.createElement("path",{d:"M9 2v2"}),React.createElement("path",{d:"M9 20v2"})));const HardHat=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"}),React.createElement("path",{d:"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"}),React.createElement("path",{d:"M4 15V9a8 8 0 0 1 16 0v6"})));const Drafting=mkIc(React.createElement(React.Fragment,null,React.createElement("circle",{cx:"12",cy:"12",r:"3"}),React.createElement("path",{d:"M12 3v1"}),React.createElement("path",{d:"M12 20v1"}),React.createElement("path",{d:"M3 12h1"}),React.createElement("path",{d:"M20 12h1"}),React.createElement("path",{d:"m18.364 5.636-.707.707"}),React.createElement("path",{d:"m6.343 17.657-.707.707"}),React.createElement("path",{d:"m5.636 5.636.707.707"}),React.createElement("path",{d:"m17.657 17.657.707.707"})));const Wind=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"}),React.createElement("path",{d:"M9.6 4.6A2 2 0 1 1 11 8H2"}),React.createElement("path",{d:"M12.6 19.4A2 2 0 1 0 14 16H2"})));const Users=mkIc(React.createElement(React.Fragment,null,React.createElement("path",{d:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}),React.createElement("circle",{cx:"9",cy:"7",r:"4"}),React.createElement("path",{d:"M22 21v-2a4 4 0 0 0-3-3.87"}),React.createElement("path",{d:"M16 3.13a4 4 0 0 1 0 7.75"})));const ClipboardCheck=mkIc(React.createElement(React.Fragment,null,React.createElement("rect",{width:"8",height:"4",x:"8",y:"2",rx:"1",ry:"1"}),React.createElement("path",{d:"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"}),React.createElement("path",{d:"m9 14 2 2 4-4"})));const AlertCircle=mkIc(React.createElement(React.Fragment,null,React.createElement("circle",{cx:"12",cy:"12",r:"10"}),React.createElement("line",{x1:"12",x2:"12",y1:"8",y2:"12"}),React.createElement("line",{x1:"12",x2:"12.01",y1:"16",y2:"16"})));const C={orange:"#FF5F00",orangeHot:"#E85500",orangeWarm:"#FF8A00",orangeSoft:"#FFF3EB",orangeBorder:"rgba(255,95,0,0.15)",black:"#0D0D0D",dark:"#141414",gray800:"#2a2a2a",gray600:"#555",gray500:"#717171",gray400:"#999",gray300:"#bbb",gray200:"#ddd",gray100:"#efefef",gray50:"#f8f8f6",cream:"#FDFCFA",white:"#fff"};const F={h:"'Inter', sans-serif",b:"'Inter', sans-serif",mono:"'JetBrains Mono', monospace"};const Logo=({height=32,dark=false})=>React.createElement("img",{src:"/uploads/logo-uni-28.webp",height:height,width:Math.round(height*3.67),style:{display:"block",objectFit:"contain"},alt:"UNO ERP"});const LogoMark=({size=80,color="#e8e8e6"})=>React.createElement("svg",{viewBox:"0 0 200 200",width:size,height:size,style:{display:"block"}},React.createElement("path",{d:"M63.02,16.48l2.7,8.2c31-16.3,67.7-13.7,90.8,9.5,29.5,29.5,26,80.7-7.8,114.4-33.8,33.8-84.9,37.2-114.4,7.8-23.8-23.8-26.1-61.9-8.2-93.4l-8.1-2.7c-26.1,42.3-24.2,94.5,8,126.8,38.6,38.6,105.9,33.8,150.4-10.6,44.5-44.4,49.2-111.8,10.6-150.4C155.62-5.52,104.82-8.02,63.02,16.48Z",fill:color,transform:"translate(10,10) scale(0.9)"}),React.createElement("path",{d:"M40.82,145.58c25,25,68.8,21.9,97.8-7.1,29-29,32.2-72.8,7.2-97.8-19.6-19.6-50.6-21.8-77.1-8l2.8,8.5c15.9-6.3,33.5-4,45,7.5,16.2,16.2,14.2,44.5-4.5,63.2s-47,20.7-63.2,4.5c-12.2-12.2-14.1-31.1-6.4-47.7l-8.3-2.7c-15.3,27-13.5,59.5,6.7,79.7h0v-.1h0Z",fill:color,transform:"translate(10,10) scale(0.9)"}));if(typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined"){gsap.registerPlugin(ScrollTrigger);}const Reveal=({children,delay=0,style={},direction="up"})=>{const ref=useRef(null);useEffect(()=>{if(typeof gsap==="undefined"||!ref.current)return;const dirs={up:{y:40},down:{y:-40},left:{x:-50},right:{x:50}};const from={opacity:0,...dirs[direction]};gsap.fromTo(ref.current,from,{opacity:1,x:0,y:0,duration:0.85,delay,ease:"power3.out",scrollTrigger:{trigger:ref.current,start:"top 88%",toggleActions:"play none none none"}});},[]);return React.createElement("div",{ref:ref,style:{...style}},children);};const Badge=({children})=>React.createElement("span",{style:{display:"inline-block",fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",marginBottom:10}},children);const navLinks={"Soluções":[{n:"Sistema de Gestão",d:"Plataforma completa para PME",ic:React.createElement(ClipboardList,{size:16}),href:"sistema-de-gestao.html"},{n:"CRM",d:"Gestão intuitiva de clientes e oportunidades",ic:React.createElement(Handshake,{size:16}),href:"crm.html"},{n:"IA",d:"IA preditiva, UNIA e Agentes",ic:React.createElement(Brain,{size:16}),href:"ia.html"},{n:"BI",d:"Dashboards hiperpersonalizados com IA",ic:React.createElement(BarChart3,{size:16}),href:"bi.html"},{n:"App UNO ERP",d:"Força de vendas mobile",ic:React.createElement(Smartphone,{size:16}),href:"app-uno-erp.html"},{n:"M-Commerce",d:"App B2B para revendas",ic:React.createElement(ShoppingCart,{size:16}),href:"m-commerce.html"},{n:"WMS para PME",d:"Gestão de armazém",ic:React.createElement(Warehouse,{size:16}),href:"wms-para-pme.html"},{n:"Site B2B",d:"Portal com preços exclusivos",ic:React.createElement(Globe,{size:16}),href:"site-b2b.html"},{n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:React.createElement(Plug,{size:16}),href:"integracoes-b2c.html"}],"IA":[{n:"Jornada de IA",d:"Descomplicando IA para PME",ic:React.createElement(Sparkles,{size:16}),href:"ia.html"},{n:"IAU - KPI",d:"Gestão de KPIs com alertas preditivos",ic:React.createElement(Brain,{size:16}),href:"iau.html"},{n:"IAU - Studio",d:"Plataforma BD + MCP = Converse com seu ERP!",ic:React.createElement(MessageSquare,{size:16}),href:"iau-studio.html"},{n:"Atendimento Multicanal",d:"Centralização Whatsapp, Instagram e ML",ic:React.createElement("img",{src:"/uploads/imagens/logo-unia.svg",alt:"",width:22,height:22,style:{display:"block",objectFit:"contain"}}),href:"unia.html"},{n:"Desenvolvimento NoCode",d:"Você Cria, Uno Mantem. Headless",ic:React.createElement(Code,{size:16}),href:"desenvolvimento-nocode.html"},{n:"MCP Nativo",d:"Segurança de Consulta e Ações por Agentes de IA",ic:React.createElement(Workflow,{size:16}),href:"mcp-nativo.html"},{n:"Automações",d:"Execução de tarefas automáticas",ic:React.createElement(Settings,{size:16}),href:"automacoes.html"}],"Segmentos":[{n:"Indústria",d:"Produção e manufatura",ic:React.createElement(Factory,{size:16}),href:"industria.html"},{n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:React.createElement(Truck,{size:16}),href:"distribuicao-revenda.html"},{n:"Serviços",d:"Automação e TI",ic:React.createElement(Settings,{size:16}),href:"servicos.html"}],"Personalização":[{n:"Desenvolvimento",d:"Customizações sob medida",ic:React.createElement(Code,{size:16}),href:"desenvolvimento.html"},{n:"Integrações & Plugins",d:"20+ integrações nativas",ic:React.createElement(Plug,{size:16}),href:"integracoes-e-plugins.html"},{n:"Dashboards",d:"Painéis personalizados",ic:React.createElement(Monitor2,{size:16}),href:"dashboards.html"},{n:"Planos",d:"Encontre o ideal",ic:React.createElement(Package,{size:16}),href:"planos.html"}],"Conteúdo":[{n:"Blog",d:"Artigos e novidades sobre gestão",ic:React.createElement("svg",{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{display:"inline-block",verticalAlign:"middle",flexShrink:0}},React.createElement("path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"}),React.createElement("path",{d:"M14 2v4a2 2 0 0 0 2 2h4"}),React.createElement("path",{d:"M10 9H8"}),React.createElement("path",{d:"M16 13H8"}),React.createElement("path",{d:"M16 17H8"})),href:"/blog"},{n:"Universidade Uno",d:"Cursos e capacitação UNO",ic:React.createElement("svg",{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{display:"inline-block",verticalAlign:"middle",flexShrink:0}},React.createElement("path",{d:"M22 10v6M2 10l10-5 10 5-10 5z"}),React.createElement("path",{d:"M6 12v5c3 3 9 3 12 0v-5"})),href:"https://universidadeunosolucoes.herospark.co/p/home",target:"_blank"},{n:"YouTube",d:"Vídeos do canal UNO ERP",ic:React.createElement("svg",{width:16,height:16,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round",style:{display:"inline-block",verticalAlign:"middle",flexShrink:0}},React.createElement("path",{d:"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"}),React.createElement("path",{d:"m10 15 5-3-5-3z"})),href:"https://www.youtube.com/@UnoerpBr",target:"_blank"}],"Contato":[{n:"Fale Conosco",d:"Contato Comercial Especializado",ic:React.createElement(Phone,{size:16}),href:"#contato"},{n:"Suporte Técnico",d:"Chamados, SLA e Atendimentos a Clientes",ic:React.createElement(Phone,{size:16}),href:"suporte-tecnico.html"},{n:"Parcerias",d:"Vendas, Soluções, Implantação ou Desenvolvimento desde que seja incrível e Fair Play",ic:React.createElement(Handshake,{size:16}),href:"parcerias.html"},{n:"Trabalhe Conosco",d:"UNA-SE e faça parte do nosso DreamTeam.",ic:React.createElement(Users,{size:16}),href:"trabalhe-conosco.html"}]};const SITE_PAGES=[{t:"Sistema de Gestão",u:"/sistema-de-gestao",d:"Plataforma ERP completa"},{t:"CRM",u:"/crm",d:"Gestão de clientes e vendas"},{t:"IAU",u:"/iau",d:"IA preditiva integrada ao ERP"},{t:"UNIA",u:"/unia",d:"A inteligência artificial do UNO ERP"},{t:"Agente de IA",u:"/agente-ia",d:"Automação inteligente da operação"},{t:"BI",u:"/bi",d:"Dashboards hiperpersonalizados com IA"},{t:"App UNO ERP",u:"/app-uno-erp",d:"Força de vendas mobile"},{t:"M-Commerce",u:"/m-commerce",d:"App B2B para revendas"},{t:"WMS para PME",u:"/wms-para-pme",d:"Gestão de armazém"},{t:"Site B2B",u:"/site-b2b",d:"Portal de pedidos online"},{t:"Integrações B2C",u:"/integracoes-b2c",d:"Marketplaces e e-commerce"},{t:"Integrações e Plugins",u:"/integracoes-e-plugins",d:"Conectores e extensões"},{t:"Indústria",u:"/industria",d:"ERP para produção e manufatura"},{t:"Distribuição e Revenda",u:"/distribuicao-revenda",d:"ERP para atacado"},{t:"Serviços",u:"/servicos",d:"ERP para empresas de serviços"},{t:"Desenvolvimento",u:"/desenvolvimento",d:"Customizações sob medida"},{t:"Dashboards",u:"/dashboards",d:"Painéis personalizados"},{t:"Planos",u:"/planos",d:"Encontre o plano ideal"},{t:"Suporte Técnico",u:"/suporte-tecnico",d:"Chamados e atendimento"},{t:"Parcerias",u:"/parcerias",d:"Seja um parceiro UNO"},{t:"Reforma Tributária",u:"/reforma-tributaria",d:"CBS, IBS e a transição fiscal"},{t:"Trabalhe Conosco",u:"/trabalhe-conosco",d:"Vagas, cultura e candidatura"},{t:"Blog",u:"/blog",d:"Artigos e novidades"}];const SearchIc=mkIc(React.createElement(React.Fragment,null,React.createElement("circle",{cx:"11",cy:"11",r:"8"}),React.createElement("path",{d:"m21 21-4.3-4.3"})));const SearchModal=({aberto,onClose})=>{const[q,setQ]=useState("");const[posts,setPosts]=useState([]);const[integracoes,setIntegracoes]=useState([]);const[plugins,setPlugins]=useState([]);const inputRef=useRef(null);useEffect(()=>{if(aberto&&inputRef.current)setTimeout(()=>inputRef.current.focus(),50);if(!aberto)setQ("");},[aberto]);useEffect(()=>{if(!aberto)return;if(posts.length===0)fetch("/api/blog").then(r=>r.json()).then(d=>setPosts(Array.isArray(d)?d:[])).catch(()=>{});if(integracoes.length===0)fetch("/api/integrations").then(r=>r.json()).then(d=>setIntegracoes(Array.isArray(d)?d:[])).catch(()=>{});if(plugins.length===0)fetch("/api/plugins").then(r=>r.json()).then(d=>setPlugins(Array.isArray(d)?d:[])).catch(()=>{});const fn=e=>{if(e.key==="Escape")onClose();};document.addEventListener("keydown",fn);document.body.style.overflow="hidden";return()=>{document.removeEventListener("keydown",fn);document.body.style.overflow="";};},[aberto]);if(!aberto)return null;const termo=q.trim().toLowerCase();const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");const resPaginas=termo?SITE_PAGES.filter(p=>norm(p.t+" "+p.d).includes(norm(termo))).slice(0,6):[];const resIntegracoes=termo?integracoes.filter(i=>norm((i.name||"")+" "+(i.description||"")+" "+(i.category||"")).includes(norm(termo))).slice(0,6):[];const resPlugins=termo?plugins.filter(p=>norm((p.name||"")+" "+(p.description||"")+" "+(p.category||"")).includes(norm(termo))).slice(0,6):[];const resPosts=termo?posts.filter(p=>norm((p.title||"")+" "+(p.excerpt||"")).includes(norm(termo))).slice(0,6):[];const temResultado=resPaginas.length>0||resIntegracoes.length>0||resPlugins.length>0||resPosts.length>0;return React.createElement("div",{onClick:onClose,role:"dialog","aria-modal":"true","aria-label":"Busca",style:{position:"fixed",inset:0,zIndex:1100,background:"rgba(10,10,16,.82)",backdropFilter:"blur(10px)",display:"flex",flexDirection:"column",alignItems:"center",paddingTop:"10vh",animation:"fadeIn .2s ease both"}},React.createElement("div",{onClick:e=>e.stopPropagation(),style:{width:"min(640px, 92vw)",background:"#0d0d12",border:"1px solid rgba(255,255,255,.08)",borderRadius:16,boxShadow:"0 40px 100px rgba(0,0,0,.5)",overflow:"hidden",animation:"ddIn .25s ease both"}},React.createElement("div",{style:{display:"flex",alignItems:"center",gap:12,padding:"16px 20px",borderBottom:"1px solid rgba(255,255,255,.06)"}},React.createElement(SearchIc,{size:18,color:"rgba(255,255,255,.5)","aria-hidden":"true"}),React.createElement("input",{ref:inputRef,value:q,onChange:e=>setQ(e.target.value),placeholder:"Buscar p\xE1ginas, integra\xE7\xF5es, plugins e artigos\u2026",style:{flex:1,background:"none",border:"none",outline:"none",color:"#fff",fontFamily:F.b,fontSize:16}}),React.createElement("button",{onClick:onClose,"aria-label":"Fechar busca",style:{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:6,cursor:"pointer",color:"rgba(255,255,255,.55)",padding:"3px 8px",fontSize:11,fontFamily:F.b}},"ESC")),React.createElement("div",{style:{maxHeight:"60vh",overflowY:"auto",padding:termo?10:0}},!termo?React.createElement("div",{style:{padding:"28px 22px",fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.45)",textAlign:"center"}},"Comece a digitar para buscar\u2026"):!temResultado?React.createElement("div",{style:{padding:"20px 14px",fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)"}},"Nenhum resultado para \"",q,"\"."):React.createElement(React.Fragment,null,resPaginas.length>0&&React.createElement("div",{style:{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"8px 12px 6px"}},"P\xE1ginas"),resPaginas.map((p,i)=>React.createElement("a",{key:"pg"+i,href:p.u,style:{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"},onMouseEnter:e=>e.currentTarget.style.background="rgba(255,95,0,.1)",onMouseLeave:e=>e.currentTarget.style.background="transparent"},React.createElement("div",{style:{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}},p.t),React.createElement("div",{style:{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}},p.d))),resIntegracoes.length>0&&React.createElement("div",{style:{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}},"Integra\xE7\xF5es"),resIntegracoes.map((it,i)=>React.createElement("a",{key:"in"+i,href:"/integracoes/"+(it.slug||""),style:{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"},onMouseEnter:e=>e.currentTarget.style.background="rgba(255,95,0,.1)",onMouseLeave:e=>e.currentTarget.style.background="transparent"},React.createElement("div",{style:{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}},it.name),it.category&&React.createElement("div",{style:{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}},it.category))),resPlugins.length>0&&React.createElement("div",{style:{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}},"Plugins"),resPlugins.map((pl,i)=>React.createElement("a",{key:"pl"+i,href:"/plugins/"+(pl.slug||""),style:{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"},onMouseEnter:e=>e.currentTarget.style.background="rgba(255,95,0,.1)",onMouseLeave:e=>e.currentTarget.style.background="transparent"},React.createElement("div",{style:{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}},pl.name),pl.category&&React.createElement("div",{style:{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}},pl.category))),resPosts.length>0&&React.createElement("div",{style:{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}},"Blog"),resPosts.map((p,i)=>React.createElement("a",{key:"bp"+i,href:"/blog/"+p.slug,style:{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"},onMouseEnter:e=>e.currentTarget.style.background="rgba(255,95,0,.1)",onMouseLeave:e=>e.currentTarget.style.background="transparent"},React.createElement("div",{style:{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}},p.title)))))));};const Nav=()=>{const[sc,setSc]=useState(false);const[open,setOpen]=useState(null);const[searchOpen,setSearchOpen]=useState(false);useEffect(()=>{const fn=()=>setSc(window.scrollY>30);window.addEventListener("scroll",fn);return()=>window.removeEventListener("scroll",fn);},[]);const isBig=open==="Soluções";return React.createElement(React.Fragment,null,React.createElement(SearchModal,{aberto:searchOpen,onClose:()=>setSearchOpen(false)}),React.createElement("nav",{style:{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.95)":"transparent",backdropFilter:sc?"blur(16px)":"none",borderBottom:sc?"1px solid rgba(255,255,255,0.06)":"1px solid transparent",transition:"all .3s"}},React.createElement("div",{style:{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}},React.createElement("a",{href:"index.html",style:{display:"flex",alignItems:"center",textDecoration:"none"}},React.createElement(Logo,{height:56})),React.createElement("a",{href:"/reforma-tributaria",className:"nav-reforma",style:{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.orange,textDecoration:"none",padding:"8px 13px",borderRadius:8,whiteSpace:"nowrap",transition:".2s",marginLeft:8,display:"inline-flex",alignItems:"center",gap:6},onMouseEnter:e=>e.currentTarget.style.color=C.orangeWarm||C.orangeHot,onMouseLeave:e=>e.currentTarget.style.color=C.orange},React.createElement("span",{"aria-hidden":"true",style:{display:"inline-flex",width:16,height:16,borderRadius:"50%",background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.4)",color:C.orange,alignItems:"center",justifyContent:"center",fontSize:9,fontWeight:900,lineHeight:1,flexShrink:0}},"%"),"Reforma Tribut\xE1ria"),React.createElement("button",{className:"nav-mobile-btn",onClick:()=>setOpen(open==="mobile"?null:"mobile"),style:{display:"none",background:"none",border:"none",color:C.white,cursor:"pointer",padding:8}},open==="mobile"?React.createElement("span",{style:{fontSize:24}},"\u2715"):React.createElement("span",{style:{fontSize:24}},"\u2630")),React.createElement("div",{className:"nav-links",style:{display:"flex",alignItems:"center",gap:2}},Object.keys(navLinks).map(k=>React.createElement("div",{key:k,style:{position:"relative"},onMouseEnter:()=>setOpen(k),onMouseLeave:()=>setOpen(null)},React.createElement("button",{style:{background:"none",border:"none",cursor:"pointer",padding:"8px 13px",fontFamily:F.b,fontSize:13.5,fontWeight:500,color:open===k?C.orange:"rgba(255,255,255,.6)",borderRadius:8,display:"flex",alignItems:"center",gap:3,transition:".2s"}},k," ",React.createElement(ChevronDown,{size:13,style:{transition:".2s",transform:open===k?"rotate(180deg)":"none"}})),open===k&&React.createElement("div",{style:{position:"absolute",top:"100%",left:0,width:"100%",height:12,background:"transparent"}}),open===k&&React.createElement("div",{style:{position:"absolute",top:"calc(100% + 8px)",left:k==="Soluções"?"-140px":"0",background:"rgba(18,18,18,0.96)",backdropFilter:"blur(24px) saturate(1.5)",borderRadius:18,padding:isBig?"20px":"10px",boxShadow:"0 32px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06)",minWidth:isBig?580:300,animation:"ddIn .25s cubic-bezier(.22,1,.36,1)"}},React.createElement("div",{style:{position:"absolute",top:-6,left:k==="Soluções"?170:30,width:12,height:12,background:"rgba(18,18,18,0.96)",transform:"rotate(45deg)",borderRadius:2,borderTop:"1px solid rgba(255,255,255,.06)",borderLeft:"1px solid rgba(255,255,255,.06)"}}),isBig?React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 14px",borderBottom:"1px solid rgba(255,255,255,.06)",marginBottom:14}},"Todas as Solu\xE7\xF5es"),React.createElement("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:4}},navLinks[k].map((item,i)=>React.createElement("a",{key:i,href:item.href||"#",target:item.target,rel:item.target?"noopener noreferrer":undefined,style:{display:"flex",alignItems:"flex-start",gap:10,padding:"12px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"},onMouseEnter:e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";},onMouseLeave:e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}},React.createElement("div",{style:{width:34,height:34,borderRadius:9,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}},item.ic),React.createElement("div",{style:{minWidth:0}},React.createElement("div",{style:{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.white,marginBottom:2}},item.n),React.createElement("div",{style:{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.3)",lineHeight:1.35}},item.d))))),React.createElement("div",{style:{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}},React.createElement("span",{style:{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}},"Precisa de ajuda para escolher?"),React.createElement("a",{href:"#contato",onClick:e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}},style:{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}},"Fale com um especialista ",React.createElement(ArrowRight,{size:12})))):React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 12px"}},k),navLinks[k].map((item,i)=>React.createElement("a",{key:i,href:item.href||"#",target:item.target,rel:item.target?"noopener noreferrer":undefined,style:{display:"flex",alignItems:"center",gap:12,padding:"11px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"},onMouseEnter:e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";},onMouseLeave:e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}},React.createElement("div",{style:{width:36,height:36,borderRadius:10,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}},item.ic),React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.b,fontSize:13.5,fontWeight:600,color:C.white}},item.n),React.createElement("div",{style:{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)"}},item.d)),React.createElement(ArrowRight,{size:14,color:"rgba(255,255,255,.15)",style:{marginLeft:"auto"}}))))))),React.createElement("div",{style:{width:1,height:24,background:"rgba(255,255,255,.15)",margin:"0 10px"}}),React.createElement("button",{onClick:()=>setSearchOpen(true),"aria-label":"Abrir busca",style:{background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.65)",padding:"8px 10px",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",transition:"color .15s"},onMouseEnter:e=>e.currentTarget.style.color=C.orange,onMouseLeave:e=>e.currentTarget.style.color="rgba(255,255,255,.65)"},React.createElement(SearchIc,{size:17,"aria-hidden":"true"})))),React.createElement("style",null,`@keyframes ddIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}`),open==="mobile"&&React.createElement("div",{style:{position:"absolute",top:"100%",left:0,right:0,background:"rgba(18,18,18,0.98)",backdropFilter:"blur(24px)",padding:"20px 24px 28px",borderTop:"1px solid rgba(255,255,255,.06)",maxHeight:"80vh",overflowY:"auto"}},Object.keys(navLinks).map(section=>React.createElement("div",{key:section,style:{marginBottom:20}},React.createElement("div",{style:{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,marginBottom:10}},section),navLinks[section].map((item,i)=>React.createElement("a",{key:i,href:item.href||"#",target:item.target,rel:item.target?"noopener noreferrer":undefined,onClick:()=>setOpen(null),style:{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}},React.createElement("span",{style:{color:C.orange,display:"flex"}},item.ic),React.createElement("span",{style:{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}},item.n))))),React.createElement("a",{href:"/reforma-tributaria",onClick:()=>setOpen(null),style:{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}},React.createElement("span",{style:{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}},"Reforma Tribut\xE1ria")))));};const PageHero=()=>React.createElement("section",{className:"hero-section",style:{background:C.dark,padding:"140px 40px 80px",position:"relative",overflow:"hidden"}},React.createElement("div",{style:{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)",backgroundSize:"56px 56px",WebkitMaskImage:"radial-gradient(ellipse 80% 80% at 50% 0%,black,transparent)",maskImage:"radial-gradient(ellipse 80% 80% at 50% 0%,black,transparent)",pointerEvents:"none"}}),React.createElement("div",{style:{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 55% at 60% 10%,rgba(255,95,0,.12),transparent 65%)",pointerEvents:"none"}}),React.createElement("div",{style:{maxWidth:1000,margin:"0 auto",position:"relative",zIndex:2,textAlign:"center"}},React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginBottom:28,animation:"heroFadeUp .6s ease both"}},React.createElement("a",{href:"/",style:{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.35)",textDecoration:"none"}},"Home"),React.createElement(ChevronRight,{size:12,color:"rgba(255,255,255,.2)"}),React.createElement("span",{style:{fontFamily:F.b,fontSize:12.5,color:C.orange,fontWeight:600}},"Reforma Tribut\xE1ria")),React.createElement("div",{style:{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",color:C.orange,fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 14px",borderRadius:100,marginBottom:22,animation:"heroFadeUp .7s ease both .1s"}},React.createElement("div",{style:{width:5,height:5,borderRadius:"50%",background:C.orange,animation:"pulse2 1.5s ease-in-out infinite"}}),"Obrigat\xF3rio desde 01/08/2026"),React.createElement("h1",{style:{fontFamily:F.h,fontSize:"clamp(30px,4.4vw,56px)",fontWeight:900,color:C.white,letterSpacing:-2,lineHeight:1.06,margin:"0 0 22px",animation:"heroFadeUp .8s ease both .2s"}},"A Reforma Tribut\xE1ria j\xE1 come\xE7ou.",React.createElement("br",null),React.createElement("span",{style:{color:C.orange}},"E agora ela tem prazo.")),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:780,margin:"0 auto 36px",animation:"heroFadeUp .8s ease both .35s"}},"Em 2026 o seu imposto n\xE3o aumenta, mas a forma de emitir mudou, e a partir de primeiro de agosto o registro de IBS e CBS nas notas passou a ser obrigat\xF3rio para as empresas fora do Simples Nacional, com a aus\xEAncia sujeita a san\xE7\xE3o. O UNO ERP j\xE1 emite com os novos campos, ent\xE3o a sua empresa atravessa essa virada sem travar a opera\xE7\xE3o e chega preparada para o que vem em 2027."),React.createElement("div",{style:{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",animation:"heroFadeUp .7s ease both .5s"}},React.createElement("a",{href:"#contato",onClick:e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}},style:{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"14px 32px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"},onMouseEnter:e=>{e.currentTarget.style.transform="translateY(-2px)";},onMouseLeave:e=>{e.currentTarget.style.transform="none";}},"Falar com a UNO sobre a Reforma ",React.createElement(ArrowRight,{size:16})),React.createElement("a",{href:"#entenda",style:{fontFamily:F.b,fontSize:15,fontWeight:600,color:C.white,background:"rgba(255,255,255,.06)",padding:"14px 28px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,border:"1.5px solid rgba(255,255,255,.12)",transition:"all .25s"},onMouseEnter:e=>e.currentTarget.style.borderColor="rgba(255,255,255,.3)",onMouseLeave:e=>e.currentTarget.style.borderColor="rgba(255,255,255,.12)"},"Entenda a reforma")),React.createElement("div",{style:{marginTop:48,maxWidth:760,marginLeft:"auto",marginRight:"auto",position:"relative",zIndex:2,animation:"heroFadeUp .8s ease both .65s"}},React.createElement("div",{style:{fontFamily:F.b,fontSize:10.5,fontWeight:700,letterSpacing:2,textTransform:"uppercase",color:"rgba(255,255,255,.3)",marginBottom:14}},"Cronograma da transi\xE7\xE3o"),React.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,flexWrap:"wrap"}},[{y:"2026",l:"Testes",hi:false},{y:"01/08/2026",l:"Obrigatório",hi:true},{y:"2027",l:"CBS cheia",hi:false},{y:"2029-2032",l:"Transição",hi:false},{y:"2033",l:"Modelo final",hi:false}].map((m,i)=>React.createElement("div",{key:i,style:{flex:"1 1 100px",textAlign:"center",padding:"10px 6px",borderRadius:8,background:m.hi?"rgba(255,95,0,.12)":"rgba(255,255,255,.03)",border:`1px solid ${m.hi?"rgba(255,95,0,.3)":"rgba(255,255,255,.06)"}`}},React.createElement("div",{style:{fontFamily:F.mono,fontSize:12.5,fontWeight:700,color:m.hi?C.orange:"rgba(255,255,255,.7)"}},m.y),React.createElement("div",{style:{fontFamily:F.b,fontSize:10.5,color:"rgba(255,255,255,.4)",marginTop:3,letterSpacing:.4}},m.l)))))));const Entenda=()=>React.createElement("section",{id:"entenda",style:{background:C.cream,padding:"88px 40px"}},React.createElement("div",{style:{maxWidth:880,margin:"0 auto"}},React.createElement(Reveal,null,React.createElement("div",{style:{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}},"Pilar 1 \xB7 O que \xE9 a Reforma"),React.createElement("h2",{style:{fontFamily:F.h,fontSize:"clamp(28px,3.2vw,42px)",fontWeight:900,color:C.dark,letterSpacing:-1.2,lineHeight:1.12,margin:"0 0 32px"}},"O que muda no modelo de impostos do Brasil.")),React.createElement(Reveal,{delay:.05},React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}},"A Reforma Tribut\xE1ria, institu\xEDda pela Emenda Constitucional n\xFAmero 132 de 2023 e regulamentada pela Lei Complementar 214 de 2025, cria um novo modelo de tributa\xE7\xE3o sobre o consumo. No lugar de cinco tributos atuais, que s\xE3o o PIS, a Cofins, o IPI, o ICMS e o ISS, passam a existir dois, o Imposto sobre Bens e Servi\xE7os, de compet\xEAncia estadual e municipal, e a Contribui\xE7\xE3o sobre Bens e Servi\xE7os, de compet\xEAncia federal."),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}},"A transi\xE7\xE3o \xE9 gradual e se estende at\xE9 2033, per\xEDodo em que o modelo atual e o novo convivem para evitar mudan\xE7as bruscas. Ela come\xE7ou de fato em primeiro de janeiro de 2026, quando as empresas que j\xE1 emitem documentos fiscais passaram a destacar o IBS e a CBS nas notas com car\xE1ter apenas informativo, em uma al\xEDquota de teste que soma um por cento e que n\xE3o comp\xF5e o total da opera\xE7\xE3o. Esse valor n\xE3o representa aumento de carga, porque \xE9 compensado com o que a empresa j\xE1 recolhe."),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:0}},"Para os optantes pelo Simples Nacional e para os microempreendedores individuais, nada muda em 2026, e a obrigatoriedade s\xF3 passa a valer a partir de 2027.")),React.createElement(Reveal,{delay:.1},React.createElement("div",{style:{marginTop:40,display:"grid",gridTemplateColumns:"1fr 1fr",gap:16},className:"feat-grid"},[{t:"5 → 2 tributos",d:"PIS, Cofins, IPI, ICMS e ISS são substituídos por IBS (estadual/municipal) e CBS (federal)."},{t:"EC 132/2023 · LC 214/2025",d:"Base legal da reforma, regulamentando o novo modelo de IVA dual brasileiro."},{t:"Transição 2026 → 2033",d:"Modelos antigo e novo convivem para evitar mudanças bruscas na operação."},{t:"Simples e MEI",d:"Sem mudança em 2026. Obrigatoriedade só a partir de 2027."}].map((it,i)=>React.createElement("div",{key:i,style:{background:C.white,border:"1px solid #ececec",borderRadius:14,padding:"20px 22px"}},React.createElement("h3",{style:{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.dark,margin:"0 0 6px"}},it.t),React.createElement("p",{style:{fontFamily:F.b,fontSize:13.5,color:"#666",lineHeight:1.55,margin:0}},it.d)))))));const Impactos=()=>React.createElement("section",{style:{background:C.white,padding:"88px 40px",borderTop:"1px solid #ececec"}},React.createElement("div",{style:{maxWidth:880,margin:"0 auto"}},React.createElement(Reveal,null,React.createElement("div",{style:{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}},"Pilar 2 \xB7 Impactos"),React.createElement("h2",{style:{fontFamily:F.h,fontSize:"clamp(28px,3.2vw,42px)",fontWeight:900,color:C.dark,letterSpacing:-1.2,lineHeight:1.12,margin:"0 0 32px"}},"O que isso exige da sua opera\xE7\xE3o, agora e em 2027.")),React.createElement(Reveal,{delay:.05},React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}},"O impacto de 2026 \xE9 operacional, e n\xE3o financeiro. A nota fiscal passa a carregar campos novos, o sistema precisa consultar as regras tribut\xE1rias de forma atualizada, e o cadastro fiscal precisa estar consistente para que a emiss\xE3o n\xE3o falhe. \xC9 a\xED que mora o maior risco do ano, porque uma classifica\xE7\xE3o fiscal incorreta pode levar \xE0 rejei\xE7\xE3o da nota, e uma nota que n\xE3o passa \xE9 uma venda que n\xE3o acontece."),React.createElement("div",{style:{display:"flex",gap:14,alignItems:"flex-start",background:"rgba(255,95,0,.06)",border:"1px solid rgba(255,95,0,.18)",borderRadius:14,padding:"18px 22px",margin:"0 0 22px"}},React.createElement("div",{style:{flexShrink:0,width:36,height:36,borderRadius:10,background:"rgba(255,95,0,.15)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}},React.createElement(AlertCircle,{size:18})),React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.h,fontSize:15,fontWeight:800,color:C.dark,margin:"0 0 4px"}},"A urg\xEAncia deixou de ser abstrata."),React.createElement("p",{style:{fontFamily:F.b,fontSize:14.5,color:"#444",lineHeight:1.65,margin:0}},"Desde primeiro de agosto de 2026 o registro das al\xEDquotas de IBS e CBS nos documentos fiscais passou a ser obrigat\xF3rio para as empresas fora do Simples Nacional, e a aus\xEAncia desse registro ficou sujeita a san\xE7\xE3o."))),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}},"No caso das empresas de servi\xE7o, que emitem NFS-e, surgem campos pr\xF3prios, como o c\xF3digo NBS e o c\xF3digo de Tributa\xE7\xE3o Nacional, e mesmo que cada munic\xEDpio mantenha o seu layout, o documento autorizado precisa seguir o padr\xE3o nacional."),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"#3a3a3a",lineHeight:1.85,margin:"0 0 22px"}},"Olhando adiante, a mudan\xE7a fica mais profunda em 2027, quando o PIS e a Cofins deixam de existir, a CBS passa a ser cobrada com a al\xEDquota cheia e chega o pagamento dividido, em que o imposto \xE9 separado automaticamente no momento do pagamento e n\xE3o entra no caixa da empresa, o que exige revis\xE3o do fluxo de caixa e do capital de giro."),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:C.dark,fontWeight:700,lineHeight:1.85,margin:0}},"Por isso 2026 n\xE3o \xE9 um ano para esperar, \xE9 o ano para preparar."))));const ComoAjuda=()=>React.createElement("section",{style:{background:C.dark,padding:"88px 40px",position:"relative",overflow:"hidden"}},React.createElement("div",{style:{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 50% at 80% 20%,rgba(255,95,0,.1),transparent 60%)",pointerEvents:"none"}}),React.createElement("div",{style:{maxWidth:880,margin:"0 auto",position:"relative",zIndex:2}},React.createElement(Reveal,null,React.createElement("div",{style:{fontFamily:F.b,fontSize:12,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",color:C.orange,marginBottom:14}},"Pilar 3 \xB7 Como o UNO ERP ajuda"),React.createElement("h2",{style:{fontFamily:F.h,fontSize:"clamp(28px,3.2vw,42px)",fontWeight:900,color:C.white,letterSpacing:-1.5,lineHeight:1.12,margin:"0 0 32px"}},"O UNO ERP j\xE1 est\xE1 pronto para a Reforma.",React.createElement("br",null),React.createElement("span",{style:{color:C.orange}},"E preparado para o que vem."))),React.createElement(Reveal,{delay:.05},React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.75)",lineHeight:1.85,margin:"0 0 22px"}},"Tudo o que a Reforma exige acontece no lugar onde a sua empresa emite, classifica e fatura, e \xE9 exatamente onde o UNO ERP atua. Desde a vers\xE3o 21.49.0, dispon\xEDvel em dezembro de 2025, o sistema est\xE1 em conformidade com a Nota T\xE9cnica 2025.002-RTC, emitindo NF-e e NFC-e j\xE1 com os campos de IBS e CBS, e a mesma adapta\xE7\xE3o foi feita para a NFS-e das empresas de servi\xE7o, seguindo o padr\xE3o nacional."),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.75)",lineHeight:1.85,margin:"0 0 22px"}},"Para organizar essa nova realidade, criamos uma tela de Classifica\xE7\xE3o Tribut\xE1ria que j\xE1 vem com a tabela oficial da SEFAZ importada e que centraliza al\xEDquotas, classifica\xE7\xF5es e redu\xE7\xF5es em um \xFAnico lugar, simplificando a transi\xE7\xE3o. Na pr\xE1tica, a mudan\xE7a ficou restrita ao XML da nota, sem alterar o documento que o seu cliente recebe, e o sistema continua emitindo normalmente."),React.createElement("p",{style:{fontFamily:F.b,fontSize:17,color:"rgba(255,255,255,.75)",lineHeight:1.85,margin:"0 0 32px"}},"Mais do que cumprir as exig\xEAncias de 2026, preparamos a sua opera\xE7\xE3o para o que vem em 2027. Voc\xEA n\xE3o precisa virar especialista em Reforma Tribut\xE1ria, precisa de um ERP que carregue essa complexidade por voc\xEA, com a intelig\xEAncia da UNO trabalhando nos bastidores para que a sua equipe siga focada em vender e atender.")),React.createElement(Reveal,{delay:.1},React.createElement("div",{className:"feat-grid",style:{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginTop:8}},[{ic:React.createElement(Check,{size:14}),t:"Versão 21.49.0",d:"Em conformidade com a Nota Técnica 2025.002-RTC desde dezembro de 2025."},{ic:React.createElement(FileText,{size:14}),t:"NF-e, NFC-e e NFS-e",d:"Emissão com os campos de IBS e CBS conforme padrão nacional."},{ic:React.createElement(ClipboardCheck,{size:14}),t:"Classificação Tributária",d:"Tela dedicada com a tabela oficial da SEFAZ já importada."},{ic:React.createElement(Settings,{size:14}),t:"XML adaptado",d:"Mudança restrita ao XML — o documento que o seu cliente recebe segue igual."}].map((it,i)=>React.createElement("div",{key:i,style:{display:"flex",gap:13,alignItems:"flex-start",background:"rgba(255,255,255,.04)",border:"1px solid rgba(255,255,255,.07)",borderRadius:12,padding:"15px 18px"}},React.createElement("div",{style:{flexShrink:0,width:28,height:28,borderRadius:8,background:"rgba(255,95,0,.15)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}},it.ic),React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.h,fontSize:14,fontWeight:700,color:C.white,margin:"0 0 3px"}},it.t),React.createElement("p",{style:{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.55)",lineHeight:1.55,margin:0}},it.d))))))));const CTA=()=>React.createElement("section",{id:"contato",style:{background:C.cream,padding:"88px 40px"}},React.createElement("div",{style:{maxWidth:880,margin:"0 auto",background:C.dark,borderRadius:24,padding:"56px 48px",textAlign:"center",position:"relative",overflow:"hidden"}},React.createElement("div",{style:{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 60% at 50% 0%,rgba(255,95,0,.16),transparent 65%)",pointerEvents:"none"}}),React.createElement("div",{style:{position:"relative",zIndex:2}},React.createElement("h2",{style:{fontFamily:F.h,fontSize:"clamp(24px,3vw,36px)",fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.15,margin:"0 0 18px"}},"Converse com a UNO e atravesse a Reforma com seguran\xE7a."),React.createElement("p",{style:{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.6)",lineHeight:1.75,maxWidth:620,margin:"0 auto 32px"}},"Cada empresa tem um cen\xE1rio fiscal pr\xF3prio, e a melhor forma de come\xE7ar \xE9 entender exatamente em que ponto a sua est\xE1. A nossa equipe ajuda a revisar a sua emiss\xE3o e o seu cadastro, e contamos ainda com especialistas parceiros que conduzem o diagn\xF3stico e a consultoria fiscal quando voc\xEA precisa de uma transi\xE7\xE3o assistida de ponta a ponta."),React.createElement("a",{href:"#contato",onClick:e=>{if(window.UnoLeadForm){e.preventDefault();window.UnoLeadForm.open();}},style:{fontFamily:F.b,fontSize:15,fontWeight:700,color:C.white,background:C.orange,padding:"15px 36px",borderRadius:10,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:8,transition:"all .25s",boxShadow:"0 6px 24px rgba(255,95,0,.35)"},onMouseEnter:e=>{e.currentTarget.style.transform="translateY(-2px)";},onMouseLeave:e=>{e.currentTarget.style.transform="none";}},"Falar com a UNO sobre a Reforma ",React.createElement(ArrowRight,{size:16})),React.createElement("div",{style:{marginTop:36,paddingTop:28,borderTop:"1px solid rgba(255,255,255,.08)"}},React.createElement("p",{style:{fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)",lineHeight:1.7,maxWidth:560,margin:"0 auto"}},"Prefere tirar uma d\xFAvida agora mesmo? Converse com a ",React.createElement("strong",{style:{color:C.orange,fontWeight:700}},"ARIA"),", a intelig\xEAncia artificial do UNO ERP, ali no canto da tela. Ela responde sobre a Reforma e sobre como o sistema trata os novos tributos.")))));const Footer=()=>React.createElement("footer",{style:{background:C.black,padding:"56px 40px 28px"}},React.createElement("div",{style:{maxWidth:1240,margin:"0 auto"}},React.createElement("div",{className:"footer-grid",style:{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}},React.createElement("div",null,React.createElement("div",{style:{marginBottom:14}},React.createElement(Logo,{height:56})),React.createElement("p",{style:{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:240}},"O UNO ERP acompanha cada etapa da Reforma Tribut\xE1ria para que a sua empresa opere sempre um passo \xE0 frente."),React.createElement("div",{style:{display:"flex",gap:16,marginTop:16}},[{ic:React.createElement(Mail,{size:16}),href:"mailto:contato@unosolucoes.com.br",label:"E-mail"},{ic:React.createElement(Phone,{size:16}),href:"tel:+551130001000",label:"Telefone"},{ic:React.createElement(MapPin,{size:16}),href:"#contato",label:"Endereço"},{ic:React.createElement(InstagramIc,{size:16}),href:"https://www.instagram.com/unosistemaerp/",label:"Instagram",external:true}].map((x,i)=>React.createElement("a",{key:i,href:x.href,"aria-label":x.label,target:x.external?"_blank":undefined,rel:x.external?"noopener noreferrer":undefined,style:{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s",textDecoration:"none"},onMouseEnter:e=>{e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor="rgba(255,95,0,.3)";},onMouseLeave:e=>{e.currentTarget.style.color="rgba(255,255,255,.35)";e.currentTarget.style.borderColor="rgba(255,255,255,.06)";}},x.ic)))),[{t:"Soluções",ls:["Sistema de Gestão","CRM","IA","BI","App Mobile","WMS","M-Commerce"]},{t:"Segmentos",ls:["Indústria","Distribuição","Serviços","Telecom","Tecnologia","Engenharia","Construção"]},{t:"Empresa",ls:["Sobre","Blog","Planos","Integrações","Desenvolvimento","Suporte","Contato"]}].map((col,i)=>React.createElement("div",{key:i},React.createElement("div",{style:{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}},col.t),col.ls.map((l,j)=>React.createElement("a",{key:j,href:{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI":"/bi","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#",style:{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"},onMouseEnter:e=>e.target.style.color=C.orange,onMouseLeave:e=>e.target.style.color="rgba(255,255,255,.4)"},l)))),React.createElement("div",null,React.createElement("div",{style:{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}},"Instagram"),React.createElement("div",{style:{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:12}},["001","002","003"].map((n,i)=>React.createElement("a",{key:i,href:"https://www.instagram.com/unosistemaerp/",target:"_blank",rel:"noopener noreferrer","aria-label":`Post ${i+1} no Instagram`,style:{display:"block",aspectRatio:"3/4",borderRadius:6,overflow:"hidden",border:"1px solid rgba(255,255,255,.06)",transition:"all .2s"},onMouseEnter:e=>{e.currentTarget.style.borderColor="rgba(255,95,0,.3)";e.currentTarget.style.transform="translateY(-1px)";},onMouseLeave:e=>{e.currentTarget.style.borderColor="rgba(255,255,255,.06)";e.currentTarget.style.transform="none";}},React.createElement("picture",null,React.createElement("source",{srcSet:`/uploads/instagram/post-${n}.webp`,type:"image/webp"}),React.createElement("img",{src:`/uploads/instagram/post-${n}.png`,alt:"",loading:"lazy",style:{width:"100%",height:"100%",objectFit:"cover",display:"block"}}))))),React.createElement("a",{href:"https://www.instagram.com/unosistemaerp/",target:"_blank",rel:"noopener noreferrer",style:{display:"inline-flex",alignItems:"center",gap:6,fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",transition:"opacity .15s"},onMouseEnter:e=>e.currentTarget.style.opacity=".7",onMouseLeave:e=>e.currentTarget.style.opacity="1"},React.createElement(InstagramIc,{size:14})," @unosistemaerp"))),React.createElement("div",{style:{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}},React.createElement("span",{style:{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.18)"}},"\xA9 2026 UNO ERP \xB7 Todos os direitos reservados."),React.createElement("div",{style:{display:"flex",gap:20}},["Política de Privacidade","Termos e Condições"].map((t,i)=>React.createElement("a",{key:i,href:{"Política de Privacidade":"/politica-de-privacidade","Termos e Condições":"/termos-de-uso","Termos de Uso":"/termos-de-uso"}[t]||"#",style:{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",textDecoration:"none",transition:"color .15s"},onMouseEnter:e=>e.currentTarget.style.color=C.orange,onMouseLeave:e=>e.currentTarget.style.color="rgba(255,255,255,.5)"},t))))));function ReformaTributariaPage(){return React.createElement(React.Fragment,null,React.createElement(Nav,null),React.createElement(PageHero,null),React.createElement(Entenda,null),React.createElement(Impactos,null),React.createElement(ComoAjuda,null),React.createElement(CTA,null),React.createElement(Footer,null));}ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(ReformaTributariaPage));}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",__run)}else{__run()}})();</script>
-<script src="/lgpd.js" defer></script>
-<script>(function(){var s=["/whatsapp-widget.js?v=20261203"],done=false;function load(){if(done)return;done=true;s.forEach(function(u){var e=document.createElement("script");e.src=u;e.defer=true;document.body.appendChild(e);});evs.forEach(function(ev){window.removeEventListener(ev,load,{passive:true});});}var evs=["scroll","pointerdown","keydown","touchstart","mousemove"];evs.forEach(function(ev){window.addEventListener(ev,load,{passive:true,once:true});});if("requestIdleCallback"in window){requestIdleCallback(load,{timeout:6000});}else{setTimeout(load,5000);}})();</script>
-<script>(function(){var items=[{"src":"/analytics.js"},{"src":"/rdstation-tracker.js"},{"src":"https://marketing.unoerp.com.br/uno-tracker.js","site":"marketing.unoerp.com.br"}],done=false;function boot(){if(done)return;done=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NTB934');items.forEach(function(it){var e=document.createElement('script');e.src=it.src;e.async=true;if(it.site){e.setAttribute('data-site',it.site);}document.body.appendChild(e);});}var evs=['scroll','pointerdown','keydown','touchstart','mousemove'];evs.forEach(function(ev){window.addEventListener(ev,boot,{passive:true,once:true});});setTimeout(function(){if('requestIdleCallback'in window){requestIdleCallback(boot,{timeout:2000});}else{boot();}},5000);})();</script>
+
+<style>
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:#141414;color:#f1efea;padding:28px 22px;display:flex;flex-direction:column;gap:22px}
+.brand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.5px}.brand b{color:#ff7b30}
+.brand a{display:block}.brand img{display:block;width:161px;height:auto;max-width:100%;object-fit:contain}
+.brand small{display:block;font:600 12px/1.4 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:#aaa59d;margin-top:4px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{color:#d9d5ce;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px;display:flex;gap:10px}
+.side nav a span{color:#ff7b30;font-variant-numeric:tabular-nums;font-weight:700;min-width:20px}
+.side nav a.hl{background:#ff7b30;color:#141414;font-weight:800}.side nav a.hl span{color:#141414}.side nav a.hl:hover,.side nav a.hl.on{background:#ff9457;color:#141414}
+.side nav a:hover,.side nav a.on{background:#2a2724;color:#fff}
+.side .help{margin-top:auto;font-size:13px;color:#aaa59d;border-top:1px solid #33312e;padding-top:16px}
+.main{min-width:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 32px}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;padding:18px 16px}.side nav{flex-direction:row;flex-wrap:wrap}.side nav a{padding:6px 8px;font-size:14px}.side .help{display:none}.wrap{padding:0 18px}}
+</style>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><a href="/" aria-label="UNO ERP, página inicial"><img src="https://unoerp.com.br/uploads/logo-uni-28.webp" alt="UNO ERP" width="161" height="44"></a><small>Central da Reforma Tributária</small></div>
+  <nav aria-label="Seções">
+    <a href="#inicio"><span>00</span>Visão geral</a>
+    <a href="#no-uno"><span>01</span>Histórico das Implementações</a>
+    <a href="#cadastro"><span>02</span>Cadastro fiscal</a>
+    <a href="#precos"><span>03</span>Formação de preço</a>
+    <a href="#simulador"><span>04</span>Simulador de preços</a>
+    <a href="#motor" class="hl"><span>05</span>Motor de cálculo</a>
+    <a href="#danfe"><span>06</span>O novo DANFE</a>
+    <a href="#notas-ajuste"><span>07</span>Notas de crédito e débito</a>
+    <a href="#cancelamento"><span>08</span>Cancelamento de notas</a>
+    <a href="#servicos"><span>09</span>Serviços e NFS-e</a>
+    <a href="#comunicados"><span>10</span>Comunicados</a>
+    <a href="#aprofundar"><span>11</span>Para se aprofundar</a>
+    <a href="#fale"><span>→</span>Fale com a UNO</a>
+  </nav>
+  <div class="help">A UNO não presta assessoria contábil. A tributação de cada produto e operação cabe à contabilidade da sua empresa. Manual atualizado conforme as alterações da reforma.</div>
+</aside>
+<main class="main">
+
+<style>
+.hero{background:var(--panel);border-bottom:1px solid var(--line);padding:56px 0 44px}
+.kicker{font:700 13px/1 var(--body);letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em;margin:14px 0 16px}
+.hero .fit{white-space:nowrap;text-wrap:nowrap}
+.hero .fitin{display:inline-block}
+@media (max-width:700px){.hero .fit{white-space:normal;text-wrap:wrap}.hero .fitin{display:inline}}
+.hero p.purpose{font:700 clamp(20px,2.4vw,26px)/1.3 var(--display);color:var(--accent);margin:0 0 16px}
+.hero p.lead.lead2{font-size:18px;margin-top:14px}
+.hero p.lead{font-size:20px;color:var(--muted);margin:0;text-align:justify;hyphens:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:30px}
+.fact{border:1px solid var(--line);border-top:4px solid var(--accent);background:var(--paper);padding:14px 16px;border-radius:4px}
+.fact strong{display:block;font:800 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--muted)}
+.updated{margin-top:22px;font-size:14px;color:var(--muted)}
+.ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.ctas .cta,.ctas .ghost{font:700 16px/1.25 var(--body);padding:15px 22px;border-radius:4px;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
+@media (max-width:560px){.ctas{grid-template-columns:1fr}}
+.ctas .cta{background:var(--accent);color:var(--on-accent)}
+.ghost{border:2px solid var(--ink);color:var(--ink)}
+.ghost:hover{background:var(--ink);color:var(--paper)}
+.aviso{margin-top:18px;border:2px solid var(--accent);border-radius:6px;padding:16px 18px;display:grid;gap:8px;background:var(--accent-soft)}
+.aviso .att{display:flex;align-items:center;justify-content:center;gap:12px;font:800 28px/1 var(--display);letter-spacing:4px;text-transform:uppercase;color:var(--accent);padding:4px 0 8px}
+.aviso .att svg{width:34px;height:34px}
+.aviso p{margin:0;font-size:16px;text-align:justify;hyphens:auto}
+</style>
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="kicker">Reforma Tributária 2027 · Atualizado em 14/12/2026</div>
+    <h1 class="fit" data-max="54"><span class="fitin">Central da Reforma Tributária - UNO ERP</span></h1>
+    <p class="purpose fit" data-max="28"><span class="fitin">Guia prático para operar o UNO ERP em conformidade com a Reforma Tributária.</span></p>
+    <p class="lead">Neste site reunimos todas as informações sobre a transição da Reforma Tributária para ajudar você a atualizar, ajustar e usar o UNO ERP com segurança. Aqui você encontra a mecânica dos cálculos e dos cadastros e os novos processos, além das versões já disponibilizadas e dos recursos de que precisa para aproveitar o sistema na sua operação.</p>
+    <div class="facts">
+      <div class="fact"><strong>10,40%</strong><span>CBS em 2027 (referência de 10,50% menos 0,1 p.p.)</span></div>
+      <div class="fact"><strong>0,10%</strong><span>IBS em 2027 (0,05% estadual e 0,05% municipal)</span></div>
+      <div class="fact"><strong>0%</strong><span>IPI para a maioria dos produtos, com exceções ligadas à Zona Franca de Manaus</span></div>
+      <div class="fact"><strong>Fim</strong><span>do PIS e da COFINS, substituídos pela CBS</span></div>
+    </div>
+    <p class="updated">A alíquota de referência da CBS foi aprovada pelo Senado em 09/12/2026 e seguiu para promulgação.</p>
+    <div class="aviso"><div class="att"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 3 1.8 20.5h20.4L12 3Z" fill="currentColor"/><path d="M12 9.5v5M12 17.2v.1" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Atenção</div><p>A UNO Soluções não presta assessoria contábil, fiscal ou tributária. Este manual orienta como operar a Reforma Tributária dentro do UNO ERP, e a definição da tributação de cada produto e operação, como alíquotas, CSTs, CFOPs e cClassTrib, deve ser feita pela contabilidade ou pela consultoria fiscal da sua empresa.</p><p>A regulamentação da reforma ainda está em definição, com alíquotas, notas técnicas e prazos sendo publicados e revisados. Por isso, este manual será atualizado conforme as alterações forem oficializadas, e a data no topo da página indica a última revisão.</p></div>
+  </div>
+</header>
+
+<style>
+section.block{padding:52px 0;border-bottom:1px solid var(--line)}
+.num{font:800 14px/1 var(--display);color:var(--accent);letter-spacing:1px}
+section.block h2{font-size:clamp(26px,3.4vw,34px);font-weight:800;margin:8px 0 18px;letter-spacing:-.5px}
+section.block h3{font-size:21px;font-weight:600;margin:30px 0 10px}
+.prose p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.note{background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 6px 6px 0;margin:18px 0}
+.note p{margin:0}
+</style>
+<style>
+.vers{display:grid;gap:12px;margin-top:8px}
+.ver{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.ver .tag{font:800 15px/1.3 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.ver .tag small{display:block;font:600 13px var(--body);color:var(--muted)}
+.ver p{margin:0;max-width:none}
+@media (max-width:560px){.ver{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="block" id="no-uno"><div class="wrap prose">
+  <div class="num">01</div>
+  <h2>Histórico das Implementações</h2>
+  <p>A UNO vem incorporando as notas técnicas da reforma desde o fim de 2025, para que a transição aconteça dentro do fluxo que a sua equipe já conhece, sem telas paralelas nem planilhas de apoio.</p>
+  <div class="vers">
+    <div class="ver"><div class="tag">21.49.0<small>05/12/2025</small></div><p>Conformidade com a NT 2025.002-RTC para NF-e e NFC-e, com os novos grupos de IBS e CBS no XML. Nova tela de Classificação Tributária com a tabela oficial de cClassTrib importada, campo de cClassTrib na classificação fiscal e na NOP, e associação automática de todas as classificações fiscais ao cClassTrib 000001, de situações tributadas integralmente pelo IBS e pela CBS.</p></div>
+    <div class="ver"><div class="tag">Desde 01/01/2026<small>Emissão</small></div><p>Emissão dos XMLs com os dados de IBS e CBS para os clientes do regime normal, antes do prazo de obrigatoriedade de agosto de 2026. Os clientes do Simples Nacional seguem o calendário próprio, com obrigações a partir de 2027.</p></div>
+    <div class="ver"><div class="tag">22.38.0<small>15/09/2026</small></div><p>Ajuste da base de cálculo do IBS e da CBS nas notas de serviço, que passou a excluir o PIS e a COFINS pelas alíquotas do regime do prestador, conforme o art. 12, §2º, V, da LC 214/2025 e a NT SE/CGNFS-e nº 007/2026, mantendo os valores retidos em campos segregados.</p></div>
+    <div class="ver"><div class="tag">22.48.4<small>01/12/2026</small></div><p>Novo leiaute do DANFE definido pela NT 2026.010, com os quadros de IBS, CBS e Imposto Seletivo na impressão da NF-e, liberado no mesmo dia da entrada em produção. Para emitir no padrão novo, o ambiente precisa estar nessa versão ou em uma posterior.</p></div>
+    <div class="ver"><div class="tag">22.52.0<small>Prevista até 31/12/2026</small></div><p>Rotina Recalcular RTC, um botão na tela de pedidos que recalcula os pedidos ainda não faturados com as regras da reforma, para ajustar os pedidos em aberto na virada do ano. Nos pedidos faturados parcialmente, o saldo a faturar deve ser cancelado e refeito em um novo pedido.</p></div>
+    <div class="ver"><div class="tag">NT 2026.008<small>Valor líquido</small></div><p>Novos campos de valor líquido do item e do total da nota, como o valor unitário líquido, o valor líquido do produto e o total líquido dos produtos, que sustentam a regra de 2027 em que IBS, CBS e IS passam a compor o valor total do item.</p></div>
+  </div>
+  <div class="note"><p><b>Clássico ou Predict?</b> A associação do cClassTrib à classificação fiscal e à NOP funciona nas duas versões. A edição do cadastro de classificações tributárias (CDW0111) e o cadastro de benefícios fiscais (CDW0112) estão disponíveis somente no UNO Predict.</p></div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;display:grid;gap:14px;margin:18px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px 18px 64px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);font:800 16px/32px var(--display);text-align:center}
+.step h4{margin:0 0 4px;font:700 18px/1.3 var(--body)}.step h4 code{font:600 14px ui-monospace,monospace;color:var(--accent);margin-left:6px}
+.step p{margin:0;max-width:none;color:var(--muted)}
+.layer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr) auto minmax(0,1.3fr);gap:6px;align-items:stretch;margin:18px 0;font-weight:700;font-size:14px;line-height:1.3}
+.layer span{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center}
+.layer i{align-self:center}
+@media (max-width:560px){.layer{grid-template-columns:1fr}.layer i{justify-self:center;transform:rotate(90deg)}}
+.layer span.hi{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.layer i{color:var(--accent);font-style:normal}
+</style>
+<section class="block" id="cadastro"><div class="wrap prose">
+  <div class="num">02</div>
+  <h2>Cadastro fiscal: onde a reforma entra no sistema</h2>
+  <p>No UNO ERP o cenário fiscal é o resultado de cadastros que trabalham em camadas. O produto aponta para uma classificação fiscal, que guarda alíquotas e CSTs e está ligada a uma regra de ICMS, e a NOP usada no pedido traz as exceções da operação. Quando um campo da NOP está preenchido, ele se sobrepõe à classificação fiscal e vale para todos os itens do documento; quando está vazio, o sistema herda o que vem da classificação.</p>
+  <div class="layer" aria-label="Camadas do cenário fiscal"><span>Produto ou serviço</span><i>→</i><span>Classificação fiscal + cClassTrib padrão</span><i>→</i><span>Regra de ICMS</span><i>→</i><span class="hi">NOP + cClassTrib de exceção</span></div>
+  <p>O cClassTrib segue a mesma lógica. Ele é informado na classificação fiscal como padrão do produto e na NOP como exceção da operação. Por isso, mantenha o cClassTrib vazio nas NOPs usadas em pedidos com itens de tratamentos diferentes, para que cada item leve o código da sua própria classificação.</p>
+  <h3>Ordem do cadastro</h3>
+  <div class="steps">
+    <div class="step"><h4>Origem Fiscal <code>CDW0037</code></h4><p>Agrupa as regras de ICMS pelo estado de origem da empresa. Na maioria dos clientes já foi criada na implantação, então confira antes de criar outra.</p></div>
+    <div class="step"><h4>Tipo de Contribuinte <code>CDW0038</code></h4><p>Perfis de cliente com tributação diferente, como consumidor final, revenda e distribuidor, associados a cada cliente em CDW0101.</p></div>
+    <div class="step"><h4>Regra de ICMS e Item da Regra <code>CDW0039 · CDD0020</code></h4><p>ICMS, substituição tributária e DIFAL por estado de destino e tipo de contribuinte.</p></div>
+    <div class="step"><h4>Classificação Fiscal <code>CDW0011</code></h4><p>NCM, CEST, CSTs, alíquotas, vínculo com a regra de ICMS e o cClassTrib padrão. Revise o NCM, porque a classificação tributária depende da correta identificação do produto.</p></div>
+    <div class="step"><h4>Produtos e Serviços <code>CDW0201</code></h4><p>Vínculo do item com a classificação fiscal na aba Fiscal. Nos serviços, informe o NBS no campo Cod NBS e o código de tributação nacional.</p></div>
+    <div class="step"><h4>NOP <code>CDW0018</code></h4><p>CFOP, exceções de tributação e retenção e o cClassTrib quando a operação tiver tratamento diferente do padrão do produto.</p></div>
+  </div>
+  <div class="note"><p><b>Não existe tabela oficial de CFOP para cClassTrib.</b> Uma simples remessa, por exemplo, pode ter códigos diferentes conforme o cenário de cada empresa. Valide com a sua contabilidade qual classificação tributária se aplica a cada produto e operação.</p></div>
+</div></section>
+
+<style>
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--ink);color:var(--paper);font-weight:700;vertical-align:bottom}
+tr.grp td{background:var(--paper);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+td.set{background:var(--accent);color:var(--on-accent);font-weight:800}
+tr.tot td{font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.mode.rec{border:2px solid var(--accent)}
+.mode .lbl{font:700 12px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.mode h4{font:800 19px/1.25 var(--display);margin:8px 0}
+.mode p{margin:0;font-size:15px;color:var(--muted)}
+.formula{font:700 18px/1.5 var(--display);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;text-align:center;margin:16px 0}
+.formula small{display:block;font:400 14px var(--body);color:var(--muted)}
+</style>
+<style>
+.flow{margin:22px 0;display:grid;gap:10px}
+.fb{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px 18px;text-align:center}
+.fb b{display:block;font:800 18px/1.3 var(--display)}
+.fb span{font-size:15px;color:var(--muted)}
+.fb.dk{background:var(--ink);border-color:var(--ink)}
+.fb.dk b{color:var(--paper)}
+.fb.dk span{color:var(--paper);opacity:.8}
+.fb.ac{border:2px solid var(--accent)}
+.fmods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fmods div{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:12px 10px;text-align:center}
+.fmods b{display:block;font:800 15px/1.3 var(--display)}
+.fmods span{font-size:14px;color:var(--muted)}
+.fa{text-align:center;color:var(--accent);font:800 26px/1 var(--display)}
+.flow h4{margin:8px 0 0;font:700 16px/1.3 var(--body);text-align:left}
+.flow .tbl{margin:0}
+.flow td.pt{background:var(--accent-soft);font-weight:800}
+.flow .disc{margin:0;text-align:justify;hyphens:auto}
+@media (max-width:560px){.fmods{grid-template-columns:1fr}}
+</style>
+<style>
+.tbl.wide table{min-width:560px}
+.tbl.txt th,.tbl.txt td{text-align:left;white-space:normal;vertical-align:top}
+.tbl.txt td:first-child{font-weight:700;width:34%}
+.tbl.wide th small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.tbl.wide tr.sub td{background:var(--paper);font-weight:700}
+.tbl.wide tr.sub td.set{background:var(--accent);color:var(--on-accent)}
+.tbl.wide tr.hl td{background:var(--accent-soft)}
+.legend{margin:-4px 0 6px!important;font-size:14px;color:var(--muted)}
+.legend .chip{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;padding:2px 8px;border-radius:3px;margin-right:6px;font-variant-numeric:tabular-nums}
+.fn{font-size:13px;color:var(--muted)}
+.icmsbox{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:8px 22px 14px;margin:20px 0}
+.icmsbox h3{margin:14px 0 10px!important}
+.icmsbox h4{font:800 18px/1.3 var(--display);margin:18px 0 8px}
+.icmsbox p,.icmsbox li{text-align:justify;hyphens:auto}
+.icmsbox ul{margin:8px 0 0;padding-left:22px}
+.icmsbox li{margin:0 0 6px}
+.fbx{background:var(--accent-soft);border-radius:6px;padding:12px 16px;text-align:center;margin:12px 0;line-height:1.6}
+.fbx small{color:var(--muted)}
+</style>
+<section class="block" id="precos"><div class="wrap prose">
+  <div class="num">03</div>
+  <h2>Formação de preço com IBS, CBS e IS</h2>
+  <p>A partir de 1º de janeiro de 2027, IBS, CBS e IS são calculados por fora e somados ao valor do item, e por isso fica importante distinguir o valor líquido fiscal, os tributos incidentes e o valor final da operação. Para atender estratégias comerciais diferentes, cada tabela de preços da tela <b>CDW0203</b> poderá ter a sua própria modalidade de precificação, e ao selecionar a tabela no pedido o UNO identifica a metodologia correspondente.</p>
+  <div class="modes">
+    <div class="mode rec"><div class="lbl">Recomendada · IDA</div><h4>1. Preço líquido fiscal</h4><p>Você informa o preço sem ICMS próprio, IBS, CBS e IS. O UNO calcula o ICMS por dentro e IBS, CBS e IPI por fora, e chega ao Preço de Venda.</p></div>
+    <div class="mode"><div class="lbl">IDA</div><h4>2. Preço com ICMS próprio</h4><p>Você informa o preço já com ICMS próprio, sem os novos tributos. O UNO identifica o líquido fiscal e acrescenta IBS, CBS e IS.</p></div>
+    <div class="mode"><div class="lbl">VOLTA</div><h4>3. Preço de Venda com IBS/CBS/IS</h4><p>Você informa o Preço de Venda final e o UNO faz o cálculo reverso, preservando o valor informado.</p></div>
+  </div>
+  <h3>O mesmo R$ 100,00 nas três modalidades</h3>
+  <p>Exemplo por unidade de uma empresa do regime normal, com ICMS de 12%, CBS de 10,40%, IBS de 0,10% e IPI de 10%, em operação entre contribuintes, com desconto incondicional de R$ 2,00 e frete cobrado de R$ 5,00. Os valores em laranja são os informados na tabela de preços.</p>
+  <div class="tbl wide"><table>
+    <thead><tr><th>Composição do preço</th><th>1 · IDA<small>Líquido fiscal</small></th><th>2 · IDA<small>Com ICMS</small></th><th>3 · VOLTA<small>Com IBS/CBS/IS</small></th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="4">Produto</td></tr>
+      <tr class="sub"><td>Preço líquido fiscal · vProdLiq</td><td class="set">100,00</td><td>86,51</td><td>79,03</td></tr>
+      <tr><td>ICMS próprio (por dentro) · 12% da base do ICMS</td><td>15,52</td><td>13,49</td><td>12,36</td></tr>
+      <tr class="sub"><td>Preço com ICMS próprio · vProd</td><td>115,52</td><td class="set">100,00</td><td>91,39</td></tr>
+      <tr><td>(+) CBS · 10,40% ¹</td><td>10,71</td><td>9,31</td><td>8,53</td></tr>
+      <tr><td>(+) IBS UF · 0,05% ¹</td><td>0,05</td><td>0,04</td><td>0,04</td></tr>
+      <tr><td>(+) IBS Município · 0,05% ¹</td><td>0,05</td><td>0,04</td><td>0,04</td></tr>
+      <tr><td>(+) IS · 0,00%</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+      <tr class="sub"><td>Preço de Venda (UNO)</td><td>126,33</td><td>109,39</td><td class="set">100,00</td></tr>
+      <tr class="grp"><td colspan="4">Componentes da operação</td></tr>
+      <tr class="hl"><td>(+) IPI · 10% (por fora) · vIPI ²</td><td>11,85</td><td>10,30</td><td>9,44</td></tr>
+      <tr><td>(+) ICMS-ST · vICMSST</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+      <tr><td>(+) FCP-ST · vFCPST</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+      <tr><td>(−) Desconto incondicional · vDesc</td><td>2,00</td><td>2,00</td><td>2,00</td></tr>
+      <tr><td>(+) Frete · vFrete</td><td>5,00</td><td>5,00</td><td>5,00</td></tr>
+      <tr><td>(+) Seguro · vSeg</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+      <tr><td>(+) Outras despesas · vOutro</td><td>0,00</td><td>0,00</td><td>0,00</td></tr>
+      <tr class="sub"><td>Valor total do item · vItem</td><td>141,18</td><td>122,69</td><td>112,44</td></tr>
+      <tr class="grp"><td colspan="4">Bases de cálculo (informativas)</td></tr>
+      <tr><td>Base do IPI = vProd − vDesc + vFrete + vSeg + vOutro</td><td>118,52</td><td>103,00</td><td>94,39</td></tr>
+      <tr><td>Base do IBS/CBS = base do IPI − ICMS ¹</td><td>103,00</td><td>89,51</td><td>82,03</td></tr>
+      <tr><td>Base do ICMS = base do IPI + CBS + IBS + IS ³</td><td>129,33</td><td>112,39</td><td>103,00</td></tr>
+      <tr><td>ICMS = 12% × base do ICMS</td><td>15,52</td><td>13,49</td><td>12,36</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend"><span class="chip">100,00</span> Valor definido pela empresa na tabela de preços.</p>
+  <p class="fn">¹ Alíquotas de 2027: CBS de 10,40% e IBS de 0,10%, sendo 0,05% estadual e 0,05% municipal. A base do IBS e da CBS é a base do IPI menos o ICMS próprio, e o IPI não entra nela. ² IPI de 10% ilustrativo, calculado por fora, em operação entre contribuintes. ³ IBS, CBS e IS compõem a base do ICMS nesta simulação, entendimento adotado por alguns Estados, e por isso é preciso confirmar a regra da sua UF.</p>
+  <div class="note"><p><b>Preço de Venda não é o total pago.</b> Mesmo na modalidade 3, os R$ 100,00 informados não são necessariamente o valor final cobrado do cliente, porque frete, seguro, outras despesas, desconto, IPI e ICMS-ST ainda entram no total do item.</p></div>
+  <h3>Como frete e desconto mudam os valores</h3>
+  <p>Frete, seguro, outras despesas e desconto alteram as bases do ICMS, do IBS e da CBS, e por isso mudam também o vProd e o Preço de Venda. Informe esses componentes já no pedido de venda, para que o valor aprovado pelo cliente seja o mesmo confirmado na emissão da nota. Na modalidade 1, o ICMS, o IBS e a CBS que incidem sobre o frete são somados ao produto, e cada R$ 5,00 de frete custa ao cliente cerca de R$ 6,28. Isso é coerente com a lógica do preço líquido, mas significa que o preço do produto passa a variar conforme o frete.</p>
+  <div class="icmsbox">
+    <h3>Entenda a base de cálculo do ICMS</h3>
+    <p>O ICMS é calculado <b>por dentro</b>: a alíquota de 12% incide sobre uma base que já contém o próprio ICMS. Na hipótese adotada nesta simulação, o IBS e a CBS também compõem essa base, entendimento publicado para 2027 por São Paulo, Minas Gerais, Paraná, Distrito Federal e Espírito Santo, com o Paraná citando expressamente também o Imposto Seletivo. O tema ainda está em disputa, com mandado de segurança concedido em São Paulo para apurar o ICMS sem IBS e CBS na base e com o PLP 16/2025 propondo a exclusão expressa, por isso confirme a regra da sua UF com a contabilidade. Por isso o ICMS representa cerca de 13,4% do vProd, e não 12% do valor líquido.</p>
+    <div class="fbx"><b>Base do ICMS (vBC)</b><br>vProd + vFrete + vSeg + vOutro − vDesc + vIBS + vCBS + vIS<br><small>(+ vIPI somente quando a venda for a consumidor final)</small><br><b>ICMS próprio = Base do ICMS × Alíquota</b></div>
+    <p><b>Exemplo, modalidade 1:</b> 115,52 + 5,00 − 2,00 + 0,10 + 10,71 = <b>R$ 129,33</b>, e 129,33 × 12% = <b>R$ 15,52 de ICMS próprio</b>.</p>
+    <h4>E o IPI?</h4>
+    <p>O IPI é calculado <b>por fora</b> e somado ao total do item.</p>
+    <div class="fbx"><b>Base do IPI</b> = vProd − vDesc + vFrete + vSeg + vOutro<br>115,52 − 2,00 + 5,00 = 118,52 × 10% = <b>R$ 11,85 de IPI</b></div>
+    <ul>
+      <li>O IPI <b>não integra</b> a base do IBS e da CBS.</li>
+      <li>Na venda a contribuinte, para revenda ou industrialização, o IPI <b>não integra</b> a base do ICMS próprio, e por isso o ICMS, o IBS e a CBS são os mesmos com ou sem IPI neste exemplo.</li>
+      <li>Na venda a <b>consumidor final</b>, o IPI integra a base do ICMS, e o ICMS aumenta.</li>
+      <li>O IPI não faz parte do Preço de Venda, mas compõe o vItem e o total da nota.</li>
+    </ul>
+  </div>
+  <div class="formula">Preço de Venda = vProd + vIBS + vCBS + vIS<small>O ICMS próprio já está incorporado ao vProd. O Preço de Venda é um conceito comercial do UNO, e não uma tag do XML.</small></div>
+  <h3>Como o pedido apresenta os preços</h3>
+  <p>Independentemente da modalidade definida na CDW0203, a tela de Tabela de Preços, o pedido de venda segue uma metodologia padronizada, alinhada à estrutura fiscal da NF-e. Ao selecionar a tabela, o UNO identifica a modalidade e realiza os cálculos necessários, apresentando sempre o valor do produto com o ICMS próprio incorporado (vProd), os novos tributos por fora e o Preço Total. O esquema abaixo mostra o caminho do preço, do cadastro até a nota fiscal.</p>
+  <div class="flow">
+    <div class="fb dk"><b>CDW0203, Tabela de Preços</b><span>Preço cadastrado: R$ 100,00</span></div>
+    <div class="fmods"><div><b>Modalidade 1</b><span>Líquido fiscal</span></div><div><b>Modalidade 2</b><span>Com ICMS</span></div><div><b>Modalidade 3</b><span>Com IBS/CBS/IS</span></div></div>
+    <div class="fa" aria-hidden="true">↓</div>
+    <div class="fb ac"><b>Motor de cálculo tributário do UNO</b><span>Identificação da modalidade e cálculo dos tributos</span></div>
+    <div class="fa" aria-hidden="true">↓</div>
+    <div class="fb dk"><b>VDW0001, Pedidos</b><span>Uma única estrutura de apresentação dos preços</span></div>
+    <h4>Exemplo de apresentação dos itens do pedido</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>Modalidade</th><th>vProd</th><th>CBS</th><th>IBS</th><th>IS</th><th>Preço Total</th></tr></thead>
+      <tbody>
+        <tr><td>1 · IDA</td><td>115,52</td><td>10,71</td><td>0,10</td><td>0,00</td><td class="pt">126,33</td></tr>
+        <tr><td>2 · IDA</td><td>100,00</td><td>9,31</td><td>0,08</td><td>0,00</td><td class="pt">109,39</td></tr>
+        <tr><td>3 · VOLTA</td><td>91,39</td><td>8,53</td><td>0,08</td><td>0,00</td><td class="pt">100,00</td></tr>
+      </tbody>
+    </table></div>
+    <p class="disc">Valores em reais, para uma unidade, nas mesmas condições da simulação anterior. O Preço Total nesta representação corresponde ao Preço de Venda do UNO, sem os demais componentes da operação.</p>
+    <div class="fa" aria-hidden="true">↓</div>
+    <div class="fb"><b>Emissão da Nota Fiscal</b><span>Composição fiscal definitiva e cálculo do vItem e do vNFTot</span></div>
+  </div>
+  <p>Repare que o mesmo preço cadastrado de R$ 100,00 gera três apresentações diferentes, porque cada modalidade parte de um ponto distinto. Na modalidade 1, os R$ 100,00 são o líquido fiscal, e o vProd sobe para R$ 115,52 com o ICMS por dentro, chegando a um Preço Total de R$ 126,33. Na modalidade 2, os R$ 100,00 já são o vProd, e o Preço Total é de R$ 109,39. Na modalidade 3, os R$ 100,00 são o próprio Preço Total, e o UNO calcula de trás para frente até o vProd de R$ 91,39. Em todos os casos, o pedido mostra a mesma estrutura, e isso facilita a conferência por quem vende e por quem compra.</p>
+  <p>O valor fiscal total do item (vItem) é determinado no momento da emissão da nota fiscal, considerando os tributos, descontos, fretes, seguros e demais componentes aplicáveis à operação, e preserva a metodologia operacional que o UNO já utiliza.</p>
+  <h3>Por onde começar a sua tabela</h3>
+  <p>Recomendamos a modalidade 1, porque separar preço e tributos facilita a gestão de tabelas, custos e margens e aproxima a sua empresa das práticas internacionais de precificação. Parta do custo efetivo de aquisição ou produção, incluindo o frete de compra e descontando os créditos recuperáveis, e aplique sobre ele o markup que já considera comissões, despesas comerciais e o frete de venda quando absorvido pela empresa. O resultado é o preço líquido fiscal, e o UNO se encarrega do cálculo tributário até o Preço de Venda.</p>
+  <h3>Como migrar a sua tabela atual</h3>
+  <p>Os preços praticados hoje embutem o ICMS próprio, o PIS e a COFINS. Para chegar ao preço da nova tabela, retire do preço atual os tributos que a modalidade escolhida não comporta. Na modalidade 1, retire o ICMS próprio e também o PIS e a COFINS, chegando ao líquido fiscal. Na modalidade 2, retire apenas o PIS e a COFINS, porque o preço dessa modalidade já contém o ICMS. O percentual a retirar depende do regime da empresa, sendo 9,25% no Lucro Real, não cumulativo, e 3,65% no Lucro Presumido, cumulativo, calculados sobre uma base sem o ICMS, conforme o Tema 69 do STF.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Preço atual de R$ 100,00 com ICMS de 12%</th><th>Lucro Real 9,25%</th><th>Lucro Presumido 3,65%</th></tr></thead>
+    <tbody>
+      <tr><td>PIS e COFINS sobre 88,00</td><td>8,14</td><td>3,21</td></tr>
+      <tr><td>Líquido fiscal (modalidade 1)</td><td>79,86</td><td>84,79</td></tr>
+      <tr class="tot"><td>Novo Preço de Venda pela modalidade 1</td><td>100,28</td><td>106,47</td></tr>
+      <tr><td>Preço com ICMS (modalidade 2)</td><td>91,86</td><td>96,79</td></tr>
+      <tr class="tot"><td>Novo Preço de Venda pela modalidade 2</td><td>100,24</td><td>105,62</td></tr>
+    </tbody>
+  </table></div>
+  <p>Exemplo sem frete, desconto ou IPI, com CBS de 10,40%, IBS de 0,10% e IBS e CBS na base do ICMS. No Lucro Real a troca do PIS e da COFINS pela CBS é praticamente neutra no preço. No Lucro Presumido a CBS pesa mais do que o PIS e a COFINS cumulativos, mas a empresa passa a ter crédito de IBS e CBS nas aquisições, e por isso a revisão de custos é decisiva antes de qualquer reajuste. Em nenhum regime o caminho correto é somar os novos tributos ao preço atual sem antes retirar o PIS e a COFINS embutidos. Lançar a tabela atual na modalidade 2 sem essa limpeza levaria o preço de R$ 100,00 para R$ 109,12 no Lucro Real, um aumento indevido de quase 9%. Pelo mesmo motivo, o markup divisor usado hoje, que já inclui os tributos, não serve para a modalidade 1, e o markup da nova tabela deve considerar apenas comissões, despesas comerciais e margem.</p>
+  <div class="note"><p><b>Os preços não precisam simplesmente subir.</b> Os preços atuais já embutem PIS e COFINS, que deixam de existir, e a nova sistemática de créditos de IBS e CBS altera o custo das aquisições. Somar os novos tributos ao preço atual sem revisar a composição pode gerar aumentos desnecessários e perda de competitividade. Antes de reajustar, recalcule.</p></div>
+  <h3>Simples Nacional</h3>
+  <p>Os exemplos desta página são de empresas do regime normal, com ICMS destacado e IBS e CBS por fora. As empresas optantes do Simples Nacional têm regras próprias para o IBS e a CBS a partir de 2027 e não devem aplicar esses números diretamente. Consulte a sua contabilidade, e esta central será atualizada com orientações específicas para o Simples.</p>
+  <h3>Split payment</h3>
+  <p>A LC 214/2025 prevê o recolhimento na liquidação financeira, o chamado split payment, em que a parcela do IBS e da CBS é separada no momento do pagamento e não chega ao caixa do vendedor. A implantação será gradual e ainda depende de regulamentação, mas vale considerar desde já o efeito no fluxo de caixa ao planejar preços e prazos.</p>
+  <h3>Como o motor do UNO calcula cada item</h3>
+  <p>Os dois métodos de motor de cálculo apresentados na seção 05 seguem a mesma sequência abaixo. Pedido, nota fiscal e importação calculam os tributos pelo mesmo motor do UNO, para que o valor que o cliente vê no pedido siga a mesma regra que a nota usa depois. Em vez de repetir a regra em cada tela, o sistema tem uma única rotina de cálculo, o que garante que a simulação do pedido bata com a nota emitida e que uma mudança de regra seja feita uma só vez.</p>
+  <p>Para cada item, o motor percorre sempre a mesma sequência.</p>
+  <div class="steps">
+    <div class="step"><h4>Data do fato gerador</h4><p>Define quais regras e alíquotas valem. Na nota, é a data do fornecimento. No recálculo de pedidos em aberto, é 01/01/2027 ou a data comprometida do pedido, a que for maior.</p></div>
+    <div class="step"><h4>Enquadramento e alíquotas</h4><p>Lê o CST e o cClassTrib do item, vindos da classificação fiscal e da NOP conforme as camadas da seção 02, e busca as alíquotas de CBS, IBS estadual, IBS municipal e IS vigentes para a data e para o destino.</p></div>
+    <div class="step"><h4>Base única</h4><p>Monta a mesma base para IBS e CBS, partindo do valor da operação sem o ICMS próprio, sem PIS e COFINS e sem o próprio IBS e a própria CBS, com o IS quando houver. Os tributos são calculados por fora e somados ao valor do item.</p></div>
+    <div class="step"><h4>Redução e diferimento</h4><p>Quando o cClassTrib prevê redução de alíquota, o motor chega à alíquota efetiva. Diferimento e devolução de tributo também são tratados nesta etapa, quando a classificação os prevê.</p></div>
+    <div class="step"><h4>Valor de cada tributo</h4><p>Multiplica a base pela alíquota efetiva, separadamente para IBS estadual, IBS municipal, CBS e IS.</p></div>
+    <div class="step"><h4>Arredondamento e totais</h4><p>Arredonda em duas casas por item e só então soma os itens para os totais, porque o total da nota precisa fechar com a soma dos itens.</p></div>
+  </div>
+  <h3>Parâmetros com vigência</h3>
+  <p>As alíquotas de IBS, CBS e IS e as regras de cada cClassTrib ficam em parâmetros com data de vigência, e não fixas no sistema. Por isso uma mudança de alíquota, como a da CBS de referência aprovada pelo Senado, que em 2027 fica em 10,50% menos 0,1 ponto percentual, entra como parâmetro novo, sem reescrever a regra de cálculo. O mesmo vale para o que a lei ainda não definiu de forma uniforme, como a inclusão ou não de IBS e CBS na base do ICMS, que é tratada por UF e pode ser ajustada conforme o entendimento de cada Estado se firmar.</p>
+  <p>Esses parâmetros são os que a integração com a calculadora oficial da Receita Federal, apresentada na seção 05, vai manter atualizados.</p>
+  <h3>Pedido, nota fiscal e importação</h3>
+  <p>No pedido, o cálculo é uma simulação, com enquadramento e valores estimados que ficam marcados como provisórios, e o município de destino é necessário porque o IBS é um tributo de destino. O cálculo definitivo acontece no faturamento, com as regras vigentes na data de emissão da nota, e a nota guarda o retrato do cálculo feito, com o enquadramento, a base, as alíquotas aplicadas e os valores de cada tributo, o que permite auditar e reemitir com segurança.</p>
+  <p>Na importação, o mesmo motor parte do valor aduaneiro, somado ao imposto de importação, ao IS, à taxa do Siscomex, ao AFRMM e aos demais gravames, sem o IPI, o ICMS e o ISS, e o cálculo é apurado na liberação do despacho para consumo.</p>
+  <h3>Pedidos ainda não faturados na virada do ano</h3>
+  <p>Os pedidos lançados antes de 2027 e ainda não faturados foram calculados com as regras anteriores, com PIS e COFINS embutidos. Para atualizá-los, o UNO terá a rotina <b>Recalcular RTC</b>, um botão na tela de pedidos que recalcula os pedidos ainda não faturados com as regras da Reforma Tributária. Pedidos totalmente faturados não entram no recálculo, porque o documento que vale é a nota emitida.</p>
+  <p>Na tela de pedidos, o botão Recalcular RTC vem com um ícone ao lado, e o ícone abre o <a href="https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/calculadora/simulador-calculo">simulador de cálculo da Receita Federal</a> para você comparar os valores. Ao clicar no botão, o UNO pergunta antes de agir e só recalcula depois da sua confirmação, com o aviso abaixo.</p>
+  <style>
+.alerta{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:18px 0}
+.alerta b{display:block;font:800 18px/1.3 var(--display);margin-bottom:8px}
+.alerta p{margin:0 0 8px!important;font-size:15px}
+.alerta ol{margin:0;padding-left:22px;font-size:15px;color:var(--muted);text-align:justify;hyphens:auto}
+.alerta li{margin:0 0 6px}
+</style>
+  <div class="alerta" role="note"><b>Deseja recalcular o pedido?</b><p>Esta ação irá realizar:</p><ol><li>Atualizar os preços dos itens a partir da tabela de preço, considerando o tipo de cálculo da tabela, que é a modalidade de precificação descrita nesta seção.</li><li>Atualizar as alíquotas de CBS, IBS e IS do motor de cálculo da classificação tributária, considerando a data do fato gerador, que será 01/01/2027 ou a data comprometida do pedido, a que for maior.</li></ol></div>
+  <p>Os pedidos faturados parcialmente pedem um cuidado a mais. A parte já faturada foi calculada com as regras anteriores e não muda, e o saldo a faturar passaria a ter um cálculo diferente dentro do mesmo pedido, o que gera conflito. Por isso, nesses casos, cancele o saldo a faturar e lance um novo pedido para esse saldo, que já nasce calculado com as regras da reforma.</p>
+  <p>A rotina está prevista para a versão 22.52.0, até 31/12/2026. A recomendação é atualizar o ambiente e recalcular os pedidos em aberto antes de faturá-los em 2027. Se o recálculo mudar o valor total de um pedido que o cliente já aprovou, alinhe o novo valor com ele antes de faturar.</p>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form input,.form select{font:16px var(--body);padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);width:100%;font-variant-numeric:tabular-nums}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.form .chk input{width:auto;margin-top:4px}
+.out .big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.out .big div{background:var(--ink);color:var(--paper);border-radius:6px;padding:12px 14px}
+.out .big div:nth-child(2){background:var(--accent);color:var(--on-accent)}
+.out .big span{font-size:13px;opacity:.85;display:block}
+.out .big strong{font:800 24px/1.2 var(--display);font-variant-numeric:tabular-nums}
+.out .tbl{margin:0}
+.disc{font-size:13px;color:var(--muted);margin-top:10px}
+.oficial{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px}
+.oficial .lbl{font:700 12px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+.oficial h3{margin:8px 0 8px!important}
+.oficial p{margin:0!important}
+.cta{background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:4px;white-space:nowrap}
+.cta:hover{filter:brightness(1.08)}
+@media (max-width:640px){.oficial{grid-template-columns:1fr}.cta{text-align:center}}
+@media (max-width:760px){.sim{grid-template-columns:1fr}.out .big{grid-template-columns:1fr}}
+</style>
+<section class="block" id="simulador"><div class="wrap prose">
+  <div class="num">04</div>
+  <h2>Simule antes de reajustar</h2>
+  <p>Informe o preço da sua tabela, escolha a modalidade e ajuste as alíquotas e os componentes da operação. O cálculo segue a mesma lógica do exemplo acima e serve para comparar estratégias, sem substituir a apuração de cada operação.</p>
+  <div class="sim">
+    <form class="form" id="simForm" onsubmit="return false">
+      <label for="f-mod">Modalidade da tabela
+        <select id="f-mod"><option value="1">1 · Preço líquido fiscal (IDA)</option><option value="2">2 · Preço com ICMS próprio (IDA)</option><option value="3">3 · Preço de Venda (VOLTA)</option></select></label>
+      <label for="f-preco">Preço na tabela (R$)<input id="f-preco" type="number" step="0.01" value="100"></label>
+      <div class="row">
+        <label for="f-icms">ICMS %<input id="f-icms" type="number" step="0.01" value="12"></label>
+        <label for="f-ipi">IPI %<input id="f-ipi" type="number" step="0.01" value="0"></label>
+      </div>
+      <div class="row">
+        <label for="f-cbs">CBS %<input id="f-cbs" type="number" step="0.01" value="10.40"></label>
+        <label for="f-is">IS %<input id="f-is" type="number" step="0.01" value="0"></label>
+      </div>
+      <div class="row">
+        <label for="f-ibsuf">IBS UF %<input id="f-ibsuf" type="number" step="0.01" value="0.05"></label>
+        <label for="f-ibsmun">IBS Mun. %<input id="f-ibsmun" type="number" step="0.01" value="0.05"></label>
+      </div>
+      <div class="row">
+        <label for="f-desc">Desconto (R$)<input id="f-desc" type="number" step="0.01" value="0"></label>
+        <label for="f-frete">Frete (R$)<input id="f-frete" type="number" step="0.01" value="0"></label>
+      </div>
+      <div class="row">
+        <label for="f-seg">Seguro (R$)<input id="f-seg" type="number" step="0.01" value="0"></label>
+        <label for="f-out">Outras (R$)<input id="f-out" type="number" step="0.01" value="0"></label>
+      </div>
+      <label class="chk" for="f-base"><input id="f-base" type="checkbox" checked> IBS, CBS e IS compõem a base do ICMS (confirme a regra da sua UF)</label>
+    </form>
+    <div class="out">
+      <div class="big">
+        <div><span>Líquido fiscal</span><strong id="o-liq">–</strong></div>
+        <div><span>Preço de Venda</span><strong id="o-pv">–</strong></div>
+        <div><span>Total do item</span><strong id="o-item">–</strong></div>
+      </div>
+      <div class="tbl"><table><tbody id="o-rows"></tbody></table></div>
+      <p class="disc">Simulação por unidade, sem redução de base, sem ICMS-ST e em operação entre contribuintes, com o IPI fora da base do ICMS. Arredondamento a duas casas em cada tributo, como no XML.</p>
+    </div>
+  </div>
+  <p class="disc" style="margin-top:18px">Para validar o cálculo dos tributos pela regra oficial, use a <a href="#calculadora">Calculadora de Tributos do Consumo da Receita Federal</a>, apresentada na próxima seção.</p>
+</div></section>
+
+<style>
+.calc{background:#141414;color:#f1efea;padding:72px 0;border-top:8px solid #ff7b30;border-bottom:1px solid var(--line)}
+.calc .hlbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:#1e1c1a;border:2px solid #ff7b30;border-radius:8px;padding:22px 26px;margin:0 0 26px;box-shadow:0 0 0 6px rgba(255,123,48,.12)}
+.calc .hlbox>div{flex:1 1 280px}.calc .hlbox b{display:block;font:800 22px/1.3 var(--display);color:#fff;margin-bottom:4px}.calc .hlbox p{margin:0;font-size:16px;text-align:left;color:#d9d5ce}
+.calc .mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.calc .mm>div{background:#1e1c1a;border:1px solid #3a3733;border-top:4px solid #ff7b30;border-radius:6px;padding:20px 22px}
+.calc .mm h3{margin:0 0 6px;color:#fff;font:800 22px/1.3 var(--display)}
+.calc .mm .tag{display:inline-block;font:800 12px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:#ff7b30;margin-bottom:8px}
+.calc .mm p{color:#d9d5ce;margin:0 0 10px}
+.calc .mm p:last-child{margin-bottom:0}
+.calc h3.sub{color:#fff;font:800 22px/1.3 var(--display);margin:30px 0 12px}
+.calc h3{color:#fff}
+.calc .mmb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+.calc .mmb div{background:#1e1c1a;color:#f1efea;border:1px solid #3a3733;border-left:4px solid #ff7b30;border-radius:6px;padding:14px 16px;font-weight:700;font-size:16px;line-height:1.4}
+.calc .more{margin:0 0 6px;font-size:15px;color:#d9d5ce}
+.calc .more a{display:block;margin-top:4px;color:#ff7b30;word-break:break-all}
+@media (max-width:760px){.calc .mm,.calc .mmb{grid-template-columns:1fr}}
+.calc .cta.big{font-size:18px;padding:16px 28px}
+.calc .num{color:#ff7b30}
+.calc h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin:8px 0 18px;letter-spacing:-.5px;color:#fff}
+.calc p{margin:0 0 14px;text-align:justify;hyphens:auto;color:#d9d5ce}
+.calc .badge{display:inline-block;background:#ff7b30;color:#141414;font:800 13px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;padding:8px 12px;border-radius:3px;margin-bottom:18px}
+.calc .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+.calc .duo div{border:1px solid #3a3733;border-radius:6px;padding:18px 20px;background:#1e1c1a}
+.calc .duo b{display:block;font:800 18px/1.3 var(--display);color:#fff;margin-bottom:6px}
+.calc .duo p{margin:0;font-size:15px;text-align:left;color:#aaa59d}
+.calc .go{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:8px}
+.calc .cta{background:#ff7b30;color:#141414;font-size:17px;padding:14px 22px}
+.calc .go span{font-size:14px;color:#aaa59d}
+</style>
+<style>
+.mm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+@media (max-width:760px){.mm{grid-template-columns:1fr}}
+.mm>div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:20px 22px}
+.mm h3{margin:0 0 4px!important}
+.mm .tag{display:inline-block;font:800 12px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.mm p{text-align:justify;hyphens:auto;color:var(--muted);margin:0 0 10px;max-width:none}
+.mmb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+@media (max-width:760px){.mmb{grid-template-columns:1fr}}
+.mmb div{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 16px;font-weight:700;font-size:16px;line-height:1.4}
+.mm .more{margin:14px 0 0;font-size:15px}
+.mm .more a{display:block;margin-top:4px;word-break:break-all}
+</style>
+<section class="calc" id="motor"><div class="wrap">
+  <span id="calculadora"></span>
+  <div class="num">05</div>
+  <h2>Motor de cálculo</h2>
+  <p>A UNO disponibiliza aos seus clientes dois métodos de motor de cálculo, a Calculadora RTC e o Nativo UNO. Em ambos, a regra de cálculo é única e vale para o pedido, a nota fiscal e a importação, e a escolha entre os dois cabe à sua empresa.</p>
+  <div class="mm">
+    <div>
+      <span class="tag">Método 1</span>
+      <h3>Calculadora RTC</h3>
+      <p>A Calculadora que a Receita Federal publicou em repositórios públicos no GitHub, que é uma plataforma de hospedagem de código-fonte e arquivos. A medida foi formalizada pela Portaria Cotec nº 342, de 12 de novembro de 2026, publicada no Diário Oficial da União.</p>
+      <p>Esta calculadora é um motor de cálculo de tributos que embarca o conteúdo normativo da Reforma Tributária sobre o Consumo (RTC). Tecnicamente pode ser classificada como "Tax as a Service" (TaaS), porque entrega cálculo de tributos como serviço funcional via API, com conteúdo tributário embarcado e atualização normativa.</p>
+    </div>
+    <div>
+      <span class="tag">Método 2</span>
+      <h3>Nativo UNO</h3>
+      <p>Nesta opção, os clientes da UNO podem optar por usar a calculadora ou por cadastrar no sistema todas as variáveis, como já é feito tradicionalmente, com a classificação fiscal, a NOP e os parâmetros descritos na seção 02.</p>
+      <p>O cálculo de cada item segue a sequência detalhada na seção 03, com alíquotas em parâmetros de vigência, base única de IBS e CBS e arredondamento por item.</p>
+    </div>
+  </div>
+
+  <h3>Principais benefícios da Calculadora RTC</h3>
+  <div class="mmb">
+    <div>Maior segurança na implementação das regras tributárias</div>
+    <div>Redução de custos de desenvolvimento e manutenção</div>
+    <div>Transparência sobre a forma como os tributos são calculados</div>
+    <div>Uniformidade na interpretação das regras</div>
+  </div>
+
+  <p class="more"><b>Veja mais</b>
+      <a href="https://agenciagov.ebc.com.br/noticias/202611/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria-1">Agência Gov: Receita Federal publica primeiro código-fonte aberto no GitHub</a>
+      <a href="https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/calculadora">Calculadora de Tributos do Consumo, Receita Federal</a>
+      <a href="https://www.reformatributaria.com/wp-content/uploads/2025/08/FAQ-Calculadora-v1.4.pdf">FAQ da Calculadora (PDF, v1.4)</a>
+    </p>
+  <h3 class="sub">A Calculadora de Tributos do Consumo</h3>
+  <p>A Receita Federal liberou em 18/07/2025 a Calculadora de Tributos do Consumo, a ferramenta oficial de cálculo da CBS, do IBS e do Imposto Seletivo. Ela é aberta, gratuita e de código aberto, e atende contribuintes, contadores, consultores, desenvolvedores de sistemas e entes federativos. O contribuinte informa os dados da operação e a calculadora aplica as regras legais, devolvendo o resultado com memória de cálculo, base legal e detalhamento técnico. A Receita mantém a lógica legal da ferramenta atualizada, sem que contribuintes ou desenvolvedores precisem intervir.</p>
+  <p>A calculadora pode ser usada de três formas. O simulador online funciona sem instalação e é indicado para testes, capacitação e validação. O componente para uso local pode ser embarcado por empresas de software em ERPs e sistemas contábeis e calcula sem depender de conexão com os servidores da Receita. E a API de integração, com documentação própria, permite incorporar o cálculo às rotinas de emissão de documentos fiscais. Há ainda o Assistente de Emissão, que gera os grupos de CBS, IBS e IS a partir do resultado da calculadora, para inserção no documento fiscal, inicialmente na NF-e, e valida a estrutura do documento antes do envio para autorização, para NF-e, CT-e e CT-e Simplificado.</p>
+  <p>A UNO vai integrar essa calculadora ao UNO ERP por meio de API, para atualizar os cadastros do sistema com os parâmetros de IBS, CBS e IS publicados pela Receita Federal. Com isso, as alíquotas e as regras de cálculo usadas nos pedidos e nas notas passam a seguir a mesma referência do Fisco, com menos digitação manual e menos risco de divergência sempre que a regulamentação mudar.</p>
+  <p>A integração mantém os parâmetros atualizados, mas não substitui a definição fiscal da sua empresa. A escolha da classificação tributária de cada produto e de cada operação continua sendo feita com a contabilidade, na classificação fiscal e na NOP.</p>
+  <p>Enquanto a integração não é liberada, você já pode usar o simulador de cálculo da calculadora diretamente no portal da Receita Federal e comparar os resultados com o cadastro fiscal e as simulações de preço do UNO.</p>
+  <div class="duo">
+    <div><b>Calculadora oficial via API</b><p>Fornece ao UNO os parâmetros de IBS, CBS e IS da Receita Federal e mantém os cadastros do ERP atualizados com a regra oficial.</p></div>
+    <div><b>Memória de cálculo oficial</b><p>Cada resultado da calculadora traz a base legal e o detalhamento técnico, o que permite conferir o cálculo do UNO contra a regra da Receita.</p></div>
+    <div><b>Simulador de preços do UNO</b><p>Compara as três modalidades de precificação da CDW0203 e mostra o líquido fiscal, o Preço de Venda e o total do item.</p></div>
+  </div>
+  <p class="disc" style="margin-top:18px;color:#aaa59d">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/julho/receita-federal-libera-ferramenta-oficial-de-calculo-da-reforma-tributaria-sobre-o-consumo" style="color:#ff7b30">Receita Federal, notícia de 18/07/2025</a>.</p>
+</div></section>
+
+<style>
+.dq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+@media (max-width:760px){.dq{grid-template-columns:1fr}}
+.dq div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:16px 18px}
+.dq b{display:block;font:800 17px/1.3 var(--display);margin-bottom:6px}
+.dq p{margin:0!important;font-size:15px;color:var(--muted);text-align:justify;hyphens:auto}
+.go-v{margin:6px 0 4px}.go-v .cta{display:inline-block}
+</style>
+<section class="block" id="danfe"><div class="wrap prose">
+  <div class="num">06</div>
+  <h2>O novo DANFE</h2>
+  <p>Em 2026 a reforma ficou restrita ao XML, e o DANFE que o seu cliente recebe continuou igual. Isso muda com a NT 2026.010, publicada em outubro de 2026, que define o novo leiaute do DANFE da NF-e para exibir IBS, CBS e Imposto Seletivo, com entrada em produção em 01/12/2026. A NT altera apenas a impressão, sem mudar o XML autorizado, e foi pensada para aproveitar os quadros que já existem e continuar cabendo em papel A4. No UNO ERP, o novo DANFE está liberado desde a versão 22.48.4, disponível a partir de 01/12/2026.</p>
+  <div class="dq">
+    <div><b>Total do IBS/CBS/IS</b><p>Novo quadro na área de totais, logo depois do Total do ICMS/IPI, com os valores de CBS, IBS UF, IBS Município e IS, além dos monofásicos quando houver.</p></div>
+    <div><b>Dados do emitente</b><p>O DANFE passa a mostrar o Código do Regime Tributário e reserva espaço para o tipo de regime de apuração do IBS e da CBS, que ainda será definido em nota técnica futura.</p></div>
+    <div><b>Dados dos produtos</b><p>Cada item ganha a classificação tributária (cClassTrib), a base de cálculo, as alíquotas e os valores de IBS, CBS e IS.</p></div>
+  </div>
+  <h3>O preço impresso passa a incluir os novos tributos</h3>
+  <p>A versão 1.10 da NT, publicada em dezembro de 2026, determina que as colunas de valor unitário e valor total dos produtos mostrem o valor comercial anunciado ou contratado, já com IBS, CBS e IS quando incidirem. Esse valor corresponde ao conceito de Preço de Venda usado nas tabelas do UNO, e por isso pode ser diferente do vProd do XML, sendo que a diferença deve vir somente dos novos tributos. Os valores de IBS, CBS e IS continuam aparecendo nos quadros próprios, mas não são somados de novo ao total do DANFE, e os campos do XML, como vProd, frete, desconto e valor da nota, continuam valendo como foram autorizados.</p>
+  <p>Durante o período de transição, o emitente pode informar em Informações Adicionais que os valores impressos incluem IBS, CBS e IS e podem divergir do XML. A produção dessa segunda etapa está prevista até janeiro de 2027.</p>
+  <h3>Como emitir no novo leiaute</h3>
+  <p>Para emitir as notas no padrão novo, o seu ambiente precisa estar na versão 22.48.4 ou em uma posterior. A atualização segue o processo de sempre, em que você mesmo agenda a atualização pelo módulo de Segurança do ERP e escolhe o melhor momento para a sua operação. Agende de forma que ela termine antes da próxima emissão, para que as notas já saiam corretas e você evite divergências na validação e na apresentação do documento aos seus clientes e transportadores.</p>
+  <p>A UNO preparou um vídeo que mostra o que muda no leiaute e como conferir o resultado no sistema. Vale assistir junto com a pessoa responsável pela emissão e com o fiscal da sua empresa, porque o conteúdo ajuda a identificar rapidamente os novos campos e a validar a primeira nota emitida.</p>
+  <div class="go-v"><a class="cta" href="https://www.youtube.com/watch?v=N_wRzDyRcog">Assistir ao vídeo do novo DANFE</a></div>
+  <div class="note"><p><b>Avise o seu cliente e a sua equipe de expedição.</b> A partir de 2027 o DANFE terá mais informações e o preço impresso dos itens passará a incluir os novos tributos. Quem confere notas no recebimento ou compara o DANFE com o pedido deve saber que os valores tributários aparecem destacados e que a diferença em relação ao XML é esperada. Para serviços, o DANFSe da NFS-e também ganhou um bloco de IBS e CBS.</p></div>
+</div></section>
+
+<style>
+.nd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+@media (max-width:820px){.nd{grid-template-columns:1fr}}
+.alt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+@media (max-width:1180px){.alt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.alt{grid-template-columns:1fr}}
+.alt div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;padding:16px 18px}
+.alt b{display:block;font:800 17px/1.3 var(--display);margin-bottom:6px}
+.alt p{margin:0!important;font-size:15px;color:var(--muted);text-align:justify;hyphens:auto}
+.pen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+@media (max-width:820px){.pen{grid-template-columns:1fr}}
+.pen div{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:16px 18px}
+.pen strong{display:block;font:800 30px/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.pen b{display:block;font:800 17px/1.3 var(--display);margin:6px 0}
+.pen p{margin:0!important;font-size:15px;color:var(--muted);text-align:justify;hyphens:auto}
+.nd div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.nd .lbl{font:700 12px/1.3 var(--body);letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+.nd b{display:block;font:800 17px/1.3 var(--display);margin:6px 0}
+.nd p{margin:0!important;font-size:15px;color:var(--muted);text-align:justify;hyphens:auto}
+.nd code{font:600 13px ui-monospace,monospace;color:var(--ink)}
+</style>
+<section class="block" id="notas-ajuste"><div class="wrap prose">
+  <div class="num">07</div>
+  <h2>Nota de Crédito e Nota de Débito</h2>
+  <p>A reforma criou duas novas finalidades de emissão da NF-e para registrar ajustes de IBS e CBS depois da operação original: a Nota de Crédito, com finalidade 5, e a Nota de Débito, com finalidade 6. Elas são códigos oficiais do leiaute da NF-e, definidos pela NT 2025.002-RTC e pelo Ajuste SINIEF 49/2025 com as suas alterações, e cada uma tem um subtipo que informa o motivo da emissão, o tpNFCredito na nota de crédito e o tpNFDebito na nota de débito.</p>
+  <p>Os nomes sempre partem do ponto de vista de quem emite. A Nota de Débito registra um aumento do imposto devido pelo emitente, que no IVA se traduz em mais crédito para o destinatário, e a Nota de Crédito registra uma redução do imposto devido pelo emitente. Essas notas são exclusivas para IBS e CBS e não substituem a nota complementar nem a devolução do ICMS e do IPI, tanto que a SEFAZ rejeita a nota de crédito ou de débito que traga outros tributos, com exceções previstas, como o retorno por recusa e a perda em estoque com ICMS.</p>
+  <h3>Nota de Crédito (finNFe 5)</h3>
+  <p>A Nota de Crédito é sempre uma NF-e de entrada, com o campo tpNFCredito preenchido, e existe em seis tipos. Em alguns deles a NT amarra um cClassTrib específico e rejeita qualquer outro, e nos demais a classificação tributária é livre.</p>
+  <div class="nd">
+    <div><span class="lbl">Tipo 01 · cClassTrib livre</span><b>Multa e juros</b><p>Registra multa e juros pelo lado do crédito e referencia uma NF-e. Confirme com a contabilidade em quais situações a sua empresa se enquadra neste tipo.</p></div>
+    <div><span class="lbl">Tipo 02 · cClassTrib 810001</span><b>Crédito presumido de IBS na ZFM</b><p>Apropriação de crédito presumido de IBS sobre o saldo devedor na Zona Franca de Manaus, prevista no art. 450, § 1º, da LC 214/2025. Não referencia outra nota.</p></div>
+    <div><span class="lbl">Tipo 03 · cClassTrib livre</span><b>Recusa total ou não localização</b><p>Retorno da mercadoria recusada por inteiro pelo destinatário ou não entregue porque ele não foi localizado. Referencia a nota de venda original e mantém os tributos dos itens, inclusive o ICMS.</p></div>
+    <div><span class="lbl">Tipo 04 · cClassTrib livre</span><b>Redução de valores</b><p>Reduz o valor ou a quantidade de uma operação já faturada, sem cancelar o documento. Referencia uma NF-e emitida pela própria empresa e mantém os tributos dos itens.</p></div>
+    <div><span class="lbl">Tipo 05 · cClassTrib 800001</span><b>Transferência de crédito na sucessão</b><p>Registra a transferência de crédito de IBS e CBS na sucessão, com o cClassTrib fixo em 800001.</p></div>
+    <div><span class="lbl">Tipo 06 · cClassTrib livre</span><b>Recusa parcial na entrega</b><p>Retorno de parte da mercadoria recusada, referenciando a nota original. Pelo Ajuste SINIEF 34/2026, vale quando o destinatário não é contribuinte do ICMS. Se ele for contribuinte, quem emite é o próprio destinatário, pela nota de débito tipo 09.</p></div>
+  </div>
+  <h3>Nota de Débito (finNFe 6)</h3>
+  <p>A Nota de Débito é sempre uma NF-e de saída, com o campo tpNFDebito preenchido, e existe em nove tipos. Como na nota de crédito, alguns tipos têm o cClassTrib fixado pela NT.</p>
+  <div class="nd">
+    <div><span class="lbl">Tipo 01 · cClassTrib 800002</span><b>Créditos para cooperativas</b><p>Transferência de créditos para cooperativas, com o cClassTrib fixo em 800002.</p></div>
+    <div><span class="lbl">Tipo 02 · cClassTrib 811001</span><b>Anulação de crédito por saídas imunes ou isentas</b><p>Anula o crédito de IBS e CBS quando a saída posterior é imune ou isenta, com o cClassTrib fixo em 811001.</p></div>
+    <div><span class="lbl">Tipo 03 · cClassTrib 811002</span><b>Notas não processadas na apuração</b><p>Débitos de notas fiscais que não foram processadas na apuração, com o cClassTrib fixo em 811002.</p></div>
+    <div><span class="lbl">Tipo 04 · cClassTrib livre</span><b>Multa e juros</b><p>Quando a empresa recebe encargos por atraso no pagamento, emite a nota referenciando cada item da nota original, com a chave e o número do item, e repetindo a sua classificação tributária.</p></div>
+    <div><span class="lbl">Tipo 05 · cClassTrib 800001</span><b>Transferência de crédito na sucessão</b><p>Registra a transferência de crédito na sucessão, com o cClassTrib fixo em 800001.</p></div>
+    <div><span class="lbl">Tipo 06 · cClassTrib livre</span><b>Pagamento antecipado</b><p>Na venda para entrega futura, registra o recebimento antecipado, com CFOP 5.922 ou 6.922. A nota de venda emitida na saída da mercadoria referencia depois essa nota de débito.</p></div>
+    <div><span class="lbl">Tipo 07 · cClassTrib 410030 ou 410029</span><b>Perda em estoque</b><p>Perecimento, perda, furto ou roubo, com CFOP 5.927 e o próprio emitente como destinatário. Desde 03/08/2026, pelo Ajuste SINIEF 20/2026, o ICMS é destacado quando houver.</p></div>
+    <div><span class="lbl">Tipo 08 · cClassTrib 811003</span><b>Desenquadramento do Simples Nacional</b><p>Registra o desenquadramento da empresa do Simples Nacional, com o cClassTrib fixo em 811003.</p></div>
+    <div><span class="lbl">Tipo 09 · cClassTrib livre</span><b>Recusa parcial pelo destinatário</b><p>Novo na NT 2025.002 v1.60, com primeira etapa de produção em 14/12/2026 e previsto no Ajuste SINIEF 34/2026. Na recusa parcial de cliente contribuinte do ICMS, o próprio destinatário emite a nota de saída, com a natureza “Retorno por Recusa Parcial”.</p></div>
+  </div>
+  <h3>Como funciona no UNO ERP</h3>
+  <p>No UNO, essas notas partem da NOP. Na tela CDW0018, de Cadastro de NOP, você cria uma natureza de operação para cada cenário, marca se ela é de NF-e Crédito ou de NF-e Débito, escolhe o tipo no campo correspondente e define o CFOP adequado. A Nota de Débito é emitida por um pedido auxiliar que usa essa NOP, e a nota deve sempre referenciar o documento de origem, com a chave e, quando o cenário exigir, os itens ajustados.</p>
+  <div class="note"><p><b>Defina os cenários com a contabilidade.</b> A escolha entre nota de crédito, nota de débito, nota complementar ou devolução depende da operação e do tributo envolvido. Antes de cadastrar as NOPs, confirme com a contabilidade quais situações a sua empresa vai precisar documentar e com qual subtipo. Para serviços, o ajuste é feito pela própria NFS-e, na chamada NFS-e de ajuste, prevista na NT SE/CGNFS-e nº 009 com finalidades de crédito e de débito, e a sua emissão depende da liberação pelo Ambiente Nacional da NFS-e.</p></div>
+</div></section>
+
+<section class="block" id="cancelamento"><div class="wrap prose">
+  <div class="num">08</div>
+  <h2>Cancelamento de notas fiscais e multas</h2>
+  <p>Com a reforma, cancelar uma nota fora das regras deixou de ser apenas um problema operacional e passou a ter custo financeiro. O art. 341-G da LC 214/2025, com as alterações da LC 227/2026, prevê multa sobre o tributo de referência para o cancelamento irregular de documentos fiscais. O que define a multa é o momento do cancelamento em relação a dois marcos: o prazo de cancelamento do documento e o fato gerador da operação.</p>
+  <h3>O que é o fato gerador</h3>
+  <p>É o momento em que a operação acontece de fato para efeito de imposto, e não o momento em que a nota é emitida. Pelo art. 10 da LC 214/2025, o IBS e a CBS nascem no fornecimento do bem ou do serviço. A nota apenas registra a operação, e é o fato gerador que separa o cancelamento de uma operação que ainda não existe do cancelamento de uma operação que já aconteceu.</p>
+  <div class="tbl txt"><table>
+    <thead><tr><th>Situação</th><th>Quando ocorre o fato gerador</th></tr></thead>
+    <tbody>
+      <tr><td>Venda de mercadoria</td><td>No fornecimento do bem, quando a mercadoria sai e é entregue ou colocada à disposição do cliente.</td></tr>
+      <tr><td>Prestação de serviço</td><td>No fornecimento do serviço, quando ele é prestado ao cliente.</td></tr>
+      <tr><td>Execução continuada ou fracionada (mensalidade, locação, entregas parceladas)</td><td>Em cada período, na primeira entre as ocorrências previstas no art. 10, § 3º, como o vencimento da parcela ou o pagamento feito antes dele.</td></tr>
+      <tr><td>Pagamento antes do fornecimento (sinal, adiantamento)</td><td>No pagamento, sobre o valor pago (art. 10, § 4º). Se o fornecimento não se concretizar, valem as regras de cancelamento (art. 10, § 5º).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="disc">Durante a transição, o ICMS e o ISS continuam com o fato gerador de cada imposto, que é a saída da mercadoria e a prestação do serviço.</p>
+  <h3>Os cenários de cancelamento e a multa</h3>
+  <div class="pen">
+    <div><strong>0%</strong><b>Antes do fato gerador e dentro do prazo</b><p>A operação ainda não aconteceu e o prazo do documento está aberto. Exemplo: nota emitida por engano, com a mercadoria ainda no estoque, cancelada no mesmo dia.</p></div>
+    <div><strong>33%</strong><b>Depois do prazo, antes do fato gerador</b><p>A operação não aconteceu, mas o prazo de cancelamento do documento já venceu. Exemplo: pedido desfeito antes da entrega, com o cancelamento feito dias depois da emissão.</p></div>
+    <div><strong>66%</strong><b>Depois do fato gerador</b><p>A operação já aconteceu, com a mercadoria entregue ou o serviço prestado. Cancelar a nota apaga o registro de uma operação real, e a multa vale mesmo que o cancelamento esteja dentro do prazo.</p></div>
+  </div>
+  <p>Os percentuais incidem sobre o tributo de referência e não se somam. Se o mesmo cancelamento se enquadrar nas duas hipóteses, o enquadramento segue a regulamentação. Na reincidência específica, a multa recebe acréscimo de 50% nas condições previstas em lei, o que leva os 33% a 49,5% e os 66% a 99%.</p>
+  <h3>O prazo de cancelamento</h3>
+  <p>Para a NF-e, a regra geral é de até 24 horas contadas da autorização de uso, desde que não tenha havido circulação da mercadoria. Em São Paulo, a Portaria SRE 80/2025 permite receber o pedido de cancelamento extemporâneo em até 480 horas, ou 20 dias, depois da autorização, mas a SEFAZ aceitar o pedido não livra a empresa da multa. Os prazos variam conforme o Estado e o tipo de documento, e a NFS-e segue a regra de cada município, por isso confirme o que vale para a sua operação.</p>
+  <h3>O que é o tributo de referência</h3>
+  <p>É a base legal da multa, e não o imposto efetivamente destacado na nota. Vale até para operações com isenção, imunidade, alíquota zero, redução, diferimento ou suspensão, e a CBS e o IBS são analisados separadamente. De 2027 a 2032, a referência da CBS é a sua alíquota de referência aplicada ao valor da operação, e a do IBS é o dobro da alíquota de referência da CBS. A partir de 2033, o IBS passa a usar a sua própria alíquota de referência.</p>
+  <p>O exemplo abaixo mostra uma operação de R$ 10.000,00, com CBS de 10,40% e IBS de 0,10% na nota, e a alíquota de referência da CBS de 10,50% para calcular as multas.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Tributo</th><th>Tributação estimada</th><th>Referência para multas</th></tr></thead>
+    <tbody>
+      <tr><td>CBS</td><td>1.040,00</td><td>1.050,00</td></tr>
+      <tr><td>IBS</td><td>10,00</td><td>2.100,00</td></tr>
+      <tr class="tot"><td>Total</td><td>1.050,00</td><td>3.150,00</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Cancelamento</th><th>Fato gerador</th><th>Multa estimada</th></tr></thead>
+    <tbody>
+      <tr><td>Dentro do prazo</td><td>Ainda não ocorreu</td><td>Sem multa</td></tr>
+      <tr><td>Fora do prazo (33%)</td><td>Ainda não ocorreu</td><td>1.039,50</td></tr>
+      <tr><td>Fora do prazo, com reincidência</td><td>Ainda não ocorreu</td><td>1.559,25</td></tr>
+      <tr><td>Após o fato gerador (66%)</td><td>Já ocorreu</td><td>2.079,00</td></tr>
+      <tr><td>Após o fato gerador, com reincidência</td><td>Já ocorreu</td><td>3.118,50</td></tr>
+    </tbody>
+  </table></div>
+  <p class="disc">Valores ilustrativos, sujeitos às alíquotas oficiais e às condições legais de aplicação das penalidades.</p>
+  <h3>Alternativas ao cancelamento irregular</h3>
+  <p>Se o fato gerador já ocorreu, o caminho em regra não é cancelar a nota, e sim registrar o que mudou na operação. Avalie o procedimento fiscal adequado antes de qualquer cancelamento.</p>
+  <div class="alt">
+    <div><b>Nota de devolução</b><p>Quando a operação ocorreu e a mercadoria voltou de fato.</p></div>
+    <div><b>Complementar, ajuste, crédito ou débito</b><p>Quando a operação ocorreu e é preciso regularizar valores ou tributos, como nas notas de crédito e de débito de IBS e CBS da seção anterior.</p></div>
+    <div><b>Carta de Correção (CC-e)</b><p>Para corrigir informações que a lei permite alterar, sem mudar valores, impostos ou outros dados cuja alteração seja vedada.</p></div>
+    <div><b>Regularização fiscal</b><p>Quando o prazo passou e não há outro procedimento legal aplicável, sempre com a assessoria contábil e fiscal da empresa.</p></div>
+  </div>
+  <div class="note"><p><b>Recomendações da UNO.</b> Confira os dados antes de emitir, respeite o prazo de cancelamento de cada Estado, não cancele notas de operações já realizadas e alinhe faturamento, logística e financeiro. Antes de qualquer regularização, consulte a sua assessoria contábil e fiscal. Fundamentação legal: LC 214/2025, arts. 10 e 341-G, com as alterações da LC 227/2026, e Portaria SRE 80/2025 (SP). Conteúdo informativo e preventivo.</p></div>
+</div></section>
+
+<section class="block" id="servicos"><div class="wrap prose">
+  <div class="num">09</div>
+  <h2>Serviços e NFS-e</h2>
+  <p>As três estratégias de preço também valem para serviços: partir do preço líquido fiscal, do preço com ISS incorporado quando aplicável, ou do Preço de Venda com os novos tributos. O cálculo observa as regras próprias do ISS, do IBS e da CBS e o leiaute da NFS-e, sem usar as tags da NF-e de mercadorias como equivalentes diretos. No UNO, a NFS-e é emitida pela integração com a e-notas.</p>
+  <p>Até 2032, a base do IBS e da CBS nas notas de serviço exclui o PIS e a COFINS calculados pelas alíquotas do regime do prestador, que são de 1,65% e 7,60% no regime não cumulativo e de 0,65% e 3% no cumulativo, e não pelos valores efetivamente retidos. Os valores retidos continuam informados em campos segregados. Esse ajuste está no UNO desde a versão 22.38.0.</p>
+  <p>No cadastro do serviço, preencha na aba Fiscal da CDW0201 o Cod NBS e o Cod Tributação Nacional conforme as tabelas oficiais, e os demais códigos de serviço conforme a orientação da contabilidade ou da prefeitura. Lembre também que o ISS normalmente não gera crédito para o adquirente, o que pesa na revisão de custos de quem compra serviços.</p>
+</div></section>
+
+<style>
+.feed{display:grid;gap:12px;margin-top:10px}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.post time{font:700 13px var(--body);color:var(--accent);letter-spacing:1px}
+.post h4{font:700 18px/1.3 var(--body);margin:4px 0 6px}
+.post p{margin:0;max-width:none;color:var(--muted);font-size:16px}
+</style>
+<section class="block" id="comunicados"><div class="wrap prose">
+  <div class="num">10</div>
+  <h2>Comunicados da Reforma</h2>
+  <p>Os avisos enviados aos clientes ficam registrados aqui em ordem cronológica, do mais recente para o mais antigo.</p>
+  <div class="feed">
+    <article class="post"><time datetime="2026-12-11">11/12/2026</time><h4>Como formar os preços de produtos e serviços em 2027</h4><p>Apresenta as três modalidades de precificação da CDW0203, o exemplo comparativo e a recomendação pelo preço líquido fiscal.</p></article>
+    <article class="post"><time datetime="2026-12-10">10/12/2026</time><h4>Senado aprova CBS de referência de 10,50%</h4><p>A alíquota de referência para 2027 foi aprovada pelo plenário em 09/12 e seguiu para promulgação. Com a redução de 0,1 ponto prevista para 2027 e 2028, a CBS aplicada fica em 10,40%.</p></article>
+    <article class="post"><time datetime="2026-11-30">30/11/2026</time><h4>Novo DANFE da Reforma Tributária disponível a partir de 01/12</h4><p>O leiaute da NT 2026.010, com os campos de IBS, CBS e Imposto Seletivo, entrou em produção em 01/12/2026 e está liberado no UNO ERP a partir da versão 22.48.4, com atualização agendada pelo módulo de Segurança e vídeo explicativo.</p></article>
+    <article class="post"><time datetime="2026-09-14">14/09/2026</time><h4>Nova base de cálculo do IBS e da CBS na NFS-e</h4><p>A versão 22.38.0, de 15/09/2026, passou a excluir PIS e COFINS da base pelas alíquotas do regime do prestador, mantendo as retenções em campos segregados.</p></article>
+    <article class="post"><time datetime="2026-06-30">30/06/2026</time><h4>Obrigatoriedade dos campos de IBS e CBS</h4><p>Fim da tolerância para empresas fora do Simples Nacional em 01/08/2026 e rejeição automática de documentos sem os grupos de IBS e CBS a partir de 03/08/2026. O UNO já emitia esses campos desde janeiro.</p></article>
+    <article class="post"><time datetime="2025-12-05">05/12/2025</time><h4>UNO ERP em conformidade com a NT 2025.002-RTC</h4><p>Versão 21.49.0 com os novos campos de IBS e CBS, a tela de Classificação Tributária e o cClassTrib na classificação fiscal e na NOP.</p></article>
+  </div>
+</div></section>
+
+<style>
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+@media (max-width:980px){.chan{grid-template-columns:1fr}}
+.ch ul.tel{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.ch ul.tel li{display:grid;grid-template-columns:24px 1fr auto;gap:6px;padding:6px 0;font-size:14px;border-top:1px solid var(--line);text-align:left}
+.ch ul.tel span{white-space:nowrap}
+.ch ul.tel i{font-style:normal;color:var(--muted);font-size:13px}
+.ch ul.tel b{font:600 14px/1.3 var(--body);display:inline;margin:0;white-space:nowrap}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.ch b{font:800 18px/1.3 var(--display);display:block;margin-bottom:4px}
+.ch p{margin:0;font-size:15px;color:var(--muted)}
+.refs{font-size:15px;color:var(--muted)}
+footer{background:#141414;color:#d9d5ce;padding:34px 0;font-size:14px}
+footer b{color:#ff7b30;font-family:var(--display);font-size:20px}
+</style>
+<style>
+.lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+@media (max-width:1180px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.lib{grid-template-columns:1fr}}
+.ver p,.mode p,.step p,.post p,.ch p,.calc .duo p,.shelf a,.check label span{text-align:justify;hyphens:auto}
+.shelf{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:6px;padding:18px 20px}
+.shelf h3{font:800 18px/1.3 var(--display)!important;margin:0 0 12px!important}
+.shelf a{display:block;text-decoration:none;color:var(--ink);padding:10px 0;border-top:1px solid var(--line)}
+.shelf a:first-of-type{border-top:0;padding-top:0}
+.shelf a b{display:block;color:var(--accent);font-weight:700}
+.shelf a span{font-size:14px;color:var(--muted)}
+.shelf a:hover b{text-decoration:underline}
+</style>
+<section class="block" id="aprofundar"><div class="wrap prose">
+  <div class="num">11</div>
+  <h2>Para se aprofundar</h2>
+  <p>Reunimos aqui as fontes oficiais e os materiais de apoio para quem quer estudar a reforma em mais detalhe. Os links levam a sites externos, mantidos pelos próprios órgãos e instituições, e podem ser atualizados por eles sem aviso.</p>
+  <div class="lib">
+    <div class="shelf"><h3>Legislação</h3>
+      <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm"><b>Emenda Constitucional 132/2023</b><span>Institui a Reforma Tributária do Consumo, o IBS, a CBS e o Imposto Seletivo.</span></a>
+      <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm"><b>Lei Complementar 214/2025</b><span>Regulamenta o IBS, a CBS e o IS, com a transição até 2033.</span></a>
+      <a href="https://www25.senado.leg.br/pt_BR/web/atividade/materias/-/materia/176876"><b>PRS 76/2026, Senado Federal</b><span>Alíquota de referência da CBS para 2027.</span></a>
+    </div>
+    <div class="shelf"><h3>Documentos fiscais</h3>
+      <a href="https://www.nfe.fazenda.gov.br/portal/principal.aspx"><b>Portal Nacional da NF-e</b><span>Notas técnicas da reforma, como a NT 2025.002 e a NT 2026.008.</span></a>
+      <a href="https://dfe-portal.svrs.rs.gov.br/Cff/Documentos"><b>Tabela de classificação tributária (cClassTrib)</b><span>Tabela oficial de CST e cClassTrib de IBS e CBS.</span></a>
+      <a href="https://www.youtube.com/watch?v=N_wRzDyRcog"><b>Vídeo: o novo DANFE no UNO ERP</b><span>O que muda no leiaute e como conferir a primeira nota.</span></a>
+    </div>
+    <div class="shelf"><h3>Receita Federal</h3>
+      <a href="https://piloto-cbs.tributos.gov.br/"><b>Portal Piloto da CBS</b><span>Ambiente oficial de testes e serviços da CBS.</span></a>
+      <a href="https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/calculadora/simulador-calculo"><b>Calculadora de Tributos do Consumo</b><span>Simulador oficial de cálculo de IBS, CBS e IS.</span></a>
+      <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2025/julho/receita-federal-libera-ferramenta-oficial-de-calculo-da-reforma-tributaria-sobre-o-consumo"><b>Receita libera a ferramenta oficial de cálculo</b><span>Notícia de 18/07/2025 sobre o simulador, o componente local e a API.</span></a>
+      <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/reforma-tributaria-do-consumo"><b>Reforma Tributária do Consumo</b><span>Página da Receita Federal com cursos e materiais de apoio.</span></a>
+    </div>
+    <div class="shelf"><h3>Guias e apoio</h3>
+      <a href="https://agenciasebrae.com.br/wp-content/uploads/2026/01/FAQ_Reforma_Tributaria.pdf"><b>Sebrae, FAQ da Reforma Tributária</b><span>Perguntas e respostas para pequenas e médias empresas.</span></a>
+      <a href="https://agenciasebrae.com.br/economia-e-politica/reforma-tributaria-aliquota-unica-simplifica-a-margem-de-lucro-e-a-precificacao-nas-pequenas-empresas/"><b>Sebrae, margem de lucro e precificação</b><span>Como a alíquota única afeta a formação de preço.</span></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.lead-cta{background:var(--accent);color:#141414;padding:60px 0}
+.lead-cta h2{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.5px;margin:0 0 16px;color:#141414}
+.lead-cta p{margin:0 0 14px;text-align:justify;hyphens:auto;font-size:18px}
+.lead-cta .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+@media (max-width:760px){.lead-cta .opts{grid-template-columns:1fr}}
+.lead-cta .opt{background:#141414;color:#f1efea;border-radius:6px;padding:18px 20px}
+.lead-cta .opt b{display:block;font:800 18px/1.3 var(--display);color:#ff7b30;margin-bottom:6px}
+.lead-cta .opt p{font-size:15px;color:#d9d5ce;margin:0}
+.lead-cta .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.lead-cta .go{grid-template-columns:1fr}}
+.lead-cta .go a{font:700 16px/1.25 var(--body);padding:15px 22px;border-radius:4px;text-decoration:none;text-align:center}
+.lead-cta .go .dark{background:#141414;color:#fff}
+.lead-cta .go .line{border:2px solid #141414;color:#141414}
+</style>
+<section class="lead-cta" id="fale"><div class="wrap">
+  <h2>A sua empresa está pronta para 2027?</h2>
+  <p>Cada empresa tem um cenário fiscal próprio, e o melhor jeito de começar é entender em que ponto a sua está. Converse com a UNO para ver como o UNO ERP trata IBS, CBS e IS na sua operação, do cadastro do produto até a nota fiscal, e como as tabelas de preço podem ser migradas sem aumentos desnecessários.</p>
+  <div class="opts">
+    <div class="opt"><b>Fale com um especialista</b><p>Nossa equipe apresenta o UNO ERP e mostra na prática como o sistema opera a reforma no seu segmento.</p></div>
+    <div class="opt"><b>Diagnóstico com parceiros</b><p>Especialistas parceiros conduzem o diagnóstico e a consultoria fiscal quando a sua empresa precisa de uma transição assistida.</p></div>
+    <div class="opt"><b>Tire dúvidas com a ARIA</b><p>A inteligência artificial do UNO ERP, no canto da tela, responde sobre a reforma e sobre o sistema na hora.</p></div>
+  </div>
+  <div class="go"><a class="dark" href="/#contato">Falar com a UNO sobre a Reforma</a><a class="line" href="#precos">Simular meus preços</a></div>
+</div></section>
+
+<footer><div class="wrap"><b>UNO ERP</b><p>Sua empresa define a estratégia comercial. O UNO ERP cuida da complexidade tributária.</p><p>Conteúdo orientativo, sujeito à validação fiscal e às particularidades de cada operação. A UNO Soluções não presta suporte contábil, e este manual é atualizado conforme as alterações da Reforma Tributária. Última revisão em 14/12/2026. <a href="https://www.unoerp.com.br" style="color:#ff7b30">www.unoerp.com.br</a></p></div></footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var r2=function(v){return Math.round((v+1e-9)*100)/100};
+  var br=function(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var num=function(id){var v=parseFloat($(id).value);return isNaN(v)?0:v};
+  function calc(){
+    var mod=$('f-mod').value,P=num('f-preco'),a=num('f-icms')/100,ipi=num('f-ipi')/100;
+    var rc=num('f-cbs')/100,ru=num('f-ibsuf')/100,rm=num('f-ibsmun')/100,ri=num('f-is')/100;
+    var ext=num('f-frete')+num('f-seg')+num('f-out')-num('f-desc');
+    var R=rc+ru+rm+ri, inBase=$('f-base').checked;
+    var k=inBase?a*(1+R)/(1+a*R):a;
+    var y,liqSet=null;
+    if(mod==='1'){y=(P+ext)/(1-k);liqSet=P}
+    else if(mod==='2'){y=P+ext}
+    else{var x=(P-R*(1-k)*ext)/(1+R*(1-k));y=x+ext}
+    var icms0=r2(k*y);
+    var vProd=mod==='1'?r2(P+icms0):(mod==='2'?r2(P):r2(y-ext));
+    var bIbs=mod==='1'?r2(P+ext):r2(vProd+ext-icms0);
+    var cbs=r2(bIbs*rc),iu=r2(bIbs*ru),im=r2(bIbs*rm),is=r2(bIbs*ri),T=cbs+iu+im+is;
+    var baseIcms=r2(vProd+ext+(inBase?T:0));
+    var icms=r2(a*baseIcms);
+    var liq=liqSet!==null?liqSet:r2(vProd-icms);
+    var pv=r2(vProd+T);
+    var bIpi=r2(vProd+ext),vIpi=r2(bIpi*ipi);
+    var item=r2(vProd+ext+vIpi+T);
+    $('o-liq').textContent='R$ '+br(liq);$('o-pv').textContent='R$ '+br(pv);$('o-item').textContent='R$ '+br(item);
+    var rows=[['Preço líquido fiscal (vProdLiq)',liq],['ICMS próprio por dentro',icms],['Preço com ICMS próprio (vProd)',vProd],['(+) CBS',cbs],['(+) IBS UF',iu],['(+) IBS Município',im],['(+) IS',is],['Preço de Venda',pv],['(+) IPI por fora',vIpi],['(+) Frete, seguro e outras, (−) desconto',ext],['Valor total do item (vItem)',item],['Base do IBS/CBS',bIbs],['Base do ICMS',baseIcms],['Base do IPI',bIpi]];
+    $('o-rows').innerHTML=rows.map(function(r){var t=(r[0].indexOf('Preço de Venda')===0||r[0].indexOf('Valor total')===0)?' class="tot"':'';return '<tr'+t+'><td>'+r[0]+'</td><td>'+br(r[1])+'</td></tr>'}).join('');
+  }
+  $('simForm').addEventListener('input',calc);$('simForm').addEventListener('change',calc);calc();
+
+  function fit(){
+    document.querySelectorAll('.fit').forEach(function(el){
+      var span=el.firstElementChild;
+      if(window.innerWidth<=700){el.style.fontSize='';return}
+      var max=parseFloat(el.getAttribute('data-max'))||100;
+      var size=40,w=el.clientWidth;
+      el.style.fontSize=size+'px';
+      for(var i=0;i<8;i++){
+        var t=span.getBoundingClientRect().width;
+        if(!t||!w)return;
+        var next=Math.min(max,size*w/t);
+        if(Math.abs(next-size)<0.05){size=next;break}
+        size=next;el.style.fontSize=size+'px';
+      }
+      /* a fonte tem eixo de tamanho óptico: a largura não é linear, então ajusta por aproximação */
+      while(size>10&&span.getBoundingClientRect().width>w+0.5){size-=0.2;el.style.fontSize=size+'px'}
+    });
+  }
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+  if(document.fonts){
+    document.fonts.ready.then(fit);
+    if(document.fonts.addEventListener){document.fonts.addEventListener('loadingdone',fit)}
+    document.querySelectorAll('.fit').forEach(function(el){
+      var cs=getComputedStyle(el);
+      document.fonts.load(cs.fontWeight+' 40px '+cs.fontFamily).then(fit,function(){});
+    });
+  }
+  [300,1000,2500].forEach(function(ms){setTimeout(fit,ms)});
+
+  var links=document.querySelectorAll('.side nav a');
+  var secs=Array.prototype.map.call(links,function(l){return document.querySelector(l.getAttribute('href'))});
+  function spy(){var y=window.scrollY+120,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(l,i){l.classList.toggle('on',i===cur)})}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>
+<script src="/lgpd.js"></script>
+<script src="/whatsapp-widget.js?v=20261203"></script>
 </body>
 </html>

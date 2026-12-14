@@ -128,6 +128,11 @@ const SEO = {
     canonical: "/mcp-nativo",
     keywords: "MCP, Model Context Protocol, MCP nativo, agentes de IA, segurança IA, permissionamento, auditoria, contexto, UNO ERP",
   },
+  // Página estática autocontida (head próprio): vai para dist sem processamento — ver PASSTHROUGH.
+  "reforma-tributaria.html": {
+    description: "Central da Reforma Tributária do UNO ERP: cadastro fiscal, formação de preço com IBS, CBS e IS, novo DANFE, notas de crédito e débito, cancelamento de notas e serviços.",
+    canonical: "/reforma-tributaria",
+  },
   "automacoes.html": {
     description: "Execução automática de tarefas repetitivas com IA e regras de negócio. Automatize processos do UNO ERP com gatilhos, fluxos e integrações orquestradas.",
     canonical: "/automacoes",
@@ -354,6 +359,10 @@ ${imgPreloadBlock ? imgPreloadBlock + "\n" : ""}  <link rel="preload" as="script
   return content;
 }
 
+// Páginas HTML estáticas e autocontidas (já trazem head, SEO e conteúdo no HTML).
+// Não passam por processHtml nem pela pré-renderização.
+const PASSTHROUGH = new Set(["reforma-tributaria.html"]);
+
 // ── Main ─────────────────────────────────────────────────────────────────────
 function build() {
   // Setup dist dir
@@ -374,6 +383,11 @@ function build() {
     const ssrFiles = ["blog.html", "blog-post.html"];
     if (ssrFiles.includes(file)) {
       // ignorar — Express serve direto de public/ com SSR
+    } else if (PASSTHROUGH.has(file)) {
+      // HTML estático com <head> próprio: copia sem mexer (processHtml trocaria o head e as fontes)
+      fs.copyFileSync(srcPath, destPath);
+      console.log(`  Copiando ${file} (estático, sem processar) ✓`);
+      htmlCount++;
     } else if (file.endsWith(".html")) {
       process.stdout.write(`  Building ${file}...`);
       const content = fs.readFileSync(srcPath, "utf8");

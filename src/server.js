@@ -465,7 +465,10 @@ app.get("/sitemap.xml", async (_, res) => {
 });
 
 // ── Fallback ──────────────────────────────────────────────────────────────────
-app.get("*", (_, res) => sendHtml(res, path.join(publicDir, "index.html")));
+// Rota desconhecida: mostra a home, mas com status 404 de verdade.
+// Antes respondia 200 para qualquer URL (soft 404), e buscadores/IAs
+// recebiam a home no lugar de arquivos como /llms.txt.
+app.get("*", (_, res) => res.status(404).set(NO_CACHE_HTML).sendFile(path.join(publicDir, "index.html")));
 
 app.listen(PORT, () => {
   console.log(`\n🚀 UNO ERP rodando em http://localhost:${PORT}`);
