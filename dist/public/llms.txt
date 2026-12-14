@@ -1,0 +1,51 @@
+# UNO ERP
+
+> UNO ERP é um sistema de gestão (ERP) com inteligência artificial para pequenas e médias empresas brasileiras. Reúne em uma plataforma ERP, CRM, WMS, BI, vendas B2B e B2C, app mobile, atendimento omnichannel e agentes de IA com MCP nativo.
+
+Site oficial: https://unoerp.com.br — todo o conteúdo do site é em português do Brasil.
+
+## Produto
+
+- [Sistema de gestão (ERP)](https://unoerp.com.br/sistema-de-gestao): financeiro, estoque, vendas, compras e fiscal integrados em uma solução para PMEs.
+- [CRM](https://unoerp.com.br/crm): CRM integrado ao ERP com funil de vendas, automação de follow-up e gestão de leads.
+- [WMS para PME](https://unoerp.com.br/wms-para-pme): endereçamento, picking, packing e inventário integrados ao ERP.
+- [BI](https://unoerp.com.br/bi): conexão do ERP ao BigQuery e Looker Studio, com dashboards em tempo real.
+- [App UNO ERP](https://unoerp.com.br/app-uno-erp): app mobile para força de vendas, ordens de serviço e inventário, com modo offline.
+- [Site B2B](https://unoerp.com.br/site-b2b): portal de pedidos online para atacadistas, com preço e estoque em tempo real.
+- [M-commerce](https://unoerp.com.br/m-commerce): app B2B de catálogo e pedidos para revendas e representantes.
+- [Integrações B2C](https://unoerp.com.br/integracoes-b2c): integração com Mercado Livre, Shopee, Amazon e e-commerce.
+- [Integrações e plugins](https://unoerp.com.br/integracoes-e-plugins): WhatsApp, Correios, iFood, gateways de pagamento e mais de 50 integrações.
+- [Planos](https://unoerp.com.br/planos)
+
+## Inteligência artificial
+
+- [IA na sua PME](https://unoerp.com.br/ia): adoção progressiva e mensurável de IA, com implantação acompanhada.
+- [IAU](https://unoerp.com.br/iau): mais de 50 KPIs monitorados com alertas preditivos e IA nativa no ERP.
+- [IAU Studio](https://unoerp.com.br/iau-studio): conversa com o ERP em linguagem natural para consultar dados e criar telas e dashboards.
+- [MCP nativo](https://unoerp.com.br/mcp-nativo): agentes de IA consultam dados e executam tarefas no ERP com permissões, auditoria e contexto do negócio.
+- [Agente de IA](https://unoerp.com.br/agente-ia)
+- [Automações](https://unoerp.com.br/automacoes): execução automática de tarefas repetitivas com IA e regras de negócio.
+- [UNIA](https://unoerp.com.br/unia): atendimento omnichannel (WhatsApp, Instagram, Telegram, Mercado Livre, Shopify e site) integrado ao ERP.
+
+## Conteúdo e guias
+
+- [Central da Reforma Tributária](https://unoerp.com.br/reforma-tributaria): como operar o UNO ERP com IBS, CBS e IS — cadastro fiscal, formação de preço, novo DANFE, notas de crédito e débito, cancelamento de notas e NFS-e.
+- [Blog](https://unoerp.com.br/blog)
+
+## Segmentos e serviços
+
+- [Indústria](https://unoerp.com.br/industria)
+- [Distribuição e revenda](https://unoerp.com.br/distribuicao-revenda)
+- [Serviços](https://unoerp.com.br/servicos)
+- [Desenvolvimento sob medida](https://unoerp.com.br/desenvolvimento): APIs, integrações e módulos personalizados.
+- [Desenvolvimento no-code](https://unoerp.com.br/desenvolvimento-nocode): arquitetura headless com Lovable, Bubble, Webflow ou n8n conectados via API e MCP.
+- [Criação de sites](https://unoerp.com.br/sites)
+- [Dashboards](https://unoerp.com.br/dashboards)
+- [Suporte técnico](https://unoerp.com.br/suporte-tecnico)
+- [Parcerias](https://unoerp.com.br/parcerias)
+
+## Optional
+
+- [Trabalhe conosco](https://unoerp.com.br/trabalhe-conosco)
+- [Política de privacidade](https://unoerp.com.br/politica-de-privacidade)
+- [Termos de uso](https://unoerp.com.br/termos-de-uso)

@@ -1,0 +1,25 @@
+node_modules/
+prisma/dev.db
+prisma/dev.db-journal
+dev.db
+dev.db-journal
+uploads/*
+!uploads/.gitkeep
+!uploads/*.png
+!uploads/*.jpg
+!uploads/*.jpeg
+!uploads/*.gif
+!uploads/*.webp
+!uploads/*.svg
+!uploads/*.pdf
+!uploads/imagens/
+!uploads/imagens/**
+!uploads/parceiros/
+!uploads/parceiros/**
+!uploads/instagram/
+!uploads/instagram/**
+.env
+*.zip
+
+# saidas entregues pelo assistente
+Claude outputs/

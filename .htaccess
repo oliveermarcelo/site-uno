@@ -1,0 +1,21 @@
+# Impede o LiteSpeed/Hostinger de cachear o HTML — só assets entram em cache.
+# Sem isso, a raiz "/" pode servir uma versão antiga mesmo quando o
+# servidor Node já está na nova.
+
+<IfModule LiteSpeed>
+  CacheDisable text/html
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTML e scripts dos widgets sempre frescos (mudam com frequência)
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+  <FilesMatch "(whatsapp-widget|chatvolt-widget|lgpd|rdstation-tracker)\.js$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>

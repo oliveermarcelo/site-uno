@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- GTM + analytics carregam diferidos (1a interação, ou 5s de piso) — loader antes de </body>. dataLayer criado já pra enfileirar eventos. -->
+  <script>window.dataLayer=window.dataLayer||[];</script>
+    <title>Política de Privacidade | UNO ERP</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+  <style>
+    /* Fonte fallback ajustada às métricas da Inter — elimina reflow (CLS) na troca de fonte */
+    @font-face{font-family:"Inter-fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+    body{font-family:"Inter","Inter-fallback",Arial,sans-serif}
+  </style>
+  <meta name="description" content="UNO ERP — Sistema ERP com IA para PMEs brasileiras.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://unoerp.com.br">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Política de Privacidade | UNO ERP">
+  <meta property="og:url" content="https://unoerp.com.br">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="https://unoerp.com.br/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="UNO ERP — ERP com IA. Sua empresa um passo à frente.">
+  <meta property="og:site_name" content="UNO ERP">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Política de Privacidade | UNO ERP">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="https://unoerp.com.br/og-image.jpg">
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin>
+  <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script defer crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <!-- GSAP/ScrollTrigger só no desktop: parallax não roda no mobile (guard >900px).
+       Evita ~110KB de JS não usado + reflow do ScrollTrigger no mobile. document.write
+       é síncrono aqui (durante o parse do <head>), então mantém defer/ordem no desktop. -->
+  <script>if(window.innerWidth>900){document.write('<scr'+'ipt defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/scr'+'ipt><scr'+'ipt defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"><\/scr'+'ipt>');}</script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:#FDFCFA;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif;color:#0D0D0D}
+    ::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#f8f8f6}
+    ::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#FF5F00}
+    a{color:#FF5F00;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* NAV */
+    .legal-nav{position:sticky;top:0;z-index:100;background:rgba(20,20,20,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between}
+    .legal-nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+    .legal-nav-logo span{font-size:13px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.5px}
+    .legal-nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px}
+    .legal-nav-back:hover{color:#fff;border-color:rgba(255,255,255,.25);text-decoration:none}
+    .legal-nav-links{display:flex;align-items:center;gap:12px}
+    .legal-nav-left{display:flex;align-items:center}
+    .legal-nav-reforma{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:700;color:#FF5F00;text-decoration:none;padding:8px 13px;border-radius:8px;white-space:nowrap;margin-left:8px;transition:color .2s;display:inline-flex;align-items:center;gap:6px}
+    .legal-nav-reforma:hover{color:#FF8A00;text-decoration:none}
+    .legal-nav-reforma .pct{display:inline-flex;width:16px;height:16px;border-radius:50%;background:rgba(255,95,0,.15);border:1px solid rgba(255,95,0,.4);color:#FF5F00;align-items:center;justify-content:center;font-size:9px;font-weight:900;line-height:1;flex-shrink:0}
+
+    /* HERO */
+    .legal-hero{background:#141414;padding:80px 40px 64px;position:relative;overflow:hidden}
+    .legal-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 10% 50%,rgba(255,95,0,.07),transparent);pointer-events:none}
+    .legal-hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+    .legal-hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,95,0,.1);border:1px solid rgba(255,95,0,.2);border-radius:100px;padding:5px 14px;margin-bottom:20px}
+    .legal-hero-badge span{font-size:11px;font-weight:700;color:#FF5F00;letter-spacing:1.5px;text-transform:uppercase}
+    .legal-hero h1{font-size:clamp(28px,4vw,48px);font-weight:900;color:#fff;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px}
+    .legal-hero p{font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;max-width:560px}
+    .legal-meta{display:flex;align-items:center;gap:20px;margin-top:24px;flex-wrap:wrap}
+    .legal-meta-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(255,255,255,.3);font-weight:500}
+    .legal-meta-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.15)}
+
+    /* LAYOUT */
+    .legal-body{max-width:1100px;margin:0 auto;padding:64px 40px;display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start}
+    .legal-toc{position:sticky;top:88px}
+    .legal-toc h4{font-size:11px;font-weight:700;color:#999;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+    .legal-toc a{display:block;font-size:13px;color:#666;padding:5px 0 5px 12px;border-left:2px solid #eee;transition:all .2s;text-decoration:none;line-height:1.4}
+    .legal-toc a:hover{color:#FF5F00;border-color:#FF5F00}
+    .legal-content{}
+    .legal-section{margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #f0ede8}
+    .legal-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .legal-section h2{font-size:20px;font-weight:800;color:#0D0D0D;margin-bottom:14px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+    .legal-section h2 .sec-num{font-size:11px;font-weight:700;color:#FF5F00;background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.15);border-radius:6px;padding:2px 8px;letter-spacing:.5px;flex-shrink:0}
+    .legal-section p{font-size:14.5px;color:#444;line-height:1.8;margin-bottom:12px}
+    .legal-section p:last-child{margin-bottom:0}
+    .legal-section ul,.legal-section ol{padding-left:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+    .legal-section ul li,.legal-section ol li{font-size:14px;color:#555;line-height:1.7;padding-left:20px;position:relative;list-style:none}
+    .legal-section ul li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:#FF5F00;opacity:.7}
+    .legal-section ol{counter-reset:li}
+    .legal-section ol li{counter-increment:li}
+    .legal-section ol li::before{content:counter(li)'.';position:absolute;left:0;top:0;font-size:13px;font-weight:700;color:#FF5F00}
+    .legal-highlight{background:#FFF8F5;border:1px solid rgba(255,95,0,.15);border-left:3px solid #FF5F00;border-radius:8px;padding:16px 20px;margin:16px 0}
+    .legal-highlight p{margin-bottom:0;font-size:14px;color:#555}
+    .legal-tag{display:inline-block;background:rgba(255,95,0,.08);border:1px solid rgba(255,95,0,.15);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;color:#FF5F00;margin-right:6px}
+    .contact-box{background:#141414;border-radius:14px;padding:24px 28px;margin-top:16px}
+    .contact-box p{color:rgba(255,255,255,.5)!important;font-size:13.5px!important}
+    .contact-box a{color:#FF5F00}
+    .contact-box strong{color:rgba(255,255,255,.8)!important}
+    .legal-section h3{font-size:15.5px;font-weight:700;color:#0D0D0D;margin:24px 0 10px;letter-spacing:-.2px}
+    .legal-section h3 .sub-num{display:inline-block;font-size:11.5px;font-weight:700;color:#FF5F00;background:rgba(255,95,0,.08);border-radius:4px;padding:1px 6px;margin-right:8px;letter-spacing:.3px;vertical-align:middle}
+    .legal-section a{color:#FF5F00;text-decoration:none}
+    .legal-section a:hover{text-decoration:underline}
+
+    /* FOOTER */
+    .legal-footer{background:#141414;padding:32px 40px;border-top:1px solid rgba(255,255,255,.07)}
+    .legal-footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .legal-footer p{font-size:12.5px;color:rgba(255,255,255,.3)}
+    .legal-footer-links{display:flex;gap:20px}
+    .legal-footer-links a{font-size:12.5px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+    .legal-footer-links a:hover{color:#FF5F00}
+
+    @media(max-width:900px){
+      .legal-body{grid-template-columns:1fr;gap:32px;padding:40px 20px}
+      .legal-toc{display:none}
+      .legal-hero{padding:60px 20px 48px}
+      .legal-nav{padding:0 20px}
+      .legal-nav-reforma{display:none!important}
+    }
+    @media(max-width:560px){
+      .legal-nav-links .legal-nav-back span{display:none}
+      .legal-footer-inner{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+  <!-- UNO Marketing - Rastreamento -->
+  </head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NTB934" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+<!-- NAV -->
+<nav class="legal-nav">
+  <div class="legal-nav-left">
+  <a href="/index.html" class="legal-nav-logo">
+    <svg viewBox="0 0 512.82 213.17" height="28" style="display:block">
+      <path d="M305.22,91.78c0,6.8-1.4,11.5-4.3,14.3s-6.6,4.2-11.1,4.2-4.3-.3-6.2-1c-1.9-.6-3.5-1.7-4.8-3.2s-2.4-3.4-3.1-5.8c-.8-2.4-1.1-5.2-1.1-8.6v-50.4h-18.8v51.9c0,4.9.7,9.4,2,13.4,1.3,4.1,3.4,7.6,6.1,10.5,2.8,2.9,6.3,5.2,10.5,6.9,4.3,1.7,9.3,2.5,15.2,2.5s11.1-.8,15.4-2.4,7.9-3.9,10.7-6.8c2.8-2.9,4.9-6.4,6.3-10.5s2-8.6,2-13.5v-51.9h-18.8v50.4h0Z" fill="#fff"/>
+      <path d="M360.72,70.18c7.1,8.3,13.7,17.1,20,26.4s12.1,18.8,17.5,28.3h15.8V41.38h-18.7v49.3c-2.9-4.3-6-8.9-9.3-13.6s-6.6-9.2-9.9-13.6-6.6-8.5-9.8-12.4c-3.2-3.9-6.1-7.1-8.8-9.8h-15.3v83.5h18.6v-54.7h-.1v.1h0Z" fill="#fff"/>
+      <path d="M441.82,115.58c3.8,3.7,8.2,6.4,13.3,8.2,5.1,1.8,10.4,2.8,16.1,2.8s11.4-.9,16.5-2.8,9.5-4.6,13.2-8.2c3.7-3.7,6.6-8.2,8.7-13.6s3.2-11.7,3.2-18.9-1.1-13.4-3.2-18.9-5.1-10-8.9-13.7-8.2-6.5-13.3-8.3-10.5-2.8-16.1-2.8-10.8.9-15.9,2.8c-5,1.8-9.4,4.6-13.3,8.3s-6.9,8.2-9.1,13.7c-2.2,5.4-3.4,11.7-3.4,18.9s1.1,13.4,3.2,18.9,5.1,10,8.9,13.6h.1,0ZM450.52,71.98c1-3.3,2.5-6.2,4.3-8.6,1.9-2.4,4.2-4.2,6.9-5.5,2.7-1.3,5.9-2,9.4-2s6.6.6,9.3,1.9,5.1,3.1,7,5.5,3.3,5.2,4.3,8.6c1,3.3,1.5,7.1,1.5,11.2s-.5,7.8-1.5,11.1-2.5,6.1-4.3,8.5c-1.9,2.4-4.2,4.2-7,5.5s-5.9,1.9-9.3,1.9-6.7-.6-9.4-1.9c-2.7-1.3-5-3.1-6.9-5.5s-3.3-5.2-4.3-8.5-1.5-7-1.5-11.1.5-7.7,1.5-11h0v-.1Z" fill="#fff"/>
+      <path d="M63.02,16.48l2.7,8.2c31-16.3,67.7-13.7,90.8,9.5,29.5,29.5,26,80.7-7.8,114.4-33.8,33.8-84.9,37.2-114.4,7.8-23.8-23.8-26.1-61.9-8.2-93.4l-8.1-2.7c-26.1,42.3-24.2,94.5,8,126.8,38.6,38.6,105.9,33.8,150.4-10.6,44.5-44.4,49.2-111.8,10.6-150.4C155.62-5.52,104.82-8.02,63.02,16.48Z" fill="#fff"/>
+      <path d="M40.82,145.58c25,25,68.8,21.9,97.8-7.1,29-29,32.2-72.8,7.2-97.8-19.6-19.6-50.6-21.8-77.1-8l2.8,8.5c15.9-6.3,33.5-4,45,7.5,16.2,16.2,14.2,44.5-4.5,63.2s-47,20.7-63.2,4.5c-12.2-12.2-14.1-31.1-6.4-47.7l-8.3-2.7c-15.3,27-13.5,59.5,6.7,79.7h0v-.1h0Z" fill="#fff"/>
+      <path d="M284.25,192.08v-43.66h28.04v6.74h-20.1v10.77h17.89v6.61h-17.89v12.79h21.61v6.74h-29.55Z" fill="#EE5820"/>
+      <path d="M377.3,147.98c6.3,0,11.12,1.16,14.46,3.46,3.34,2.31,5.01,5.84,5.01,10.58,0,5.92-2.92,9.93-8.76,12.03.8.97,1.7,2.14,2.71,3.53,1.01,1.39,2.04,2.89,3.09,4.5,1.05,1.62,2.06,3.28,3.02,4.98.97,1.7,1.83,3.37,2.58,5.01h-8.88c-.8-1.51-1.66-3.03-2.58-4.57s-1.86-3.02-2.8-4.47-1.88-2.81-2.8-4.1c-.92-1.28-1.79-2.42-2.58-3.43-.59.04-1.09.06-1.51.06h-5.04v16.51h-7.94v-43.03c1.93-.42,3.99-.7,6.17-.85,2.18-.15,4.14-.22,5.86-.22h0ZM377.87,154.85c-1.68,0-3.23.06-4.66.19v14.11h3.46c1.93,0,3.63-.1,5.1-.32,1.47-.21,2.7-.59,3.69-1.13.99-.55,1.73-1.28,2.24-2.21s.76-2.1.76-3.53c0-1.34-.25-2.48-.76-3.4s-1.23-1.66-2.17-2.21-2.07-.93-3.37-1.17c-1.3-.23-2.73-.35-4.28-.35v.02Z" fill="#EE5820"/>
+      <path d="M462.04,147.98c6.34,0,11.2,1.16,14.58,3.46,3.38,2.31,5.07,5.92,5.07,10.84,0,2.56-.45,4.76-1.35,6.58-.9,1.83-2.22,3.32-3.94,4.47-1.72,1.16-3.82,2.01-6.3,2.55-2.48.55-5.31.82-8.5.82h-3.97v15.37h-7.94v-43.03c1.85-.42,3.89-.7,6.14-.85,2.25-.15,4.32-.22,6.21-.22h0ZM462.6,154.85c-2.02,0-3.68.06-4.98.19v14.87h3.84c3.82,0,6.76-.54,8.82-1.61s3.09-3.1,3.09-6.08c0-1.43-.27-2.62-.82-3.59-.55-.97-1.3-1.72-2.27-2.27s-2.11-.93-3.43-1.17c-1.32-.23-2.74-.35-4.25-.35h0Z" fill="#EE5820"/>
+    </svg>
+  </a>
+  <a href="/reforma-tributaria" class="legal-nav-reforma"><span class="pct" aria-hidden="true">%</span>Reforma Tributária</a>
+  </div>
+  <div class="legal-nav-links">
+    <a href="/termos-de-uso.html" class="legal-nav-back">Termos de Uso</a>
+    <a href="/index.html" class="legal-nav-back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <span>Voltar ao site</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="legal-hero">
+  <div class="legal-hero-inner">
+    <div class="legal-hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FF5F00" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>LGPD Compliant</span>
+    </div>
+    <h1>Política de Privacidade</h1>
+    <p>Como coletamos, usamos, compartilhamos e protegemos seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e o GDPR.</p>
+    <div class="legal-meta">
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        Atualizado em 2026
+      </div>
+      <div class="legal-meta-dot"></div>
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Conforme LGPD · GDPR
+      </div>
+      <div class="legal-meta-dot"></div>
+      <div class="legal-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Leitura: ~8 min
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="legal-body">
+
+  <!-- SUMÁRIO -->
+  <aside class="legal-toc">
+    <h4>Sumário</h4>
+    <a href="#sec-intro">Introdução</a>
+    <a href="#sec-fontes">1. Fontes de Dados Pessoais</a>
+    <a href="#sec-tipos">2. Tipos de Dados</a>
+    <a href="#sec-compartilhamento">3. Compartilhamento</a>
+    <a href="#sec-direitos">4. Direitos do Titular</a>
+    <a href="#sec-retencao">5. Retenção de Dados</a>
+    <a href="#sec-seguranca">6. Segurança da Informação</a>
+    <a href="#sec-uso-limitado">7. Requisitos de Uso Limitado</a>
+    <a href="#sec-contato">8. Como Falar com a UNO</a>
+    <a href="#sec-alteracoes">9. Mudanças na Política</a>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="legal-content">
+
+    <div class="legal-section" id="sec-intro">
+      <h2><span class="sec-num">INTRO</span> Introdução</h2>
+      <p>Nós, <strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e <strong>UNO ERP INFORMÁTICA LTDA.</strong> (a "UNO", "UNO Soluções", "UNO Soluções Integradas" ou "nós"), estamos comprometidos em resguardar sua privacidade e proteger seus dados. O intuito deste documento é esclarecer quais informações são coletadas dos usuários de nossos sites — <a href="https://unosolucoes.com.br">https://unosolucoes.com.br</a>, <a href="http://uno.local">http://uno.local</a>, <a href="https://consultoria.unoerp.com.br">https://consultoria.unoerp.com.br</a>, <a href="https://blog.unoerp.com.br">https://blog.unoerp.com.br</a> e <a href="http://universidade.unosolucoes.com.br">http://universidade.unosolucoes.com.br</a> e respectivos serviços — ("Você") e de que forma esses dados são utilizados.</p>
+      <p>Para oferecer nossos serviços, a UNO, por meio de seu site e de seus aplicativos e sistemas, do equipamento onde este está instalado ou sendo utilizado e dos dispositivos sincronizados com este, coleta diversos dados e informações, visando, sobretudo, proporcionar uma experiência cada vez melhor para você. A UNO reconhece que a sua privacidade é muito importante, portanto tomamos todas as medidas possíveis para protegê-la. Nesse sentido, a presente Política de Privacidade ("Política") visa lhe informar como as suas informações e dados pessoais serão coletados, usados, compartilhados e armazenados por meio dos nossos sites e respectivos serviços. Este documento é parte integrante dos nossos Termos de Uso do Site, que contém uma visão geral da nossa plataforma.</p>
+      <p>Esta Política de Privacidade se aplica quando você utiliza os nossos Serviços que envolvem coleta de dados online e offline, incluindo os Dados Pessoais que coletados por meio de nossos vários serviços e canais, incluindo websites, aplicativos, redes sociais de terceiros, Serviço de Atendimento ao Consumidor, pontos de venda e eventos. Nossos usuários podem escolher, em determinados casos, os tipos de dados que coletamos, utilizamos e compartilhamos, conforme descrito nesta Política de Privacidade.</p>
+      <p>A aceitação da nossa Política será feita quando você se cadastrar em nossa plataforma para usufruir de um dos serviços mencionados acima. Tal aceitação se dará mediante o momento em que você, de forma afirmativa, concordar com o uso dos seus dados para cada uma das finalidades por nós aqui descritas. Isso indicará que você está ciente e em total acordo com a forma como utilizaremos as suas informações e os seus dados. Se você optar por não nos fornecer os Dados Pessoais necessários para utilizar os nossos produtos, ou para a prestação dos nossos serviços (nós indicaremos quando for o caso), ou não concordar com essa Política, nós não poderemos fornecer a você nossos produtos e/ou serviços. Caso não concorde com esta Política, por favor, não continue o seu procedimento de registro e não use os nossos serviços. Todavia, por favor, nos informe a sua discordância para que possamos esclarecê-las ou melhorá-las.</p>
+      <p>Este documento foi redigido de forma simples e acessível, contando com vários exemplos de coleta e de uso dos dados, justamente para que você possa ler e entender a forma como utilizamos os seus dados para lhe oferecer uma experiência segura e confortável no uso dos serviços que oferecemos a você.</p>
+      <div class="legal-highlight">
+        <p><strong>A presente Política está dividida em 9 seções:</strong> Fontes de Dados Pessoais · Tipos de Dados · Compartilhamento · Direitos do Titular · Retenção de Dados · Segurança da Informação · Requisitos de Uso Limitado · Como Falar com a UNO · Mudanças na Política.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-fontes">
+      <h2><span class="sec-num">01</span> Quais são as Fontes de Dados Pessoais?</h2>
+      <p>A quantidade e o tipo de informações coletadas pela UNO varia conforme o uso que você faz dos nossos serviços. Coletaremos diferentes dados caso você esteja visitando nosso site, utilizando nossos softwares, utilizando os serviços de clientes dos nossos softwares ou os serviços da Universidade UNO. E para tornar mais acessível essas definições e diferenças, segmentamos em 04 partes a coleta dos dados dos usuários, para que você possa compreender o que se aplica especificamente à você.</p>
+      <p>Esta Política se aplica aos Dados Pessoais que coletamos de ou sobre você por meio das seguintes fontes:</p>
+      <ul>
+        <li><strong>Sites UNO.</strong> Sites voltados para o consumidor e operados pela ou para a UNO incluindo sites que Nós operamos sob nossos próprios domínios/URLs e mini sites que Nós mantemos em redes sociais de terceiros, como o Facebook (sites).</li>
+        <li><strong>Sites/aplicativos móveis UNO Soluções.</strong> Sites ou aplicativos móveis voltados para o consumidor e operados pela ou para a UNO, como aplicativos para smartphones.</li>
+        <li><strong>Interações com anúncios.</strong> Interações com nossos anúncios (por exemplo, se você interage com um ou mais de nossos anúncios em um site de um terceiro, nós podemos receber informações sobre aquela interação).</li>
+        <li><strong>Dados criados por Nós.</strong> Durante nossas interações com Você, poderemos criar Dados Pessoais sobre Você (por exemplo, mas não limitado a, registros de suas compras em nossos sites, e registros de suas interações com os nossos conteúdos e e-mails).</li>
+        <li><strong>Eventos.</strong> Eventos realizados e organizados pela UNO, bem como eventos nos quais a UNO participa como visitante, patrocinador ou expositor.</li>
+      </ul>
+      <p>Cabe ainda mencionar que armazenamos informações a respeito de todos os contatos já realizados com nossos usuários, independentemente do tipo de usuário que realizou o contato. Tais informações incluem conteúdos baixados a partir de nossas páginas e interações via e-mail, como abertura e cliques.</p>
+      <p>Ao clicar nos botões de compartilhamento de conteúdo nas redes sociais disponíveis em nossas páginas, o usuário estará publicando o conteúdo por meio de seu perfil na rede selecionada. A UNO não tem acesso ao login e senha dos usuários nessas redes, nem publicará conteúdo em nome do usuário sem que ele realize esta ação.</p>
+      <p>Vale ressaltar que todos os dados que coletamos são utilizados para a prestação de nossos serviços. Por isso, todos os dados e informações sobre você são tratados como confidenciais, e somente os usaremos para os fins aqui descritos e autorizados por você, principalmente para que você possa utilizar nossos serviços de forma plena, visando sempre melhorar a sua experiência como usuário. Nesse sentido, veja na seção 2 o que se aplica a você.</p>
+      <h3><span class="sub-num">1.2</span> Quais são as Bases Legais para coleta dos dados?</h3>
+      <p>Utilizamos como base legal de coleta de dados apenas formas autorizadas por lei, como, mas não limitada ao consentimento, o legítimo interesse e a regular execução dos contratos firmados. Quando a base legal para a coleta não for o consentimento, sempre observaremos a legislação vigente, bem como respeitaremos os direitos e liberdades individuais dos titulares dos dados.</p>
+    </div>
+
+    <div class="legal-section" id="sec-tipos">
+      <h2><span class="sec-num">02</span> Que tipos de dados a UNO coleta?</h2>
+
+      <h3><span class="sub-num">2.1</span> Visitantes dos sites</h3>
+      <p>Caso você apenas acesse os nossos sites, coletaremos seus dados de navegação. No caso, quando você visita o nosso site é inserido um "cookie" no seu navegador por meio do software Google Analytics, para identificar quantas vezes você retorna ao nosso endereço.</p>
+      <p>"Cookies" são identificadores que transferimos para o seu navegador ou dispositivo que nos permitem reconhecer seu navegador ou dispositivo e nos informam como e quando as páginas e recursos em nossos Serviços são visitados e quantas pessoas as acessam.</p>
+      <p>Também usamos Cookies e dados de navegação, como URLs (Uniform Resource Locators) para coletar informações sobre a data e a hora da sua visita e as soluções e informações para as quais você pesquisou e visualizou. Como a maioria das empresas de tecnologia, coletamos automaticamente esses dados pessoais e os armazenamos em arquivos de registro sempre que você visita nosso site ou acessa sua conta em nossa rede. Podemos usar cookies de sessão (que expiram depois de fechar o navegador) e cookies persistentes (que permanecem no seu computador até que você os exclua) para fornecer uma experiência mais pessoal e interativa em nosso site. Os Cookies Persistentes podem ser removidos seguindo as instruções do arquivo de ajuda do seu navegador da Internet. Você pode optar por limitar, recusar ou desabilitar os Cookies através das configurações do seu navegador. Contudo, ao fazer isso, algumas áreas do nosso site podem não funcionar corretamente, o que poderá impedir que você se beneficie de alguns de nossos recursos.</p>
+      <p>Novamente, esta Política de Privacidade não cobre o uso de Cookies por terceiros, e não somos responsáveis por suas políticas e práticas de privacidade. Tenha em atenção que os Cookies colocados por terceiros podem eventualmente continuar a monitorizar as suas atividades online mesmo depois de ter saído dos nossos Serviços.</p>
+
+      <h3><span class="sub-num">2.2</span> Leads da UNO</h3>
+      <p>Se você interagir com os nossos materiais e conteúdos, coletaremos, além de seus dados de navegação mencionados na parte de Visitantes, os seus dados de visita às nossas páginas, e outras informações que você optar compartilhar conosco, através das suas interações com os nossos formulários, Landing Pages e e-mails, por exemplo.</p>
+      <p>Para oferecer conteúdos e materiais do seu interesse, muitas vezes é necessário realizar o cruzamento de dados que coletamos de você, para que as nossas ações de marketing sejam direcionadas àquilo que você espera receber de nós. Garantimos que esse cruzamento não é feito de forma discriminatória, não ferindo quaisquer direitos ou liberdades individuais suas. Além disso, você pode, a qualquer tempo, solicitar alteração de remoção de alterar ou remover tais permissões de tratamento de dados, através do e-mail <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a>.</p>
+      <p>Considerando todos esses pontos, algumas possibilidades de uso dos seus dados poderão ocorrer. Nesse sentido, recomendamos que leia os exemplos abaixo:</p>
+      <ul>
+        <li>Seu e-mail é utilizado para a operação de envio do material ou informação por você requisitada no preenchimento do formulário. Também pode ser usado para envio de Newsletters, sempre relacionadas a temas de Gestão Empresarial, inovação, tecnologia em geral, sucesso do cliente, e, ainda comunicação de lançamento de novos materiais gratuitos ou de novos produtos da UNO e parceiros. No entanto, o usuário pode cancelar a assinatura a qualquer momento;</li>
+        <li>Funcionários da UNO poderão eventualmente entrar em contato via e-mail ou telefone para fazer pesquisas ou apresentar produtos e serviços;</li>
+        <li>Enviar a você mensagens a respeito de suporte ou serviço, como alertas, notificações e atualizações;</li>
+        <li>Nos comunicar com você sobre produtos, serviços, promoções, notícias, atualizações, eventos e outros assuntos que você possa ter interesse;</li>
+        <li>Realizar publicidade direcionada conforme seus gostos, interesses e outras informações coletadas.</li>
+      </ul>
+
+      <h3><span class="sub-num">2.3</span> Usuários dos Sites e Serviços da UNO</h3>
+      <p>Se você utilizar algum de nossos serviços e/ou produtos, iremos coletar as seguintes categorias e tipos de dados pessoais: dados de contato (nome, e-mail e telefone), dados locacionais (país, estado e cidade), dados de perfil profissional (cargo, nome e segmento da empresa onde você trabalha, número de funcionários dessa empresa, faturamento anual/mensal, quantidade de usuários), dados de faturamento (razão social, CNPJ, endereço), dados para fins de marketing (suas preferências de marketing e informações sobre seu CRM).</p>
+      <p>Caso você se cadastre pela sua conta no Facebook/Google, iremos coletar os dados pessoais publicamente acessíveis no seu perfil da rede social, como nome e foto de perfil. O fornecimento do e-mail é opcional, você pode definir esses dados no momento do seu cadastro. E para se integrar aos serviços oferecidos, poderemos coletar todos os dados que forem disponibilizados como publicamente acessíveis pelo Facebook/Google ao nosso sistema, além de informações sobre seus anúncios, com quais materiais e conteúdo interagiu, quantos clicks eles receberam, informações sobre os visitantes em seus websites que estejam disponíveis nessa plataforma.</p>
+      <p><strong>Para o cadastro de acesso aos serviços e/ou produtos na modalidade de teste gratuito, são coletados:</strong></p>
+      <ul>
+        <li>dados de contato (nome, e-mail e telefone)</li>
+        <li>dados de perfil profissional (cargo, empresa, segmento da empresa, número de funcionários da empresa).</li>
+      </ul>
+      <p><strong>Para a contratação dos nossos serviços e/ou produtos, são coletados:</strong></p>
+      <ul>
+        <li>dados de contato (nome, e-mail e telefone);</li>
+        <li>dados de perfil profissional (cargo, empresa, segmento da empresa, número de funcionários da empresa);</li>
+        <li>dados locacionais (país, estado e cidade);</li>
+        <li>dados de faturamento e cobrança (razão social ou nome, nome fantasia, CNPJ ou CPF, responsável legal e seu CPF, endereço da sede, dados do cartão de crédito, quando feita a opção por este meio de pagamento, opções quanto ao Simples Nacional, dados complementares para emissão de Nota Fiscal e moeda de pagamento para clientes internacionais).</li>
+      </ul>
+
+      <h3><span class="sub-num">2.4</span> Usuários dos sites, softwares, aplicativos dos Clientes UNO</h3>
+      <p>A UNO disponibiliza aos seus clientes, por meio dos softwares UNO ERP, ferramentas para automatização de processos, envio de e-mail, entre outras que envolvem o gerenciamento de informações pessoais de usuários com quem seus clientes mantêm relacionamento.</p>
+      <p>Entretanto, é importante mencionar que a UNO não controla as informações coletadas por terceiros utilizando seu sistema. Esses dados pertencem aos Clientes da UNO, que os utilizam, divulgam e protegem de acordo com suas respectivas políticas de privacidade. São eles também os responsáveis por obter diretamente o consentimento dos usuários, e com este poder, coletar, gerenciar e processar as informações confidenciais.</p>
+      <p>Já que a UNO não controla os dados que são coletados diretamente por seus Clientes, com o intuito de minimizar incidentes envolvendo dados pessoais, a UNO adota as melhores práticas de segurança da informação e desenvolvimento seguro existentes no mercado, a fim de que seus Clientes possam utilizar uma ferramenta segura para o gerenciamento dos seus dados pessoais e dos dados dos clientes deles também. Caso você tenha alguma dúvida sobre como os seus dados estão sendo gerenciados, recomendamos que você entre em contato com a empresa que está oferecendo serviços para você.</p>
+
+      <h3><span class="sub-num">2.5</span> Cliente Universidade UNO</h3>
+      <p>Caso você seja Cliente da Universidade UNO, além dos dados de navegação indicados na parte de Visitantes, com o seu consentimento, iremos coletar seus dados de cadastro e profissionais, como nome, CPF/NIF, e-mail, empresa, senha, País e foto, e dados de faturamento (nome, CPF, endereço, cartão de crédito) caso o curso que você faça seja pago. Eventualmente, a solicitação de algumas informações pode ser feita por meio de contato direto da UNO com você via e-mail ou telefone.</p>
+      <p>Caso você utilize sua conta no Facebook/Gmail para se integrar aos serviços oferecidos, poderemos coletar também os dados pessoais publicamente acessíveis que o Facebook nos fornece, como nome, foto e e-mail. E caso você se cadastre na plataforma da Univeridade UNO utilizando sua conta de e-mail do Gmail, iremos coletar seus dados pessoais publicamente acessíveis e fornecidos pelo Gmail, como nome, e-mail e foto do perfil.</p>
+
+      <h3><span class="sub-num">2.6</span> Participantes de eventos da UNO</h3>
+      <p>Caso você participe de algum evento realizado pela UNO, serão coletados, através de uma plataforma terceirizada de venda de ingressos, os dados necessários para confirmar a sua inscrição (como nome, dados locacionais, empresa onde trabalha e local de residência).</p>
+      <p>Os seus dados de e-mail, coletados em nossos eventos, serão compartilhados com a nossa equipe de Marketing, com o intuito de enviar para você conteúdos e novidades à respeito de temáticas relacionadas à proposta do evento. Você pode solicitar alteração destas preferências, a qualquer tempo, através do e-mail <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a>.</p>
+    </div>
+
+    <div class="legal-section" id="sec-compartilhamento">
+      <h2><span class="sec-num">03</span> Com quem a UNO compartilha os seus dados?</h2>
+      <p>Por ser uma plataforma online, a UNO poderá operar em conjunto de outras empresas numa ampla gama de atividades, incluindo para fornecer as funcionalidades de localização, anunciantes, patrocinadores e parceiros comerciais, online e offline, além de ferramentas de divulgação e análises de desempenho. Desta forma, nos reservamos no direito de compartilhar suas informações, incluindo dados de localização, cadastro e de interesses, com as empresas abaixo indicadas, sempre que for possível, de forma anônima, visando preservar ao máximo a sua privacidade.</p>
+      <p>Nós não alugamos, vendemos ou transferimos seus dados pessoais para ninguém, exceto para as empresas parceiras listadas abaixo. Nós poderemos vir a compartilhar seus dados pessoais, nos casos citados abaixo:</p>
+      <ul>
+        <li><strong>Anunciantes:</strong> Você poderá eventualmente receber diretamente anúncios, conteúdos e links exibidos de forma personalizada da UNO, de acordo com seus interesses e comportamentos em nossa plataforma ou em outros serviços com os quais você interaja. Para tanto, dados podem ser compartilhados entre a UNO e a plataforma de publicidade direcionada, principalmente identificadores únicos, endereços IP, cookies e outras informações coletadas do seu navegador, que podem ser utilizados para medir a eficiência da publicidade online. Você pode sempre se opor a esta publicidade entrando em contato conosco através do e-mail <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a>.</li>
+        <li><strong>Nossos Parceiros:</strong> Empregamos outras empresas para realizar trabalhos em nosso nome e precisamos compartilhar seus dados pessoais com eles para fornecer produtos e serviços para você. Por exemplo, usamos serviços de hospedagem de dados para armazenar a nossa base de dados, usamos também serviços de meios de pagamento para poder processar os dados de faturamento dos nossos produtos adquiridos por você. Nossos Parceiros somente são autorizados a utilizar os dados pessoais para os fins específicos que eles foram contratados, portanto, eles não irão utilizar os seus dados pessoais para outras finalidades, além as da prestação de serviços previstas contratualmente.</li>
+        <li><strong>Estatísticas:</strong> Os dados armazenados pela UNO podem vir a ser utilizados para fins de estatísticas (analytics). Estes dados são agrupados, com o intuito de proporcionar uma análise macro do cenário, e, portanto, não buscam identificar ou tornar identificável os titulares dos dados pessoais, mas tão somente compreender melhor como é o acesso deles nas plataformas da UNO, a fim de melhorar a prestação de serviços e customizar produtos mais direcionados aos interesses dos usuários.</li>
+        <li><strong>Perfis de redes sociais ou outras submissões:</strong> O cadastro nas plataformas da UNO permite que você se cadastre fazendo login de sua conta pelo Facebook ou pelo Gmail, dessa forma, certos dados da sua conta do Facebook e do Gmail podem vir a ser compartilhados com a UNO. Nesse sentido, quando for fazer esse login verifique os dados pessoais publicamente acessíveis que são autorizados por essas plataformas para que você possa decidir o que quer ou não compartilhar conosco. Não controlamos as políticas e práticas de qualquer outro site ou serviço de terceiros, por isso, caso faça seu cadastro usando seu perfil em uma rede social, esteja atento a isso.</li>
+        <li><strong>Para resguardar e proteger direitos da UNO:</strong> Reservamo-nos o direito de acessar, ler, preservar e divulgar quaisquer dados que acreditamos serem necessários para cumprir uma obrigação legal ou uma ordem judicial; fazer cumprir ou aplicar nossos Termos de Uso do Software e outros acordos; ou proteger os direitos, propriedade ou segurança da UNO, nossos funcionários, nossos usuários ou outros.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-direitos">
+      <h2><span class="sec-num">04</span> Quais são os direitos dos titulares de dados?</h2>
+      <p>Você sempre poderá optar em não divulgar seus dados para nós, mas tenha em mente que alguns desses dados podem ser necessários para se registrar em nossas plataformas ou usar alguns de nossos recursos e produtos que oferecemos à você. Independente disso, você sempre possuirá direitos relativos a privacidade e a proteção dos seus dados pessoais, e nós além de nos preocuparmos com a segurança desses dados, também nos preocupamos que você tenha acesso e conhecimento de todos os seus direitos relativos a dados pessoais.</p>
+      <p>Dessa forma, abaixo resumimos todos os direitos que você tem sob a Lei Geral de Proteção de Dados (LGPD), às demais leis setoriais brasileiras relativas proteção de dados e a General Data Protection Regulation (GDPR), os quais são:</p>
+      <ul>
+        <li><span class="legal-tag">Acesso</span> Direito de acesso aos dados pessoais que tratamos.</li>
+        <li><span class="legal-tag">Retificação</span> Direito de retificação de dados incorretos ou desatualizados.</li>
+        <li><span class="legal-tag">Exclusão</span> Direito de exclusão dos dados pessoais.</li>
+        <li><span class="legal-tag">Confirmação</span> Direito de confirmação sobre a existência de tratamento.</li>
+        <li><span class="legal-tag">Bloqueio</span> Direito de solicitar o bloqueio ou eliminação.</li>
+        <li><span class="legal-tag">Informação</span> Direito à informação das entidades públicas ou privadas.</li>
+        <li><span class="legal-tag">Restrição</span> Direito de restringir o processamento.</li>
+        <li><span class="legal-tag">Revisão</span> Direito à revisão de decisão automatizada.</li>
+        <li><span class="legal-tag">Oposição</span> Direito de oposição a um tratamento.</li>
+        <li><span class="legal-tag">Explicação</span> Direito à explicação da lógica por trás da coleta dos seus dados.</li>
+        <li><span class="legal-tag">Negativa</span> Direito à informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa.</li>
+        <li><span class="legal-tag">Retirada</span> Direito de retirar o seu consentimento.</li>
+      </ul>
+      <p>Nesse sentido, segue abaixo uma breve explicação e exemplos sobre alguns desses direitos:</p>
+      <ul>
+        <li><strong>Requisição de acesso aos seus dados pessoais.</strong> Este direito permite que você possa requisitar e receber uma cópia dos seus dados pessoais que nós possuímos sobre você.</li>
+        <li><strong>Requisição de retificação dos seus dados pessoais na UNO.</strong> Este direito permite que você a qualquer momento possa solicitar a correção e/ou retificação dos seus dados pessoais, caso você identifique que alguns deles estão incorretos. Contudo, para ser efetivada essa correção, teremos que checar a validade dos dados que você nos fornece.</li>
+        <li><strong>Requisição de exclusão dos seus dados pessoais.</strong> Este direito permite que você possa nos solicitar a exclusão dos seus dados pessoais da nossa plataforma. Todos os dados coletados serão excluídos de nossos servidores quando você assim requisitar ou quando estes não forem mais necessários ou relevantes para lhe oferecermos os nossos serviços, salvo se houver qualquer outra razão para a sua manutenção, como eventual obrigação legal de retenção de dados ou necessidade de preservação destes para resguardo de direitos da UNO. Para alterar suas informações pessoais ou excluí-las do nosso banco de dados, basta enviar um e-mail para <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a>.</li>
+        <li><strong>Direito de objeção a um processamento de dados.</strong> Quando estivermos confiando em um legítimo interesse (ou de terceiros) e houver algo sobre sua situação específica que faça com que você deseje se opor ao processamento nesse campo, conforme julgar que isso causa impacto aos seus direitos e liberdades fundamentais. Você também tem o direito de contestar onde estamos processando seus dados pessoais para fins de marketing direto, por exemplo. Em alguns casos, podemos demonstrar que temos motivos legítimos para processar seus dados, os quais se sobrepõem aos seus direitos, já que nesses casos podem ser essenciais para o fornecimento do produto e/ou serviço.</li>
+        <li><strong>Direito de solicitar o bloqueio ou eliminação.</strong> Este direito permite que Você nos peça para suspender o processamento de seus dados pessoais nos seguintes cenários: (a) se Você quiser que nós estabeleçamos a precisão dos dados; (b) quando Você precisar que sejam mantidos os dados mesmo se não precisarmos mais deles, conforme necessário, para estabelecer, exercer ou defender reivindicações legais; ou (c) se Você se opôs ao uso de seus dados, mas nesta hipótese precisamos verificar se temos motivos legítimos para usá-los.</li>
+        <li><strong>Restringir o processamento dos seus dados pessoais.</strong> Este direito permite que você nos solicite para suspender o processamento de seus dados pessoais nos seguintes cenários: (a) se você quiser que nós estabeleçamos a precisão dos dados; (b) quando você precisar que mantenha os dados mesmo se não precisarmos mais deles, conforme necessário, para estabelecer, exercer ou defender reivindicações legais; ou (c) você se opôs ao uso de seus dados, mas precisamos verificar se temos motivos legítimos para usá-los.</li>
+        <li><strong>Direito de retirar o consentimento a qualquer momento.</strong> Você tem o direito de retirar o seu consentimento, no entanto, isso não afetará a legalidade de qualquer processamento realizado antes de você retirar o seu consentimento. Se você retirar o seu consentimento, talvez não possamos fornecer determinados produtos. E se for este o caso, iremos avisá-lo no momento em que isso ocorrer.</li>
+        <li><strong>Direito a revisão de decisões automatizadas.</strong> Você também tem o direito de solicitar a revisão de decisões tomadas unicamente com base em tratamento automatizado de seus dados pessoais que afetem seus interesses.</li>
+      </ul>
+      <p>Talvez seja necessário solicitar informações específicas suas para nos ajudar a confirmar sua identidade e garantir seu direito de acessar seus dados pessoais (ou de exercer seus outros direitos). Esta é uma medida de segurança para garantir que os dados pessoais não sejam divulgados a qualquer pessoa que não tenha direito de recebê-los. Podemos também contatá-lo para obter mais informações em relação à sua solicitação, a fim de acelerar nossa resposta. Suas solicitações legítimas serão atendidas em até <strong>5 (cinco) dias úteis</strong>. Caso sua solicitação seja particularmente complexa ou se você tiver feito várias solicitações iremos notificá-lo e mantê-lo atualizado sobre o andamento da sua solicitação, caso a mesma demande mais tempo do que o previsto neste item.</p>
+      <div class="legal-highlight">
+        <p>Caso você tenha alguma dúvida sobre essas questões e sobre como pode exercer esses direitos, fique à vontade para entrar em contato conosco através do e-mail <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a>.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-retencao">
+      <h2><span class="sec-num">05</span> Por quanto tempo a UNO irá armazenar os dados?</h2>
+      <p>Nós manteremos seus dados pessoais somente pelo tempo que for necessário para cumprir com as finalidades para as quais os coletamos, inclusive para fins de cumprimento de quaisquer obrigações legais, contratuais, ou requisição de autoridades competentes.</p>
+      <p>Para determinar o período de retenção adequado para os dados pessoais, consideramos a quantidade, a natureza e a sensibilidade dos dados pessoais, o risco potencial de danos decorrentes do uso não autorizado ou da divulgação de seus dados pessoais, a finalidade de processamento dos seus dados pessoais e se podemos alcançar tais propósitos através de outros meios, e os requisitos legais aplicáveis.</p>
+      <p>Se você utiliza os nossos produtos e serviços, as informações da sua conta serão mantidas enquanto você mantiver essa conta ativa. Caso você solicite o cancelamento, as suas informações serão excluídas em até <strong>60 dias</strong> do cancelamento da conta. Caso você seja um lead da UNO, as informações referentes às suas interações conosco, serão armazenadas pelo prazo de <strong>10 (dez) anos</strong>. Assim como, se você solicitar a exclusão dos seus dados e/ou da sua conta, neste caso, a UNO manterá os dados por ainda <strong>72 (setenta e duas) horas</strong> úteis após a sua solicitação de exclusão.</p>
+    </div>
+
+    <div class="legal-section" id="sec-seguranca">
+      <h2><span class="sec-num">06</span> Como funciona a Segurança da Informação na UNO?</h2>
+      <p>Sua conta é protegida com uma senha para sua privacidade e segurança. Se você acessar sua conta por meio de um site ou serviço de terceiros, poderá ter proteções de login adicionais ou diferentes por meio desse site ou serviço. Você deve impedir e evitar o acesso não autorizado de terceiros à sua conta e aos dados pessoais selecionando e protegendo sua senha e/ou outro mecanismo de conexão de forma adequada e limitando o acesso ao seu computador ou dispositivo e navegador, fazendo logout após ter concluído o acesso à sua conta.</p>
+      <p>Com a finalidade de garantir a sua privacidade e a proteção dos seus dados pessoais, a UNO adota as melhores práticas de segurança da informação e desenvolvimento seguro existentes no mercado, ou seja, desenhamos produtos e serviços que promovem a proteção dos seus dados e nos quais você pode gerenciar as suas informações diretamente. E aliado a esse conceito, adotamos práticas de:</p>
+      <ul>
+        <li>Criptografia em senhas e demais informações críticas</li>
+        <li>TLS para transferência de dados entre as aplicações</li>
+        <li>Contratação de serviços cloud com certificações e selos de segurança</li>
+        <li>Monitoramento de sistemas 24/7</li>
+        <li>Firewall, Anti-malware, Anti-phishing</li>
+        <li>Controle de conteúdo e VPN</li>
+      </ul>
+      <p>Nós nos esforçamos para proteger a privacidade de sua conta e de outros dados pessoais que mantemos seus em nossos registros, mas infelizmente não podemos garantir total segurança. Entrada ou uso não autorizado de conta, falha de hardware ou software e outros fatores podem comprometer a segurança dos seus dados pessoais a qualquer momento, por isso, nos ajude a manter um ambiente seguro para todos. Além de adotar boas práticas de segurança em relação a sua conta e aos seus dados, caso você identifique ou tome conhecimento de algo que comprometa a segurança dos seus dados, Você pode consultar nossa FAQ, ou entrar em contato conosco pelos canais de atendimento disponíveis.</p>
+    </div>
+
+    <div class="legal-section" id="sec-uso-limitado">
+      <h2><span class="sec-num">07</span> Requisitos de Uso Limitado</h2>
+      <p>Este aviso de política de privacidade é fornecido pela <strong>UNO SOLUÇÕES</strong>. O objetivo desta política é explicar como controlamos, processamos, lidamos e protegemos suas informações pessoais enquanto você usa este nosso app de interface com o Google Calendar. Se você não concorda com a seguinte política, pode optar por parar de visualizar/usar este site e o aplicativo associado, ou abster-se de enviar seus dados pessoais para nós.</p>
+
+      <h3>Definições chave da política</h3>
+      <p>"Eu", "nosso" ou "nós" referem-se ao software de código aberto e ao desenvolvedor da interface com o Google Calendar – GC, obtido neste site. "Você", "o usuário" refere-se à(s) pessoa(s) que utilizam este site e o aplicativo associado. <strong>GDPR</strong> significa Regulamento Geral de Proteção de Dados. <strong>LGPD</strong> significa Lei Geral de Proteção de Dados. <strong>PECR</strong> significa Regulamento de Privacidade e Comunicações Eletrônicas. <strong>ICO</strong> significa Escritório do Comissário de Informações. <strong>Cookies</strong> significam pequenos arquivos armazenados no computador ou dispositivo do usuário.</p>
+
+      <h3>Princípios chave do GDPR / LGPD</h3>
+      <p>Nossa política de privacidade incorpora os seguintes princípios chave:</p>
+      <ul>
+        <li>Legalidade, justiça e transparência;</li>
+        <li>Limitação de finalidade;</li>
+        <li>Minimização de dados;</li>
+        <li>Precisão;</li>
+        <li>Limitação de armazenamento;</li>
+        <li>Integridade e confidencialidade.</li>
+      </ul>
+
+      <h3>Processamento de seus dados pessoais</h3>
+      <p>De acordo com o GDPR (Regulamento Geral de Proteção de Dados), e LGPD (Lei Geral de Proteção de Dados) controlamos e/ou processamos qualquer informação pessoal sobre você eletronicamente, utilizando as seguintes bases legais.</p>
+      <p><strong>Base legal:</strong> Interesses legítimos</p>
+      <p><strong>O propósito do nosso processamento é:</strong> identificar com precisão quais usuários do aplicativo que nos autorizam a registrar uma atividade no seu GC.</p>
+      <p><strong>Porque é necessário:</strong> para que possam visualizar em seu Calendário Google a agenda programada para seu trabalho.</p>
+      <p><strong>Nós processamos suas informações das seguintes maneiras:</strong> seu endereço de e-mail da conta do Google, configurado sob a Lei de uso GC, é (a) armazenado de forma privada para registros internos, (b) armazenado publicamente como um hash MD5 para verificação automática pelo GC. Nós podemos registrar eventos em seu GC ou retirar um dos eventos registrados por nós de seu GC.</p>
+      <p><strong>Período de retenção de dados:</strong> Continuaremos a processar suas informações com base nisso até que você retire o consentimento ou seja determinado que seu consentimento não existe mais.</p>
+      <p><strong>Compartilhamento de suas informações:</strong> Não compartilhamos suas informações com terceiros.</p>
+      <div class="legal-highlight">
+        <p>O uso e a transferência para qualquer outro aplicativo de informações recebidas das APIs do Google estarão em conformidade com a <strong>Política de dados do usuário dos serviços de API do Google</strong>, incluindo os requisitos de uso limitado.</p>
+      </div>
+
+      <h3>Seus direitos individuais</h3>
+      <p>De acordo com o GDPR e LGPD, seus direitos são os seguintes:</p>
+      <ul>
+        <li>Informação;</li>
+        <li>Acesso;</li>
+        <li>Retificação;</li>
+        <li>Exclusão;</li>
+        <li>Restrição de processamento;</li>
+        <li>Portabilidade de dados;</li>
+        <li>Oposição;</li>
+        <li>Não ser objeto de decisões automatizadas, incluindo criação de perfis.</li>
+      </ul>
+      <p><strong>Cookies da Internet:</strong> não utilizamos cookies para esta funcionalidade específica.</p>
+
+      <h3>Recursos e mais informações</h3>
+      <ul>
+        <li>Visão geral do GDPR – Regulamento Geral de Proteção de Dados</li>
+        <li>Lei de Proteção de Dados de 2018</li>
+        <li>Lei Geral de Proteção de Dados – LGPD – 2018</li>
+        <li>Regulamentos de Privacidade e Comunicações Eletrônicas de 2003</li>
+        <li>O Guia do PECR 2003</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="sec-contato">
+      <h2><span class="sec-num">08</span> Como falar com a UNO?</h2>
+      <p>A UNO é Controladora e Processadora dos dados pessoais a nós submetidos por você de acordo com esta Política de Privacidade. Nesse sentido, buscamos estar em conformidade com as leis com os padrões mais elevados de proteção de dados no Brasil e no mundo.</p>
+      <p>Se você acredita que suas informações pessoais foram usadas de maneira incompatível com a Política de Privacidade ou suas escolhas, ou se você tiver outras dúvidas, comentários ou sugestões relacionadas a esta Política de Privacidade, você pode entrar em contato conosco pelo e-mail: <a href="mailto:ouvidoria@unosolucoes.com.br">ouvidoria@unosolucoes.com.br</a>.</p>
+      <div class="contact-box">
+        <p><strong>UNOSOL CONSULTORIA EM INFORMÁTICA LTDA.</strong> e <strong>UNO ERP INFORMÁTICA LTDA.</strong></p>
+        <p style="margin-top:10px">📧 Ouvidoria: <a href="mailto:ouvidoria@unosolucoes.com.br">ouvidoria@unosolucoes.com.br</a></p>
+        <p>📧 Marketing / Privacidade: <a href="mailto:marketing@unosolucoes.com.br">marketing@unosolucoes.com.br</a></p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="sec-alteracoes">
+      <h2><span class="sec-num">09</span> Mudanças na Política de Privacidade</h2>
+      <p>Como estamos sempre buscando melhorar nossos serviços, essa Política de Privacidade pode passar por atualizações. Desta forma, recomendamos visitar periodicamente esta página para que você tenha conhecimento sobre as modificações. Caso sejam feitas alterações relevantes que ensejem em um novo consentimento seu, iremos publicar essa atualização e solicitar um novo consentimento para você.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="legal-footer">
+  <div class="legal-footer-inner">
+    <p>© 2026 UNOSOL Consultoria em Informática Ltda. / UNO ERP Informática Ltda. Todos os direitos reservados.</p>
+    <div class="legal-footer-links">
+      <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="/termos-de-uso.html">Termos de Uso</a>
+      <a href="/index.html">Site</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/lgpd.js" defer></script>
+<script>(function(){var s=["/whatsapp-widget.js?v=20261203"],done=false;function load(){if(done)return;done=true;s.forEach(function(u){var e=document.createElement("script");e.src=u;e.defer=true;document.body.appendChild(e);});evs.forEach(function(ev){window.removeEventListener(ev,load,{passive:true});});}var evs=["scroll","pointerdown","keydown","touchstart","mousemove"];evs.forEach(function(ev){window.addEventListener(ev,load,{passive:true,once:true});});if("requestIdleCallback"in window){requestIdleCallback(load,{timeout:6000});}else{setTimeout(load,5000);}})();</script>
+<script>(function(){var items=[{"src":"/analytics.js"},{"src":"/rdstation-tracker.js"},{"src":"https://marketing.unoerp.com.br/uno-tracker.js","site":"marketing.unoerp.com.br"}],done=false;function boot(){if(done)return;done=true;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NTB934');items.forEach(function(it){var e=document.createElement('script');e.src=it.src;e.async=true;if(it.site){e.setAttribute('data-site',it.site);}document.body.appendChild(e);});}var evs=['scroll','pointerdown','keydown','touchstart','mousemove'];evs.forEach(function(ev){window.addEventListener(ev,boot,{passive:true,once:true});});setTimeout(function(){if('requestIdleCallback'in window){requestIdleCallback(boot,{timeout:2000});}else{boot();}},5000);})();</script>
+</body>
+</html>

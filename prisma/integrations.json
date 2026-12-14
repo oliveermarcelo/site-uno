@@ -1,0 +1,492 @@
+[
+  {
+    "name": "HubSpot",
+    "category": "CRM & Vendas",
+    "description": "Integração bidirecional avançada entre o HubSpot e o UNO ERP. Automatize leads, pipeline e clientes em tempo real.",
+    "website": "https://hubspot.com",
+    "featured": true,
+    "active": true,
+    "sortOrder": 1,
+    "slug": "hubspot"
+  },
+  {
+    "name": "RD Station",
+    "category": "CRM & Vendas",
+    "description": "Conecte o RD Station Marketing ao UNO ERP para automação de marketing, nutrição de leads e análise de campanhas.",
+    "website": "https://rdstation.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 2,
+    "slug": "rd-station"
+  },
+  {
+    "name": "Mercos",
+    "category": "CRM & Vendas",
+    "description": "Integração com a plataforma Mercos para operações comerciais mais eficientes, automatizadas e centralizadas.",
+    "website": "https://mercos.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 3,
+    "slug": "mercos"
+  },
+  {
+    "name": "Nuvemshop",
+    "category": "E-commerce",
+    "description": "Sincronização automática de produtos, preços, estoque, pedidos e clientes com a Nuvemshop em tempo real.",
+    "website": "https://nuvemshop.com.br",
+    "featured": true,
+    "active": true,
+    "sortOrder": 4,
+    "slug": "nuvemshop"
+  },
+  {
+    "name": "Tray",
+    "category": "E-commerce",
+    "description": "Integração bidirecional com a plataforma Tray. Catálogo, pedidos, NF-e e rastreio gerenciados pelo ERP.",
+    "website": "https://tray.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 5,
+    "slug": "tray"
+  },
+  {
+    "name": "Loja Integrada",
+    "category": "E-commerce",
+    "description": "Sincronize catálogo, pedidos e clientes entre a Loja Integrada e o UNO ERP com atualização automática.",
+    "website": "https://lojaintegrada.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 6,
+    "slug": "loja-integrada"
+  },
+  {
+    "name": "WooCommerce",
+    "category": "E-commerce",
+    "description": "Integração via API com lojas WooCommerce. Estoque, pedidos e NF-e gerenciados centralmente no ERP.",
+    "website": "https://woocommerce.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 7,
+    "slug": "woocommerce"
+  },
+  {
+    "name": "Shopify",
+    "category": "E-commerce",
+    "description": "Conecte sua loja Shopify ao UNO ERP para sincronização de inventário, pedidos e dados de clientes.",
+    "website": "https://shopify.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 8,
+    "slug": "shopify"
+  },
+  {
+    "name": "Anymarket",
+    "category": "Marketplaces",
+    "description": "Hub de integração com múltiplos marketplaces. Gerencie todos os canais B2C a partir do UNO ERP.",
+    "website": "https://anymarket.com.br",
+    "featured": true,
+    "active": true,
+    "sortOrder": 9,
+    "slug": "anymarket"
+  },
+  {
+    "name": "Skyhub",
+    "category": "Marketplaces",
+    "description": "Hub de integração com marketplaces. Centraliza pedidos de Mercado Livre, Amazon, Shopee e outros.",
+    "website": "https://skyhub.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 10,
+    "slug": "skyhub"
+  },
+  {
+    "name": "Ideris",
+    "category": "Marketplaces",
+    "description": "Plataforma de gestão de marketplaces com integração nativa ao UNO ERP para controle unificado.",
+    "website": "https://ideris.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 11,
+    "slug": "ideris"
+  },
+  {
+    "name": "Intelipost",
+    "category": "Logística",
+    "description": "Eficiência logística com simulação de frete, rastreamento e automação de processos integrados ao ERP.",
+    "website": "https://intelipost.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 12,
+    "slug": "intelipost"
+  },
+  {
+    "name": "Melhor Envio",
+    "category": "Logística",
+    "description": "Cotação e emissão de etiquetas de frete com múltiplas transportadoras integradas diretamente ao UNO ERP.",
+    "website": "https://melhorenvio.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 13,
+    "slug": "melhor-envio"
+  },
+  {
+    "name": "Jadlog",
+    "category": "Logística",
+    "description": "Integração com a Jadlog para processos logísticos de transportes de cargas expressas e rastreio automático.",
+    "website": "https://jadlog.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 14,
+    "slug": "jadlog"
+  },
+  {
+    "name": "Banco Cora",
+    "category": "Financeiro",
+    "description": "Emita boletos com a taxa mais competitiva do mercado. Banco digital totalmente integrado ao UNO ERP.",
+    "website": "https://cora.com.br",
+    "featured": true,
+    "active": true,
+    "sortOrder": 15,
+    "slug": "banco-cora"
+  },
+  {
+    "name": "Concil",
+    "category": "Financeiro",
+    "description": "Solução de conciliação de cartão de crédito e débito integrada ao financeiro do UNO ERP.",
+    "website": "https://concil.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 16,
+    "slug": "concil"
+  },
+  {
+    "name": "Contmatic",
+    "category": "Contábil",
+    "description": "Integração com a solução contábil Contmatic para exportação automática de lançamentos e fechamento contábil.",
+    "website": "https://contmatic.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 17,
+    "slug": "contmatic"
+  },
+  {
+    "name": "Folhamatic",
+    "category": "Contábil",
+    "description": "Exportação automática de dados contábeis e folha de pagamento para o sistema Folhamatic.",
+    "website": "https://folhamatic.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 18,
+    "slug": "folhamatic"
+  },
+  {
+    "name": "Zenvia",
+    "category": "Atendimento",
+    "description": "Automação de atendimento ao cliente via WhatsApp, SMS e e-mail integrada às operações do UNO ERP.",
+    "website": "https://zenvia.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 19,
+    "slug": "zenvia"
+  },
+  {
+    "name": "NF-e SPED",
+    "category": "Fiscal",
+    "description": "Integração completa com SPED para emissão de NF-e, NFS-e e NFC-e e escrituração fiscal digital.",
+    "website": "#",
+    "featured": true,
+    "active": true,
+    "sortOrder": 20,
+    "slug": "nf-e-sped"
+  },
+  {
+    "name": "Mandaê",
+    "category": "Logística",
+    "description": "Simulação de frete e geração automática de etiquetas com a Mandaê integrada ao fluxo de pedidos do UNO ERP.",
+    "website": "https://mandae.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 21,
+    "slug": "mandae"
+  },
+  {
+    "name": "SerraPark",
+    "category": "Logística",
+    "description": "Integração completa com a SerraPark para automação de processos logísticos e controle de movimentação de cargas.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 22,
+    "slug": "serrapark"
+  },
+  {
+    "name": "Grupo Enar Logistica",
+    "category": "Logística",
+    "description": "Integração logística com o Grupo Enar para gestão de fretes, coletas e rastreamento de entregas integrados ao ERP.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 23,
+    "slug": "grupo-enar-logistica"
+  },
+  {
+    "name": "Central do Frete",
+    "category": "Logística",
+    "description": "Integração completa de dados logísticos para comparação e gestão de fretes com múltiplas transportadoras a partir do UNO ERP.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 24,
+    "slug": "central-do-frete"
+  },
+  {
+    "name": "EDI Transportadora",
+    "category": "Logística",
+    "description": "Importação automática de arquivos CONEMB e DOCCOB de transportadoras via EDI para conciliação de conhecimentos de frete.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 25,
+    "slug": "edi-transportadora"
+  },
+  {
+    "name": "Magento Bizcommerce",
+    "category": "E-commerce",
+    "description": "Integração com lojas Magento via Bizcommerce para sincronização automática de catálogo, pedidos e estoque.",
+    "website": "https://bizcommerce.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 26,
+    "slug": "magento-bizcommerce"
+  },
+  {
+    "name": "Magento bis2bis",
+    "category": "E-commerce",
+    "description": "Sincronização automática de lojas Magento via parceiro bis2bis com produtos, preços, estoque e pedidos centralizados no ERP.",
+    "website": "https://bis2bis.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 27,
+    "slug": "magento-bis2bis"
+  },
+  {
+    "name": "Flexy",
+    "category": "E-commerce",
+    "description": "Integração com a plataforma Flexy para agilidade nas vendas online com sincronização de pedidos e estoque em tempo real.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 28,
+    "slug": "flexy"
+  },
+  {
+    "name": "Madeira Madeira",
+    "category": "Marketplaces",
+    "description": "Integração de produtos, preços e pedidos com o marketplace Madeira Madeira para gestão centralizada no UNO ERP.",
+    "website": "https://madeiramadeira.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 29,
+    "slug": "madeira-madeira"
+  },
+  {
+    "name": "Bling",
+    "category": "Marketplaces",
+    "description": "Integração com o Bling para gestão unificada de pedidos de múltiplos marketplaces e e-commerces centralizados no UNO ERP.",
+    "website": "https://bling.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 30,
+    "slug": "bling"
+  },
+  {
+    "name": "Prosoft",
+    "category": "Contábil",
+    "description": "Exportação automática de lançamentos contábeis e dados fiscais para o sistema Prosoft, eliminando redigitação entre ERP e contabilidade.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 31,
+    "slug": "prosoft"
+  },
+  {
+    "name": "Asterisk",
+    "category": "Atendimento",
+    "description": "Integração do PABX Asterisk ao UNO ERP para gestão de chamadas, identificação automática de clientes e histórico de atendimentos.",
+    "website": "https://asterisk.org",
+    "featured": false,
+    "active": true,
+    "sortOrder": 32,
+    "slug": "asterisk"
+  },
+  {
+    "name": "SMS Corporativo",
+    "category": "Atendimento",
+    "description": "Comunicação via SMS com clientes integrada ao UNO ERP via parceria com a Facilita Móvel.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 33,
+    "slug": "sms-corporativo"
+  },
+  {
+    "name": "Field Control",
+    "category": "Serviços",
+    "description": "Gestão de equipes externas com geolocalização integrada ao UNO ERP.",
+    "website": "https://fieldcontrol.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 34,
+    "slug": "field-control"
+  },
+  {
+    "name": "Peoplenect",
+    "category": "Serviços",
+    "description": "Integração bidirecional com a plataforma Peoplenect para gestão de vagas, ocorrências e comunicação entre equipes integrada ao UNO ERP.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 35,
+    "slug": "peoplenect"
+  },
+  {
+    "name": "GSC CAIXA",
+    "category": "PDV",
+    "description": "Integração com o sistema GSC SIGSC para sincronização de Ordens de Serviço e operações de caixa PDV diretamente com o UNO ERP.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 36,
+    "slug": "gsc-caixa"
+  },
+  {
+    "name": "Systax",
+    "category": "Fiscal",
+    "description": "Integração com a Systax para cálculo automático de tributos em vendas e compras, garantindo conformidade fiscal em operações de todo o Brasil.",
+    "website": "https://systax.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 37,
+    "slug": "systax"
+  },
+  {
+    "name": "Sigep Correios",
+    "category": "Logística",
+    "description": "Integração com o SIGEP Web dos Correios para gestão de postagens, rastreamento de encomendas e emissão de etiquetas diretamente do UNO ERP.",
+    "website": "https://www.correios.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 38,
+    "slug": "sigep-correios"
+  },
+  {
+    "name": "Neogrid",
+    "category": "Logística",
+    "description": "Integração Neogrid para exportação automática de dados de vendas e estoque para redes varejistas e indústrias.",
+    "website": "https://neogrid.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 39,
+    "slug": "neogrid"
+  },
+  {
+    "name": "Bomi",
+    "category": "Logística",
+    "description": "Integração do UNO ERP com o centro logístico Bomi para rastreamento centralizado.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 40,
+    "slug": "bomi"
+  },
+  {
+    "name": "Eximbiz",
+    "category": "Logística",
+    "description": "Integração Eximbiz para logística e notas fiscais com conformidade fiscal automática.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 41,
+    "slug": "eximbiz"
+  },
+  {
+    "name": "Fastcommerce",
+    "category": "E-commerce",
+    "description": "Integração com a plataforma Fastcommerce para sincronização de catálogo, pedidos e estoque com o UNO ERP em tempo real.",
+    "website": "https://fastcommerce.com.br",
+    "featured": false,
+    "active": true,
+    "sortOrder": 42,
+    "slug": "fastcommerce"
+  },
+  {
+    "name": "VTEX",
+    "category": "E-commerce",
+    "description": "Integração completa com a plataforma VTEX para sincronização automática de produtos, pedidos, estoque e clientes com o UNO ERP.",
+    "website": "https://vtex.com",
+    "featured": false,
+    "active": true,
+    "sortOrder": 43,
+    "slug": "vtex"
+  },
+  {
+    "name": "Auryn",
+    "category": "E-commerce",
+    "description": "Integração Auryn e UNO ERP para otimização do seu e-commerce.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 44,
+    "slug": "auryn"
+  },
+  {
+    "name": "PDV Infototal",
+    "category": "PDV",
+    "description": "Sincronização de vendas, estoque e preços em tempo real com o PDV Infototal integrado ao UNO ERP.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 45,
+    "slug": "pdv-infototal"
+  },
+  {
+    "name": "Nooven Contabil",
+    "category": "Contábil",
+    "description": "Integração com o software contábil Nooven para exportação automática de lançamentos e fechamento contábil do UNO ERP.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 46,
+    "slug": "nooven-contabil"
+  },
+  {
+    "name": "Mercado Livre",
+    "category": "Marketplaces",
+    "description": "Integração direta com o Mercado Livre para controle de estoque, cadastro de produtos, pedidos e NF-e gerenciados centralmente no UNO ERP.",
+    "website": "https://mercadolivre.com.br",
+    "featured": true,
+    "active": true,
+    "sortOrder": 47,
+    "slug": "mercado-livre"
+  },
+  {
+    "name": "APP Abastecimento Aeronave",
+    "category": "Serviços",
+    "description": "Solução integrada ao UNO ERP para cadastro e consulta de clientes e aeronaves, emissão de notas fiscais e controle de abastecimento em campo.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 48,
+    "slug": "app-abastecimento-aeronave"
+  },
+  {
+    "name": "APP Entregas",
+    "category": "Logística",
+    "description": "Automação de entregas integrada ao UNO ERP. App para motoristas e motoboys para controle de pedidos a entregar.",
+    "website": "#",
+    "featured": false,
+    "active": true,
+    "sortOrder": 49,
+    "slug": "app-entregas"
+  }
+]

@@ -1,0 +1,736 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parcerias | UNO ERP</title>
+<meta name="description" content="Seja um parceiro UNO ERP. Integração, indicação, desenvolvimento ou implantação — cresça junto com uma plataforma de gestão com mais de 28 anos de mercado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.development.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.development.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:#FDFCFA;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(255,95,0,.12);color:#0D0D0D}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#f8f8f6}
+::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#FF5F00}
+input::placeholder,textarea::placeholder{color:#bbb}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:900px){
+  .nav-links{display:none!important}
+  .nav-reforma{display:none!important}
+  .nav-mobile-btn{display:flex!important}
+  .hero-section{padding:100px 16px 60px!important}
+  .benefits-grid{grid-template-columns:1fr 1fr!important}
+  .types-grid{grid-template-columns:1fr 1fr!important;gap:20px!important}
+  .contact-grid{grid-template-columns:1fr!important;gap:40px!important}
+  .form-row{grid-template-columns:1fr!important}
+  .footer-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  section:not(.hero-section){padding:56px 16px!important}
+  .stats-row{gap:32px!important}
+}
+@media(max-width:560px){
+  .benefits-grid{grid-template-columns:1fr!important}
+  .types-grid{grid-template-columns:1fr!important}
+  .footer-grid{grid-template-columns:1fr!important}
+  .hero-btns{flex-direction:column!important;align-items:stretch!important}
+  .stats-row{gap:24px!important;flex-wrap:wrap!important}
+}
+</style>
+  <script src="/rdstation-tracker.js"></script>
+  <!-- UNO Marketing - Rastreamento -->
+  <script src="https://marketing.unoerp.com.br/uno-tracker.js" data-site="marketing.unoerp.com.br" defer></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const mkIc = (paths) => ({size=16,color="currentColor",style:s={}}={}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0,...s}}>{paths}</svg>
+);
+const ArrowRight    = mkIc(<><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>);
+const ArrowUpRight  = mkIc(<><path d="M7 7h10v10"/><path d="M7 17 17 7"/></>);
+const ChevronDown   = mkIc(<path d="m6 9 6 6 6-6"/>);
+const ChevronRight  = mkIc(<path d="m9 18 6-6-6-6"/>);
+const Check         = mkIc(<path d="M20 6 9 17l-5-5"/>);
+const Brain         = mkIc(<><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></>);
+const BarChart3     = mkIc(<><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></>);
+const ClipboardList = mkIc(<><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></>);
+const Handshake     = mkIc(<><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></>);
+const Smartphone    = mkIc(<><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></>);
+const Warehouse     = mkIc(<><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><path d="M6 10h12"/></>);
+const ShoppingCart  = mkIc(<><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></>);
+const Factory       = mkIc(<><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></>);
+const Truck         = mkIc(<><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 13.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></>);
+const Settings      = mkIc(<><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></>);
+const Workflow     = mkIc(<><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></>);
+const MessageSquare= mkIc(<><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></>);
+const Sparkles     = mkIc(<><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.582a.5.5 0 0 1 0 .962L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></>);
+const Code          = mkIc(<><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></>);
+const Plug          = mkIc(<><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8h-5v5a5 5 0 0 1-10 0V8H8"/></>);
+const Globe         = mkIc(<><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></>);
+const Package       = mkIc(<><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></>);
+const Monitor       = mkIc(<><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></>);
+const Mail          = mkIc(<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>);
+const Phone         = mkIc(<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 8 19.79 19.79 0 0 1 1.93 4.36a2 2 0 0 1 1.98-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>);
+const MapPin        = mkIc(<><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>);
+const MessageCircle = mkIc(<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>);
+const Shield        = mkIc(<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>);
+const Zap           = mkIc(<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>);
+const Star          = mkIc(<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>);
+const TrendingUp    = mkIc(<><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></>);
+const Users         = mkIc(<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>);
+const Award         = mkIc(<><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></>);
+const Link2         = mkIc(<><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></>);
+const Code2         = mkIc(<><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></>);
+const Layers        = mkIc(<><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></>);
+const ExternalLink  = mkIc(<><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></>);
+
+const C = {
+  orange:"#FF5F00",orangeHot:"#E85500",orangeWarm:"#FF8A00",
+  orangeSoft:"#FFF3EB",orangeBorder:"rgba(255,95,0,0.15)",
+  black:"#0D0D0D",dark:"#141414",gray800:"#2a2a2a",
+  gray600:"#555",gray400:"#999",
+  gray200:"#ddd",gray100:"#efefef",gray50:"#f8f8f6",
+  cream:"#FDFCFA",white:"#fff",
+};
+const F = { h:"'Inter', sans-serif", b:"'Inter', sans-serif" };
+
+const Logo = ({height=32,dark=false}) => (
+  <img src="/uploads/logo-uni-28.webp" height={height} width={Math.round(height*3.67)} style={{display:"block",objectFit:"contain"}} alt="UNO ERP" />
+);
+
+if(typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined"){gsap.registerPlugin(ScrollTrigger);}
+
+const Reveal = ({children,delay=0,style={}}) => {
+  const ref = useRef(null);
+  useEffect(()=>{
+    if(typeof gsap==="undefined"||!ref.current) return;
+    gsap.fromTo(ref.current,{opacity:0,y:36},{opacity:1,y:0,duration:0.8,delay,ease:"power3.out",scrollTrigger:{trigger:ref.current,start:"top 88%",toggleActions:"play none none none"}});
+  },[]);
+  return <div ref={ref} style={style}>{children}</div>;
+};
+
+/* ══ NAV ══ */
+const navLinks = {
+  "Soluções":[
+    {n:"Sistema de Gestão",d:"Plataforma completa para PME",ic:<ClipboardList size={16}/>,href:"sistema-de-gestao.html"},
+    {n:"CRM",d:"Gestão intuitiva de clientes e oportunidades",ic:<Handshake size={16}/>,href:"crm.html"},
+    {n:"IA",d:"IA preditiva, UNIA e Agentes",ic:<Brain size={16}/>,href:"ia.html"},
+    {n:"BI",d:"Dashboards hiperpersonalizados com IA",ic:<BarChart3 size={16}/>,href:"bi.html"},
+    {n:"App UNO ERP",d:"Força de vendas mobile",ic:<Smartphone size={16}/>,href:"app-uno-erp.html"},
+    {n:"M-Commerce",d:"App B2B para revendas",ic:<ShoppingCart size={16}/>,href:"m-commerce.html"},
+    {n:"WMS para PME",d:"Gestão de armazém",ic:<Warehouse size={16}/>,href:"wms-para-pme.html"},
+    {n:"Site B2B",d:"Portal com preços exclusivos",ic:<Globe size={16}/>,href:"site-b2b.html"},
+    {n:"Integrações B2C",d:"Marketplaces e e-commerce",ic:<Plug size={16}/>,href:"integracoes-b2c.html"},
+  ],
+  "IA":[
+    {n:"Jornada de IA",d:"Descomplicando IA para PME",ic:<Sparkles size={16}/>,href:"ia.html"},
+    {n:"IAU - KPI",d:"Gestão de KPIs com alertas preditivos",ic:<Brain size={16}/>,href:"iau.html"},
+    {n:"IAU - Studio",d:"Plataforma BD + MCP = Converse com seu ERP!",ic:<MessageSquare size={16}/>,href:"iau-studio.html"},
+    {n:"Atendimento Multicanal",d:"Centralização Whatsapp, Instagram e ML",ic:<img src="/uploads/imagens/logo-unia.svg" alt="" width={22} height={22} style={{display:"block",objectFit:"contain"}}/>,href:"unia.html"},
+    {n:"Desenvolvimento NoCode",d:"Você Cria, Uno Mantem. Headless",ic:<Code size={16}/>,href:"desenvolvimento-nocode.html"},
+    {n:"MCP Nativo",d:"Segurança de Consulta e Ações por Agentes de IA",ic:<Workflow size={16}/>,href:"mcp-nativo.html"},
+    {n:"Automações",d:"Execução de tarefas automáticas",ic:<Settings size={16}/>,href:"automacoes.html"},
+  ],
+  "Segmentos":[
+    {n:"Indústria",d:"Produção e manufatura",ic:<Factory size={16}/>,href:"industria.html"},
+    {n:"Distribuição & Revenda",d:"Atacado e distribuição",ic:<Truck size={16}/>,href:"distribuicao-revenda.html"},
+    {n:"Serviços",d:"Automação e TI",ic:<Settings size={16}/>,href:"servicos.html"},
+  ],
+  "Personalização":[
+    {n:"Desenvolvimento",d:"Customizações sob medida",ic:<Code size={16}/>,href:"desenvolvimento.html"},
+    {n:"Integrações & Plugins",d:"20+ integrações nativas",ic:<Plug size={16}/>,href:"integracoes-e-plugins.html"},
+    {n:"Dashboards",d:"Painéis personalizados",ic:<Monitor size={16}/>,href:"dashboards.html"},
+    {n:"Planos",d:"Encontre o ideal",ic:<Package size={16}/>,href:"planos.html"},
+  ],
+  "Conteúdo":[
+    {n:"Blog",d:"Artigos e novidades sobre gestão",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>,href:"/blog"},
+    {n:"Universidade Uno",d:"Cursos e capacitação UNO",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>,href:"https://universidadeunosolucoes.herospark.co/p/home",target:"_blank"},
+    {n:"YouTube",d:"Vídeos do canal UNO ERP",ic:<svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{display:"inline-block",verticalAlign:"middle",flexShrink:0}}><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>,href:"https://www.youtube.com/@UnoerpBr",target:"_blank"},
+  ],
+  "Contato":[
+    {n:"Fale Conosco",d:"Contato Comercial Especializado",ic:<Phone size={16}/>,href:"#contato"},
+    {n:"Suporte Técnico",d:"Chamados, SLA e Atendimentos a Clientes",ic:<Phone size={16}/>,href:"suporte-tecnico.html"},
+    {n:"Parcerias",d:"Vendas, Soluções, Implantação ou Desenvolvimento desde que seja incrível e Fair Play",ic:<Handshake size={16}/>,href:"parcerias.html"},
+    {n:"Trabalhe Conosco",d:"UNA-SE e faça parte do nosso DreamTeam.",ic:<Users size={16}/>,href:"trabalhe-conosco.html"},
+  ],
+};
+
+/* ═══ BUSCA (top bar) ═══ */
+const SITE_PAGES = [
+  {t:"Sistema de Gestão",u:"/sistema-de-gestao",d:"Plataforma ERP completa"},
+  {t:"CRM",u:"/crm",d:"Gestão de clientes e vendas"},
+  {t:"IAU",u:"/iau",d:"IA preditiva integrada ao ERP"},
+  {t:"UNIA",u:"/unia",d:"A inteligência artificial do UNO ERP"},
+  {t:"Agente de IA",u:"/agente-ia",d:"Automação inteligente da operação"},
+  {t:"BI",u:"/bi",d:"Dashboards hiperpersonalizados com IA"},
+  {t:"App UNO ERP",u:"/app-uno-erp",d:"Força de vendas mobile"},
+  {t:"M-Commerce",u:"/m-commerce",d:"App B2B para revendas"},
+  {t:"WMS para PME",u:"/wms-para-pme",d:"Gestão de armazém"},
+  {t:"Site B2B",u:"/site-b2b",d:"Portal de pedidos online"},
+  {t:"Integrações B2C",u:"/integracoes-b2c",d:"Marketplaces e e-commerce"},
+  {t:"Integrações e Plugins",u:"/integracoes-e-plugins",d:"Conectores e extensões"},
+  {t:"Indústria",u:"/industria",d:"ERP para produção e manufatura"},
+  {t:"Distribuição e Revenda",u:"/distribuicao-revenda",d:"ERP para atacado"},
+  {t:"Serviços",u:"/servicos",d:"ERP para empresas de serviços"},
+  {t:"Desenvolvimento",u:"/desenvolvimento",d:"Customizações sob medida"},
+  {t:"Dashboards",u:"/dashboards",d:"Painéis personalizados"},
+  {t:"Planos",u:"/planos",d:"Encontre o plano ideal"},
+  {t:"Suporte Técnico",u:"/suporte-tecnico",d:"Chamados e atendimento"},
+  {t:"Parcerias",u:"/parcerias",d:"Seja um parceiro UNO"},
+  {t:"Reforma Tributária",u:"/reforma-tributaria",d:"CBS, IBS e a transição fiscal"},
+  {t:"Trabalhe Conosco",u:"/trabalhe-conosco",d:"Vagas, cultura e candidatura"},
+  {t:"Blog",u:"/blog",d:"Artigos e novidades"},
+];
+const SearchIc = mkIc(<><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></>);
+const SearchModal = ({aberto,onClose}) => {
+  const [q,setQ] = useState("");
+  const [posts,setPosts] = useState([]);
+  const [integracoes,setIntegracoes] = useState([]);
+  const [plugins,setPlugins] = useState([]);
+  const inputRef = useRef(null);
+  useEffect(()=>{ if(aberto&&inputRef.current) setTimeout(()=>inputRef.current.focus(),50); if(!aberto) setQ(""); },[aberto]);
+  useEffect(()=>{
+    if(!aberto) return;
+    if(posts.length===0) fetch("/api/blog").then(r=>r.json()).then(d=>setPosts(Array.isArray(d)?d:[])).catch(()=>{});
+    if(integracoes.length===0) fetch("/api/integrations").then(r=>r.json()).then(d=>setIntegracoes(Array.isArray(d)?d:[])).catch(()=>{});
+    if(plugins.length===0) fetch("/api/plugins").then(r=>r.json()).then(d=>setPlugins(Array.isArray(d)?d:[])).catch(()=>{});
+    const fn=(e)=>{ if(e.key==="Escape") onClose(); };
+    document.addEventListener("keydown",fn);
+    document.body.style.overflow="hidden";
+    return ()=>{ document.removeEventListener("keydown",fn); document.body.style.overflow=""; };
+  },[aberto]);
+  if(!aberto) return null;
+  const termo = q.trim().toLowerCase();
+  const norm = (s)=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const resPaginas = termo ? SITE_PAGES.filter(p=>norm(p.t+" "+p.d).includes(norm(termo))).slice(0,6) : [];
+  const resIntegracoes = termo ? integracoes.filter(i=>norm((i.name||"")+" "+(i.description||"")+" "+(i.category||"")).includes(norm(termo))).slice(0,6) : [];
+  const resPlugins = termo ? plugins.filter(p=>norm((p.name||"")+" "+(p.description||"")+" "+(p.category||"")).includes(norm(termo))).slice(0,6) : [];
+  const resPosts = termo ? posts.filter(p=>norm((p.title||"")+" "+(p.excerpt||"")).includes(norm(termo))).slice(0,6) : [];
+  const temResultado = resPaginas.length>0||resIntegracoes.length>0||resPlugins.length>0||resPosts.length>0;
+  return (
+    <div onClick={onClose} role="dialog" aria-modal="true" aria-label="Busca"
+      style={{position:"fixed",inset:0,zIndex:1100,background:"rgba(10,10,16,.82)",backdropFilter:"blur(10px)",display:"flex",flexDirection:"column",alignItems:"center",paddingTop:"10vh",animation:"fadeIn .2s ease both"}}>
+      <div onClick={e=>e.stopPropagation()}
+        style={{width:"min(640px, 92vw)",background:"#0d0d12",border:"1px solid rgba(255,255,255,.08)",borderRadius:16,boxShadow:"0 40px 100px rgba(0,0,0,.5)",overflow:"hidden",animation:"ddIn .25s ease both"}}>
+        <div style={{display:"flex",alignItems:"center",gap:12,padding:"16px 20px",borderBottom:"1px solid rgba(255,255,255,.06)"}}>
+          <SearchIc size={18} color="rgba(255,255,255,.5)" aria-hidden="true"/>
+          <input ref={inputRef} value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar páginas, integrações, plugins e artigos…"
+            style={{flex:1,background:"none",border:"none",outline:"none",color:"#fff",fontFamily:F.b,fontSize:16}}/>
+          <button onClick={onClose} aria-label="Fechar busca"
+            style={{background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.1)",borderRadius:6,cursor:"pointer",color:"rgba(255,255,255,.55)",padding:"3px 8px",fontSize:11,fontFamily:F.b}}>ESC</button>
+        </div>
+        <div style={{maxHeight:"60vh",overflowY:"auto",padding:termo?10:0}}>
+          {!termo ? (
+            <div style={{padding:"28px 22px",fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.45)",textAlign:"center"}}>Comece a digitar para buscar…</div>
+          ) : !temResultado ? (
+            <div style={{padding:"20px 14px",fontFamily:F.b,fontSize:14,color:"rgba(255,255,255,.5)"}}>Nenhum resultado para "{q}".</div>
+          ) : (
+            <>
+              {resPaginas.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"8px 12px 6px"}}>Páginas</div>}
+              {resPaginas.map((p,i)=>(
+                <a key={"pg"+i} href={p.u} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{p.t}</div>
+                  <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{p.d}</div>
+                </a>
+              ))}
+              {resIntegracoes.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Integrações</div>}
+              {resIntegracoes.map((it,i)=>(
+                <a key={"in"+i} href={"/integracoes/"+(it.slug||"")} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{it.name}</div>
+                  {it.category&&<div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{it.category}</div>}
+                </a>
+              ))}
+              {resPlugins.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Plugins</div>}
+              {resPlugins.map((pl,i)=>(
+                <a key={"pl"+i} href={"/plugins/"+(pl.slug||"")} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff"}}>{pl.name}</div>
+                  {pl.category&&<div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",marginTop:2}}>{pl.category}</div>}
+                </a>
+              ))}
+              {resPosts.length>0&&<div style={{fontFamily:F.b,fontSize:10.5,fontWeight:700,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:1.5,padding:"12px 12px 6px"}}>Blog</div>}
+              {resPosts.map((p,i)=>(
+                <a key={"bp"+i} href={"/blog/"+p.slug} style={{display:"block",padding:"11px 14px",borderRadius:10,textDecoration:"none",transition:"background .15s"}}
+                  onMouseEnter={e=>e.currentTarget.style.background="rgba(255,95,0,.1)"} onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                  <div style={{fontFamily:F.b,fontSize:14,fontWeight:600,color:"#fff",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{p.title}</div>
+                </a>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Nav = () => {
+  const [sc,setSc] = useState(false);
+  const [open,setOpen] = useState(null);
+  const [searchOpen,setSearchOpen] = useState(false);
+  useEffect(()=>{const fn=()=>setSc(window.scrollY>30);window.addEventListener("scroll",fn);return()=>window.removeEventListener("scroll",fn);},[]);
+  const isBig = open==="Soluções";
+  return (
+    <>
+    <SearchModal aberto={searchOpen} onClose={()=>setSearchOpen(false)}/>
+    <nav style={{position:"fixed",top:0,left:0,right:0,zIndex:1000,background:sc?"rgba(20,20,20,0.95)":"transparent",backdropFilter:sc?"blur(16px)":"none",borderBottom:sc?"1px solid rgba(255,255,255,0.06)":"1px solid transparent",transition:"all .3s"}}>
+      <div style={{maxWidth:1240,margin:"0 auto",padding:"0 40px",height:72,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+        <a href="index.html" style={{display:"flex",alignItems:"center",textDecoration:"none"}}><Logo height={56}/></a>
+        <a href="/reforma-tributaria" className="nav-reforma" style={{fontFamily:F.b,fontSize:13.5,fontWeight:700,color:C.orange,textDecoration:"none",padding:"8px 13px",borderRadius:8,whiteSpace:"nowrap",transition:".2s",marginLeft:8,display:"inline-flex",alignItems:"center",gap:6}} onMouseEnter={e=>e.currentTarget.style.color=C.orangeWarm||C.orangeHot} onMouseLeave={e=>e.currentTarget.style.color=C.orange}><span aria-hidden="true" style={{display:"inline-flex",width:16,height:16,borderRadius:"50%",background:"rgba(255,95,0,.15)",border:"1px solid rgba(255,95,0,.4)",color:C.orange,alignItems:"center",justifyContent:"center",fontSize:9,fontWeight:900,lineHeight:1,flexShrink:0}}>%</span>Reforma Tributária</a>
+        <button className="nav-mobile-btn" onClick={()=>setOpen(open==="mobile"?null:"mobile")} style={{display:"none",background:"none",border:"none",color:C.white,cursor:"pointer",padding:8}}>
+          {open==="mobile"?<span style={{fontSize:24}}>✕</span>:<span style={{fontSize:24}}>☰</span>}
+        </button>
+        <div className="nav-links" style={{display:"flex",alignItems:"center",gap:2}}>
+          {Object.keys(navLinks).map(k=>(
+            <div key={k} style={{position:"relative"}} onMouseEnter={()=>setOpen(k)} onMouseLeave={()=>setOpen(null)}>
+              <button style={{background:"none",border:"none",cursor:"pointer",padding:"8px 13px",fontFamily:F.b,fontSize:13.5,fontWeight:500,color:open===k?C.orange:"rgba(255,255,255,.6)",borderRadius:8,display:"flex",alignItems:"center",gap:3,transition:".2s"}}>
+                {k} <ChevronDown size={13} style={{transition:".2s",transform:open===k?"rotate(180deg)":"none"}}/>
+              </button>
+              {open===k&&<div style={{position:"absolute",top:"100%",left:0,width:"100%",height:12}}/>}
+              {open===k&&(
+                <div style={{position:"absolute",top:"calc(100% + 8px)",left:k==="Soluções"?"-140px":"0",background:"rgba(18,18,18,0.96)",backdropFilter:"blur(24px) saturate(1.5)",borderRadius:18,padding:isBig?"20px":"10px",boxShadow:"0 32px 100px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)",minWidth:isBig?580:300,animation:"ddIn .25s cubic-bezier(.22,1,.36,1)"}}>
+                  <div style={{position:"absolute",top:-6,left:k==="Soluções"?170:30,width:12,height:12,background:"rgba(18,18,18,0.96)",transform:"rotate(45deg)",borderRadius:2,borderTop:"1px solid rgba(255,255,255,.06)",borderLeft:"1px solid rgba(255,255,255,.06)"}}/>
+                  {isBig?(
+                    <div>
+                      <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 14px",borderBottom:"1px solid rgba(255,255,255,.06)",marginBottom:14}}>Todas as Soluções</div>
+                      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:4}}>
+                        {navLinks[k].map((item,i)=>(
+                          <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} style={{display:"flex",alignItems:"flex-start",gap:10,padding:"12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
+                            onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";}}
+                            onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
+                            <div style={{width:34,height:34,borderRadius:9,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
+                            <div style={{minWidth:0}}>
+                              <div style={{fontFamily:F.b,fontSize:13,fontWeight:600,color:C.white,marginBottom:2}}>{item.n}</div>
+                              <div style={{fontFamily:F.b,fontSize:11,color:"rgba(255,255,255,.3)",lineHeight:1.35}}>{item.d}</div>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                      <div style={{marginTop:14,paddingTop:14,borderTop:"1px solid rgba(255,255,255,.06)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                        <span style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.25)"}}>Precisa de ajuda para escolher?</span>
+                        <a href="#formulario" style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.orange,textDecoration:"none",display:"flex",alignItems:"center",gap:4}}>Fale com um especialista <ArrowRight size={12}/></a>
+                      </div>
+                    </div>
+                  ):(
+                    <div>
+                      <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,padding:"4px 10px 12px"}}>{k}</div>
+                      {navLinks[k].map((item,i)=>(
+                        <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} style={{display:"flex",alignItems:"center",gap:12,padding:"11px 12px",borderRadius:12,textDecoration:"none",transition:"all .2s",border:"1px solid transparent"}}
+                          onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,95,0,.06)";e.currentTarget.style.borderColor="rgba(255,95,0,.12)";}}
+                          onMouseLeave={e=>{e.currentTarget.style.background="transparent";e.currentTarget.style.borderColor="transparent";}}>
+                          <div style={{width:36,height:36,borderRadius:10,flexShrink:0,background:"rgba(255,95,0,.08)",border:"1px solid rgba(255,95,0,.12)",color:C.orange,display:"flex",alignItems:"center",justifyContent:"center"}}>{item.ic}</div>
+                          <div>
+                            <div style={{fontFamily:F.b,fontSize:13.5,fontWeight:600,color:C.white}}>{item.n}</div>
+                            <div style={{fontFamily:F.b,fontSize:11.5,color:"rgba(255,255,255,.3)"}}>{item.d}</div>
+                          </div>
+                          <ArrowRight size={14} color="rgba(255,255,255,.15)" style={{marginLeft:"auto"}}/>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+          <div style={{width:1,height:24,background:"rgba(255,255,255,.15)",margin:"0 10px"}}/>
+          <button onClick={()=>setSearchOpen(true)} aria-label="Abrir busca"
+            style={{background:"none",border:"none",cursor:"pointer",color:"rgba(255,255,255,.65)",padding:"8px 10px",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",transition:"color .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.65)"}>
+            <SearchIc size={17} aria-hidden="true"/>
+          </button>
+        </div>
+      </div>
+      <style>{`@keyframes ddIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}`}</style>
+      {open==="mobile"&&(
+        <div style={{position:"absolute",top:"100%",left:0,right:0,background:"rgba(18,18,18,0.98)",backdropFilter:"blur(24px)",padding:"20px 24px 28px",borderTop:"1px solid rgba(255,255,255,.06)",maxHeight:"80vh",overflowY:"auto"}}>
+          {Object.keys(navLinks).map(section=>(
+            <div key={section} style={{marginBottom:20}}>
+              <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.25)",textTransform:"uppercase",letterSpacing:2,marginBottom:10}}>{section}</div>
+              {navLinks[section].map((item,i)=>(
+                <a key={i} href={item.href||"#"} target={item.target} rel={item.target?"noopener noreferrer":undefined} onClick={()=>setOpen(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}}>
+                  <span style={{color:C.orange,display:"flex"}}>{item.ic}</span>
+                  <span style={{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}}>{item.n}</span>
+                </a>
+              ))}
+            </div>
+          ))}
+          <a href="/reforma-tributaria" onClick={()=>setOpen(null)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",textDecoration:"none",borderBottom:"1px solid rgba(255,255,255,.04)"}}>
+            <span style={{fontFamily:F.b,fontSize:14,color:C.white,fontWeight:500}}>Reforma Tributária</span>
+          </a>
+        </div>
+      )}
+    </nav>
+    </>
+  );
+};
+
+/* ══ HERO ══ */
+const Hero = () => (
+  <section className="hero-section" style={{background:C.dark,padding:"140px 40px 80px",position:"relative",overflow:"hidden"}}>
+    <div style={{position:"absolute",inset:0,backgroundImage:"linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)",backgroundSize:"56px 56px",WebkitMaskImage:"radial-gradient(ellipse 80% 80% at 50% 0%,black,transparent)",maskImage:"radial-gradient(ellipse 80% 80% at 50% 0%,black,transparent)",pointerEvents:"none"}}/>
+    <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 60% 55% at 50% 5%,rgba(255,95,0,.14),transparent 65%)",pointerEvents:"none"}}/>
+    <div style={{maxWidth:1240,margin:"0 auto",position:"relative",zIndex:2,textAlign:"center",animation:"heroFadeUp .8s ease both"}}>
+      <div style={{display:"inline-flex",alignItems:"center",gap:8,marginBottom:28}}>
+        <a href="index.html" style={{fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.35)",textDecoration:"none",transition:"color .2s"}}
+          onMouseEnter={e=>e.target.style.color="rgba(255,255,255,.7)"} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,.35)"}>Home</a>
+        <ChevronRight size={12} color="rgba(255,255,255,.2)"/>
+        <span style={{fontFamily:F.b,fontSize:12.5,color:C.orange,fontWeight:600}}>Parcerias</span>
+      </div>
+      <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(255,95,0,.12)",border:"1px solid rgba(255,95,0,.2)",color:C.orange,fontFamily:F.b,fontSize:11.5,fontWeight:700,letterSpacing:1.5,textTransform:"uppercase",padding:"5px 16px",borderRadius:100,marginBottom:24}}>
+        <Handshake size={13}/> Programa de Parcerias
+      </div>
+      <h1 style={{fontFamily:F.h,fontSize:"clamp(36px,5vw,64px)",fontWeight:900,color:C.white,letterSpacing:-2,lineHeight:1.05,marginBottom:20}}>
+        Unindo forças para<br/><span style={{color:C.orange}}>crescer junto</span>
+      </h1>
+      <p style={{fontFamily:F.b,fontSize:18,color:"rgba(255,255,255,.45)",lineHeight:1.65,maxWidth:560,margin:"0 auto 40px"}}>
+        Junte-se à rede de parceiros UNO ERP e transforme a gestão de PMEs com uma plataforma de mais de 28 anos de mercado e suporte dedicado.
+      </p>
+      <div className="hero-btns" style={{display:"flex",gap:16,justifyContent:"center",flexWrap:"wrap"}}>
+        <a href="#formulario"
+          style={{display:"inline-flex",alignItems:"center",gap:8,background:C.orange,color:C.white,fontFamily:F.b,fontSize:14,fontWeight:700,padding:"13px 28px",borderRadius:10,textDecoration:"none",transition:"all .2s"}}
+          onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
+          <Handshake size={16}/> Quero ser um parceiro UNO <ArrowUpRight size={14}/>
+        </a>
+        <a href="#tipos"
+          style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(255,255,255,.06)",color:"rgba(255,255,255,.75)",fontFamily:F.b,fontSize:14,fontWeight:600,padding:"13px 28px",borderRadius:10,textDecoration:"none",border:"1px solid rgba(255,255,255,.1)",transition:"all .2s"}}
+          onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,255,255,.1)";e.currentTarget.style.color=C.white;}}
+          onMouseLeave={e=>{e.currentTarget.style.background="rgba(255,255,255,.06)";e.currentTarget.style.color="rgba(255,255,255,.75)";}}>
+          Ver tipos de parceria
+        </a>
+      </div>
+      <div className="stats-row" style={{display:"flex",justifyContent:"center",gap:48,marginTop:56,flexWrap:"wrap"}}>
+        {[{v:"28+",l:"anos de mercado"},{v:"4 modelos",l:"de parceria"},{v:"Suporte",l:"dedicado ao parceiro"},{v:"100%",l:"nacional"}].map((s,i)=>(
+          <div key={i} style={{textAlign:"center"}}>
+            <div style={{fontFamily:F.h,fontSize:24,fontWeight:900,color:C.white,letterSpacing:-0.5}}>{s.v}</div>
+            <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.3)",marginTop:3}}>{s.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+/* ══ BENEFITS ══ */
+const Benefits = () => {
+  const items = [
+    {icon:<TrendingUp size={24}/>,color:"#60A5FA",title:"Conexão Estratégica",desc:"Acesso a pipeline de clientes qualificados, indicações diretas da nossa base e visibilidade no ecossistema UNO ERP."},
+    {icon:<Zap size={24}/>,color:C.orange,title:"Eficiência e Resultados",desc:"Ferramentas exclusivas, materiais de vendas e playbooks para maximizar suas conversões e acelerar o ciclo comercial."},
+    {icon:<Shield size={24}/>,color:"#34D399",title:"Assistência Proativa",desc:"Time dedicado de parceiros para capacitação, onboarding e suporte contínuo em todas as etapas da sua jornada."},
+    {icon:<Award size={24}/>,color:"#A78BFA",title:"Valorização Comercial",desc:"Comissões diferenciadas, incentivos por performance e reconhecimento especial para os parceiros de maior destaque."},
+  ];
+  return (
+    <section style={{padding:"96px 40px",background:C.cream}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <Reveal style={{textAlign:"center",marginBottom:56}}>
+          <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",display:"block",marginBottom:10}}>Por que ser parceiro</span>
+          <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:900,color:C.black,letterSpacing:-1,lineHeight:1.1,marginBottom:14}}>O que você ganha ao<br/>unir forças com a UNO</h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:C.gray600,lineHeight:1.65,maxWidth:500,margin:"0 auto"}}>
+            Construímos parcerias de longo prazo baseadas em <strong style={{color:C.black}}>resultados reais</strong> e suporte genuíno ao crescimento do parceiro.
+          </p>
+        </Reveal>
+        <div className="benefits-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:24}}>
+          {items.map((item,i)=>(
+            <Reveal key={i} delay={i*0.1}>
+              <div style={{background:C.white,borderRadius:20,padding:"28px 24px",border:"1px solid rgba(0,0,0,.07)",boxShadow:"0 4px 20px rgba(0,0,0,.05)",height:"100%",display:"flex",flexDirection:"column",transition:"transform .2s,box-shadow .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow="0 8px 32px rgba(0,0,0,.1)";}}
+                onMouseLeave={e=>{e.currentTarget.style.transform="";e.currentTarget.style.boxShadow="0 4px 20px rgba(0,0,0,.05)";}}>
+                <div style={{width:52,height:52,borderRadius:14,background:`${item.color}18`,border:`1px solid ${item.color}30`,display:"flex",alignItems:"center",justifyContent:"center",color:item.color,marginBottom:20}}>{item.icon}</div>
+                <div style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.black,marginBottom:10}}>{item.title}</div>
+                <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.7,flexGrow:1}}>{item.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ PARTNERSHIP TYPES ══ */
+const Types = () => {
+  const types = [
+    {
+      icon:<Users size={26}/>,color:"#60A5FA",badge:"Mais simples",
+      title:"Indicação",
+      sub:"Indique e ganhe",
+      desc:"Indique empresas que precisam de um ERP moderno e ganhe comissão por cada contrato fechado. Sem necessidade de estrutura técnica ou investimento inicial.",
+      features:["Sem requisito técnico","Comissão por contrato fechado","Acompanhamento de oportunidades","Painel do parceiro em tempo real"],
+    },
+    {
+      icon:<Link2 size={26}/>,color:C.orange,badge:"Tecnologia",
+      title:"Integração",
+      sub:"Conecte sua solução",
+      desc:"Conecte sua solução tecnológica ao ecossistema UNO ERP via API e amplie o alcance de ambos os produtos. Ideal para ISVs e fintechs.",
+      features:["Documentação e suporte técnico","Co-marketing e vitrine conjunta","Revenue share por assinatura ativa","Certificação de integração UNO"],
+      primary:true,
+    },
+    {
+      icon:<Code2 size={26}/>,color:"#34D399",badge:"Dev",
+      title:"Desenvolvimento",
+      sub:"Crie e monetize",
+      desc:"Desenvolva módulos, plugins e personalizações certificadas para a plataforma UNO ERP e distribua para toda a base de clientes.",
+      features:["Acesso ao ambiente sandbox","Certificação oficial UNO ERP","Marketplace de módulos","Suporte técnico dedicado"],
+    },
+    {
+      icon:<Layers size={26}/>,color:"#A78BFA",badge:"Implantação",
+      title:"Implantação",
+      sub:"Expanda seu mercado",
+      desc:"Torne-se um implantador autorizado e atenda clientes UNO ERP na sua região. Capacitação completa e suporte em cada projeto.",
+      features:["Treinamento e certificação","Playbooks de implantação","Suporte técnico ao parceiro","Territorialidade e pipeline"],
+    },
+  ];
+  return (
+    <section id="tipos" style={{padding:"96px 40px",background:"linear-gradient(160deg,#0f0d0b 0%,#1a0e05 50%,#0f0d0b 100%)",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,background:"radial-gradient(ellipse 50% 60% at 50% 50%,rgba(255,95,0,.07),transparent 70%)",pointerEvents:"none"}}/>
+      <div style={{maxWidth:1240,margin:"0 auto",position:"relative"}}>
+        <Reveal style={{textAlign:"center",marginBottom:56}}>
+          <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",display:"block",marginBottom:10}}>Modelos de Parceria</span>
+          <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:900,color:C.white,letterSpacing:-1,lineHeight:1.1,marginBottom:14}}>Escolha o modelo<br/>ideal para o seu negócio</h2>
+          <p style={{fontFamily:F.b,fontSize:16,color:"rgba(255,255,255,.4)",lineHeight:1.65,maxWidth:480,margin:"0 auto"}}>
+            Quatro modelos de parceria para diferentes perfis de empresa — do simples ao técnico, do local ao nacional.
+          </p>
+        </Reveal>
+        <div className="types-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
+          {types.map((t,i)=>(
+            <Reveal key={i} delay={i*0.1}>
+              <div style={{background:"rgba(255,255,255,.04)",border:t.primary?`2px solid rgba(255,95,0,.4)`:"1px solid rgba(255,255,255,.07)",borderRadius:20,padding:"28px 24px",height:"100%",display:"flex",flexDirection:"column",position:"relative",transition:"transform .2s,box-shadow .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow="0 16px 48px rgba(0,0,0,.3)";}}
+                onMouseLeave={e=>{e.currentTarget.style.transform="";e.currentTarget.style.boxShadow="";}}>
+                {t.primary&&<div style={{position:"absolute",top:-1,left:24,right:24,height:3,borderRadius:"0 0 3px 3px",background:`linear-gradient(90deg,${C.orange},${C.orangeWarm})`}}/>}
+                <div style={{display:"inline-flex",alignItems:"center",gap:5,background:`${t.color}18`,border:`1px solid ${t.color}35`,borderRadius:50,padding:"3px 10px",fontFamily:F.b,fontSize:10,fontWeight:700,color:t.color,letterSpacing:.8,textTransform:"uppercase",marginBottom:20,alignSelf:"flex-start"}}>{t.badge}</div>
+                <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
+                  <div style={{width:48,height:48,borderRadius:12,background:`${t.color}18`,border:`1px solid ${t.color}30`,display:"flex",alignItems:"center",justifyContent:"center",color:t.color,flexShrink:0}}>{t.icon}</div>
+                  <div>
+                    <div style={{fontFamily:F.h,fontSize:17,fontWeight:800,color:C.white}}>{t.title}</div>
+                    <div style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.35)",marginTop:1}}>{t.sub}</div>
+                  </div>
+                </div>
+                <p style={{fontFamily:F.b,fontSize:13.5,color:"rgba(255,255,255,.5)",lineHeight:1.7,marginBottom:20,flexGrow:1}}>{t.desc}</p>
+                <ul style={{listStyle:"none",display:"flex",flexDirection:"column",gap:9}}>
+                  {t.features.map((f,j)=>(
+                    <li key={j} style={{display:"flex",alignItems:"flex-start",gap:9,fontFamily:F.b,fontSize:12.5,color:"rgba(255,255,255,.55)",lineHeight:1.5}}>
+                      <Check size={13} color={t.color} style={{flexShrink:0,marginTop:2}}/>{f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ FORM ══ */
+const Form = () => {
+  const [form,setForm] = useState({faturamento:"",funcionarios:"",tipo:"",nome:"",email:"",empresa:"",telefone:""});
+  const [sent,setSent] = useState(false);
+  const set = k => e => setForm(f=>({...f,[k]:e.target.value}));
+  const submit = async e => {
+    e.preventDefault();
+    try {
+      if(window.unoTrack)window.unoTrack("form_submit_attempt",{form_id:"Form Parcerias"});let _r=await fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,page:"Form Parcerias"})});if(_r&&_r.ok&&window.unoTrack)window.unoTrack("generate_lead",{form_id:"Form Parcerias",value:1,currency:"BRL"});
+    } catch {}
+    setSent(true);
+  };
+  const inputStyle = {
+    width:"100%",padding:"12px 16px",borderRadius:10,border:"1px solid rgba(0,0,0,.12)",
+    background:C.white,fontFamily:F.b,fontSize:14,color:C.black,outline:"none",
+    boxSizing:"border-box",transition:"border-color .2s",
+  };
+  const selectStyle = {...inputStyle,backgroundImage:"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",backgroundRepeat:"no-repeat",backgroundPosition:"right 14px center",paddingRight:36};
+  const focus = e => e.target.style.borderColor=C.orange;
+  const blur  = e => e.target.style.borderColor="rgba(0,0,0,.12)";
+  return (
+    <section id="formulario" style={{padding:"96px 40px",background:C.cream}}>
+      <div style={{maxWidth:1240,margin:"0 auto"}}>
+        <div className="contact-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:80,alignItems:"center"}}>
+          <Reveal>
+            <span style={{fontFamily:F.b,fontSize:11.5,fontWeight:700,color:C.orange,letterSpacing:1.8,textTransform:"uppercase",display:"block",marginBottom:12}}>Torne-se um Parceiro</span>
+            <h2 style={{fontFamily:F.h,fontSize:"clamp(28px,3.5vw,42px)",fontWeight:900,color:C.black,letterSpacing:-1,lineHeight:1.1,marginBottom:16}}>Converse com nossa<br/>equipe de parcerias</h2>
+            <p style={{fontFamily:F.b,fontSize:15,color:C.gray600,lineHeight:1.7,marginBottom:32}}>
+              Preencha o formulário e um consultor entrará em contato em até <strong style={{color:C.black}}>1 dia útil</strong> para apresentar as condições e próximos passos.
+            </p>
+            <div style={{display:"flex",flexDirection:"column",gap:16}}>
+              {[
+                {icon:<TrendingUp size={20}/>,color:"#60A5FA",title:"Comissões competitivas",desc:"Modelos de remuneração atrativos e recorrentes"},
+                {icon:<Shield size={20}/>,color:"#34D399",title:"Suporte dedicado",desc:"Time exclusivo para parceiros em todas as etapas"},
+                {icon:<Award size={20}/>,color:"#A78BFA",title:"Certificação oficial",desc:"Treinamento e certificação UNO ERP incluídos"},
+              ].map((item,i)=>(
+                <div key={i} style={{display:"flex",alignItems:"flex-start",gap:14}}>
+                  <div style={{width:40,height:40,borderRadius:10,background:`${item.color}15`,border:`1px solid ${item.color}25`,display:"flex",alignItems:"center",justifyContent:"center",color:item.color,flexShrink:0}}>{item.icon}</div>
+                  <div>
+                    <div style={{fontFamily:F.h,fontSize:14,fontWeight:700,color:C.black,marginBottom:2}}>{item.title}</div>
+                    <div style={{fontFamily:F.b,fontSize:13,color:C.gray600}}>{item.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div style={{background:C.white,borderRadius:24,padding:"40px 36px",boxShadow:"0 8px 40px rgba(0,0,0,.08)",border:"1px solid rgba(0,0,0,.06)"}}>
+              {sent?(
+                <div style={{textAlign:"center",padding:"24px 0"}}>
+                  <div style={{width:64,height:64,borderRadius:"50%",background:"rgba(255,95,0,.1)",border:"2px solid rgba(255,95,0,.3)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 20px"}}>
+                    <Check size={28} color={C.orange}/>
+                  </div>
+                  <div style={{fontFamily:F.h,fontSize:22,fontWeight:900,color:C.black,marginBottom:10}}>Recebemos seu interesse!</div>
+                  <p style={{fontFamily:F.b,fontSize:14,color:C.gray600,lineHeight:1.65}}>Nossa equipe de parcerias entrará em contato em até 1 dia útil. Fique de olho no seu e-mail.</p>
+                </div>
+              ):(
+                <form onSubmit={submit}>
+                  <div style={{fontFamily:F.h,fontSize:18,fontWeight:800,color:C.black,marginBottom:4}}>Dados para contato</div>
+                  <p style={{fontFamily:F.b,fontSize:13,color:C.gray600,marginBottom:24}}>Todos os campos são obrigatórios.</p>
+                  <div className="form-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:14}}>
+                    <div>
+                      <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Faturamento mensal</label>
+                      <select value={form.faturamento} onChange={set("faturamento")} style={selectStyle} onFocus={focus} onBlur={blur}>
+                        <option value="">Selecione</option>
+                        <option>Até R$ 50k</option>
+                        <option>R$ 50k – R$ 200k</option>
+                        <option>R$ 200k – R$ 500k</option>
+                        <option>Acima de R$ 500k</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Nº de funcionários</label>
+                      <select value={form.funcionarios} onChange={set("funcionarios")} style={selectStyle} onFocus={focus} onBlur={blur}>
+                        <option value="">Selecione</option>
+                        <option>1 – 5</option>
+                        <option>6 – 20</option>
+                        <option>21 – 50</option>
+                        <option>51+</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style={{marginBottom:14}}>
+                    <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Tipo de parceria de interesse</label>
+                    <select value={form.tipo} onChange={set("tipo")} style={selectStyle} onFocus={focus} onBlur={blur}>
+                      <option value="">Selecione</option>
+                      <option>Indicação</option>
+                      <option>Integração</option>
+                      <option>Desenvolvimento</option>
+                      <option>Implantação</option>
+                    </select>
+                  </div>
+                  <div className="form-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:14}}>
+                    <div>
+                      <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Nome completo</label>
+                      <input required type="text" placeholder="Seu nome" value={form.nome} onChange={set("nome")} style={inputStyle} onFocus={focus} onBlur={blur}/>
+                    </div>
+                    <div>
+                      <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Empresa</label>
+                      <input required type="text" placeholder="Nome da empresa" value={form.empresa} onChange={set("empresa")} style={inputStyle} onFocus={focus} onBlur={blur}/>
+                    </div>
+                  </div>
+                  <div className="form-row" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:24}}>
+                    <div>
+                      <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>E-mail profissional</label>
+                      <input required type="email" placeholder="email@empresa.com" value={form.email} onChange={set("email")} style={inputStyle} onFocus={focus} onBlur={blur}/>
+                    </div>
+                    <div>
+                      <label style={{fontFamily:F.b,fontSize:12,fontWeight:600,color:C.gray600,display:"block",marginBottom:6}}>Telefone (WhatsApp)</label>
+                      <input required type="tel" placeholder="(11) 9 9999-9999" value={form.telefone} onChange={set("telefone")} style={inputStyle} onFocus={focus} onBlur={blur}/>
+                    </div>
+                  </div>
+                  <button type="submit" style={{width:"100%",padding:"14px",borderRadius:10,border:"none",background:C.orange,color:C.white,fontFamily:F.b,fontSize:14,fontWeight:700,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",gap:8,transition:"background .2s"}}
+                    onMouseEnter={e=>e.currentTarget.style.background=C.orangeHot} onMouseLeave={e=>e.currentTarget.style.background=C.orange}>
+                    <Handshake size={16}/> Quero ser um parceiro UNO <ArrowUpRight size={14}/>
+                  </button>
+                </form>
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ══ FOOTER ══ */
+const Footer = () => (
+  <footer style={{background:C.black,padding:"56px 40px 28px"}}>
+    <div style={{maxWidth:1240,margin:"0 auto"}}>
+      <div className="footer-grid" style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr 1.2fr",gap:32,marginBottom:48}}>
+        <div>
+          <div style={{marginBottom:14}}><Logo height={56}/></div>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.7,maxWidth:220}}>Mais de 28 anos transformando a gestão de PMEs brasileiras com tecnologia e inteligência artificial.</p>
+          <div style={{display:"flex",gap:16,marginTop:16}}>
+            {[<Mail size={16}/>,<Phone size={16}/>,<MapPin size={16}/>].map((ic,i)=>(
+              <div key={i} style={{width:32,height:32,borderRadius:8,background:"rgba(255,255,255,.05)",border:"1px solid rgba(255,255,255,.06)",display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(255,255,255,.35)",cursor:"pointer",transition:"all .2s"}}
+                onMouseEnter={e=>{e.currentTarget.style.color=C.orange;e.currentTarget.style.borderColor="rgba(255,95,0,.3)";}}
+                onMouseLeave={e=>{e.currentTarget.style.color="rgba(255,255,255,.35)";e.currentTarget.style.borderColor="rgba(255,255,255,.06)";}}>
+                {ic}
+              </div>
+            ))}
+          </div>
+        </div>
+        {[
+          {t:"Soluções",ls:["Sistema de Gestão","CRM","IA","BI","App Mobile","WMS","M-Commerce"]},
+          {t:"Segmentos",ls:["Indústria","Distribuição","Serviços","Cosméticos","Alimentos","Química","Metalúrgica"]},
+          {t:"Empresa",ls:["Sobre","Blog","Planos","Integrações","Desenvolvimento","Suporte","Parcerias"]},
+        ].map((col,i)=>(
+          <div key={i}>
+            <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>{col.t}</div>
+            {col.ls.map((l,j)=>(
+              <a key={j} href={{"Sistema de Gestão":"/sistema-de-gestao","CRM":"/crm","IA":"/ia","BI":"/bi","App Mobile":"/app-uno-erp","WMS":"/wms-para-pme","M-Commerce":"/m-commerce","Indústria":"/industria","Distribuição":"/distribuicao-revenda","Serviços":"/servicos","Planos":"/planos","Integrações":"/integracoes-e-plugins","Desenvolvimento":"/desenvolvimento","Suporte":"/suporte-tecnico","Parcerias":"/parcerias","Dashboards":"/dashboards","Site B2B":"/site-b2b","Integrações B2C":"/integracoes-b2c","Sobre":"/","Blog":"/","Contato":"/#contato"}[l]||"#"} style={{display:"block",fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.4)",textDecoration:"none",marginBottom:9,transition:"color .15s"}}
+                onMouseEnter={e=>e.target.style.color=C.orange} onMouseLeave={e=>e.target.style.color="rgba(255,255,255,.4)"}>{l}</a>
+            ))}
+          </div>
+        ))}
+        <div>
+          <div style={{fontFamily:F.b,fontSize:11,fontWeight:700,color:"rgba(255,255,255,.2)",textTransform:"uppercase",letterSpacing:2,marginBottom:16}}>Newsletter</div>
+          <p style={{fontFamily:F.b,fontSize:13,color:"rgba(255,255,255,.3)",lineHeight:1.6,marginBottom:12}}>Receba dicas de gestão e novidades do UNO ERP.</p>
+          <input type="email" placeholder="Seu e-mail" style={{width:"100%",padding:"10px 14px",borderRadius:8,border:"1px solid rgba(255,255,255,.1)",background:"rgba(255,255,255,.04)",fontFamily:F.b,fontSize:13,color:C.white,outline:"none",marginBottom:8,boxSizing:"border-box"}}/>
+          <button style={{width:"100%",padding:"10px 0",borderRadius:8,border:"none",background:C.orange,color:C.white,fontFamily:F.b,fontSize:13,fontWeight:700,cursor:"pointer"}}>Inscrever-se</button>
+        </div>
+      </div>
+      <div style={{borderTop:"1px solid rgba(255,255,255,.06)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8}}>
+        <span style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.18)"}}>© 2026 UNO ERP · Todos os direitos reservados.</span>
+        <div style={{display:"flex",gap:20}}>
+          {["Política de Privacidade","Termos e Condições"].map((t,i)=>(
+            <a key={i} href={{"Política de Privacidade":"/politica-de-privacidade","Termos e Condições":"/termos-de-uso","Termos de Uso":"/termos-de-uso"}[t]||"#"} style={{fontFamily:F.b,fontSize:12,color:"rgba(255,255,255,.5)",textDecoration:"none",transition:"color .15s"}} onMouseEnter={e=>e.currentTarget.style.color=C.orange} onMouseLeave={e=>e.currentTarget.style.color="rgba(255,255,255,.5)"}>{t}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+);
+
+function ParceriasPage() {
+  return (
+    <>
+      <Nav/>
+      <Hero/>
+      <Benefits/>
+      <Types/>
+      <Form/>
+      <Footer/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(ParceriasPage));
+</script>
+<script src="/lgpd.js"></script>
+<script src="/whatsapp-widget.js?v=20261203"></script>
+</body>
+</html>
